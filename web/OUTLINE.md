@@ -352,6 +352,14 @@ Both show on the map with their creatures and "Not yet" until they are reached; 
 routes are recorded in `web/guide/content/opening.js` and drawn only once reached.
 The owner names the places on the redraw.
 
+**Mock-up (2026-11-29):** `web/mockups/guide/waypoint3.html`, the same shape as waypoints
+1 and 2 with two Watch spreads (3a coming to stay, 3b visiting) and a 3c spread (two
+senses at once) after Look inside. Its simulated windows use a turning gain closer to a
+real wheelbase than waypoint 2's; with waypoint 2's gain the hummingbird turned away
+before it reached a flower. Pure crossed − wiring visits only by passing close (about
+20 short visits a minute in the simulation), which is why the Wonder hands the real
+flower-finding on to the bee.
+
 **Left to lock down: the sensor setups, on the robot.** Each is unverified on Val:
 - **2a / 2b, 3b:** two DLights, one per module (Val_Vehicle; found in any port). To
   check: the pair reads alike under one lamp, so Val doesn't veer (medium confidence;

@@ -11,6 +11,8 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-11-29** · Mock-up of waypoint 3 in full (`web/mockups/guide/waypoint3.html`): the
+  roundworm (3a, two ToF), the hummingbird (3b, two DLights), the earthworm (3c); − wires.
 - **2026-11-29** · The guide's desk (the browser background) is now stained hardwood with a
   subtle vertical grain (`art/notebook/desk-grain.svg`), replacing the plain planks.
 - **2026-11-29** · The guide's journal cover now uses the ribbon-scroll label
