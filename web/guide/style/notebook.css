@@ -51,7 +51,9 @@ html,body{min-height:100%}
 body{margin:0;color:var(--ink);font:18px/1.5 var(--read);overflow-x:clip;
   padding-block:26px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   background:linear-gradient(90deg,rgba(0,0,0,.08),transparent 30%,rgba(0,0,0,.06) 70%,transparent),
-    repeating-linear-gradient(90deg,var(--wood) 0 140px,var(--wood-line) 140px 142px,var(--wood) 142px 260px,var(--wood-dark) 260px 263px),var(--wood)}
+    url("../art/notebook/desk-grain.svg") 0 0/420px 900px repeat,var(--wood)}
+/* the desk before 2026-11-29 (plain planks), kept for comparison:
+    repeating-linear-gradient(90deg,var(--wood) 0 140px,var(--wood-line) 140px 142px,var(--wood) 142px 260px,var(--wood-dark) 260px 263px) */
 .view{max-width:1040px;margin:0 auto}
 .view[hidden]{display:none}
 button{font:inherit}
