@@ -11,6 +11,8 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-11-29** · Pending: the evolution chain on the cover and map, once waypoints 0-3
+  are settled (3a and 3c still to confirm).
 - **2026-11-29** · Mock-up of waypoint 2 in full (`web/mockups/guide/waypoint2.html`): the
   flatworm and the sea turtle hatchling, the two-module Val, taxis.
 - **2026-11-29** · `web/OUTLINE.md`, *Waypoints:* sensors for waypoints 2 and 3: two DLights
@@ -124,6 +126,13 @@ Newest first, about the last two weeks. Each names the entry to search for below
 
 ## The web guide (`web/`)
 
+- **Pending (owner, 2026-11-29): update the evolution chain on the cover label and on
+  the map (the stand-in) once the first four waypoints (0 to 3) are settled; check with
+  the owner first that the condition is met.** Status 2026-11-29: 0 (none, the
+  prologue's cell), 1 (jellies, woodlouse), 2 (flatworm, sea turtle hatchling) and 3b
+  (hummingbird) decided; 3a (settling larvae) and 3c (earthworm) still proposals.
+  Today the label's chain is cell, jelly, flatworm, ant, jawless fish, ?; the map has
+  only the Jelly Shallows and Val's Workshop.
 - **Working order (owner, 2026-11-24):**
   1. Test the pulse drive on Val.
   2. Accept or reject it.
