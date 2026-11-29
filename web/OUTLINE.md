@@ -337,7 +337,8 @@ and the fish belong to waypoints not yet decided.
 Mock-up: `web/mockups/guide/cover_label_draft.html` (made by `make_cover_label.py`).
 **On the guide's cover (owner, 2026-11-29):** the ribbon scroll replaces the printed
 label of 2026-11-27 on the journal cover; the explorer's name and start date move to a
-small slip below it, since the scroll has no room for them.
+small slip below it, since the scroll has no room for them. No elastic strap on the journal cover
+(owner, 2026-11-29): the label is centred on the face instead of offset to clear it.
 
 **The map (stand-in, 2026-11-29).** Until the owner's redraw, the places are set on the
 owner's map drawing in its own pixels, with placeholder names in brackets:

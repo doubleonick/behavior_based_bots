@@ -293,14 +293,17 @@ button{font:inherit}
 .journal-label .who{display:flex;gap:1.6cqw;align-items:baseline;font:3.2cqw var(--print-sc);letter-spacing:.1em;color:var(--label-rule);text-align:left;margin-top:1.6cqw}
 .journal-label .who span{flex:1;border-bottom:1px solid #8d7f62;min-height:1.3em;font:4.4cqw var(--hand);letter-spacing:0;color:var(--pen);text-align:center}
 /* the ribbon-scroll label (2026-11-29): the drawing carries its own paper and ink */
-.scroll-label{position:absolute;z-index:2;left:2%;width:87%;top:8%;transform:rotate(-.4deg);
+/* no strap on the journal cover (owner, 2026-11-29): the label is centred on the face,
+   which runs from the spine (about 4%) to the edge, so its middle is at 52% */
+.cover[data-variant="journal"] ~ .band{display:none}
+.scroll-label{position:absolute;z-index:2;left:6%;width:92%;top:8%;transform:rotate(-.4deg);
   filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55))}
-.name-slip{position:absolute;z-index:2;left:17%;right:21%;top:36%;background:var(--label);padding:1.4cqw 3.4cqw 2.6cqw;border-radius:2px;
+.name-slip{position:absolute;z-index:2;left:21%;right:17%;top:38%;background:var(--label);padding:1.4cqw 3.4cqw 2.6cqw;border-radius:2px;
   box-shadow:0 1px 2px rgba(0,0,0,.55),0 0 0 .5px rgba(0,0,0,.3);transform:rotate(.5deg)}
 .name-slip .who{display:flex;gap:1.6cqw;align-items:baseline;font:3.2cqw var(--print-sc);letter-spacing:.1em;color:var(--label-rule);margin-top:1.6cqw}
 .name-slip .who span{flex:1;border-bottom:1px solid #8d7f62;min-height:1.3em;font:4.4cqw var(--hand);letter-spacing:0;color:var(--pen);text-align:center}
 /* the Ci, pressed into the leather: the leather itself, raised and lit from above */
-.pressed-ci{position:absolute;z-index:2;left:50%;bottom:8%;width:22%;transform:translateX(-50%);
+.pressed-ci{position:absolute;z-index:2;left:52%;bottom:8%;width:22%;transform:translateX(-50%);
   filter:invert(1) opacity(.12) drop-shadow(0 -1px 0 rgba(255,255,255,.35)) drop-shadow(0 1px .6px rgba(0,0,0,.9))}
 
 /* ================= the prologue ================= */

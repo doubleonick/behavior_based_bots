@@ -14,6 +14,7 @@ Newest first, about the last two weeks. Each names the entry to search for below
 - **2026-11-29** · The guide's journal cover now uses the ribbon-scroll label
   (`art/notebook/cover-label.svg`, lettering as outlines), the explorer's name and start
   date on a slip below; the printed label returns if `cover.label.scroll` is removed.
+  No strap on the journal cover; the label, slip and Ci are centred on the face.
 - **2026-11-29** · `web/OUTLINE.md`, *Waypoints:* waypoint 3 decided: roundworm (3a, two ToF),
   hummingbird (3b, two DLights), earthworm (3c, DLight + Color Unit down).
 - **2026-11-29** · Done: the cover label's chain forks (no backbone / backbone); the map has
