@@ -250,7 +250,7 @@ As far as the current proposals go; firmness as in the section below.
 | 0 | Meet Val | a face only: it can't feel or move | none: the prologue's cell ("alive, but not agentic") | place decided |
 | 1 | Vehicle 1 | one sensor, one wheel, no sides; pulse drive | jellies (pulse drive), the ancient stage; woodlouse (smooth drive), the living cousin; roundworm on a food patch, a floor-colour variant | jellies decided; pulse drive accepted 2026-11-24; pairing of drives decided 2026-11-25 |
 | 2 | Vehicles 2a / 2b | two joined modules, uncrossed / crossed + wires: turns away or towards | **2a: flatworm** (planarian, an invertebrate: turns away from light); **2b: sea turtle hatchling** (a vertebrate: crawls towards the bright horizon); also ants on a scent trail, crickets to song if Val gets microphones | **decided 2026-11-29** (2a, 2b); others recorded ideas |
-| 3 | Vehicles 3a / 3b / 3c | − wires: slows near and stays (love) or turns away (explorer); 3c mixes senses | 3a: settling larvae, e.g. barnacle (an invertebrate: swims to light, settles); **3b: hummingbird** (a vertebrate: visits a flower, lingers, moves on); 3c: earthworm (avoids light, seeks damp) | **3b decided 2026-11-29**; 3a, 3c proposed |
+| 3 | Vehicles 3a / 3b / 3c | − wires: slows near and stays (love) or turns away (explorer); 3c mixes senses | **3a: roundworm** (*C. elegans*, a bilateral invertebrate: moves up the smell of its food, slows and stays; Val on **two ToF**, approaching a box and stopping at the distance the child set); **3b: hummingbird** (a vertebrate: visits a flower, lingers, moves on; Val on **two DLights**, several lamps as flowers); **3c: earthworm** (avoids light, seeks damp; Val on a **DLight and a Color Unit pointing down** each side, cyan or blue tape as damp ground) | **decided 2026-11-29** |
 | 4 | Habituation | a wire whose response fades with repetition (to design) | sea hare (*Aplysia*) | placeholder |
 | 5 | Vehicle 4 | a nerve cell on the wire: threshold (4b), favourite level (4a) | none yet | open |
 | 6 | Potential field | two wheels, pushes and pulls summed; perhaps a literal hill via the IMU | desert ants (Wehner: a weighted sum of cues) | proposed, best sourced |
@@ -273,7 +273,14 @@ As far as the current proposals go; firmness as in the section below.
   learning which flowers pay. The same behaviour, explained two ways, by two animals.
   *Dropped:* the bee at 3b (it would break the contrast).
 
-Gaps: waypoints 5 and 10 have no creature; 3a, 3c and 4 are proposals or placeholders.
+**Waypoint 3 (decided 2026-11-29):** 3a the roundworm smells its food, Val measures
+distance: different senses, the same wiring and the same "love", so it is the wiring,
+not the sense. (Handbook: the worm compares by swinging its head over time, Val with
+two sensors at once.) The roundworm returns at the memory waypoint (dwell and roam), a
+second approximation, like the bee. *Dropped:* settling larvae for 3a (the owner wants
+a bilateral invertebrate; barnacles would qualify, coral larvae would not).
+
+Gaps: waypoints 5 and 10 have no creature; 4 is a placeholder.
 
 **Sensors for the two-module waypoints (owner's units, 2026-11-29):** two DLights, two
 Light Units, two Color Units, two ToF, two Keys, and soon two microphones.

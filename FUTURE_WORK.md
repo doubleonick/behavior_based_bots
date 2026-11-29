@@ -11,6 +11,8 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-11-29** · `web/OUTLINE.md`, *Waypoints:* waypoint 3 decided: roundworm (3a, two ToF),
+  hummingbird (3b, two DLights), earthworm (3c, DLight + Color Unit down).
 - **2026-11-29** · Pending: the evolution chain on the cover and map, once waypoints 0-3
   are settled (3a and 3c still to confirm).
 - **2026-11-29** · Mock-up of waypoint 2 in full (`web/mockups/guide/waypoint2.html`): the
@@ -131,6 +133,8 @@ Newest first, about the last two weeks. Each names the entry to search for below
   the owner first that the condition is met.** Status 2026-11-29: 0 (none, the
   prologue's cell), 1 (jellies, woodlouse), 2 (flatworm, sea turtle hatchling) and 3b
   (hummingbird) decided; 3a (settling larvae) and 3c (earthworm) still proposals.
+  Update 2026-11-29: 3a (roundworm, Val on two ToF) and 3c (earthworm) decided, so the
+  condition looks met; awaiting the owner's confirmation before the update.
   Today the label's chain is cell, jelly, flatworm, ant, jawless fish, ?; the map has
   only the Jelly Shallows and Val's Workshop.
 - **Working order (owner, 2026-11-24):**
