@@ -11,6 +11,8 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-11-29** · `web/OUTLINE.md`, *Waypoints:* sensors for waypoints 2 and 3: two DLights
+  (a matched pair); 3c the earthworm with DLight + Color Unit down; ants as a side trail.
 - **2026-11-29** · `web/OUTLINE.md`, *Waypoints:* creatures decided: flatworm (2a) and sea
   turtle hatchling (2b), hummingbird (3b), bee (Vehicle 7); uncrossed with invertebrates,
   crossed with vertebrates; the flower visitor approximated twice.

@@ -273,7 +273,25 @@ As far as the current proposals go; firmness as in the section below.
   learning which flowers pay. The same behaviour, explained two ways, by two animals.
   *Dropped:* the bee at 3b (it would break the contrast).
 
-Gaps: waypoints 5 and 10 have no creature; 3a, 3c and 4 are proposals or placeholders. The cover
+Gaps: waypoints 5 and 10 have no creature; 3a, 3c and 4 are proposals or placeholders.
+
+**Sensors for the two-module waypoints (owner's units, 2026-11-29):** two DLights, two
+Light Units, two Color Units, two ToF, two Keys, and soon two microphones.
+- **Waypoints 2 and 3: the two DLights,** one per module (each module runs Val_Vehicle
+  with its own sensor; the DLight is found in any port by itself). A matched pair, so
+  Val doesn't veer from mismatched sensors. Two Light Units (each on its module's Port A)
+  are the fallback.
+- **3c (the earthworm: avoids light, seeks damp):** each side a DLight (light, − or +)
+  and a Color Unit pointing down at a damp patch (cyan or blue tape), so the two senses
+  are the earthworm's own.
+- **Side trail at waypoint 2: ants on a scent trail,** the two Color Units pointing down
+  at coloured tape.
+- **The microphones:** crickets turning to song (phonotaxis), a sound version of 2b, as
+  a later side trail; needs a microphone sensor class and a `Mic_Test` tool first (and
+  servo noise checked).
+- **Keys:** bumpers for subsumption, as now.
+DLight inside Val_Vehicle is host-tested but not yet confirmed on the robot (the
+owner's test of Ex7 was the standalone example). The cover
 label's bottom path (cell, jelly, flatworm, ant, fish) follows waypoints 0, 1, 2, 6, 8.
 
 ### Creatures: where the decisions stand (2026-11-23)
