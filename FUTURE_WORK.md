@@ -11,6 +11,9 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-11-29** · `web/OUTLINE.md`, *Waypoints:* creatures decided: flatworm (2a) and sea
+  turtle hatchling (2b), hummingbird (3b), bee (Vehicle 7); uncrossed with invertebrates,
+  crossed with vertebrates; the flower visitor approximated twice.
 - **2026-11-29** · *Firmware:* the modular merge plan (core, schemas, logic-free builds;
   `docs/code-survey.md`), and firmware upload and configuration routes, as steps.
 - **2026-11-28** · Mock-up of waypoint 1 in full (`web/mockups/guide/waypoint1.html`): eleven

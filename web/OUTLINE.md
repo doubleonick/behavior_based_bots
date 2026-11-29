@@ -249,18 +249,31 @@ As far as the current proposals go; firmness as in the section below.
 |---|---|---|---|---|
 | 0 | Meet Val | a face only: it can't feel or move | none: the prologue's cell ("alive, but not agentic") | place decided |
 | 1 | Vehicle 1 | one sensor, one wheel, no sides; pulse drive | jellies (pulse drive), the ancient stage; woodlouse (smooth drive), the living cousin; roundworm on a food patch, a floor-colour variant | jellies decided; pulse drive accepted 2026-11-24; pairing of drives decided 2026-11-25 |
-| 2 | Vehicles 2a / 2b | two joined modules, uncrossed / crossed + wires: turns away or towards | flatworm (planarian, the "coward"); ants on a scent trail; crickets to song, if Val gets microphones | proposed / recorded idea / proposed |
-| 3 | Vehicles 3a / 3b / 3c | − wires: slows near and stays (love) or turns away (explorer); 3c mixes senses | ants (trail following); turtle and bee superseded | open |
+| 2 | Vehicles 2a / 2b | two joined modules, uncrossed / crossed + wires: turns away or towards | **2a: flatworm** (planarian, an invertebrate: turns away from light); **2b: sea turtle hatchling** (a vertebrate: crawls towards the bright horizon); also ants on a scent trail, crickets to song if Val gets microphones | **decided 2026-11-29** (2a, 2b); others recorded ideas |
+| 3 | Vehicles 3a / 3b / 3c | − wires: slows near and stays (love) or turns away (explorer); 3c mixes senses | 3a: settling larvae, e.g. barnacle (an invertebrate: swims to light, settles); **3b: hummingbird** (a vertebrate: visits a flower, lingers, moves on); 3c: earthworm (avoids light, seeks damp) | **3b decided 2026-11-29**; 3a, 3c proposed |
 | 4 | Habituation | a wire whose response fades with repetition (to design) | sea hare (*Aplysia*) | placeholder |
 | 5 | Vehicle 4 | a nerve cell on the wire: threshold (4b), favourite level (4a) | none yet | open |
 | 6 | Potential field | two wheels, pushes and pulls summed; perhaps a literal hill via the IMU | desert ants (Wehner: a weighted sum of cues) | proposed, best sourced |
 | 7 | Vehicle 5 (memory) | a nerve cell that holds its state; another wire switches it off | roundworm: lasting dwell / roam states | recorded idea |
 | 8 | Subsumption | behaviours in layers (`Val_Brooks`) | an early jawless fish (Long's fish robot) | proposed |
-| 9 | Vehicle 7 (association) | learns to link two sensors | bees learning colours | placeholder; no source |
+| 9 | Vehicle 7 (association) | learns to link two sensors | **bee**, learning which flowers pay | **decided 2026-11-29**; no source yet in the owner's collection |
 | 10 | Vehicle 6 (selection) | probably a web game: wirings copied with mistakes | none yet | open |
 | beyond | the frontier | combined ideas; Vehicles 8 to 14 in the appendix | | |
 
-Gaps: waypoints 3, 5 and 10 have no creature; 4 and 9 only placeholders. The cover
+**Decided 2026-11-29 (owner):**
+- **Invertebrate against vertebrate:** uncrossed wiring is paired with an invertebrate,
+  crossed with a vertebrate (2a flatworm, 2b sea turtle hatchling; 3a an invertebrate,
+  3b the hummingbird), after Kinsbourne (the owner's source 04: uncrossed is the
+  invertebrate plan, crossed the vertebrate one). For the Handbook: Braitenberg's
+  crossed wires and the crossing of nerves in vertebrate brains are not the same
+  thing; the pairing is an analogy that invites the question (medium confidence that
+  invertebrate wiring is mostly uncrossed, as Kinsbourne argues).
+- **The flower visitor, approximated twice:** at waypoint 3 the hummingbird's
+  visit-linger-move-on by simple wiring (3b); at Vehicle 7 (waypoint 9) the bee
+  learning which flowers pay. The same behaviour, explained two ways, by two animals.
+  *Dropped:* the bee at 3b (it would break the contrast).
+
+Gaps: waypoints 5 and 10 have no creature; 3a, 3c and 4 are proposals or placeholders. The cover
 label's bottom path (cell, jelly, flatworm, ant, fish) follows waypoints 0, 1, 2, 6, 8.
 
 ### Creatures: where the decisions stand (2026-11-23)
