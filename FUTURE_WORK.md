@@ -11,6 +11,8 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-11-29** · *The web guide:* a shot list for step-by-step photos of building and
+  setting up Val; the Build and Setup spreads are to be rewritten from them.
 - **2026-11-29** · Mock-up of waypoint 3 in full (`web/mockups/guide/waypoint3.html`): the
   roundworm (3a, two ToF), the hummingbird (3b, two DLights), the earthworm (3c); − wires.
 - **2026-11-29** · The guide's desk (the browser background) is now stained hardwood with a
@@ -139,6 +141,34 @@ Newest first, about the last two weeks. Each names the entry to search for below
 
 ## The web guide (`web/`)
 
+- **Photos for Build and Setup (owner, 2026-11-29): step-by-step pictures of assembling
+  and setting up Val, a notebook in the shots for scale and style.** The Build and Setup
+  spreads in the waypoint mock-ups were written from the docs, not from Val; they are
+  rewritten from these photos. Photos of the LED face go into the guide as photos
+  (taped in like field-journal snapshots); assembly steps may be traced into the ink
+  style (as the map was) so they read clearly. The guide can mix both.
+  - **One module (Vehicle 1):**
+    1. All the parts laid out, the notebook beside them: Atom Matrix, Atom Motion,
+       servo, wheel, sensor, cable, battery.
+    2. The Atom Matrix seated on the Motion.
+    3. The servo plugged into S1, the plug's direction visible.
+    4. The wheel on the servo.
+    5. The sensor's cable in its port, close enough to read the port's label.
+    6. Val switched on, the face showing.
+    7. Each setup screen in turn, a finger on the button (short press, long press,
+       hold 2 s to start setup).
+  - **Two modules (waypoints 2 and 3):** the two modules joined; a DLight at each front
+    corner; the cables uncrossed, then crossed, from the same angle so the swap is the
+    only difference; the ToF pair (3a); the DLight and the downward Color Unit on one
+    module (3c), showing which two ports are used.
+  - **How:** the phone fixed overhead (a stand, or propped on books) so every shot has the
+    same angle and scale; the same plain mat; daylight; one change per photo. For the LED
+    face, lower the exposure (tap the screen, drag the sun down) or the LEDs blow out to
+    white. A second, low side shot of each step shows the cables.
+  - **What the photos settle:** which port each sensor really uses, S1 for the servo,
+    wire orientation, how the modules join. From the docs: only Port A gives a level
+    for analog units, and Port B is wired the other way round; the DLight, ToF and Color
+    Unit are found in any port (to confirm on Val).
 - **Done 2026-11-29 (owner confirmed): the evolution chain on the cover label and on
   the map.** The label's bottom path now forks after the jellies: no backbone below
   (flatworm, roundworm, earthworm), backbone above (sea turtle hatchling, hummingbird),
