@@ -13,6 +13,9 @@ Newest first, about the last two weeks. Each names the entry to search for below
 
 - **2026-11-29** · `web/OUTLINE.md`, *Waypoints:* waypoint 3 decided: roundworm (3a, two ToF),
   hummingbird (3b, two DLights), earthworm (3c, DLight + Color Unit down).
+- **2026-11-29** · Done: the cover label's chain forks (no backbone / backbone); the map has
+  waypoints 2 and 3; `web/OUTLINE.md`, *Waypoints 0 to 3c settled*, with what is left
+  (the sensor setups, on the robot).
 - **2026-11-29** · Pending: the evolution chain on the cover and map, once waypoints 0-3
   are settled (3a and 3c still to confirm).
 - **2026-11-29** · Mock-up of waypoint 2 in full (`web/mockups/guide/waypoint2.html`): the
@@ -128,7 +131,15 @@ Newest first, about the last two weeks. Each names the entry to search for below
 
 ## The web guide (`web/`)
 
-- **Pending (owner, 2026-11-29): update the evolution chain on the cover label and on
+- **Done 2026-11-29 (owner confirmed): the evolution chain on the cover label and on
+  the map.** The label's bottom path now forks after the jellies: no backbone below
+  (flatworm, roundworm, earthworm), backbone above (sea turtle hatchling, hummingbird),
+  both dotted on to "?". The map gained [Hatchling Beach] (waypoint 2) and [The Lake
+  Meadow] (waypoint 3), placeholder names, shown as not yet reached. *Dropped:* the ant
+  and the jawless fish as the label's next two (they return on their branches when their
+  waypoints are decided). Reasons in `web/OUTLINE.md`, *Waypoints 0 to 3c settled*.
+  The original entry:
+  update the evolution chain on the cover label and on
   the map (the stand-in) once the first four waypoints (0 to 3) are settled; check with
   the owner first that the condition is met.** Status 2026-11-29: 0 (none, the
   prologue's cell), 1 (jellies, woodlouse), 2 (flatworm, sea turtle hatchling) and 3b

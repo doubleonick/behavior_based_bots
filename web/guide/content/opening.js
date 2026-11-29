@@ -70,13 +70,25 @@ window.GUIDE = {
       { id: 'jelly-shallows', name: 'The Jelly Shallows', x: 95, y: 250,
         creatures: [['jelly', -30, -60, 40], ['jelly', 22, -48, 28]] },
       { id: 'workshop', name: "Val's Workshop", x: 372, y: 478,
-        creatures: [['val', 0, -52, 40]] }
+        creatures: [['val', 0, -52, 40]] },
+      // Waypoints 2 and 3 (settled 2026-11-29; names are placeholders until the owner's
+      // redraw names them). 2: a flatworm (no backbone) and a sea turtle hatchling
+      // (backbone) on the upper shore. 3: a roundworm, a hummingbird and an earthworm in
+      // the meadow below the lake, past the ridge.
+      { id: 'hatchling-beach', name: '[Hatchling Beach]', x: 215, y: 175,
+        creatures: [['flatworm', -34, -50, 30, 90], ['turtle-hatchling', 22, -56, 34]] },
+      { id: 'lake-meadow', name: '[The Lake Meadow]', x: 540, y: 525,
+        creatures: [['roundworm', -46, -44, 34], ['hummingbird', 4, -62, 38], ['earthworm', 44, -40, 36]] }
     ],
     // where each stop happens, and the route to it (drawn only once it is unlocked)
     stops: [
       { id: 'meet-val', n: 0, name: 'Meet Val', place: 'workshop' },
       { id: 'v1', n: 1, name: 'Vehicle 1', place: 'jelly-shallows',
-        route: [[350, 440], [300, 432], [250, 390], [205, 340], [160, 300], [120, 280]] }
+        route: [[350, 440], [300, 432], [250, 390], [205, 340], [160, 300], [120, 280]] },
+      { id: 'v2', n: 2, name: 'Vehicles 2a and 2b', place: 'hatchling-beach',
+        route: [[120, 280], [150, 250], [180, 215], [205, 190]] },
+      { id: 'v3', n: 3, name: 'Vehicles 3a, 3b and 3c', place: 'lake-meadow',
+        route: [[225, 190], [265, 260], [300, 340], [320, 420], [380, 460], [450, 480], [520, 505]] }
     ],
     startHere: 'Start here',
     nextStop: 'Next: stop 1',

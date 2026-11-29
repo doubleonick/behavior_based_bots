@@ -180,6 +180,7 @@
         tag = `<span class="tag">${esc(M.nextStop)}</span>`;
       }
       const label = go ? 'button' : 'div';
+      if (!go && stop) { go = ` title="${esc(M.notYet)}"`; }   // a waypoint not reached yet
       return `<${label} class="${cls}"${go}${label === 'button' ? ' type="button"' : ''} style="left:${(p.x * 100 / mapW()).toFixed(2)}%;top:${(p.y * 100 / mapH()).toFixed(2)}%">
         ${p.creatures.map(creatureHTML).join('')}<span class="name">${esc(p.name)}</span>${tag}</${label}>`;
     }).join('');

@@ -18,7 +18,7 @@ apart, so any one can change without touching the others.
 ## Pages
 
 Since 2026-11-27: `#cover` → `#inside` → `#prologue1` → `#prologue2` → `#prologue3` →
-`#map` → … The cover is a field journal (a printed label with the Earth-and-Moon picture
+`#map` → … (the map shows waypoints 2 and 3 as not reached yet, since 2026-11-29). The cover is a field journal (a printed label with the Earth-and-Moon picture
 from the prologue, the Ci pressed into the leather; stickers are earned later); the
 earlier covers stay available with `?cover=mix`, `stickers` or `picture`. The map is the
 owner's own drawing (`art/notebook/map-owner.jpg`, cleaned: ruled lines removed, pen and

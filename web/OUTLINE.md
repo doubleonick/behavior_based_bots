@@ -298,8 +298,68 @@ Light Units, two Color Units, two ToF, two Keys, and soon two microphones.
   servo noise checked).
 - **Keys:** bumpers for subsumption, as now.
 DLight inside Val_Vehicle is host-tested but not yet confirmed on the robot (the
-owner's test of Ex7 was the standalone example). The cover
-label's bottom path (cell, jelly, flatworm, ant, fish) follows waypoints 0, 1, 2, 6, 8.
+owner's test of Ex7 was the standalone example).
+
+### Waypoints 0 to 3c settled (2026-11-29)
+
+**Decided (owner, 2026-11-29):** the creatures and robots of waypoints 0 to 3c are
+settled. What is left to lock down is how Val senses at each, and that is decided on
+the robot, not on paper.
+
+| # | creature | Val | why this pairing |
+|---|---|---|---|
+| 0 | none (the prologue's cell) | a face only | alive is not yet agentic; Val can't feel or move yet |
+| 1 | jellies (pulse drive); woodlouse (smooth drive) | one sensor, one wheel | no front, no sides: kinesis, speed only; the jellies are the ancient stage, the woodlouse the living cousin |
+| 2a | flatworm | two DLights, uncrossed + | an invertebrate turning away from light |
+| 2b | sea turtle hatchling | two DLights, crossed + | a vertebrate turning towards the bright horizon |
+| 3a | roundworm | two ToF, uncrossed − | the worm smells, Val measures distance: the same wiring and the same "love", so it is the wiring, not the sense |
+| 3b | hummingbird | two DLights, crossed − | a vertebrate visiting a flower, lingering, moving on; the bee at Vehicle 7 explains the same visit by learning |
+| 3c | earthworm | DLight + Color Unit down, each side | several senses at once, and both are the earthworm's own (light, damp) |
+
+**The chain on the cover label (2026-11-29).** The label's bottom path runs oldest to
+newest: a single cell, the jellies, then **it forks.** Below, the animals without a
+backbone (flatworm, roundworm, earthworm); above, those with one (sea turtle hatchling,
+hummingbird); both branches run on, dotted, to "?", with *backbone* and *no backbone*
+lettered small at their ends. Why:
+- **It foreshadows the waypoints' contrast** (uncrossed wires with invertebrates,
+  crossed with vertebrates, after Kinsbourne) without saying it: a child sees two kinds
+  of animal on two paths before meeting the wiring that matches them.
+- **The fork sits where it belongs:** the jellies have no front or sides, so they stay
+  on the trunk; the split comes with the first animals that have a left and a right,
+  which is also where Val first needs two modules. (Biology: the bilaterian split into
+  protostomes and deuterostomes is older than backbones; the label simplifies to
+  "backbone or not" for the reader, medium-high confidence that the simplification
+  misleads no one at this level; the Handbook can say more.)
+- **It grows:** later creatures join their branch (the bee below at Vehicle 7, the
+  jawless fish above at subsumption), so the cover keeps up with the path.
+*Dropped:* the single line cell, jelly, flatworm, ant, jawless fish (draft 3): the ant
+and the fish belong to waypoints not yet decided.
+Mock-up: `web/mockups/guide/cover_label_draft.html` (made by `make_cover_label.py`).
+
+**The map (stand-in, 2026-11-29).** Until the owner's redraw, the places are set on the
+owner's map drawing in its own pixels, with placeholder names in brackets:
+- **[Hatchling Beach]** (waypoint 2), on the upper shore past the Jelly Shallows: the
+  hatchling's beach, with the flatworm beside it. The path climbs the coast from the
+  sea, as the creatures do.
+- **[The Lake Meadow]** (waypoint 3), past the ridge, below the lake: damp ground for the
+  earthworm, soil for the roundworm, flowers for the hummingbird. The route crosses the
+  ridge from the shore to the land.
+Both show on the map with their creatures and "Not yet" until they are reached; their
+routes are recorded in `web/guide/content/opening.js` and drawn only once reached.
+The owner names the places on the redraw.
+
+**Left to lock down: the sensor setups, on the robot.** Each is unverified on Val:
+- **2a / 2b, 3b:** two DLights, one per module (Val_Vehicle; found in any port). To
+  check: the pair reads alike under one lamp, so Val doesn't veer (medium confidence;
+  they are the same part). Fallback: two Light Units on Port A.
+- **3a:** two ToF, one per module (Val_Vehicle, Port B). To check: the distance Val
+  stops at is set on the setup screens; the two beams don't confuse each other at an
+  angle (medium-low confidence, VL53L0X units can see each other's light).
+- **3c:** each side a DLight and a Color Unit pointing down, both on one module, in two
+  ports (Val_Vehicle looks for every sensor in every port and wires several to its one
+  wheel). To check: both are found together, the Color Unit sees cyan or blue tape from
+  Val's height, and the mix of − light and + damp gives an earthworm-like run (medium
+  confidence; this is the least tested setup).
 
 ### Creatures: where the decisions stand (2026-11-23)
 
