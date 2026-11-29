@@ -11,6 +11,8 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-11-29** · *Firmware:* the modular merge plan (core, schemas, logic-free builds;
+  `docs/code-survey.md`), and firmware upload and configuration routes, as steps.
 - **2026-11-28** · Mock-up of waypoint 1 in full (`web/mockups/guide/waypoint1.html`): eleven
   spreads from arrival to the Creature Report, with placeholders; field trials done on the
   real Val and recorded on screen.
@@ -547,6 +549,25 @@ A web interface that carries the instructions, with a game/story layer:
   `tools/RFID_Test` sketch.
 
 ## Firmware
+
+- **Merging the firmware modularly (decided 2026-11-29; not started).** Plan in
+  `docs/code-survey.md`, *Updated plan*: `core/` (common code, edited once),
+  `schemas/` (vehicle, field, brooks, and new ones; each depends only on core), and
+  `builds/` (logic-free shells: the three separate firmware kept for safety, plus one
+  `Val` with every schema). Nothing is copied and edited, so nothing drifts. Not
+  folding the sketches together now: the schemas aren't settled and more are coming.
+- **Firmware upload and configuration (2026-11-29, recommendations; nothing built):**
+  steps, not alternatives, best done in the order 3, 2, 1:
+  1. fewer firmwares (the modular merge above);
+  2. flash once from the guide: Web Serial with esptool-js / ESP Web Tools, from a
+     GitHub Pages notebook (HTTPS); Chrome and Edge on desktop only, not Safari,
+     Firefox, iPhone or iPad; pre-built `.bin` files from CI (arduino-cli in a GitHub
+     Action); some computers may need a USB driver; untested on the Atom Matrix
+     (medium-high confidence it works);
+  3. choose the waypoint at runtime, so no reflashing between waypoints: by a setup
+     screen on Val, the guide over USB (Web Serial), or NFC cards (mix as wanted).
+  Fallbacks: the Arduino IDE or M5Burner, in the Handbook. Later, if at all: Wi-Fi
+  over-the-air updates; Bluetooth settings.
 
 - **DLight Unit in Val_Vehicle and Val_Field (2026-11, branch `expanded_vehicles`, not
   yet run on the robot in these sketches).** `DLightSensor` (shared, typeCode 'L'):

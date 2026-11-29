@@ -121,3 +121,59 @@ tests unchanged at each step:
 6. The folder layout, and the merge decision
 
 Expected result: roughly 500-600 fewer lines (~12%), and each idea in one place.
+
+---
+
+## Updated plan: one way to edit common code, schemas kept apart (2026-11-29)
+
+Decided with the owner (2026-11-29). The firmware will merge, but not by folding the
+three sketches together: the schemas are not settled and more are coming, and the
+separate firmware stay for safety. The rule is **assemble, never copy-and-edit**: every
+source file has one home, and each firmware is assembled from the same files; the
+firmware files themselves hold no logic, so nothing can drift.
+
+```
+firmware/
+  core/        common code, edited once, used by every firmware
+    hardware/  Port, I2CBus, Sensor + sensor types, MotionServo, PulseDrive, Button
+    matrix/    Canvas, Palette, Icons, Face, Spikes, Static, SetupScreens (the engine)
+    robot/     SensorRack, Wheels, Settings, Mood, the main loop
+  schemas/     one folder per schema; each depends only on core/, never on another schema
+    vehicle/   wires, neurons, emotions; its setup steps; its settings and defaults
+    field/     the potential field; its setup steps; its settings
+    brooks/    behaviours and arbitration; its setup steps; its settings
+    (next)/    a new schema = a new folder + one line in the list
+  builds/      firmware shells, about 20 lines, no logic
+    Val_Vehicle/  core + vehicle      Val_Field/  core + field
+    Val_Brooks/   core + brooks       Val/        core + every schema + a step to choose
+```
+
+**A schema provides:** its name and icon; its setup steps (run by the shared engine);
+its own settings section; each update, a wheel command (left, right) from what the
+sensors give it; optionally what it shows while driving. Every schema emits the same
+wheel command, as in PAW-Robotics (its rule: "every schema emits normalised left/right
+motor commands, which is what lets them compose"), so one could later sit inside
+another (a field as a layer of a hierarchy). Informed by PAW; nothing copied.
+
+**Guarantees:** common code edited once, in `core/`; a schema may use only `core/` (a
+check enforces it); editing one schema changes only the builds that include it; the
+separate firmware remain as shells built from the same files.
+
+**Building:** keep syncing, as now: `sync_shared.py` copies `core/` and each shell's
+schemas into its `src/` (Arduino compiles a sketch's `src/` recursively; high
+confidence), and `--check` fails on any difference. (The alternative, an Arduino
+library installed once, adds a step for whoever builds.)
+
+**Order** (host tests, Serial and LED checksums, unchanged at every step):
+1. `SetupScreens`, each schema declaring its own steps.
+2. `SensorRack` (ports and PaHub for every schema).
+3. `Settings`, one section per schema.
+4. `Mood`.
+5. The schema interface; each sketch's own idea moves to `schemas/`.
+6. The three sketches become shells.
+7. `builds/Val` with a schema-choosing step: new matrix UI, mocked up for the owner
+   first.
+
+Steps 1-6 change no behaviour; only 7 adds something. Feasible on the ESP32 (high
+confidence: flash and memory are ample); effort mostly in steps 1-4.
+
