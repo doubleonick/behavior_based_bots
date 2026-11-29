@@ -32,7 +32,7 @@ o.append(f'<path d="M{L} {T} C{W*0.3} {T-7} {W*0.7} {T+7} {R} {T} L{R} {B-2} C{W
 o.append(f'<path d="M{L+11} {T+11} C{W*0.3} {T+5} {W*0.7} {T+17} {R-11} {T+11} L{R-11} {B-13} C{W*0.7} {B-7} {W*0.3} {B-20} {L+11} {B-13}Z" fill="none" stroke="{INK}" stroke-width="0.9"/>')
 # ---- the title ----
 o.append(f'<text x="{W/2}" y="68" text-anchor="middle" font-family="IM Fell English, Georgia, serif" font-size="36" fill="{INK}">Val’s Expedition!</text>')
-o.append(f'<path d="M222 80 H296 M324 80 H398" stroke="{INK}" stroke-width="1"/><path d="M310 75 l5 5 l-5 5 l-5 -5Z" fill="{INK}"/>')
+o.append(f'<path d="M222 80 H296 M324 80 H398" stroke="{INK}" stroke-width="1"/>')   # broken under the p's stem (owner, 2026-11-29)
 # ---- Val's face ----
 fx, fy, fs = W/2, 146, 84
 o.append(f'<rect x="{fx-fs/2}" y="{fy-fs/2}" width="{fs}" height="{fs}" rx="15" fill="{SHADE}" stroke="{INK}" stroke-width="2"/>')
