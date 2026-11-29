@@ -18,8 +18,10 @@ apart, so any one can change without touching the others.
 ## Pages
 
 Since 2026-11-27: `#cover` → `#inside` → `#prologue1` → `#prologue2` → `#prologue3` →
-`#map` → … (the map shows waypoints 2 and 3 as not reached yet, since 2026-11-29). The cover is a field journal (a printed label with the Earth-and-Moon picture
-from the prologue, the Ci pressed into the leather; stickers are earned later); the
+`#map` → … (the map shows waypoints 2 and 3 as not reached yet, since 2026-11-29). The cover is a field journal (since 2026-11-29 the ribbon-scroll label, `art/notebook/cover-label.svg`,
+made by `web/mockups/guide/make_cover_label.py` with the lettering as outlines, and the explorer's
+name on a slip below; the Ci pressed into the leather; stickers are earned later; the earlier printed
+label comes back if `cover.label.scroll` is removed from the content); the
 earlier covers stay available with `?cover=mix`, `stickers` or `picture`. The map is the
 owner's own drawing (`art/notebook/map-owner.jpg`, cleaned: ruled lines removed, pen and
 pencil kept), with places set on it in its own pixels; more places come with the owner's

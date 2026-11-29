@@ -5,7 +5,40 @@ them and a moth where the loops cross; right: a tree, a rock and a log, a slalom
 weaving up between them); along the bottom, the path's creatures, oldest to newest, forking into animals
 without a backbone (below) and with one (above).
 Sepia ink only."""
-import math, re
+import math, re, os, sys
+# The lettering is IM Fell English (OFL, Google Fonts). Given the font files, it is
+# drawn as outlines, so the label looks the same as a plain image (where web fonts don't
+# load), e.g. on the guide's cover. Without them it falls back to <text>.
+#   python make_cover_label.py [folder with IMFeENrm28P.ttf and IMFeENit28P.ttf] [out.svg]
+FONTS = sys.argv[1] if len(sys.argv) > 1 else ''
+OUT = sys.argv[2] if len(sys.argv) > 2 else 'scroll.svg'
+
+def lettering(text, x, y, size, italic=False, anchor='start'):
+    """Text at (x, y) on its baseline, as outlines if the font is to hand, else <text>."""
+    name = 'IMFeENit28P.ttf' if italic else 'IMFeENrm28P.ttf'
+    path = os.path.join(FONTS, name)
+    if not (FONTS and os.path.exists(path)):
+        st = ' font-style="italic"' if italic else ''
+        return (f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="IM Fell English, Georgia, serif"'
+                f'{st} font-size="{size}" fill="{INK}">{text}</text>')
+    from fontTools.ttLib import TTFont
+    from fontTools.pens.svgPathPen import SVGPathPen
+    from fontTools.pens.transformPen import TransformPen
+    f = TTFont(path)
+    cmap, gs, hmtx = f.getBestCmap(), f.getGlyphSet(), f['hmtx']
+    k = size / f['head'].unitsPerEm
+    width = sum(hmtx[cmap[ord(ch)]][0] for ch in text) * k
+    pen_x = x - {'start': 0, 'middle': width / 2, 'end': width}[anchor]
+    parts = []
+    for ch in text:
+        g = cmap[ord(ch)]
+        sp = SVGPathPen(gs)
+        gs[g].draw(TransformPen(sp, (k, 0, 0, -k, pen_x, y)))
+        parts.append(sp.getCommands())
+        pen_x += hmtx[g][0] * k
+    d = re.sub(r'-?\d+\.\d+', lambda m: f'{float(m.group()):.1f}', ' '.join(parts))   # 0.1 is plenty
+    return f'<path d="{d}" fill="{INK}"/>'
+
 INK = '#4e3b26'; PAPER = '#efe6cf'; SHADE = '#e2d6b8'
 C = '/home/user/behavior_based_bots/web/guide/art/notebook/creatures/'
 W, H = 620, 300
@@ -30,7 +63,7 @@ for side in (-1, 1):
     o.append(f'<path d="M{x} {B-2} L{x - side*6} {B+12} L{x - side*6} {B-2}Z" fill="{BACK}" stroke="{INK}" stroke-width="1.6" stroke-linejoin="round"/>')
 o.append(f'<path d="M{L} {T} C{W*0.3} {T-7} {W*0.7} {T+7} {R} {T} L{R} {B-2} C{W*0.7} {B+5} {W*0.3} {B-9} {L} {B-2}Z" fill="{PAPER}" stroke="{INK}" stroke-width="2"/>')
 # ---- the title ----
-o.append(f'<text x="{W/2}" y="68" text-anchor="middle" font-family="IM Fell English, Georgia, serif" font-size="36" fill="{INK}">Val’s Expedition!</text>')
+o.append(lettering('Val’s Expedition!', W/2, 68, 36, anchor='middle'))
 o.append(f'<path d="M192 80 H296 M324 80 H440" stroke="{INK}" stroke-width="1"/>')   # broken under the p's stem (owner, 2026-11-29)
 # ---- Val's face ----
 fx, fy, fs = W/2, 146, 84
@@ -94,10 +127,9 @@ o.append(creature('hummingbird', 362, UY - 7, 32))          # 3b
 o.append(creature('flatworm', 264, DY, 28, 90))             # 2a
 o.append(creature('roundworm', 324, DY - 2, 32))            # 3a
 o.append(creature('earthworm', 382, DY - 1, 34))            # 3c
-F = 'font-family="IM Fell English, Georgia, serif" font-style="italic" font-size="9.5" fill="' + INK + '"'
-o.append(f'<text x="410" y="{UY-6}" {F}>backbone</text>')
-o.append(f'<text x="410" y="{DY+11}" {F}>no backbone</text>')
-o.append(f'<text x="474" y="{TY+10}" text-anchor="middle" font-family="IM Fell English, Georgia, serif" font-size="28" fill="{INK}">?</text>')
+o.append(lettering('backbone', 410, UY - 6, 9.5, italic=True))
+o.append(lettering('no backbone', 410, DY + 11, 9.5, italic=True))
+o.append(lettering('?', 474, TY + 10, 28, anchor='middle'))
 o.append('</svg>')
-open('scroll.svg', 'w').write('\n'.join(o))
+open(OUT, 'w').write('\n'.join(o))
 print('ok')

@@ -19,7 +19,12 @@ window.GUIDE = {
   // The earlier options are kept: ?cover=mix (or stickers, or picture).
   cover: {
     variant: 'journal',
+    // scroll (2026-11-29): the ribbon-scroll label (web/mockups/guide/make_cover_label.py),
+    // with the explorer's name and start date on a slip below. Without it, the printed
+    // label of 2026-11-27 (kicker, vignette, title) comes back.
     label: { kicker: 'Field notebook', vignette: 'prologue/earth-after.svg',
+             scroll: 'cover-label.svg',
+             scrollAlt: "Val's Expedition! A ribbon scroll with Val's face; the sun, the moon and a moth on the left; a tree, a rock and a log on the right; along the bottom a path of creatures that splits into animals with and without a backbone.",
              explorer: 'Explorer', begun: 'Begun' },
     // stuck round the title, in this order (the style decides where each one goes)
     stickers: ['ant', 'jelly', 'val', 'woodlouse', 'moth', 'bee', 'map-scrap', 'question'],

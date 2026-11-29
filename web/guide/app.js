@@ -60,6 +60,15 @@
       // a field journal: a printed label pasted on, with a small picture from the
       // prologue; the Ci pressed into the leather below. Stickers are earned later.
       const Lb = G.cover.label;
+      if (Lb.scroll) {
+        // the ribbon scroll (2026-11-29), with the explorer's name on a slip below it
+        face = `<img class="scroll-label" src="${art(Lb.scroll)}" alt="${esc(Lb.scrollAlt)}">
+          <div class="name-slip">
+            <div class="who">${esc(Lb.explorer)} <span>${esc(saved.name || '')}</span></div>
+            <div class="who">${esc(Lb.begun)} <span>${esc(saved.begun || '')}</span></div>
+          </div>
+          <img class="pressed-ci" src="${art('ci-bold.svg')}" alt="">`;
+      } else {
       face = `<div class="journal-label"><div class="in">
           <div class="kicker">${esc(Lb.kicker)}</div>
           <img class="vignette" src="${art(Lb.vignette)}" alt="">
@@ -69,6 +78,7 @@
           <div class="who">${esc(Lb.begun)} <span>${esc(saved.begun || '')}</span></div>
         </div></div>
         <img class="pressed-ci" src="${art('ci-bold.svg')}" alt="">`;
+      }
     } else if (v === 'picture') {
       face = `<div class="plate"><div class="pic"><img src="${art(G.cover.picture)}" alt="">
           <img class="val" src="${art(G.meetVal.valArt)}" alt="">

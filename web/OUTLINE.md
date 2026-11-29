@@ -335,6 +335,9 @@ lettered small at their ends. Why:
 *Dropped:* the single line cell, jelly, flatworm, ant, jawless fish (draft 3): the ant
 and the fish belong to waypoints not yet decided.
 Mock-up: `web/mockups/guide/cover_label_draft.html` (made by `make_cover_label.py`).
+**On the guide's cover (owner, 2026-11-29):** the ribbon scroll replaces the printed
+label of 2026-11-27 on the journal cover; the explorer's name and start date move to a
+small slip below it, since the scroll has no room for them.
 
 **The map (stand-in, 2026-11-29).** Until the owner's redraw, the places are set on the
 owner's map drawing in its own pixels, with placeholder names in brackets:
