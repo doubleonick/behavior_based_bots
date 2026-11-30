@@ -39,7 +39,7 @@ window.GUIDE = {
     ],
     defaultColour: 'navy',
     chooseColour: 'Choose your notebook',
-    open: 'Open the notebook'
+    open: 'open the notebook'
   },
 
   inside: {
@@ -49,7 +49,7 @@ window.GUIDE = {
       { art: 'val', text: 'Build Val, a robot that grows: [eleven] robots from one.' },
       { art: 'creatures/jelly.svg', text: 'Meet creatures older than the dinosaurs, and some that live in your garden.' },
       { art: 'icons/bulb.svg', text: 'Find out how a brain can be made of a few wires.' },
-      { art: 'icons/flag.svg', text: 'Take on a challenge at every stop.' },
+      { art: 'icons/flag.svg', text: 'Take on a challenge at every waypoint.' },
       { art: 'icons/star.svg', text: 'Collect a sticker for every place you reach.' },
       { art: 'icons/pencil.svg', text: 'Write what you discover in this notebook.' }
     ],
@@ -96,14 +96,18 @@ window.GUIDE = {
         route: [[225, 190], [265, 260], [300, 340], [320, 420], [380, 460], [450, 480], [520, 505]] }
     ],
     startHere: 'Start here',
-    nextStop: 'Next: stop 1',
+    nextStop: 'Next: waypoint 1',
+    // the map's corner link: before Val is met, then after (2026-11-30: the next place
+    // to tap was unclear)
+    mapStart: "start at Val's Workshop",
+    mapNext: 'go to waypoint 1, the Jelly Shallows',
     notYet: 'Not yet: the route will reach here.'
   },
 
   meetVal: {
     heading: 'Meet Val',
-    sub: 'Stop 0: Val wakes up',
-    story: '[Val has a face, but it can\'t feel anything or move yet, like the very first living things. The story for this stop goes here.]',
+    sub: 'Waypoint 0: Val wakes up',
+    story: '[Val has a face, but it can\'t feel anything or move yet, like the very first living things. The story for this waypoint goes here.]',
     tryIt: '[TRY IT] Switch Val on and listen: what does it say? Watch its face.',
     predict: 'What I think Val will say:',
     labels: {
@@ -114,8 +118,8 @@ window.GUIDE = {
     valArt: 'val/val-top.svg',
     valAlt: 'Val seen from above: a black frame with a blue battery, a face screen at the back, and wheels at the sides',
     next: "Next: learn Val's one button.",
-    toButton: "Learn Val's button",
-    grownUp: '[For the grown-up: before stop 0 the firmware goes on Val once, from a computer, and the battery needs charging. The Handbook has the steps.]'
+    toButton: "learn Val's button",
+    grownUp: '[For the grown-up: before waypoint 0 the firmware goes on Val once, from a computer, and the battery needs charging. The Handbook has the steps.]'
   },
 
   button: {
@@ -127,9 +131,9 @@ window.GUIDE = {
       { kind: 'hold', name: 'Hold 2 seconds', how: 'while Val is driving or resting', means: 'start setup again' }
     ],
     tryHeading: 'Try it on Val',
-    tryIt: '[TRY IT: what to try with the button at stop 0, for the owner to write.]',
-    later: 'At every stop, the setup cards show each picture Val will show you, and which press answers it.',
-    toMap: 'Back to the map'
+    tryIt: '[TRY IT: what to try with the button at waypoint 0, for the owner to write.]',
+    later: 'At every waypoint, the setup cards show each picture Val will show you, and which press answers it.',
+    toMap: 'back to the map'
   },
 
   nav: { back: 'back', turn: 'turn the page', page: 'page' }

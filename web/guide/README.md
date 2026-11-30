@@ -47,6 +47,12 @@ linked to.
   cover colour, the prediction on Meet Val, and whether Val has been met. Add
   `?reset` to the address to start again.
 
+**Since 2026-11-30:** every spread is one size (the map's shape, 1040 wide, shrunk whole
+on a smaller screen; `app.js` puts each page's writing in a `.pagebody` that scrolls if it
+must); the only ways on are the blue links in the page corners; waypoint 1's steps are a
+running head, not a row of boxes; the map's corner link and a pencilled ring say where to
+go next; "stop" is "waypoint" in everything the reader sees.
+
 ## Checking it
 
 `node tests/web/clickthrough.js` (and `... 390` for a phone) clicks from the cover to

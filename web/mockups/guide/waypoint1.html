@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@300;400;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
 <style>
-/* Layout: waypoint 1 as a notebook, one two-page spread at a time, with paper tabs for
+/* Layout: waypoint 1 as a notebook, one two-page spread at a time (since 2026-11-30 one size, no tabs: a running head names
    its sections along the top and page turns at the bottom. Placeholders are marked
    with a dashed box. Single look on purpose: the notebook on a wooden desk. */
 :root{--wood:#5a3a26;--paper:#f2ead6;--dot:#a9b3c0;--ink:#33251a;--pencil:#5d5148;--pen:#1f5fa8;
@@ -13,22 +13,21 @@
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);font:18px/1.5 var(--read);padding-block:18px 40px;overflow-x:clip;
   padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));
-  background:repeating-linear-gradient(90deg,var(--wood) 0 140px,#62402a 140px 142px,var(--wood) 142px 260px,#53361f 260px 263px),var(--wood)}
+  background:linear-gradient(90deg,rgba(0,0,0,.08),transparent 30%,rgba(0,0,0,.06) 70%,transparent),url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MjAiIGhlaWdodD0iOTAwIiB2aWV3Qm94PSIwIDAgNDIwIDkwMCI+CiAgPCEtLSBBIHN0YWluZWQgaGFyZHdvb2QgZGVzaywgZ3JhaW4gcnVubmluZyB1cCBhbmQgZG93biAoMjAyNi0xMS0yOSkuIFRpbGVzIHNlYW1sZXNzbHk6CiAgICAgICB0aHJlZSBwbGFua3Mgb2YgMTQwLCBlYWNoIGEgc2xpZ2h0bHkgZGlmZmVyZW50IHRvbmUsIHRoZSBncmFpbiBmcm9tIHN0cmV0Y2hlZAogICAgICAgbm9pc2UgKGZpbmUgYWNyb3NzLCBsb25nIGRvd24pLCBubyBrbm90cy4gLS0+CiAgPGRlZnM+CiAgICA8IS0tIHRoZSBncmFpbjogbG93LWZyZXF1ZW5jeSBub2lzZSwgc3RyZXRjaGVkIGRvd24gdGhlIGJvYXJkLCBjdXQgaW50byBtYW55IHRoaW4KICAgICAgICAgYmFuZHMgKGxpa2UgZ3Jvd3RoIHJpbmdzIHNhd24gbGVuZ3Rod2lzZSksIGtlcHQgb25seSBhcyBhIGZhaW50IGRhcmsgc3RhaW4gLS0+CiAgICA8ZmlsdGVyIGlkPSJncmFpbiIgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSI+CiAgICAgIDxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjAxOCAwLjAwMjIiIG51bU9jdGF2ZXM9IjMiIHNlZWQ9IjExIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+CiAgICAgIDxmZUNvbXBvbmVudFRyYW5zZmVyPgogICAgICAgIDxmZUZ1bmNSIHR5cGU9InRhYmxlIiB0YWJsZVZhbHVlcz0iMCAxIDAgMSAwIDEgMCAxIDAgMSAwIDEgMCAxIDAgMSAwIDEgMCAxIDAiLz4KICAgICAgPC9mZUNvbXBvbmVudFRyYW5zZmVyPgogICAgICA8ZmVDb2xvck1hdHJpeCB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwLjEzICAwIDAgMCAwIDAuMDcgIDAgMCAwIDAgMC4wMyAgMC4zIDAgMCAwIDAiLz4KICAgIDwvZmlsdGVyPgogICAgPCEtLSBhIGZpbmUsIGZhaW50IHN0cmVhayBvdmVyIGFsbCAtLT4KICAgIDxmaWx0ZXIgaWQ9ImZpbmUiIHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPgogICAgICA8ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC41IDAuMDEyIiBudW1PY3RhdmVzPSIyIiBzZWVkPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+CiAgICAgIDxmZUNvbG9yTWF0cml4IHR5cGU9Im1hdHJpeCIgdmFsdWVzPSIwIDAgMCAwIDAuMSAgMCAwIDAgMCAwLjA1ICAwIDAgMCAwIDAuMDIgIDAuMzUgMCAwIDAgLTAuMTIiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTQwIiBoZWlnaHQ9IjkwMCIgZmlsbD0iIzVhM2EyNiIvPgogIDxyZWN0IHg9IjE0MCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSI5MDAiIGZpbGw9IiM1NTM3MjIiLz4KICA8cmVjdCB4PSIyODAiIHdpZHRoPSIxNDAiIGhlaWdodD0iOTAwIiBmaWxsPSIjNWUzZDI4Ii8+CiAgPHJlY3Qgd2lkdGg9IjQyMCIgaGVpZ2h0PSI5MDAiIGZpbHRlcj0idXJsKCNncmFpbikiLz4KICA8cmVjdCB3aWR0aD0iNDIwIiBoZWlnaHQ9IjkwMCIgZmlsdGVyPSJ1cmwoI2ZpbmUpIiBvcGFjaXR5PSIuNiIvPgogIDwhLS0gdGhlIHNlYW1zIGJldHdlZW4gcGxhbmtzIC0tPgogIDxwYXRoIGQ9Ik0wLjUgMCBWOTAwIE0xNDAuNSAwIFY5MDAgTTI4MC41IDAgVjkwMCIgc3Ryb2tlPSIjM2UyNzE2IiBzdHJva2Utd2lkdGg9IjEuMiIgb3BhY2l0eT0iLjciLz4KICA8cGF0aCBkPSJNMiAwIFY5MDAgTTE0MiAwIFY5MDAgTTI4MiAwIFY5MDAiIHN0cm9rZT0iIzdhNWEzZSIgc3Ryb2tlLXdpZHRoPSIuOCIgb3BhY2l0eT0iLjM1Ii8+Cjwvc3ZnPgo=") 0 0/420px 900px repeat,var(--wood)}
 .wrap{max-width:1060px;margin:0 auto}
 .mockhead{color:#f3e6cf;font:15px var(--read);margin:0 0 10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .mockhead b{font-size:17px}
-/* paper tabs for the sections */
-.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 -2px;padding-left:16px;position:relative;z-index:1}
-.tabs button{font:400 15px var(--hand);color:var(--ink);background:var(--tab);border:1.5px solid #b9a982;border-bottom:none;border-radius:8px 8px 0 0;padding:3px 10px 4px;cursor:pointer}
-.tabs button[aria-current="true"]{background:var(--tab-on);font-weight:700;padding-bottom:6px;margin-top:-2px}
-.tabs button.done::after{content:" ✓";color:var(--right)}
 /* the spread */
-.spread{display:grid;grid-template-columns:1fr 1fr;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
-.leaf{position:relative;min-height:600px;padding:30px 32px 58px 38px;background-color:var(--paper);
+/* every spread one size, as in the guide: the map's shape, shrunk whole on a smaller
+   screen; what doesn't fit scrolls inside the page, the corner links stay put */
+.spread{display:grid;grid-template-columns:1fr 1fr;width:1040px;margin:0 auto;aspect-ratio:917/632;zoom:var(--fit,1);filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+.leaf{position:relative;height:100%;overflow:hidden;display:flex;flex-direction:column;background-color:var(--paper);
   background-image:radial-gradient(circle,var(--dot) 1.05px,transparent 1.5px);background-size:18px 18px;background-position:9px 9px}
 .leaf.l{border-radius:14px 2px 2px 14px;box-shadow:inset -22px 0 26px -18px rgba(70,50,20,.45)}
 .leaf.r{border-radius:2px 14px 14px 2px;box-shadow:inset 22px 0 26px -18px rgba(70,50,20,.45)}
-@media (max-width:780px){.spread{grid-template-columns:1fr;gap:10px}.leaf{min-height:0}.leaf.l,.leaf.r{border-radius:6px 14px 14px 6px}}
+.pagebody{flex:1;min-height:0;overflow:auto;margin-bottom:46px;padding:30px 32px 12px 38px;scrollbar-width:thin;scrollbar-color:#c9bfa6 transparent}
+.runhead{font:13px var(--print-sc);letter-spacing:.12em;color:var(--pencil);margin:-14px 0 4px}
+@media (max-width:780px){.spread{grid-template-columns:1fr;gap:10px;width:100%;aspect-ratio:auto;zoom:1}.leaf{height:auto;min-height:calc((100vw - 24px) * 632 / 458)}.pagebody{overflow:visible;padding:24px 20px 12px 24px}.leaf.l,.leaf.r{border-radius:6px 14px 14px 6px}}
 .pageno{position:absolute;bottom:16px;font:15px var(--hand);color:var(--pencil)}
 .l .pageno{left:24px}.r .pageno{right:24px}
 .turn{position:absolute;bottom:12px;font:400 20px var(--hand);color:var(--pen);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px}
@@ -65,10 +64,13 @@ figcaption{font:13px var(--print-sc);letter-spacing:.1em;color:var(--pencil)}
 .boxes button::before{content:"☐ ";font-size:22px}
 .boxes button[aria-pressed="true"]::before{content:"☑ ";color:var(--pen)}
 textarea{width:100%;min-height:92px;font:20px/1.5 var(--hand);color:var(--pen);background:repeating-linear-gradient(transparent 0 29px,#c9bfa6 29px 30px);border:none;border-bottom:1px solid #c9bfa6;resize:vertical;padding:0 4px;line-height:30px}
+/* the Creature Report's agent questions sit close together */
+.agentq{margin:4px 0 0}
+.agentq+.boxes{margin:0 0 2px}
 /* the trials table */
 table.trials{width:100%;border-collapse:collapse;font:400 17px var(--hand);margin:6px 0 10px}
 .trials th{font:12px var(--print-sc);letter-spacing:.08em;color:var(--pencil);text-align:left;border-bottom:1.5px solid var(--pencil);padding:2px 4px}
-.trials td{border-bottom:1px dashed #c4b99d;padding:5px 4px;vertical-align:top}
+.trials td{border-bottom:1px dashed #c4b99d;padding:3px 4px;vertical-align:top}
 .trials .what{font-weight:700}
 .trials .pick{display:flex;gap:4px;flex-wrap:wrap}
 .trials .pick button{font:400 15px var(--hand);background:none;border:1.2px solid #b9a982;border-radius:12px;padding:0 8px;cursor:pointer;color:var(--ink)}
@@ -78,7 +80,7 @@ table.trials{width:100%;border-collapse:collapse;font:400 17px var(--hand);margi
 .tally .marks{font:400 20px var(--hand);color:var(--pen);letter-spacing:1px;min-width:2.5em}
 /* the evidence chart, drawn as in pencil */
 .chart{display:block;width:100%;height:auto}
-.sticker-spot{width:120px;height:120px;border:2px dashed #b4a988;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font:15px var(--hand);color:var(--pencil);margin:8px auto;padding:10px}
+.sticker-spot{width:100px;height:100px;border:2px dashed #b4a988;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font:15px var(--hand);color:var(--pencil);margin:8px auto;padding:10px}
 .sticker-spot.on{border:none;padding:0}
 .sticker-spot img{width:100%;filter:drop-shadow(2px 0 0 #fbf8f0) drop-shadow(-2px 0 0 #fbf8f0) drop-shadow(0 2px 0 #fbf8f0) drop-shadow(0 -2px 0 #fbf8f0) drop-shadow(0 2px 2px rgba(0,0,0,.4))}
 .side{border:2px dashed var(--pen);border-radius:8px;padding:10px 14px;margin:8px 0}
@@ -90,7 +92,6 @@ table.trials{width:100%;border-collapse:collapse;font:400 17px var(--hand);margi
 
 <div class="wrap">
 <div class="mockhead"><b>Waypoint 1: the Jelly Shallows (mock-up)</b><span>Dashed boxes are placeholders. Your answers are kept only until the page reloads.</span></div>
-<nav class="tabs" id="tabs" aria-label="Sections of waypoint 1"></nav>
 <main id="view"></main>
 <div class="note"><b>About this mock-up.</b><ul>
 <li>One spread per natural break: arrival and the mystery, watching, describing, building, two spreads of field trials, the explorer's evidence, looking inside, a side trail, the challenge, and the Creature Report.</li>
@@ -292,7 +293,7 @@ const SPREADS = [
       <p>In my own words:</p><textarea data-text="report" aria-label="My creature report">${S.report}</textarea>`,
     r: () => `<h3>Is it an agent?</h3>
       <p class="pencil">An agent acts on the world, not just floats along in it. What do you think?</p>
-      ${['Val', 'the jelly', 'the woodlouse'].map(k => `<p><b>Is ${k} an agent?</b></p><ul class="boxes row">${['yes', 'no', 'not sure'].map(v => `<li><button type="button" data-agent="${k}" data-v="${v}" aria-pressed="${S.agent[k] === v}">${v}</button></li>`).join('')}</ul>`).join('')}
+      ${['Val', 'the jelly', 'the woodlouse'].map(k => `<p class="agentq"><b>Is ${k} an agent?</b></p><ul class="boxes row">${['yes', 'no', 'not sure'].map(v => `<li><button type="button" data-agent="${k}" data-v="${v}" aria-pressed="${S.agent[k] === v}">${v}</button></li>`).join('')}</ul>`).join('')}
       <p>Why?</p><textarea data-text="why" aria-label="Why I think so">${S.why || ''}</textarea>
       <div class="sticker-spot ${S.sticker ? 'on' : ''}" id="sticker">${S.sticker ? `<img src="${ART.sticker}" alt="The Jelly Shallows sticker">` : 'Your sticker goes here when the report is done'}</div>
       <div class="ph"><b>[Sticker rules]</b> What earns it is still to be decided.</div>` },
@@ -302,10 +303,9 @@ const SPREADS = [
 let at = 0;
 function show(i) {
   playing = false; at = i; const sp = SPREADS[i];
-  document.getElementById('tabs').innerHTML = SPREADS.map((s, k) => `<button type="button" data-tab="${k}" aria-current="${k === i}" class="${S.done[k] ? 'done' : ''}">${s.tab}</button>`).join('');
-  document.getElementById('view').innerHTML = `<div class="spread"><section class="leaf l">${sp.l()}
+  document.getElementById('view').innerHTML = `<div class="spread"><section class="leaf l"><div class="pagebody"><p class="runhead">Waypoint 1 · ${sp.tab}</p>${sp.l()}</div>
       ${i > 0 ? `<button class="turn" type="button" data-to="${i - 1}">← back</button>` : ''}<span class="pageno">${i * 2 + 1}</span></section>
-    <section class="leaf r">${sp.r()}
+    <section class="leaf r"><div class="pagebody">${sp.r()}</div>
       ${i < SPREADS.length - 1 ? `<button class="turn" type="button" data-to="${i + 1}">turn the page →</button>` : ''}<span class="pageno">${i * 2 + 2}</span></section></div>`;
   if (sp.after) { sp.after(); }
   window.scrollTo(0, 0);
@@ -320,5 +320,8 @@ document.addEventListener('click', e => {
   if (b.dataset.agent) { S.agent[b.dataset.agent] = b.dataset.v; if (Object.keys(S.agent).length === 3 && (S.report || S.words.length)) { S.sticker = true; } show(at); return; }
 });
 document.addEventListener('input', e => { if (e.target.dataset.text) { S[e.target.dataset.text] = e.target.value; } });
+// the notebook is one size; on a smaller screen it is shrunk whole
+function fit() { document.documentElement.style.setProperty('--fit', Math.min(1, (document.documentElement.clientWidth - 24) / 1040).toFixed(4)); }
+fit(); window.addEventListener('resize', fit);
 show(0);
 </script>

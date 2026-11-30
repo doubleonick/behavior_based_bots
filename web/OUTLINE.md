@@ -101,6 +101,28 @@ Decided by the owner:
   the cover, the route.
 - **Controls are notebook objects:** tabs, stamps, paper tags, pencilled boxes to tick;
   no web-app buttons.
+- **One notebook, one way to turn the page (owner, 2026-11-30, after reading the guide on
+  a computer):**
+  - **The only ways on are the blue, underlined, handwritten links in the page corners**
+    ("← back", "turn the page →" and their kin). *Dropped:* the orange buttons and the
+    pale links floating above the notebook (they felt disjointed). The cover opens from a
+    link written under it on the desk, or from the cover itself.
+  - **Every spread is the same size:** the map's shape (917 × 632), 1040 wide, shrunk whole
+    on a smaller screen so each page keeps the same words. What doesn't fit scrolls inside
+    the page, and pages are written to fit. On a phone a page is at least page-shaped and
+    grows rather than scrolls.
+  - **No tabs:** a running head in small capitals at the top of the left page names the
+    waypoint and the section (*Dropped:* the row of paper tabs in the waypoint mock-ups and
+    the row of step boxes in the guide's waypoint 1; too busy).
+  - **The map says where to go next:** a corner link ("go to waypoint 1, the Jelly
+    Shallows →", or before Val is met, "start at Val's Workshop →") and a pencilled ring
+    that breathes round the place. "Stop" is "waypoint" everywhere the reader sees it.
+  - **Reference to come:** the owner is getting a dot-grid notebook, for photos of its
+    pages and as the background for photos of assembling Val; the page look may change
+    with it.
+- **Open (owner, 2026-11-30): the round observation windows** ("petri dishes") as the way
+  to watch activity. The owner is second-guessing them and has no better idea yet; they
+  stay until one comes.
 Open: the one drawing technique for everything in the world (Val, creatures, places,
 the map, diagrams, the observation windows): ink line + soft wash, or pencil sketch in
 the owner's style (`web/mockups/guide/val_two_styles.html`). Either way Val's 16-bit

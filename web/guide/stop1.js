@@ -24,9 +24,10 @@
   function stopTrays() { trays.forEach((t) => t.pause()); trays = []; }
   window.addEventListener('hashchange', stopTrays);
 
+  // a running head in the page's top corner, as in a notebook (2026-11-30: the row of
+  // step boxes was too busy)
   function stepBar(current) {
-    return `<ol class="stepbar">${S().steps.map((name, i) =>
-      `<li class="${i + 1 < current ? 'done' : i + 1 === current ? 'now' : ''}">${i + 1} ${K().esc(name)}</li>`).join('')}</ol>`;
+    return `<p class="runhead">${K().esc(S().runhead)} · ${current} ${K().esc(S().of)} ${S().steps.length} · ${K().esc(S().steps[current - 1])}</p>`;
   }
   function head(text, dated) {
     const e = K().esc;
@@ -47,21 +48,21 @@
         <p class="sub">${e(T.sub)}</p>
         <div class="placeholder">${e(T.story)}</div>
         ${T.jellies.map((j) => `<p class="write">${e(j)}</p>`).join('')}
+        <div class="sketch jellysketch small">
+          <img src="${K().art('creatures/jelly.svg')}" alt="A jellyfish: a round bell with tentacles below">
+          ${n('bell', L.bell)}${n('net', L.net)}${n('round', L.round)}
+        </div>
         <button class="turn back" type="button" data-go="map">← ${e(NAV().back)}</button>
         <span class="pageno">11</span>
       </div>
       <div class="leaf right">
-        <div class="sketch jellysketch">
-          <img src="${K().art('creatures/jelly.svg')}" alt="A jellyfish: a round bell with tentacles below">
-          ${n('bell', L.bell)}${n('net', L.net)}${n('round', L.round)}
-        </div>
         <p class="write pen">${e(T.valToo)}</p>
         <p class="sub">${e(T.build)}</p>
         <ol class="build">${T.buildSteps.map((b) => `<li>${e(b)}</li>`).join('')}</ol>
         <div class="placeholder">${e(T.setupCards)}</div>
         <p class="pencilnote">${e(T.pulse)}</p>
         ${slip(T.grownUp)}
-        <button class="btn" type="button" data-go="watch">${e(T.next)} →</button>
+        <button class="turn" type="button" data-go="watch">${e(T.next)} →</button>
         <span class="pageno">12</span>
       </div>
     </div>`;
@@ -82,7 +83,7 @@
       <div class="leaf right">
         ${windowHTML('wLouse', T.louseWindow)}
         <p class="pencilnote">${e(T.woodlouse)}</p>
-        <p><button class="btn" type="button" id="playBoth">${e(T.play)}</button></p>
+        <p><button class="tag" type="button" id="playBoth" aria-pressed="false">${e(T.play)}</button></p>
         <div class="placeholder">${e(T.note)}</div>
         <button class="turn" type="button" data-go="describe">${e(T.next)} →</button>
         <span class="pageno">14</span>
@@ -96,6 +97,7 @@
       const on = !trays[0].playing;
       trays.forEach((t) => (on ? t.play() : t.pause()));
       btn.textContent = on ? T.pause : T.play;
+      btn.setAttribute('aria-pressed', on);
     };
   };
 
@@ -123,7 +125,7 @@
         ${last ? `<p class="write pen"><b>${e(T.picked)} ${e(last.label)}</b></p><p class="write">${e(last.resp)}</p>` : ''}
         ${last && !done ? `<p class="pencilnote">${e(T.tryAgain)}</p>` : ''}
         ${slip(T.grownUp)}
-        ${done ? `<button class="btn" type="button" data-go="look">${e(T.next)} →</button>` : ''}
+        ${done ? `<button class="turn" type="button" data-go="look">${e(T.next)} →</button>` : ''}
         <span class="pageno">16</span>
       </div>
     </div>`;
@@ -148,17 +150,15 @@
           <circle cx="266" cy="62" r="28" class="part"/><circle cx="266" cy="62" r="6" class="hub"/><text x="266" y="110" class="lbl">${e(T.wheel)}</text>
         </svg>
         <p class="yesno"><button type="button" class="choice" data-answer="yes">${e(T.yes)}</button><button type="button" class="choice" data-answer="no">${e(T.no)}</button></p>
+        ${answer ? `<p class="sub">${e(answer === 'yes' ? T.answerYes : T.answerNo)}</p><p class="write pen"><b>${e(T.moral)}</b></p>${slip(T.grownUp)}` : ''}
         <button class="turn back" type="button" data-go="describe">← ${e(NAV().back)}</button>
         <span class="pageno">17</span>
       </div>
       <div class="leaf right">
-        ${answer ? `<p class="sub">${e(answer === 'yes' ? T.answerYes : T.answerNo)}</p>
-          ${T.reveal.map((r) => `<p class="write">${e(r)}</p>`).join('')}
+        ${answer ? `${T.reveal.map((r) => `<p class="write">${e(r)}</p>`).join('')}
           <p class="sub">${e(T.jellyHeading)}</p>
           <div class="jellies">${T.jellies.map((j) => `<p class="write"><img src="${K().art('creatures/jelly.svg')}" alt="">${e(j)}</p>`).join('')}</div>
-          <p class="write pen"><b>${e(T.moral)}</b></p>
-          ${slip(T.grownUp)}
-          <button class="btn" type="button" data-go="try">${e(T.next)} →</button>` : ''}
+          <button class="turn" type="button" data-go="try">${e(T.next)} →</button>` : ''}
         <span class="pageno">18</span>
       </div>
     </div>`;
@@ -193,7 +193,7 @@
         <div id="verdict"></div>
         <p class="sub">${e(T.notebook)}</p>
         <table class="log"><thead><tr>${T.cols.map((c) => `<th>${e(c)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>
-        <button class="btn" type="button" data-go="map">${e(T.toMap)}</button>
+        <button class="turn" type="button" data-go="map">${e(T.toMap)} →</button>
         <span class="pageno">20</span>
       </div>
     </div>`;

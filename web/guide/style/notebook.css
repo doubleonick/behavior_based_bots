@@ -141,23 +141,43 @@ button{font:inherit}
 .hint{font:17px var(--hand);color:#f3e6cf;text-align:center;margin:0}
 
 /* ================= the open spreads ================= */
-.spread{display:grid;grid-template-columns:1fr 1fr;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}
-.leaf{position:relative;min-height:640px;padding:34px 34px 54px 40px;background-color:var(--paper);
+/* Every spread is the same size (owner, 2026-11-30): the map's proportions, as wide as
+   the desk allows up to 1040px. What doesn't fit on a page scrolls inside the page;
+   the corner links and the page number stay put. */
+.spread{display:grid;grid-template-columns:1fr 1fr;width:1040px;margin:0 auto;aspect-ratio:917/632;zoom:var(--fit,1);
+  filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}
+.leaf{position:relative;min-height:0;height:100%;overflow:hidden;display:flex;flex-direction:column;background-color:var(--paper);
   background-image:radial-gradient(circle,var(--dot) 1.05px,transparent 1.5px);background-size:18px 18px;background-position:9px 9px}
 .leaf.left{border-radius:16px 2px 2px 16px;box-shadow:inset -22px 0 26px -18px rgba(70,50,20,.45)}
 .leaf.right{border-radius:2px 16px 16px 2px;box-shadow:inset 22px 0 26px -18px rgba(70,50,20,.45)}
+/* the written part of a page, scrolling if it must */
+.pagebody{flex:1;min-height:0;overflow:auto;margin-bottom:46px;padding:34px 34px 12px 40px;scrollbar-width:thin;scrollbar-color:#c9bfa6 transparent}
 @media (max-width:760px){
-  .spread{grid-template-columns:1fr;gap:10px}
-  .leaf{min-height:0}
+  /* a phone shows one page at a time, each a page of the same notebook */
+  .spread{grid-template-columns:1fr;gap:10px;aspect-ratio:auto;width:100%;zoom:1}
+  /* at least page-shaped; a page this small grows rather than scrolls */
+  .leaf{height:auto;min-height:calc((100vw - 32px) * 632 / 458)}
+  .pagebody{overflow:visible}
+  .pagebody{padding:26px 22px 12px 26px}
   .leaf.left,.leaf.right{border-radius:6px 16px 16px 6px;box-shadow:inset 22px 0 26px -18px rgba(70,50,20,.45)}
 }
 .pageno{position:absolute;bottom:16px;font:15px var(--hand);color:var(--pencil)}
 .left .pageno{left:26px}.right .pageno{right:26px}
-.turn{position:absolute;bottom:12px;right:56px;font:400 20px var(--hand);color:var(--pen);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px}
-.turn.back{right:auto;left:56px}
+.turn{position:absolute;z-index:5;bottom:12px;right:56px;font:400 20px var(--hand);color:var(--pen);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px;text-align:right;max-width:70%}
+.turn.back{right:auto;left:56px;text-align:left}
+/* the only ways on: the blue links in the page corners (owner, 2026-11-30). Opening the
+   notebook is a link too, written under it on the desk. */
+.openlink{font:400 22px var(--hand);color:#f3e6cf;background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:4px}
+/* a paper tag to press (Play / Pause), a notebook object like the mock-ups' */
+.tag{font:400 20px var(--hand);color:var(--ink);background:var(--label);border:1.5px solid var(--label-rule);border-radius:3px 14px 14px 3px;padding:3px 16px 3px 12px;cursor:pointer;position:relative;box-shadow:1px 2px 0 rgba(51,37,26,.2)}
+.tag::before{content:"";position:absolute;left:-5px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--paper);border:1.5px solid var(--label-rule)}
+.tag[aria-pressed="true"]{background:var(--hilite)}
+/* a running head in the top corner of a page */
+.runhead{font:13px var(--print-sc);letter-spacing:.12em;color:var(--pencil);margin:-14px 0 10px}
 
 /* ================= the endpapers ================= */
-.leaf.endpaper{background:var(--slate) url(../art/notebook/ci-tile.svg) 0 0/60px 64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:30px 24px 96px}
+.leaf.endpaper{background:var(--slate) url(../art/notebook/ci-tile.svg) 0 0/60px 64px}
+.endpaper .pagebody{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:30px 24px 96px}
 .printed{position:relative;background:var(--label);color:var(--label-ink);padding:9px;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.6);width:min(100%,400px)}
 .printed .in{border:1px solid var(--label-rule);outline:.5px solid var(--label-rule);outline-offset:3px;padding:18px 20px}
 .printed .kicker{font:14px var(--print-sc);letter-spacing:.18em;color:var(--label-rule);text-align:center}
@@ -172,6 +192,8 @@ button{font:inherit}
 .owner input::placeholder{color:#b4a988}
 .endpaper .note{font:italic 19px var(--print);color:#e8dcc0;margin:0;text-align:center}
 .endpaper .turn{color:#f3e6cf}
+.right.endpaper .turn{bottom:80px}
+.endpaper .pagebody{margin-bottom:0}
 .makerband{position:absolute;left:0;right:0;bottom:0;height:72px;background:var(--slate);display:flex;align-items:center;justify-content:center;border-radius:0 0 16px 2px}
 .left .makerband{border-radius:0 0 2px 16px}
 /* "Curious Innovations": the gear as the C, the bulb as the I, scaled to the letters */
@@ -219,9 +241,9 @@ button{font:inherit}
 /* on a narrow screen the map keeps a readable size and slides sideways in its frame */
 .mapscroll{overflow-x:auto;border-radius:8px;padding-bottom:6px}
 .slide{display:none;font:17px var(--hand);color:#f3e6cf;text-align:center;margin:0 0 8px}
-@media (max-width:760px){.mapspread{min-width:740px}.slide{display:block}
+@media (max-width:760px){.mapspread{width:740px;zoom:1}.slide{display:block}
   .sketch .n{font-size:15px}.sketch .pencilnote{font-size:14px}}
-.mapspread{position:relative;width:100%;aspect-ratio:26/21;container-type:inline-size;border-radius:8px;
+.mapspread{position:relative;width:1040px;margin:0 auto;zoom:var(--fit,1);aspect-ratio:26/21;container-type:inline-size;border-radius:8px;
   background-color:var(--paper);filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}
 .mapspread>img.geo{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mapspread::after{content:"";position:absolute;left:calc(50% - 4cqw);width:8cqw;top:0;bottom:0;pointer-events:none;
@@ -238,6 +260,12 @@ button{font:inherit}
 .place.open .name{text-decoration:underline;text-decoration-color:var(--route);text-underline-offset:.3em}
 .place .tag{display:block;font:normal 1.5cqw var(--hand);color:var(--route)}
 .place.next .tag::before{content:"✕ ";font-weight:700}
+/* the place to go next: a pencilled ring that breathes, so it is plain where to tap */
+.place.next::before{content:"";position:absolute;left:50%;top:50%;width:13cqw;height:9cqw;transform:translate(-50%,-62%);
+  border:.35cqw dashed var(--route);border-radius:50%;pointer-events:none;animation:nextRing 2.4s ease-in-out infinite}
+@keyframes nextRing{0%,100%{opacity:.35;transform:translate(-50%,-62%) scale(.94)}50%{opacity:1;transform:translate(-50%,-62%) scale(1.04)}}
+.mapspread .turn{font-size:2cqw;bottom:1.4cqw;right:3cqw}
+.mapspread .turn.back{right:auto;left:3cqw}
 .mapnote{font:19px var(--hand);color:#f3e6cf;text-align:center;margin:14px 0 0}
 .maphead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px}
 .maphead button{font:400 19px var(--hand);color:#f3e6cf;background:none;border:none;cursor:pointer;text-decoration:underline}
@@ -254,6 +282,8 @@ button{font:inherit}
 .jellysketch .n.bell{right:0;top:0;text-align:right}
 .jellysketch .n.net{left:0;top:34%}
 .jellysketch .n.round{right:0;top:82%;text-align:right}
+.jellysketch.small{max-width:340px;aspect-ratio:2.1/1;margin-top:-6px;margin-bottom:0}
+.jellysketch.small img{height:78%;top:8%}
 /* the round observation windows */
 .window{margin:8px auto 4px;max-width:300px;text-align:center}
 .window canvas{width:100%;height:auto;aspect-ratio:1;display:block}
@@ -268,7 +298,7 @@ button{font:inherit}
 .choice.tried{border-style:dashed;color:#8a7f66;text-decoration:line-through;background:transparent}
 .choice.spent,.choice:disabled{color:#8a7f66;border-color:#c4b99d;cursor:default;box-shadow:none}
 .choice.picked:disabled{color:var(--ink);border-color:var(--ink);background:var(--hilite)}
-.yesno{display:flex;gap:12px;margin:12px 0}
+.yesno{display:flex;gap:12px;margin:10px 0 6px}
 /* the wiring, drawn as a sketch */
 .wiring{width:100%;max-width:340px;display:block;margin:8px 0}
 .wiring .part{fill:#fffdf6;stroke:var(--ink);stroke-width:2.5}
@@ -276,6 +306,7 @@ button{font:inherit}
 .wiring .wire{fill:none;stroke:var(--right);stroke-width:4;stroke-linecap:round}
 .wiring .plus{font:700 30px var(--hand);fill:var(--right);text-anchor:middle}
 .wiring .lbl{font:400 17px var(--hand);fill:var(--ink);text-anchor:middle}
+.jellies .write{font-size:18px;margin-bottom:8px}
 .jellies img{width:34px;height:34px;vertical-align:middle;margin-right:8px;float:left}
 .jellies p{overflow:hidden}
 .verdict{font:400 22px var(--hand);margin:8px 0 4px}
@@ -318,4 +349,8 @@ button{font:inherit}
 .checks{list-style:none;padding:0;margin:6px 0 16px;display:flex;gap:10px 22px;flex-wrap:wrap;font:400 24px var(--hand)}
 .checks li::before{content:"☐ ";font-size:28px}
 
-@media (prefers-reduced-motion:reduce){.band{transition:none}.touch i{animation:none!important;opacity:1}}
+@media (prefers-reduced-motion:reduce){.band{transition:none}.touch i{animation:none!important;opacity:1}.place.next::before{animation:none;opacity:1}}
+
+/* on a phone the map keeps a readable size and slides sideways (after the rule that
+   shrinks the notebook to fit, so it wins) */
+@media (max-width:760px){.mapspread{width:740px;zoom:1}}

@@ -11,6 +11,10 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-11-30** · The guide and the waypoint mock-ups: one spread size, only corner links
+  (no orange buttons, no links above the notebook), no tabs (a running head), the map shows
+  where to go next, "stop" is "waypoint". `web/OUTLINE.md`, *Visual consistency*. Open: the
+  round observation windows.
 - **2026-11-29** · *The web guide:* a shot list for step-by-step photos of building and
   setting up Val; the Build and Setup spreads are to be rewritten from them.
 - **2026-11-29** · Mock-up of waypoint 3 in full (`web/mockups/guide/waypoint3.html`): the

@@ -104,7 +104,7 @@
       <div class="colours" role="group" aria-label="${esc(G.cover.chooseColour)}"><span>${esc(G.cover.chooseColour)}</span>
         ${G.cover.colours.map((c) => `<button type="button" data-colour="${c.id}" aria-label="${esc(c.name)}" data-swatch="${c.id}" aria-pressed="${c.id === current}"></button>`).join('')}
       </div>
-      <button class="btn" type="button" id="open">${esc(G.cover.open)}</button>
+      <button class="openlink" type="button" id="open">${esc(G.cover.open)} →</button>
     </div>`;
     $('cover').querySelectorAll('[data-colour]').forEach((b) => {
       b.onclick = () => {
@@ -113,6 +113,9 @@
         $('cover').querySelectorAll('[data-colour]').forEach((x) => x.setAttribute('aria-pressed', x === b));
       };
     });
+    // the notebook opens from the link under it, or from the cover itself
+    $('book').onclick = () => $('open').click();
+    $('book').style.cursor = 'pointer';
     $('open').onclick = () => {
       $('book').classList.add('opening');
       setTimeout(() => { location.hash = '#inside'; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 480);
@@ -147,7 +150,7 @@
           <div class="row">${esc(I.begun)} <span id="begun">${esc(saved.begun || '')}</span></div>
           <div class="row">${esc(I.ifFound)} <span></span></div>
         </div></div>
-        <button class="btn" type="button" data-go="prologue1">${esc(I.turn)} →</button>
+        <button class="turn" type="button" data-go="prologue1">${esc(G.nav.turn)} →</button>
         <div class="makerband">${wordmark()}</div>
       </div>
     </div>`;
@@ -181,7 +184,7 @@
       const stop = stopAt[p.id];
       let tag = '', cls = 'place', go = '';
       if (stop && stop.id === 'meet-val') {
-        cls += ' open';
+        cls += metVal ? ' open' : ' open next';
         go = ' data-go="meet-val"';
         tag = metVal ? '' : `<span class="tag">${esc(M.startHere)}</span>`;
       } else if (stop && stop.n === 1 && metVal) {
@@ -197,17 +200,17 @@
     // the route is drawn only as far as the explorer has gone
     const legs = M.stops.filter((s) => s.route && metVal && s.n === 1)
       .map((s) => `<path d="M${s.route.map((pt) => pt.join(' ')).join(' L')}"/>`).join('');
-    $('map').innerHTML = `<div class="maphead">
-        <button type="button" data-go="prologue3">← ${esc(G.nav.back)}</button>
-        <button type="button" data-go="meet-val">${esc(G.meetVal.heading)} →</button>
-      </div>
-      <p class="slide">${esc(M.slide)}</p>
+    const onward = metVal ? `<button class="turn" type="button" data-go="stop1">${esc(M.mapNext)} →</button>`
+                          : `<button class="turn" type="button" data-go="meet-val">${esc(M.mapStart)} →</button>`;
+    $('map').innerHTML = `<p class="slide">${esc(M.slide)}</p>
       <div class="mapscroll"><div class="mapspread" style="aspect-ratio:${mapW()}/${mapH()}">
         <img class="geo" src="${art(M.drawing ? M.drawing.art : 'map.svg')}" alt="${esc(M.drawing ? M.drawing.alt : '')}">
         <svg class="route" viewBox="0 0 ${mapW()} ${mapH()}" aria-hidden="true">${legs}</svg>
         <div class="maptitle">${esc(M.title)}</div>
         <div class="uncharted">${esc(M.uncharted)}</div>
         ${places}
+        <button class="turn back" type="button" data-go="prologue3">← ${esc(G.nav.back)}</button>
+        ${onward}
       </div></div>`;
   }
 
@@ -237,7 +240,7 @@
           ${n('face', L.face)}${n('sockets', L.sockets)}${n('wheel', L.wheel)}
         </div>
         <p class="write">${esc(V.next)}</p>
-        <button class="btn" type="button" data-go="button">${esc(V.toButton)}</button>
+        <button class="turn" type="button" data-go="button">${esc(V.toButton)} →</button>
         <div class="slip">${esc(V.grownUp)}</div>
         <span class="pageno">8</span>
       </div>
@@ -263,7 +266,7 @@
         <p class="sub">${esc(B.tryHeading)}</p>
         <div class="placeholder">${esc(B.tryIt)}</div>
         <p class="write">${esc(B.later)}</p>
-        <button class="btn" type="button" id="toMap">${esc(B.toMap)}</button>
+        <button class="turn" type="button" id="toMap">${esc(B.toMap)} →</button>
         <span class="pageno">10</span>
       </div>
     </div>`;
@@ -276,6 +279,14 @@
   function show() {
     const id = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'cover';
     RENDER[id]();
+    $(id).querySelectorAll('.leaf').forEach((leaf) => {
+      const body = document.createElement('div');
+      body.className = 'pagebody';
+      [...leaf.childNodes].forEach((n) => {
+        if (!(n.nodeType === 1 && n.matches('.turn, .pageno, .makerband'))) { body.appendChild(n); }
+      });
+      leaf.prepend(body);
+    });
     VIEWS.forEach((v) => { $(v).hidden = v !== id; });
     window.scrollTo(0, 0);
   }
@@ -283,6 +294,15 @@
     const go = e.target.closest('[data-go]');
     if (go) { location.hash = '#' + go.dataset.go; }
   });
+
+  // the notebook is one size (1040 wide); on a smaller desk it is shrunk whole, so every
+  // spread keeps the same shape and the same words on each page
+  function fit() {
+    const k = Math.min(1, (document.documentElement.clientWidth - 32) / 1040);
+    document.documentElement.style.setProperty('--fit', k.toFixed(4));
+  }
+  fit();
+  window.addEventListener('resize', fit);
 
   load();
   window.GuideKit = { esc, art, today, save, saved: () => saved, $ };

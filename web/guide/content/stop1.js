@@ -10,8 +10,8 @@ window.GUIDE.stop1 = {
 
   intro: {
     heading: 'Vehicle 1',
-    sub: 'Stop 1: one sense, one push',
-    story: '[The story for this stop: arriving at the Jelly Shallows. The owner writes it.]',
+    sub: 'Waypoint 1: one sense, one push',
+    story: '[The story for this waypoint: arriving at the Jelly Shallows. The owner writes it.]',
     jellies: [
       'Jellies have swum in the sea for more than 500 million years.',
       'A jelly has no front and no back, no left and no right: its body is round.',
@@ -29,9 +29,12 @@ window.GUIDE.stop1 = {
     setupCards: '[The setup cards for Vehicle 1 go here.]',
     pulse: "This Val pushes in beats, like a jelly's bell: the more it feels, the more often it pushes.",
     grownUp: '[For the grown-up: Vehicle 1 uses the pulse drive (PULSE_DRIVE 1, PUSH_GLIDE in Val_Vehicle). The Handbook has the steps and why.]',
-    next: 'Start: 1 · Watch'
+    next: 'start: 1 · Watch'
   },
 
+  // the running head over each step's spread (2026-11-30: replaces the row of step boxes)
+  runhead: 'Waypoint 1',
+  of: 'of',
   steps: ['Watch', 'What are they doing?', 'Look inside', 'Try it'],
 
   watch: {
@@ -43,7 +46,7 @@ window.GUIDE.stop1 = {
     play: 'Play both',
     pause: 'Pause',
     note: '[For now Val is simulated, pushing in beats; real runs of Val, filmed from above, will replace it.]',
-    next: 'Next: 2 · What are they doing?'
+    next: 'next: 2 · What are they doing?'
   },
 
   describe: {
@@ -64,7 +67,7 @@ window.GUIDE.stop1 = {
     picked: 'You picked:',
     tryAgain: 'Try one more.',
     grownUp: '[For the grown-up: every choice sounds reasonable, and none is marked wrong. The words describe how it looks from outside. A useful question: "Does it ever turn toward or away from anything?"]',
-    next: 'Next: 3 · Look inside'
+    next: 'next: 3 · Look inside'
   },
 
   inside: {
@@ -88,7 +91,7 @@ window.GUIDE.stop1 = {
     ],
     moral: "It looks complicated from outside, and it's simple inside.",
     grownUp: "[For the grown-up: Braitenberg's point: it is easier to build behaviour than to work out how it is built from watching it. The child's word describes the outside; the wiring is one line. Woodlice lose water easily, and light usually means sun and dry air. The jelly examples: surface-avoiding jellies (medium confidence for jellies in general); Cassiopea in sunny shallows.]",
-    next: 'Next: 4 · Try it'
+    next: 'next: 4 · Try it'
   },
 
   tryIt: {
@@ -113,6 +116,6 @@ window.GUIDE.stop1 = {
     again: 'Change something else to try again.',
     notebook: 'My notebook',
     cols: ['#', 'I changed', 'I predicted', 'It ended up'],
-    toMap: 'Back to the map'
+    toMap: 'back to the map'
   }
 };
