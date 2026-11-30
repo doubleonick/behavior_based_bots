@@ -209,7 +209,7 @@
         <div class="maptitle">${esc(M.title)}</div>
         <div class="uncharted">${esc(M.uncharted)}</div>
         ${places}
-        <button class="turn back" type="button" data-go="prologue3">← ${esc(G.nav.back)}</button>
+        <button class="turn back" type="button" data-go="button">← ${esc(G.nav.back)}</button>
         ${onward}
       </div></div>`;
   }
@@ -226,7 +226,7 @@
         <p class="write">${esc(V.story)}</p>
         <div class="placeholder">${esc(V.tryIt)}</div>
         <label class="fill">${esc(V.predict)} <input id="predict" type="text" maxlength="60" value="${esc(saved.predict || '')}"></label>
-        <button class="turn back" type="button" data-go="map">← ${esc(G.nav.back)}</button>
+        <button class="turn back" type="button" data-go="prologue3">← ${esc(G.nav.back)}</button>
         <span class="pageno">7</span>
       </div>
       <div class="leaf right">

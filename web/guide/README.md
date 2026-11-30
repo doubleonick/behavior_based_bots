@@ -17,8 +17,8 @@ apart, so any one can change without touching the others.
 
 ## Pages
 
-Since 2026-11-27: `#cover` → `#inside` → `#prologue1` → `#prologue2` → `#prologue3` →
-`#map` → … (the map shows waypoints 2 and 3 as not reached yet, since 2026-11-29). The cover is a field journal (since 2026-11-29 the ribbon-scroll label, `art/notebook/cover-label.svg`,
+Since 2026-11-30: `#cover` → `#inside` → `#prologue1` → `#prologue2` → `#prologue3` →
+`#meet-val` → `#button` → `#map` → … (the map shows waypoints 2 and 3 as not reached yet, since 2026-11-29). The cover is a field journal (since 2026-11-29 the ribbon-scroll label, `art/notebook/cover-label.svg`,
 made by `web/mockups/guide/make_cover_label.py` with the lettering as outlines, and the explorer's
 name on a slip below; the Ci pressed into the leather; stickers are earned later; the earlier printed
 label comes back if `cover.label.scroll` is removed from the content); the

@@ -11,6 +11,8 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-11-30** · The guide's order: prologue → Meet Val → Val's button → the map (Meet Val
+  had come after the map, which was jarring after the prologue ends on Val).
 - **2026-11-30** · The guide and the waypoint mock-ups: one spread size, only corner links
   (no orange buttons, no links above the notebook), no tabs (a running head), the map shows
   where to go next, "stop" is "waypoint". `web/OUTLINE.md`, *Visual consistency*. Open: the

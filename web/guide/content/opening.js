@@ -133,7 +133,7 @@ window.GUIDE = {
     tryHeading: 'Try it on Val',
     tryIt: '[TRY IT: what to try with the button at waypoint 0, for the owner to write.]',
     later: 'At every waypoint, the setup cards show each picture Val will show you, and which press answers it.',
-    toMap: 'back to the map'
+    toMap: 'turn the page for the map'
   },
 
   nav: { back: 'back', turn: 'turn the page', page: 'page' }

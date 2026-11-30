@@ -48,5 +48,5 @@ window.GUIDE.prologue = {
     }
   ],
   turn: 'turn the page',
-  toMap: 'Turn the page for the map'
+  toVal: 'turn the page to meet Val'
 };

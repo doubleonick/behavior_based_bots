@@ -25,8 +25,9 @@
   function spread(n) {
     const T = window.GUIDE.prologue, S = T.spreads[n - 1], e = K().esc;
     const back = n === 1 ? 'inside' : 'prologue' + (n - 1);
-    const next = n === T.spreads.length ? 'map' : 'prologue' + (n + 1);
-    const nextLabel = n === T.spreads.length ? T.toMap : T.turn;
+    // the prologue ends on Val, the explorer: Meet Val follows it (2026-11-30)
+    const next = n === T.spreads.length ? 'meet-val' : 'prologue' + (n + 1);
+    const nextLabel = n === T.spreads.length ? T.toVal : T.turn;
     K().$('prologue' + n).innerHTML = `<div class="spread">
       <div class="leaf left">${S.left.map(block).join('')}
         <button class="turn back" type="button" data-go="${back}">← ${e(window.GUIDE.nav.back)}</button>

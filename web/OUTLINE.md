@@ -114,6 +114,10 @@ Decided by the owner:
   - **No tabs:** a running head in small capitals at the top of the left page names the
     waypoint and the section (*Dropped:* the row of paper tabs in the waypoint mock-ups and
     the row of step boxes in the guide's waypoint 1; too busy).
+  - **The order of the opening (owner, 2026-11-30):** cover → inside cover → prologue →
+    **Meet Val → Val's button → the map**, then waypoint 1. The prologue ends by
+    introducing Val as the explorer, so meeting Val follows it at once; the map came
+    first before, which was jarring. Val's Workshop on the map still opens Meet Val.
   - **The map says where to go next:** a corner link ("go to waypoint 1, the Jelly
     Shallows →", or before Val is met, "start at Val's Workshop →") and a pencilled ring
     that breathes round the place. "Stop" is "waypoint" everywhere the reader sees it.
