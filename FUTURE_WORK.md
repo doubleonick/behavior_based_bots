@@ -11,6 +11,12 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-11-30** · Mock-up of Vehicle 1's build (`web/mockups/guide/v1_build.html`), drawn
+  from the CAD and sketched over (`cad/render/render_build_v1.sh`). The M12 nut goes
+  underneath (owner); the v31 CAD still pegs it on the side. Open: where underneath, the
+  DLight's port, the battery's direction, the caster's place. The modular firmware (steps
+  1-6) was done by the scheduled session but not pushed (the push was refused, 403); its
+  commits are in the bundle sent to the owner.
 - **2026-11-30** · The guide's order: prologue → Meet Val → Val's button → the map (Meet Val
   had come after the map, which was jarring after the prologue ends on Val).
 - **2026-11-30** · The guide and the waypoint mock-ups: one spread size, only corner links

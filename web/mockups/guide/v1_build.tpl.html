@@ -1,0 +1,65 @@
+<title>Vehicle 1 build mock-up</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@300;400;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
+{{STYLE}}
+<div class="wrap">
+<div class="mockhead"><b>Vehicle 1: build Val (mock-up)</b><span>Drawn from the CAD, sketched over. Dashed boxes are placeholders.</span></div>
+<main id="view"></main>
+<div class="note"><b>About this mock-up (2026-11-30).</b><ul>
+<li>The drawings are renders of the CAD (the v31 frame, one module), sketched over in the notebook's ink and wash. The bought parts (Atom Motion, battery, Atom Matrix, 360° servo, wheel, caster, DLight) are simple stand-ins placed from your photos; their sizes are approximate.</li>
+<li><b>The M12 nut goes underneath</b>, as you said: in the drawing its holder sits under the chassis, near the middle. The v31 CAD still pegs it on the side; where exactly it goes underneath, and how it is held, is for you to say, and the CAD and the drawing follow.</li>
+<li>To confirm from your photos: which port the DLight's cable uses (Port B is the usual layout; the DLight is found in any port), which way the battery goes in, where the caster pegs on, and whether the DLight looks up.</li>
+<li>Made by <code>cad/render/val_v1_build.scad</code> (the scene, step by step) and <code>cad/render/sketch_build.py</code> (the ink and wash). Change the CAD, run both again, and the drawings follow.</li>
+</ul></div>
+</div>
+<script>
+const ART = {{ART}};
+const SPREADS = [
+  { tab: 'Build Val', l: () => `<h2>Build Val <small>Vehicle 1</small></h2><span class="uline"></span>
+      <h3>You will need</h3>
+      <div class="partsfig"><img src="${ART.parts}" alt="The parts laid out: the chassis; the Atom Motion, the battery and the Atom Matrix; the servo, the wheel, the M12 nut in its holder, the caster and the DLight">
+        <span class="lbl" style="left:50%;top:31%">chassis</span>
+        <span class="lbl" style="left:23%;top:58%">Atom Motion</span><span class="lbl" style="left:58%;top:55%">battery</span><span class="lbl" style="left:86%;top:58%">Atom Matrix</span>
+        <span class="lbl" style="left:9%;top:101%">servo</span><span class="lbl" style="left:31%;top:101%">wheel</span><span class="lbl" style="left:52%;top:101%">M12 nut</span><span class="lbl" style="left:74%;top:101%">caster</span><span class="lbl" style="left:94%;top:101%">DLight</span>
+      </div>
+      <p class="pencil">and a Grove cable. Ask a grown-up to charge the battery first.</p>`,
+    r: () => `<div class="step"><span class="n">1</span><p>Put the <b>battery</b> in the Motion's cradle. Press the <b>Atom Matrix</b> onto the Motion, its screen up.</p>
+        <img src="${ART.motion}" alt="The Atom Motion with the battery in its cradle and the Atom Matrix on its end"></div>
+      <div class="ph"><b>[Which way the battery goes]</b> the + end's mark, from your photo.</div>` },
+  { tab: 'Build Val', l: () => `<div class="step pair"><span class="n">2</span><p>Lower the Motion into the middle of the <b>chassis</b>. Its pegs hold it.</p>
+        <img src="${ART.chassis}" alt="The Motion sitting in the chassis"></div>
+      <div class="step pair"><span class="n">3</span><p>Peg the <b>servo</b> on the side, at the back, and push the <b>wheel</b> onto it. Plug the servo's cable into <b class="pen">S1</b>.</p>
+        <img src="${ART.wheel}" alt="The servo on the side of the chassis, the wheel on it"></div>`,
+    r: () => `<div class="step"><span class="n">4</span><p>Turn Val over. Put the <b>M12 nut</b> in its holder and peg it on <b>underneath</b>. Peg the <b>caster</b> under the front.</p>
+        <img src="${ART.under}" alt="Val upside down: the M12 nut in its holder under the chassis, the caster at the front"></div>
+      <div class="slip">[For the grown-up: the nut is a counterweight. With one wheel, Val would tip and pull to one side; the nut balances it. If Val curves, move the holder one hole at a time.]</div>` },
+  { tab: 'Build Val', l: () => `<div class="step"><span class="n">5</span><p>Turn Val back over. Peg the <b>DLight</b> on the front, its window <b>looking up</b>. Plug its cable into <b class="pen">Port B</b>.</p>
+        <img src="${ART.done}" alt="Val built: the DLight at the front, looking up"></div>
+      <div class="ph"><b>[Port]</b> Port B is the usual one; the DLight works in any port. To confirm from your photos.</div>`,
+    r: () => `<h3>Is Val awake?</h3>
+      <p>Switch Val on. Its face wakes up:</p>
+      <div class="screens">{{FACE}}</div>
+      <p>Hold your hand over the DLight. Does Val notice?</p>
+      <ul class="boxes row"><li><button type="button" data-word="yes" aria-pressed="false">yes</button></li><li><button type="button" data-word="not yet" aria-pressed="false">not yet</button></li></ul>
+      <h3>Set Val up</h3>
+      <div class="ph"><b>[Setup cards]</b> each picture Val shows and the press that answers it, for Vehicle 1: the sensor it found, the wire (+), dark, bright, the check. From <i>v1_setup_cards.html</i>, made to match the firmware's own setup steps.</div>
+      <div class="slip">[For the grown-up: the firmware goes on Val once, from a computer (Val_Vehicle, with PULSE_DRIVE 1 for the jellies). The Handbook has the steps.]</div>` },
+];
+let at = 0;
+function show(i) {
+  at = i; const sp = SPREADS[i];
+  document.getElementById('view').innerHTML = `<div class="spread"><section class="leaf l"><div class="pagebody"><p class="runhead">Waypoint 1 · ${sp.tab}</p>${sp.l()}</div>
+      ${i > 0 ? `<button class="turn" type="button" data-to="${i - 1}">← back</button>` : ''}<span class="pageno">${i * 2 + 7}</span></section>
+    <section class="leaf r"><div class="pagebody">${sp.r()}</div>
+      ${i < SPREADS.length - 1 ? `<button class="turn" type="button" data-to="${i + 1}">turn the page →</button>` : ''}<span class="pageno">${i * 2 + 8}</span></section></div>`;
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) { return; }
+  if (b.dataset.to) { show(+b.dataset.to); return; }
+  if (b.dataset.word) { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); }
+});
+function fit() { document.documentElement.style.setProperty('--fit', Math.min(1, (document.documentElement.clientWidth - 24) / 1040).toFixed(4)); }
+fit(); window.addEventListener('resize', fit);
+show(0);
+</script>
