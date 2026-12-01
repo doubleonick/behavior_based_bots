@@ -29,7 +29,8 @@
 //     holes, 2 holes in front of the servo, by 2x1 pegs through a grey 1x3 and the tab
 //   8 the front: a LEGO cross block (3 with four pins, 48989) on two black 1x2 pins
 //     (half in the frame's front, half out the front); the DLight on its upward pins,
-//     looking up; the swivel caster on its left downward pin and a black 1x3 with a pin
+//     looking up; the swivel caster (42003, tan axle and connector, 32013, short axle,
+//     grey connector, wheel) clicked onto the two long pins' tips
 //   9 the DLight's cable round Val's right side to Port B on the Motion
 // (show = a part's or sub-assembly's name draws it alone, for the instructions' callouts)
 use <../vehicles_v31.scad>
@@ -104,22 +105,7 @@ module cross_block_cad() {
 }
 module front_cad() { front_pins_cad(); cross_block_cad(); }
 
-// the swivel caster, front left, its wheel trailing
-module caster_beam_cad() {       // a black 1x3, with a pin standing out of it
-    color(C([0.1,0.1,0.1],12)) translate([-52,18,8]) technic_beam_odd(3);
-    color(C([0.1,0.1,0.1],12)) translate([-52,26,4]) cylinder(r=2.4, h=14);
-}
-module caster_arm_cad()   { color(C(WHITE,3)) translate([-56,14,15]) rotate([0,0,90]) technic_beam_odd(2); }
-module caster_axle_cad()  { color(C(TAN,10)) translate([-62,14,12]) cylinder(r=1.8, h=13); }
-module caster_bush_cad()  { for (z=[17,20.5]) color(C(TAN,10)) translate([-62,14,z]) cylinder(r=3, h=2); }
-module caster_l_cad()     { color(C(GREY,9)) translate([-66,10,23]) cube([8,8,6]); color(C(GREY,9)) translate([-62,14,26]) rotate([90,0,0]) cylinder(r=2.4, h=10, center=true); }
-module caster_wheel_cad() {
-    translate([-56,14,-FLOOR-8]) rotate([90,0,0]) {
-        color(C(BLACK,8)) cylinder(r=8, h=7, center=true);
-        color(C(LIGHTGREY,13)) cylinder(r=4.5, h=7.4, center=true);
-    }
-}
-module caster_cad() { caster_beam_cad(); caster_arm_cad(); caster_axle_cad(); caster_bush_cad(); caster_l_cad(); caster_wheel_cad(); }
+// (the caster is drawn in Val's own axes: see "the caster" below)
 
 // ---------- on top: Val's own axes ----------
 module pins()   { for (y=[-8,8]) color(C([0.1,0.1,0.1],12)) translate([16,y,TOP-6]) cylinder(r=2.4, h=12); }
@@ -155,6 +141,38 @@ module cable() {                 // the DLight's cable, round Val's right side t
     }
 }
 
+// ---------- the caster (owner, 2026-12-01), in Val's own axes, top to bottom ----------
+// a white 42003 (axle and pin connector perpendicular 3L, 2 pin holes) clicked onto the
+// two long pins sticking out of the front; a tan capped axle down through its cross
+// hole, clamped below by a tan axle connector; a grey 32013 (axle and pin connector
+// angled #1) on the axle's bottom; a short capped axle across through the 32013 (free to
+// spin in its pin hole), a light grey axle connector, then the wheel.
+CX = -56;                        // the caster's upright axle, under the front pins' tips
+module c_42003() {
+    color(C(WHITE,3)) difference() {
+        hull() { for (y=[-8,8]) translate([CX,y,0]) rotate([0,90,0]) cylinder(r=4, h=8, center=true); }
+        for (y=[-8,8]) translate([CX,y,0]) rotate([0,90,0]) cylinder(r=2.5, h=10, center=true);
+        translate([CX,0,0]) cube([1.8,4.8,10], center=true); translate([CX,0,0]) cube([4.8,1.8,10], center=true);
+    }
+}
+module c_axle()  { color(C(TAN,10)) { translate([CX,0,-30]) cylinder(r=2.2, h=36); translate([CX,0,5]) cylinder(r=3, h=1.5); } }
+module c_conn()  { color(C(TAN,10)) translate([CX,0,-12]) cylinder(r=3.6, h=7); }
+module c_32013() {
+    color(C(GREY,9)) {
+        translate([CX,0,-28]) cylinder(r=4, h=8, center=false);                       // round the upright axle
+        translate([CX,-4,-26.5]) rotate([90,0,0]) cylinder(r=4, h=6, center=true);   // its pin hole, across
+    }
+}
+module c_short() { color(C(TAN,10)) { translate([CX,-2,-26.5]) rotate([90,0,0]) cylinder(r=2.2, h=20); translate([CX,-1,-26.5]) rotate([90,0,0]) cylinder(r=3, h=1.5); } }
+module c_conn2() { color(C(LIGHTGREY,13)) translate([CX,-9,-26.5]) rotate([90,0,0]) cylinder(r=3.6, h=7); }
+module c_wheel() {
+    translate([CX,-20,-26.5]) rotate([90,0,0]) {
+        color(C(BLACK,8)) cylinder(r=8, h=7, center=true);
+        color(C(LIGHTGREY,13)) cylinder(r=4.5, h=7.4, center=true);
+    }
+}
+module caster() { c_42003(); c_axle(); c_conn(); c_32013(); c_short(); c_conn2(); c_wheel(); }
+
 module laid(v) { if (explode) translate(v) children(); else children(); }
 module scene() {
     if (step >= 1 || explode) laid([0,0,0]) turned() frame_cad();
@@ -167,7 +185,7 @@ module scene() {
     if (step >= 7 || explode) laid([78,-142,14]) turned() m12_cad();
     if (step >= 8 || explode) laid([150,-142,0]) turned() front_cad();
     if (step >= 8 || explode) laid([182,-80,-4]) dlight();
-    if (step >= 8 || explode) laid([200,-124,10]) turned() caster_cad();
+    if (step >= 8 || explode) laid([200,-124,30]) caster();
     if (step >= 9 && !explode) cable();
 }
 // show = "" for the build; or one part, or one sub-assembly, alone (for the callouts)
@@ -189,13 +207,14 @@ module piece() {
     if (show == "frontsub")   { turned() front_cad(); dlight(); }
     if (show == "frontsub1")  { turned() front_cad(); }
     if (show == "dlight")     { dlight(); }
-    if (show == "c_beam")     { turned() caster_beam_cad(); }
-    if (show == "c_arm")      { turned() caster_arm_cad(); }
-    if (show == "c_axle")     { turned() caster_axle_cad(); }
-    if (show == "c_bush")     { turned() caster_bush_cad(); }
-    if (show == "c_l")        { turned() caster_l_cad(); }
-    if (show == "c_wheel")    { turned() caster_wheel_cad(); }
-    if (show == "castersub")  { turned() caster_cad(); }
+    if (show == "c_42003")    { c_42003(); }
+    if (show == "c_axle")     { c_axle(); }
+    if (show == "c_conn")     { c_conn(); }
+    if (show == "c_32013")    { c_32013(); }
+    if (show == "c_short")    { c_short(); }
+    if (show == "c_conn2")    { c_conn2(); }
+    if (show == "c_wheel")    { c_wheel(); }
+    if (show == "castersub")  { caster(); }
 }
 if (show != "") { piece(); }
 else if (flip) { rotate([180,0,0]) scene(); } else { scene(); }

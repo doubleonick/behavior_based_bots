@@ -37,13 +37,13 @@ ri() {  # name, OpenSCAD -D settings: centred on the part (its bounding box, fro
     python3 sketch_build.py "$T/$1.png" "$T/$1_id.png" "$T/k_$1.png"
     python3 -c "from PIL import Image; im=Image.open('$T/k_$1.png'); im.resize((int(im.width*.42), int(im.height*.42)), Image.LANCZOS).save('build_v1/w_$1.png', optimize=True)"
 }
-for p in pin motion battery matrix servo pulley tyre m12holder m12nut greybeam crossblock frontpins dlight c_beam c_arm c_axle c_bush c_l c_wheel; do
+for p in pin motion battery matrix servo pulley tyre m12holder m12nut greybeam crossblock frontpins dlight c_42003 c_axle c_conn c_32013 c_short c_conn2 c_wheel; do
     ri "p_$p" "-D show=\"$p\""
 done
 # the sub-assemblies
 r m12sub    "-D show=\"m12sub\""    "55,0,-35,200"   340
 r frontsub1 "-D show=\"frontsub1\"" "35,0,-140,200"  340
 r frontsub  "-D show=\"frontsub\""  "35,0,-140,200"  340
-r castersub "-D show=\"castersub\"" "55,0,-35,200"   340
+r castersub "-D show=\"castersub\"" "25,0,-60,200"   340
 python3 ../../web/mockups/guide/make_v1_build.py build_v1 ../../web/mockups/guide/v1_build.html
 rm -rf "$T"

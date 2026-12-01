@@ -15,6 +15,11 @@ Newest first, about the last two weeks. Each names the entry to search for below
   parts callouts at one scale, the M12 holder, front (cross block + DLight) and caster as
   sub-assemblies, a turn-over mark, almost no words; setup cards with press symbols. The grey
   1x3 is flush with the M12 shell (owner).
+  The caster as built (owner, 2026-12-01), top to bottom: a 42003 (axle and pin connector
+  perpendicular 3L, 2 pin holes) clicked onto the two long pins; a tan capped axle down
+  through its cross hole, clamped by a tan axle connector; a 32013 (angled #1) on the axle's
+  bottom; a short capped axle across through the 32013, free to spin; a light grey axle
+  connector; the wheel. (No black 1x3: that was a misreading.)
 - **2026-12-01** · Correction, Vehicle 1's build drawings (owner): the frame is used upside down
   from the CAD; the servo lies flat on the 1x5 at the back left, pointing in, its wheel over
   the middle near the back (the tyres' gap on the middle line); the M12 at the front, tabs
