@@ -11,6 +11,8 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-01** · Waypoint 1's observation windows draw Val as the Vehicle 1 build from above
+  (`web/guide/art/notebook/build/v1/top.webp`, from the build's CAD); elsewhere Val is unchanged.
 - **2026-12-01** · Vehicle 1's build is in the guide (waypoint 1, between its opening and
   Watch), made of reusable modules (`web/guide/content/builds.js`: base, drive-left,
   counterweight, front-dlight-caster, cable-port-b, setup-vehicle). Page numbers now follow

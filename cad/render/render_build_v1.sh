@@ -27,6 +27,11 @@ r s6       "-D step=6 -D flip=1"       "55,0,145,320"    600
 r s7       "-D step=7 -D flip=1"       "55,0,-145,320"   600
 r s8       "-D step=8"                 "45,0,-35,340"    600
 r s9       "-D step=9"                 "50,0,140,340"    600
+# Val from straight above, front up: the animations' avatar (waypoint 1's windows)
+xvfb-run -a openscad -o "$T/top.png" -D step=9 --projection=ortho --imgsize=800,800 --camera=0,0,0,0,0,90,300 --viewall --autocenter --colorscheme=Tomorrow val_v1_build.scad
+xvfb-run -a openscad -o "$T/top_id.png" -D step=9 -D ids=1 --projection=ortho --imgsize=800,800 --camera=0,0,0,0,0,90,300 --viewall --autocenter --colorscheme=Tomorrow val_v1_build.scad
+python3 sketch_build.py "$T/top.png" "$T/top_id.png" "$T/k_top.png"
+python3 -c "from PIL import Image; im=Image.open('$T/k_top.png'); im.resize((int(im.width*240/im.height), 240), Image.LANCZOS).save('build_v1/w_top.png', optimize=True)"
 # the parts, alone, for the callouts: all from the same distance and at the same scale,
 # so their sizes compare as in LEGO's callouts
 ri() {  # name, OpenSCAD -D settings: centred on the part (its bounding box, from an STL)

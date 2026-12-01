@@ -9,6 +9,9 @@ window.GUIDE.stop1 = {
   place: 'The Jelly Shallows',
   // the build for this waypoint (content/builds.js), between the opening spread and Watch
   build: 'v1',
+  // Val in the observation windows: the Vehicle 1 build from above, front up (drawn from
+  // the build's CAD, cad/render/render_build_v1.sh), 2026-12-01
+  valArt: 'build/v1/top.webp',
 
   intro: {
     heading: 'Vehicle 1',

@@ -14,7 +14,7 @@
   function trayImages() {
     if (!images) {
       images = { val: new Image(), louse: new Image() };
-      images.val.src = K().art(window.GUIDE.meetVal.valArt);
+      images.val.src = K().art(S().valArt || window.GUIDE.meetVal.valArt);   // this waypoint's own Val, if it has one
       images.louse.src = K().art('creatures/woodlouse.svg');
     }
     return images;
