@@ -131,7 +131,7 @@ module matrix() {                // the Atom Matrix plugged onto the back end of
     color(C(LIGHTGREY,3)) translate([12,-12,TOP+14]) cube([24,24,12]);
     color(C([0.12,0.12,0.14],4)) translate([14,-10,TOP+26]) cube([20,20,0.6]);
     for (r=[0:4]) for (c=[0:4]) if (search([[r,c]], [[1,1],[1,3],[3,1],[3,2],[3,3]])[0] != [])
-        color(C([0.35,0.55,1],5)) translate([16+r*3.6,-8+c*3.6,TOP+26.4]) cube([2.4,2.4,0.6]);
+        color(C(r == 3 ? [0.95,0.62,0.15] : [0.35,0.55,1],5)) translate([16+r*3.6,-8+c*3.6,TOP+26.4]) cube([2.4,2.4,0.6]);   // blue eyes, amber mouth
 }
 module dlight() {                // the DLight on the cross block's top pins, looking up: rounded corners,
                                  // a slit for the sensor near the front, its two pin holes, its socket at the back
