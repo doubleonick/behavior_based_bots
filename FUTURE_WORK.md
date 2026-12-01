@@ -11,6 +11,8 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-01** · Vehicle 1's setup screens identified from photos; with the servo on the
+  left, the mount screen's LEFT dot drives the wheel backwards (open question).
 - **2026-12-01** · `web/OUTLINE.md`, *Alternate (not decided): the prologue and the expedition's
   thread as gates*: what / how / why, "(dis)allow" as a gate from the first cell to
   subsumption, Val introduced after agency. Kept beside the existing prologue; neither decided.
@@ -174,6 +176,17 @@ Newest first, about the last two weeks. Each names the entry to search for below
   downward-facing peg holes allow, nowhere near the switch. The two long pins and the
   1x3 with pins out each side hold the sensor (DLight) and start the caster mount; the
   caster is a Lego wheel at the front. Still to come: caster photos; setup-screen photos.
+- **Vehicle 1's setup screens, from the owner's photos (2026-12-01):** matched against
+  `SetupMode::draw()`: the mount screen (blue "forward" arrow, amber corner dot for the
+  side: bottom-left = LEFT, bottom-right = RIGHT; the wheel turns slowly "forward" while
+  it shows); the wire's sign (green + / red −); the dark point (the moon, with the meter
+  in column 4). Not yet photographed: the static on entering, "no sensor", the bright
+  point (sun), the check, the greeting. **Finding:** with the servo on Val's left and the
+  dot at LEFT, the wheel turns backwards (owner). `MotionServo` assumes a left wheel turns
+  forward toward 180; on this build it is the other way round, so either that
+  assumption is wrong for the M5Stack 360° servo as mounted, or the dot means "which way
+  works" rather than "which side". Undecided (owner); until then the guide should say
+  "press until the wheel rolls forward", not "point the dot at the wheel's side".
 - **Photos for Build and Setup (owner, 2026-11-29): step-by-step pictures of assembling
   and setting up Val, a notebook in the shots for scale and style.** The Build and Setup
   spreads in the waypoint mock-ups were written from the docs, not from Val; they are
