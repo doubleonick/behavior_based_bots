@@ -11,6 +11,9 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-01** · The guide's ribbon bookmark works: bulkier, red silk; it starts at the inside
+  cover; tap the ribbon at the top of a page to move it there (as in Kindle), again to take it
+  out; the ribbon on the closed notebook opens it there. `web/OUTLINE.md`, *Visual consistency*.
 - **2026-11-30** · Mock-up of Vehicle 1's build (`web/mockups/guide/v1_build.html`), drawn
   from the CAD and sketched over (`cad/render/render_build_v1.sh`). The M12 nut goes
   underneath (owner); the v31 CAD still pegs it on the side. Open: where underneath, the

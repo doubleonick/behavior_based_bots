@@ -118,6 +118,14 @@ Decided by the owner:
     **Meet Val → Val's button → the map**, then waypoint 1. The prologue ends by
     introducing Val as the explorer, so meeting Val follows it at once; the map came
     first before, which was jarring. Val's Workshop on the map still opens Meet Val.
+  - **The ribbon bookmark (owner, 2026-12-01):** one ribbon, as in a real notebook, broad
+    and red so it is noticed. It starts at the inside cover. On every page a ribbon hangs
+    from the top edge of the right-hand page: only its end shows when the bookmark is
+    elsewhere (tap it to put the bookmark here, as in Kindle); the whole ribbon lies down
+    the page when it is here (tap to take it out, and it goes back to the inside cover).
+    The ribbon out of the closed notebook opens it where the bookmark is; the cover and
+    "open the notebook" still open it at the inside cover. Remembered in this browser
+    only, like the rest of the explorer's progress.
   - **The map says where to go next:** a corner link ("go to waypoint 1, the Jelly
     Shallows →", or before Val is met, "start at Val's Workshop →") and a pencilled ring
     that breathes round the place. "Stop" is "waypoint" everywhere the reader sees it.

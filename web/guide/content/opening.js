@@ -136,5 +136,11 @@ window.GUIDE = {
     toMap: 'turn the page for the map'
   },
 
-  nav: { back: 'back', turn: 'turn the page', page: 'page' }
+  nav: { back: 'back', turn: 'turn the page', page: 'page' },
+  // the ribbon bookmark (2026-12-01): one ribbon, as in a real notebook. It starts at the
+  // inside cover; tap the ribbon at the top of a page to move it there (as in Kindle),
+  // tap it again to take it out (it goes back to the inside cover); tap the ribbon on
+  // the closed notebook to open it where the ribbon is.
+  bookmark: { open: 'Open the notebook at the bookmark', place: 'Put the bookmark on this page',
+              here: 'The bookmark is on this page: tap to take it out', home: 'The bookmark starts here' }
 };

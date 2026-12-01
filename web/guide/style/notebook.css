@@ -7,7 +7,8 @@
 :root{
   /* the desk and the book */
   --wood:#5a3a26; --wood-line:#62402a; --wood-dark:#53361f;
-  --leather:#1d2b4c; --band-a:#050505; --band-b:#1c1c1c; --ribbon:#b9bcc0;
+  --leather:#1d2b4c; --band-a:#050505; --band-b:#1c1c1c;
+  --ribbon:#8f2a2a; --ribbon-dark:#5e1717; --ribbon-shine:#b8524a;
   /* paper and writing */
   --paper:#f2ead6; --dot:#a9b3c0; --label:#efe6cf; --label-ink:#2c2a26; --label-rule:#6f6248;
   --ink:#33251a; --pencil:#5d5148; --pen:#1f5fa8; --route:#b23a1c;
@@ -63,7 +64,7 @@ button{font:inherit}
 
 /* ================= the closed notebook ================= */
 .closed{display:flex;flex-direction:column;align-items:center;gap:18px}
-.book{position:relative;width:min(360px,84vw);aspect-ratio:13/21}
+.book{position:relative;width:min(360px,84vw);aspect-ratio:13/21;margin-bottom:58px}
 .cover{position:absolute;inset:0;border-radius:3px 18px 18px 3px;overflow:hidden;container-type:inline-size;
   box-shadow:8px 14px 26px rgba(0,0,0,.5),1px 2px 0 rgba(0,0,0,.6);
   /* leather: the colour, a fine pebbled grain, and two soft pools of light */
@@ -76,7 +77,22 @@ button{font:inherit}
 .band{position:absolute;top:-4px;bottom:-4px;right:11%;width:14px;z-index:7;border-radius:3px;
   background:repeating-linear-gradient(90deg,var(--band-a) 0 2px,var(--band-b) 2px 3px);box-shadow:1px 0 3px rgba(0,0,0,.6);transition:transform .45s ease,opacity .45s}
 .book.opening .band{transform:translateX(80px);opacity:0}
-.ribbon{position:absolute;bottom:-26px;left:24%;width:10px;height:32px;background:linear-gradient(90deg,#a7aaae,var(--ribbon),#a7aaae);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+/* the ribbon bookmark (2026-12-01): a broad silk ribbon out of the bottom of the closed
+   notebook; tap it to open the notebook where the bookmark is */
+.ribbon{position:absolute;bottom:-62px;left:22%;width:24px;height:84px;padding:0;border:none;cursor:pointer;
+  background:linear-gradient(90deg,var(--ribbon-dark),var(--ribbon) 30%,var(--ribbon-shine) 48%,var(--ribbon) 66%,var(--ribbon-dark));
+  clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 13px),0 100%);filter:drop-shadow(2px 3px 2px rgba(0,0,0,.5));transition:transform .2s}
+.ribbon:hover,.ribbon:focus-visible{transform:translateY(6px)}
+/* on an open page: the ribbon hangs from the top edge of the right-hand page, in its
+   margin. Elsewhere, just its end shows; here, it lies down the page and out below. */
+.spread,.mapspread{position:relative}
+.pagemark{position:absolute;z-index:6;top:-14px;right:12px;width:22px;height:44px;padding:0;border:none;cursor:pointer;
+  background:linear-gradient(90deg,var(--ribbon-dark),var(--ribbon) 30%,var(--ribbon-shine) 48%,var(--ribbon) 66%,var(--ribbon-dark));
+  clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 13px),0 100%);opacity:.55;filter:drop-shadow(1px 2px 1.5px rgba(0,0,0,.45));transition:height .35s ease,opacity .2s}
+.pagemark:hover,.pagemark:focus-visible{opacity:.9;height:54px}
+.pagemark.here{opacity:1;height:calc(100% + 66px)}
+.mapspread .pagemark.here{height:calc(100% + 50px)}
+@media (max-width:760px){.pagemark{right:8px}.pagemark.here{height:120px}}
 
 /* a die-cut sticker: a white edge round the picture, and a soft shadow */
 .sticker{position:absolute;display:block;z-index:3;
@@ -162,8 +178,8 @@ button{font:inherit}
   .leaf.left,.leaf.right{border-radius:6px 16px 16px 6px;box-shadow:inset 22px 0 26px -18px rgba(70,50,20,.45)}
 }
 .pageno{position:absolute;bottom:16px;font:15px var(--hand);color:var(--pencil)}
-.left .pageno{left:26px}.right .pageno{right:26px}
-.turn{position:absolute;z-index:5;bottom:12px;right:56px;font:400 20px var(--hand);color:var(--pen);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px;text-align:right;max-width:70%}
+.left .pageno{left:26px}.right .pageno{right:44px}
+.turn{position:absolute;z-index:5;bottom:12px;right:72px;font:400 20px var(--hand);color:var(--pen);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px;text-align:right;max-width:70%}
 .turn.back{right:auto;left:56px;text-align:left}
 /* the only ways on: the blue links in the page corners (owner, 2026-11-30). Opening the
    notebook is a link too, written under it on the desk. */
@@ -264,7 +280,7 @@ button{font:inherit}
 .place.next::before{content:"";position:absolute;left:50%;top:50%;width:13cqw;height:9cqw;transform:translate(-50%,-62%);
   border:.35cqw dashed var(--route);border-radius:50%;pointer-events:none;animation:nextRing 2.4s ease-in-out infinite}
 @keyframes nextRing{0%,100%{opacity:.35;transform:translate(-50%,-62%) scale(.94)}50%{opacity:1;transform:translate(-50%,-62%) scale(1.04)}}
-.mapspread .turn{font-size:2cqw;bottom:1.4cqw;right:3cqw}
+.mapspread .turn{font-size:2cqw;bottom:1.4cqw;right:6cqw}
 .mapspread .turn.back{right:auto;left:3cqw}
 .mapnote{font:19px var(--hand);color:#f3e6cf;text-align:center;margin:14px 0 0}
 .maphead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px}
@@ -349,7 +365,7 @@ button{font:inherit}
 .checks{list-style:none;padding:0;margin:6px 0 16px;display:flex;gap:10px 22px;flex-wrap:wrap;font:400 24px var(--hand)}
 .checks li::before{content:"☐ ";font-size:28px}
 
-@media (prefers-reduced-motion:reduce){.band{transition:none}.touch i{animation:none!important;opacity:1}.place.next::before{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.band,.ribbon,.pagemark{transition:none}.touch i{animation:none!important;opacity:1}.place.next::before{animation:none;opacity:1}}
 
 /* on a phone the map keeps a readable size and slides sideways (after the rule that
    shrinks the notebook to fit, so it wins) */

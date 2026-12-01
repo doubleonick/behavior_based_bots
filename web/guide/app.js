@@ -97,7 +97,7 @@
     const current = coverColour();
     $('cover').innerHTML = `<div class="closed">
       <div class="book" id="book">
-        <span class="ribbon" aria-hidden="true"></span>
+        <button class="ribbon" type="button" id="ribbon" aria-label="${esc(G.bookmark.open)}" title="${esc(G.bookmark.open)}"></button>
         <div class="cover" data-variant="${v}" role="img" aria-label="${esc(t.name.join(' '))}: ${esc(t.tagline)}">${face}</div>
         <span class="band" aria-hidden="true"></span>
       </div>
@@ -113,7 +113,13 @@
         $('cover').querySelectorAll('[data-colour]').forEach((x) => x.setAttribute('aria-pressed', x === b));
       };
     });
-    // the notebook opens from the link under it, or from the cover itself
+    // the notebook opens from the link under it, or from the cover itself, at the inside
+    // cover; the ribbon opens it where the bookmark is
+    $('ribbon').onclick = (e) => {
+      e.stopPropagation();
+      $('book').classList.add('opening');
+      setTimeout(() => { location.hash = '#' + bookmark(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 480);
+    };
     $('book').onclick = () => $('open').click();
     $('book').style.cursor = 'pointer';
     $('open').onclick = () => {
@@ -287,8 +293,40 @@
       });
       leaf.prepend(body);
     });
+    if (id !== 'cover') { ribbonOn(id); }
     VIEWS.forEach((v) => { $(v).hidden = v !== id; });
     window.scrollTo(0, 0);
+  }
+
+  // ---------- the ribbon bookmark ----------
+  // One ribbon. It starts at the inside cover. On every open page a ribbon hangs from the
+  // top edge of the right-hand page: just its end showing when the bookmark is elsewhere
+  // (tap it to put the bookmark here), the whole ribbon lying down the page when it is
+  // here (tap it to take it out: it goes back to the inside cover).
+  const HOME = 'inside';
+  function bookmark() {
+    const b = saved.bookmark;
+    return VIEWS.includes(b) && b !== 'cover' ? b : HOME;
+  }
+  function ribbonOn(id) {
+    const holder = $(id).querySelector('.spread, .mapspread');
+    if (!holder) { return; }
+    const here = bookmark() === id;
+    const B = G.bookmark;
+    const label = here ? (id === HOME ? B.home : B.here) : B.place;
+    const r = document.createElement('button');
+    r.type = 'button';
+    r.className = 'pagemark' + (here ? ' here' : '');
+    r.setAttribute('aria-pressed', here);
+    r.setAttribute('aria-label', label);
+    r.title = label;
+    r.onclick = () => {
+      if (bookmark() !== id) { save({ bookmark: id }); }
+      else if (id !== HOME) { save({ bookmark: HOME }); }
+      ribbonOn(id);
+    };
+    const old = holder.querySelector('.pagemark');
+    if (old) { old.replaceWith(r); } else { holder.appendChild(r); }
   }
   document.addEventListener('click', (e) => {
     const go = e.target.closest('[data-go]');
