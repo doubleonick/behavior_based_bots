@@ -35,7 +35,7 @@ const SPREADS = [
         <div class="lg"><div class="num">2</div><div>${call(ic('dlight', 1))}</div></div>
         <img src="${ART.frontsub}" alt="The cross block with the DLight on it" style="display:block;width:150px;margin:0 auto"></div>`,
     r: () => `<div class="sub"><div class="lg"><div class="num">1</div><div>${call(ic('c_42003', 1), ic('c_axle', 1), ic('c_conn', 1), ic('c_32013', 1), ic('c_short', 1), ic('c_conn2', 1), ic('c_wheel', 1))}</div></div>
-        <div class="arrow">↓</div><img src="${ART.castersub}" alt="The caster, put together" style="display:block;width:170px;margin:0 auto"></div>` },
+        <div class="arrow">↓</div><div style="display:flex;justify-content:center;gap:10px;align-items:flex-end"><img src="${ART.castersub}" alt="The caster, put together, from one side" style="width:150px"><img src="${ART.castersub2}" alt="The caster from the other side, the wheel in view" style="width:150px"></div></div>` },
   { tab: 'Build Val', l: () => `<div class="turnover">${TURN}</div>` + step(8, call(`<span><img src="${ART.frontsub}" alt="" style="width:70px"></span>`, `<span><img src="${ART.castersub}" alt="" style="width:70px"></span>`), 's8', 340),
     r: () => step(9, call('<span class="chip" style="margin:0">DLight → Port B</span>'), 's9', 340) },
   { tab: 'Set Val up', l: () => `<h2>Set Val up</h2><span class="uline"></span>

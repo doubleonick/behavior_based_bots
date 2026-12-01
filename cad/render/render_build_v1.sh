@@ -45,5 +45,6 @@ r m12sub    "-D show=\"m12sub\""    "55,0,-35,200"   340
 r frontsub1 "-D show=\"frontsub1\"" "35,0,-140,200"  340
 r frontsub  "-D show=\"frontsub\""  "35,0,-140,200"  340
 r castersub "-D show=\"castersub\"" "25,0,-60,200"   340
+r castersub2 "-D show=\"castersub\"" "25,0,120,200"   340
 python3 ../../web/mockups/guide/make_v1_build.py build_v1 ../../web/mockups/guide/v1_build.html
 rm -rf "$T"
