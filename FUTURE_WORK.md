@@ -20,6 +20,12 @@ Newest first, about the last two weeks. Each names the entry to search for below
   through its cross hole, clamped by a tan axle connector; a 32013 (angled #1) on the axle's
   bottom; a short capped axle across through the 32013, free to spin; a light grey axle
   connector; the wheel. (No black 1x3: that was a misreading.)
+  Further (owner, 2026-12-01): the 42003's axle hole is at its end, its two pin holes side by
+  side; the 32013's axle and pin holes are in line, at 90 degrees; the upright axle goes into
+  the 32013 but not through it; the short axle goes all the way through its pin hole, putting
+  the wheel right under the middle of the DLight. The two black pins through the cross block
+  are 3L: one length into the frame, one sticking out the front for the caster. The DLight is
+  drawn with rounded corners, its sensor slit and its two pin holes on the block's pins.
 - **2026-12-01** · Correction, Vehicle 1's build drawings (owner): the frame is used upside down
   from the CAD; the servo lies flat on the 1x5 at the back left, pointing in, its wheel over
   the middle near the back (the tyres' gap on the middle line); the M12 at the front, tabs

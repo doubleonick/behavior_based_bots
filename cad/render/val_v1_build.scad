@@ -97,13 +97,19 @@ module m12_beam_cad() { color(C(GREY,9)) translate([M12X,16,24]) rotate([0,0,90]
 module m12_pins_cad() { for (x=[-8,8]) color(C([0.1,0.1,0.1],12)) translate([M12X+x,16,4]) cylinder(r=2.4, h=24); }
 module m12_cad() { m12_holder_cad(); m12_nut_cad(); m12_beam_cad(); m12_pins_cad(); }
 
-// the front: a LEGO cross block (3 with four pins, 48989) on two black 1x2 pins
-module front_pins_cad() { for (y=[-8,8]) color(C([0.1,0.1,0.1],12)) translate([-60,y,0]) rotate([0,90,0]) cylinder(r=2.4, h=16); }
-module cross_block_cad() {
-    color(C(GREY,9)) translate([-52,-12,-4]) cube([8,24,8]);
+// the front (owner, 2026-12-01), in Val's own axes: two black 3L pins, side by side,
+// through a LEGO cross block (48989, its four pins up and down): one pin length into the
+// frame's front, one length sticking out the front for the caster
+PY = [-4, 4];                    // the two black pins' places across Val
+module front_pins() { for (y=PY) color(C([0.1,0.1,0.1],12)) translate([-60,y,0]) rotate([0,90,0]) cylinder(r=2.4, h=24); }
+module cross_block() {
+    color(C(GREY,9)) difference() {
+        hull() { for (y=[-8,8]) translate([-48,y,0]) rotate([0,90,0]) cylinder(r=4, h=8, center=true); }
+        for (y=PY) translate([-48,y,0]) rotate([0,90,0]) cylinder(r=2.5, h=10, center=true);
+    }
     for (y=[-8,8]) color(C(GREY,9)) translate([-48,y,-12]) cylinder(r=2.4, h=24);   // its four pins, up and down
 }
-module front_cad() { front_pins_cad(); cross_block_cad(); }
+module front() { front_pins(); cross_block(); }
 
 // (the caster is drawn in Val's own axes: see "the caster" below)
 
@@ -127,10 +133,15 @@ module matrix() {                // the Atom Matrix plugged onto the back end of
     for (r=[0:4]) for (c=[0:4]) if (search([[r,c]], [[1,1],[1,3],[3,1],[3,2],[3,3]])[0] != [])
         color(C([0.35,0.55,1],5)) translate([16+r*3.6,-8+c*3.6,TOP+26.4]) cube([2.4,2.4,0.6]);
 }
-module dlight() {                // the DLight on the cross block's upward pins, looking up
-    color(C(WHITE,3)) translate([-62,-12,TOP]) cube([24,24,10]);
-    color(C([0.15,0.15,0.17],4)) translate([-58,-3,TOP+10]) cube([4,6,0.6]);
-    color(C([0.7,0.25,0.25],7)) translate([-42,2,TOP+2]) cube([4,8,5]);     // its socket, toward the Motion
+module dlight() {                // the DLight on the cross block's top pins, looking up: rounded corners,
+                                 // a slit for the sensor near the front, its two pin holes, its socket at the back
+    color(C(WHITE,3)) difference() {
+        hull() { for (x=[-63,-39]) for (y=[-11,11]) translate([x,y,TOP]) cylinder(r=3, h=10); }
+        for (y=[-8,8]) translate([-48,y,TOP-1]) cylinder(r=2.5, h=12);              // its two pin holes, onto the block's pins
+    }
+    color(C([0.6,0.6,0.62],9)) for (y=[-8,8]) translate([-48,y,TOP+9.4]) difference() { cylinder(r=3.4, h=0.8); cylinder(r=2.5, h=2); }
+    color(C([0.12,0.12,0.14],4)) translate([-62,3,TOP+10]) cube([7,1.8,0.6]);    // the sensor's slit
+    color(C([0.7,0.25,0.25],7)) translate([-40,-3,TOP+2]) cube([3,6,5]);         // its socket, toward the Motion
 }
 module cable() {                 // the DLight's cable, round Val's right side to Port B
     color(C(WHITE,3)) for (i=[0:11]) {
@@ -147,26 +158,29 @@ module cable() {                 // the DLight's cable, round Val's right side t
 // hole, clamped below by a tan axle connector; a grey 32013 (axle and pin connector
 // angled #1) on the axle's bottom; a short capped axle across through the 32013 (free to
 // spin in its pin hole), a light grey axle connector, then the wheel.
-CX = -56;                        // the caster's upright axle, under the front pins' tips
-module c_42003() {
+CX = -56;                        // the caster's upright axle: through the 42003's end hole
+CY = -12;
+module c_42003() {               // white, 3L: two pin holes side by side (onto the black pins' tips), the axle hole at the end
     color(C(WHITE,3)) difference() {
-        hull() { for (y=[-8,8]) translate([CX,y,0]) rotate([0,90,0]) cylinder(r=4, h=8, center=true); }
-        for (y=[-8,8]) translate([CX,y,0]) rotate([0,90,0]) cylinder(r=2.5, h=10, center=true);
-        translate([CX,0,0]) cube([1.8,4.8,10], center=true); translate([CX,0,0]) cube([4.8,1.8,10], center=true);
+        hull() { for (y=[PY[0], PY[1], CY]) translate([CX,y,0]) rotate([0,90,0]) cylinder(r=4, h=8, center=true); }
+        for (y=PY) translate([CX,y,0]) rotate([0,90,0]) cylinder(r=2.5, h=10, center=true);
+        translate([CX,CY,0]) cube([1.8,4.8,10], center=true); translate([CX,CY,0]) cube([4.8,1.8,10], center=true);
     }
 }
-module c_axle()  { color(C(TAN,10)) { translate([CX,0,-30]) cylinder(r=2.2, h=36); translate([CX,0,5]) cylinder(r=3, h=1.5); } }
-module c_conn()  { color(C(TAN,10)) translate([CX,0,-12]) cylinder(r=3.6, h=7); }
-module c_32013() {
+module c_axle()  { color(C(TAN,10)) { translate([CX,CY,-27]) cylinder(r=2.2, h=33); translate([CX,CY,5]) cylinder(r=3, h=1.5); } }
+module c_conn()  { color(C(TAN,10)) translate([CX,CY,-12]) cylinder(r=3.6, h=7); }
+module c_32013() {               // grey, angled #1: its axle hole (up) and pin hole (across) in line, at 90 degrees
     color(C(GREY,9)) {
-        translate([CX,0,-28]) cylinder(r=4, h=8, center=false);                       // round the upright axle
-        translate([CX,-4,-26.5]) rotate([90,0,0]) cylinder(r=4, h=6, center=true);   // its pin hole, across
+        hull() { translate([CX,CY,-26.5]) sphere(4); translate([CX+8,CY,-26.5]) sphere(4); }
+        translate([CX,CY,-30.5]) cylinder(r=4, h=8);
+        translate([CX+8,CY,-26.5]) rotate([90,0,0]) cylinder(r=4, h=8, center=true);
     }
 }
-module c_short() { color(C(TAN,10)) { translate([CX,-2,-26.5]) rotate([90,0,0]) cylinder(r=2.2, h=20); translate([CX,-1,-26.5]) rotate([90,0,0]) cylinder(r=3, h=1.5); } }
-module c_conn2() { color(C(LIGHTGREY,13)) translate([CX,-9,-26.5]) rotate([90,0,0]) cylinder(r=3.6, h=7); }
+WX = CX + 8;                     // the wheel, right under the middle of the DLight
+module c_short() { color(C(TAN,10)) { translate([WX,CY-5,-26.5]) rotate([-90,0,0]) cylinder(r=2.2, h=22); translate([WX,CY-6,-26.5]) rotate([-90,0,0]) cylinder(r=3, h=1.5); } }
+module c_conn2() { color(C(LIGHTGREY,13)) translate([WX,CY+4,-26.5]) rotate([-90,0,0]) cylinder(r=3.6, h=7); }
 module c_wheel() {
-    translate([CX,-20,-26.5]) rotate([90,0,0]) {
+    translate([WX,CY+15,-26.5]) rotate([90,0,0]) {
         color(C(BLACK,8)) cylinder(r=8, h=7, center=true);
         color(C(LIGHTGREY,13)) cylinder(r=4.5, h=7.4, center=true);
     }
@@ -183,7 +197,7 @@ module scene() {
     if (step >= 5 || explode) laid([-66,-112,20]) turned() servo_cad();
     if (step >= 6 || explode) laid([-24,-142,18]) turned() wheel_cad();
     if (step >= 7 || explode) laid([78,-142,14]) turned() m12_cad();
-    if (step >= 8 || explode) laid([150,-142,0]) turned() front_cad();
+    if (step >= 8 || explode) laid([150,-142,0]) front();
     if (step >= 8 || explode) laid([182,-80,-4]) dlight();
     if (step >= 8 || explode) laid([200,-124,30]) caster();
     if (step >= 9 && !explode) cable();
@@ -202,10 +216,10 @@ module piece() {
     if (show == "m12nut")     { m12_nut_cad(); }
     if (show == "m12sub")     { m12_holder_cad(); m12_nut_cad(); }
     if (show == "greybeam")   { m12_beam_cad(); }
-    if (show == "crossblock") { cross_block_cad(); }
-    if (show == "frontpins")  { front_pins_cad(); }
-    if (show == "frontsub")   { turned() front_cad(); dlight(); }
-    if (show == "frontsub1")  { turned() front_cad(); }
+    if (show == "crossblock") { cross_block(); }
+    if (show == "frontpins")  { front_pins(); }
+    if (show == "frontsub")   { front(); dlight(); }
+    if (show == "frontsub1")  { front(); }
     if (show == "dlight")     { dlight(); }
     if (show == "c_42003")    { c_42003(); }
     if (show == "c_axle")     { c_axle(); }
