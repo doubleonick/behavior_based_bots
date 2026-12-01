@@ -7,9 +7,17 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'waypoint1.html')
 art = {}
-for n in ['parts', 'motion', 'chassis', 'wheel', 'under', 'done']:
+for n in ['parts', 'frame', 'motion', 'battery', 'matrix', 'servo', 'm12', 'front', 'done']:
     b = io.BytesIO(); Image.open(f'{D}/w_{n}.png').save(b, 'WEBP', quality=82, method=6)
     art[n] = 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
+# the setup screens: stills from the owner's timelapse (web/reference/setup_v1/)
+SHOTS = os.path.join(HERE, '..', '..', 'reference', 'setup_v1')
+for n in ['01_face_greeting', '02_mount_servo_left', '03_wire_plus', '04_dark_point_moon',
+          '05_bright_point_sun', '06_check']:
+    im = Image.open(os.path.join(SHOTS, n + '.jpg')).convert('RGB')
+    im = im.crop((int(im.width * .12), int(im.height * .08), int(im.width * .88), int(im.height * .84))).resize((300, 300))
+    b = io.BytesIO(); im.save(b, 'WEBP', quality=80, method=6)
+    art['s' + n[:2]] = 'data:image/webp;base64,' + base64.b64encode(b.getvalue()).decode()
 src = open(SRC).read()
 style = src[src.index('<style>'):src.index('</style>') + 8]
 style = style.replace("/* Layout: waypoint 1 as a notebook", "/* Layout: Vehicle 1's build as notebook spreads (waypoint1.html's frame)")
@@ -25,6 +33,14 @@ extra = """<style>
 .partsfig{position:relative;max-width:440px;margin:4px auto 30px}
 .partsfig img{display:block;width:100%}
 .screens{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+/* a setup card: the photo of Val's screen, taped in, and what to do */
+.card{display:grid;grid-template-columns:96px 1fr;gap:4px 12px;align-items:center;margin:0 0 9px}
+.card img{width:96px;height:96px;object-fit:cover;border-radius:4px;transform:rotate(-1.2deg);box-shadow:0 1px 3px rgba(0,0,0,.35);border:3px solid #fbf8f0}
+.card:nth-child(even) img{transform:rotate(1deg)}
+.card p{margin:0;font-size:18px;line-height:1.35}
+.press{font:700 15px var(--read);color:var(--pen);white-space:nowrap}
+.parts{columns:2;margin:4px 0 0;padding-left:20px}
+.parts li{font-size:17px;line-height:1.3}
 .screen{width:58px;height:58px;border-radius:8px;background:#c9ced6;border:2px solid var(--ink);padding:5px;display:block}
 .screen b{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;width:100%;height:100%;background:#0c0c0c;border-radius:4px;padding:3px}
 .screen i{border-radius:1px;background:#262626}

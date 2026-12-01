@@ -11,6 +11,9 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-01** · Vehicle 1's build mock-up reworked from the owner's photos and timelapse:
+  eight steps in the owner's order, the drawings redone from a corrected CAD scene, the
+  setup cards are stills of Val's real screens. Open: the port's name; static, −/×, no sensor.
 - **2026-12-01** · Val_Vehicle: the mount screen's dot now shows the servo's side
   (`SERVO_FACES_INWARD`, on for the v31 frame); untested on the robot. Setup-screen stills in
   `web/reference/setup_v1/`.
