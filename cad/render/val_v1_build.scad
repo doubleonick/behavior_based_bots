@@ -136,12 +136,12 @@ module matrix() {                // the Atom Matrix plugged onto the back end of
 module dlight() {                // the DLight on the cross block's top pins, looking up: rounded corners,
                                  // a slit for the sensor near the front, its two pin holes, its socket at the back
     color(C(WHITE,3)) difference() {
-        hull() { for (x=[-65,-43]) for (y=[-7,7]) translate([x,y,TOP]) cylinder(r=5, h=10); }   // 32 x 24, well rounded
+        hull() { for (x=[-65,-42.5]) for (y=[-7,7]) translate([x,y,TOP]) cylinder(r=5, h=10); }   // about 32 x 24, well rounded; 8 mm behind the pin holes
         for (y=[-8,8]) translate([-48,y,TOP-1]) cylinder(r=2.5, h=12);              // its two pin holes, onto the block's pins
     }
     color(C([0.6,0.6,0.62],9)) for (y=[-8,8]) translate([-48,y,TOP+9.4]) difference() { cylinder(r=3.4, h=0.8); cylinder(r=2.5, h=2); }
     color(C([0.12,0.12,0.14],4)) translate([-63,-0.9,TOP+10]) cube([7,1.8,0.6]);  // the sensor's slit, on the middle line
-    color(C([0.7,0.25,0.25],7)) translate([-39,-3,TOP+2]) cube([2,6,5]);         // its socket, toward the Motion
+    color(C([0.78,0.2,0.2],7)) translate([-45.5,-5,TOP+9.6]) cube([8,10,1]);    // its red cable socket, 10 mm across, behind the pin holes
 }
 module cable() {                 // the DLight's cable, round Val's right side to Port B
     color(C(WHITE,3)) for (i=[0:11]) {
