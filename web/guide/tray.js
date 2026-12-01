@@ -119,7 +119,7 @@
       }
       g.globalAlpha = 1;
       // the creature
-      g.save(); g.translate(this.x, this.y); g.rotate(this.h + Math.PI / 2); g.imageSmoothingEnabled = false;
+      g.save(); g.translate(this.x, this.y); g.rotate(this.h + Math.PI / 2); g.imageSmoothingEnabled = true;   // the drawings are ink and wash now, not pixel art
       const im = this.who === 'val' ? this.img.val : this.img.louse;
       if (im && im.complete) {
         if (this.who === 'val') { const w = 46 * (im.naturalWidth || 34) / (im.naturalHeight || 44); g.drawImage(im, -w / 2, -23, w, 46); }   // its own shape, 46 long else { g.drawImage(im, -14, -14, 28, 28); }
