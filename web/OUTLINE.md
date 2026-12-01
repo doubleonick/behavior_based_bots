@@ -172,6 +172,54 @@ between the inside cover and the map: cover → inside cover → prologue (3 spr
 → Meet Val. Val is drawn from above in ink and wash until the owner redraws it from the
 full assembly CAD (its wheel is now under the body).
 
+### Alternate (not decided): the prologue and the expedition's thread as gates (2026-12-01)
+
+**Status: an alternate to the prologue as it stands (draft 3 in `web/guide/content/prologue.js`
+and `web/mockups/guide/prologue_draft3.html`), which is kept. The owner is sure of neither
+yet (2026-12-01).** Prompted by the owner: the move from early cellular life to agency is
+clunky, Val comes in too early, and there is a *what* (the behaviour) and a *why* (Di
+Paolo's: for the organism's own needs) with no connection between them.
+
+**Three pieces, not two.** *What* it does (open, close, turn, stop); *how*: the rule
+from sensing to doing, which is what each schema is (an action-selection strategy);
+*why*: what the rule is for. The missing connection is the *how*, and the owner's
+"(dis)allow" is its simplest form: **a gate.**
+
+**The thread:**
+1. *The first cell: a wall.* It keeps itself going; its wall decides what gets in.
+   Always the same: alive, not yet acting.
+2. *The first agent: a gate that answers a need.* It opens or closes, or swims,
+   because of what it needs (Di Paolo's proto-agency: regulating what it is open or
+   closed to, by its own needs; the owner's note 19, p. 87, read only in part; bacterial
+   chemotaxis as the example). What, how and why are all present, and the why shaped
+   the how.
+3. *Val starts as a wall with no gates* (Meet Val: a face, no senses, no movement). Its
+   first wire is a gate: signal let through (+), turned round (−), stopped (off), which
+   are Val_Vehicle's wires (high confidence).
+4. *Every waypoint adds a kind of gate:* one gate (Vehicle 1); a gate each side,
+   crossed or not (Vehicles 2, 3); gates with thresholds and memory (Vehicles 4, 5);
+   many gates summed (the potential field); one layer's gate overruling another's
+   (subsumption, whose own terms are inhibition and suppression: high confidence).
+5. *Val's why is borrowed from the explorer.* Nothing matters to Val; the child decides
+   what the wiring is for. "Is Val an agent?" becomes "whose why is it?".
+6. *Later, optionally:* Val sets some of its own gates (habituation, memory, learning
+   with the bee) and perhaps gains a need of its own (seeking a charger, as Grey
+   Walter's tortoises did, 1949). The expedition keeps raising the question rather than
+   settling it.
+
+**Its prologue order (draft lines only):** the cell keeps itself going ("its wall decides
+what gets in") → things start to matter ("some things are good for it, some are bad") →
+the first agents ("a door that answers a need"; no brain) → life builds better doors
+(feeling, moving, choosing: the checklist) → **then Val**, after agency is introduced:
+"a robot with no doors at all yet, and nothing it needs... whose need will they
+answer?". Val's name then does its work: Braitenberg's wires (gates), Brooks's layers
+(gates that overrule gates).
+
+**Notes:** the gate as the thread across the schemas is a synthesis made here, not Di
+Paolo's. It sits beside the existing checklist (navigate, communicate, manipulate: what
+an agent *does*), which robotics uses; Di Paolo's sense is about *why*. Either version
+can keep both. Check note 19 against the owner's scan (pp. 41-75) before quoting pages.
+
 ### Earlier notes on the opening (2026-11-22)
 
 In the order a child meets it; mock-up `web/mockups/guide/opening_game.html`.
