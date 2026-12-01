@@ -397,6 +397,13 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('input', e => { if (e.target.dataset.text) { S[e.target.dataset.text] = e.target.value; } });
 // the notebook is one size; on a smaller screen it is shrunk whole
+// the arrow keys turn the page, as the corner links do (2026-12-01); ignored while typing
+document.addEventListener('keydown', e => {
+  if ((e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) { return; }
+  if (e.target.closest('input, textarea, select, [contenteditable]')) { return; }
+  const link = document.querySelector(e.key === 'ArrowRight' ? '.leaf.r .turn' : '.leaf.l .turn');
+  if (link) { e.preventDefault(); link.click(); }
+});
 function fit() { document.documentElement.style.setProperty('--fit', Math.min(1, (document.documentElement.clientWidth - 24) / 1040).toFixed(4)); }
 fit(); window.addEventListener('resize', fit);
 show(0);

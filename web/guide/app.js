@@ -333,6 +333,24 @@
     if (go) { location.hash = '#' + go.dataset.go; }
   });
 
+  // the arrow keys turn the page (2026-12-01): → does what the forward corner link does,
+  // ← what the back link does, and only when that link is on the page (so a step the
+  // guide holds back can't be skipped). Ignored while typing.
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') { return; }
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) { return; }
+    if (e.target.closest('input, textarea, select, [contenteditable]')) { return; }
+    const view = VIEWS.map($).find((v) => !v.hidden);
+    if (!view) { return; }
+    let link;
+    if (view.id === 'cover') {
+      link = e.key === 'ArrowRight' ? $('open') : null;
+    } else {
+      link = view.querySelector(e.key === 'ArrowRight' ? '.turn:not(.back)' : '.turn.back');
+    }
+    if (link) { e.preventDefault(); link.click(); }
+  });
+
   // the notebook is one size (1040 wide); on a smaller desk it is shrunk whole, so every
   // spread keeps the same shape and the same words on each page
   function fit() {

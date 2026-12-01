@@ -11,6 +11,8 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-01** · The arrow keys turn the page in the guide and the notebook mock-ups: → and ←
+  do what the corner links do, only when the link is there; ignored while typing.
 - **2026-12-01** · The guide's ribbon bookmark works: bulkier, red silk; it starts at the inside
   cover; tap the ribbon at the top of a page to move it there (as in Kindle), again to take it
   out; the ribbon on the closed notebook opens it there. `web/OUTLINE.md`, *Visual consistency*.

@@ -118,6 +118,10 @@ Decided by the owner:
     **Meet Val → Val's button → the map**, then waypoint 1. The prologue ends by
     introducing Val as the explorer, so meeting Val follows it at once; the map came
     first before, which was jarring. Val's Workshop on the map still opens Meet Val.
+  - **The arrow keys turn the page (owner, 2026-12-01):** → does what the forward corner
+    link does and ← what the back link does, only when that link is on the page, so a
+    step the guide holds back can't be skipped; on the cover → opens the notebook. Ignored
+    while the explorer is typing. Phones and tablets keep the corner links.
   - **The ribbon bookmark (owner, 2026-12-01):** one ribbon, as in a real notebook, broad
     and red so it is noticed. It starts at the inside cover. On every page a ribbon hangs
     from the top edge of the right-hand page: only its end shows when the bookmark is
