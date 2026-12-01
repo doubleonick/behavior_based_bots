@@ -184,6 +184,14 @@ const uint8_t LED_BRIGHTNESS = 20;    // keep low: the matrix is very bright and
 #ifndef PULSE_BEATS_AT_FULL
 #define PULSE_BEATS_AT_FULL 1.6f      // pushes a second when the wiring asks for full speed
 #endif
+// Which way the servo faces (2026-12-01). On the v31 frame the servo hangs on one side
+// with its wheel in the middle of the frame, so it faces inward: a servo on Val's left
+// turns like a right-hand wheel. 1 for that frame; 0 for a wheel on the outside of
+// the frame (vechicles_v2). Setup's mount screen then shows the dot on the servo's side.
+#ifndef SERVO_FACES_INWARD
+#define SERVO_FACES_INWARD 1
+#endif
+
 #ifndef PULSE_SHAPE
 #define PULSE_SHAPE PulseDrive::ON_OFF   // ON_OFF (same average speed) or PUSH_GLIDE (gentler, slower)
 #endif
@@ -544,8 +552,22 @@ void finishSetup() {
   lastActivityMs = millis();
 }
 
+// The servo mount that means "the servo is on Val's left": the wheel faces left, unless
+// the servo faces inward (its wheel in the middle), when it faces right.
+MotionServo::Mount servoOnLeftMount() {
+  if (SERVO_FACES_INWARD) {
+    return MotionServo::RIGHT;
+  }
+  return MotionServo::LEFT;
+}
+
 void printWiring() {
-  Serial.printf("Mount: %s\n", MotionServo::mountName(servo.mount()));
+  // the side the servo is on (what the mount screen's dot shows)
+  const char* side = "right";
+  if (setupMode.servoOnLeft()) {
+    side = "left";
+  }
+  Serial.printf("Mount: %s\n", side);
   for (int i = 0; i < PORT_COUNT; i++) {
     if (!isPlugged(i)) {
       continue;
@@ -603,7 +625,7 @@ void loadSetup() {
     return;
   }
   saved.begin("val", true);
-  servo.setMount((MotionServo::Mount)saved.getUChar("mount", MotionServo::LEFT));
+  servo.setMount((MotionServo::Mount)saved.getUChar("mount", servoOnLeftMount()));
   for (int i = 0; i < PORT_COUNT; i++) {
     char key[8];
     snprintf(key, sizeof(key), "t%d", i);
@@ -915,6 +937,8 @@ void setup() {
 
   ColorSensor::setHues(MAGENTA_HUE, YELLOW_HUE, CYAN_HUE, HUE_WIDTH);
   setupMode.setNeuronScreens(NEURONS_IN_SETUP);
+  setupMode.setServoFacesInward(SERVO_FACES_INWARD);
+  servo.setMount(servoOnLeftMount());  // to begin with: the servo on Val's left
   loadSetup();
   for (int i = 0; i < PORT_COUNT; i++) {
     wires[i].place = PORT_NEURON[i];   // Vehicles 4 and 5: each wire's neuron, from the settings

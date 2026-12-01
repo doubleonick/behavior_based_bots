@@ -11,6 +11,9 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-01** · Val_Vehicle: the mount screen's dot now shows the servo's side
+  (`SERVO_FACES_INWARD`, on for the v31 frame); untested on the robot. Setup-screen stills in
+  `web/reference/setup_v1/`.
 - **2026-12-01** · Vehicle 1's setup screens identified from photos; with the servo on the
   left, the mount screen's LEFT dot drives the wheel backwards (open question).
 - **2026-12-01** · `web/OUTLINE.md`, *Alternate (not decided): the prologue and the expedition's
@@ -187,6 +190,16 @@ Newest first, about the last two weeks. Each names the entry to search for below
   assumption is wrong for the M5Stack 360° servo as mounted, or the dot means "which way
   works" rather than "which side". Undecided (owner); until then the guide should say
   "press until the wheel rolls forward", not "point the dot at the wheel's side".
+  **Fixed (owner, 2026-12-01):** the dot now shows the side the servo is on. Cause:
+  on the v31 frame the servo hangs on one side with its wheel in the middle of the
+  frame, so it faces inward, and a servo on the left turns like a right-hand wheel.
+  `Val_Vehicle`'s new setting `SERVO_FACES_INWARD` (1 by default, for the v31 frame; 0
+  for a wheel outside the frame, as on vechicles_v2) flips which way "forward" turns for
+  the side the dot shows; Serial's "Mount:" line prints the servo's side. Shared
+  `MotionServo` is unchanged (Val_Field and Val_Brooks were tested on the robot with it).
+  Host tests: every Val_Vehicle servo angle is mirrored round 90 and nothing else changed
+  (LED frames identical); `vehicle_pulse` measures with `SERVO_FACES_INWARD 0`. Not yet
+  run on the robot. Stills of the setup screens: `web/reference/setup_v1/`.
 - **Photos for Build and Setup (owner, 2026-11-29): step-by-step pictures of assembling
   and setting up Val, a notebook in the shots for scale and style.** The Build and Setup
   spreads in the waypoint mock-ups were written from the docs, not from Val; they are

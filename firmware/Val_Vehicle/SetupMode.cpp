@@ -79,6 +79,16 @@ void SetupMode::start(Connection** wires, int count, bool withMount) {
   goTo(ENTER);
 }
 
+// Is the servo on Val's left? The servo's "mount" is the way its wheel faces; when the
+// servo faces inward, a servo on the left has a wheel that faces like a right-hand one.
+bool SetupMode::servoOnLeft() const {
+  bool wheelFacesLeft = (_servo.mount() == MotionServo::LEFT);
+  if (_servoInward) {
+    return !wheelFacesLeft;
+  }
+  return wheelFacesLeft;
+}
+
 void SetupMode::goTo(Phase p) {
   _phase = p;
   _phaseMs = millis();
@@ -336,7 +346,7 @@ void SetupMode::draw() {
       float wave = 0.5f + 0.5f * sinf((Icons::ARROW[k][0] + t * 4) * 1.6f);
       _canvas.put(Icons::ARROW[k][0], Icons::ARROW[k][1], Palette::BLUE, 0.35f + 0.55f * wave);
     }
-    if (_servo.mount() == MotionServo::LEFT) {
+    if (servoOnLeft()) {                  // the dot is on the servo's side
       _canvas.put(4, 0, Palette::AMBER, 0.9f);
     } else {
       _canvas.put(4, 4, Palette::AMBER, 0.9f);

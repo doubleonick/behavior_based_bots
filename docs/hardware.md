@@ -34,6 +34,10 @@ direct connection to the servo signal pins.
 - Continuous-rotation servos: 90 = stop. `MotionServo` maps speed −1..1 to an angle,
   with a "mount" setting so "forward" is right for a wheel on either side
   (LEFT: forward is toward 180; RIGHT: forward is toward 0).
+  A wheel's side is the way it faces: on the v31 frame (Val_Vehicle) the servo hangs on
+  one side with its wheel in the middle, facing inward, so a servo on Val's left needs
+  RIGHT. Val_Vehicle's `SERVO_FACES_INWARD` (1 by default) handles this, so its setup
+  dot shows the servo's side. *(owner's observation 2026-12-01; the fix untested)*
 - **The servo headers can't be used as inputs.** Their signal pins belong to the STM32,
   and the register map has nothing to read back.
 - Grove Port B: G23, G33, **but a unit's first wire lands on G33** (the other way round

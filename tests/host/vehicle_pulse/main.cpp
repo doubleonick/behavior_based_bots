@@ -8,6 +8,7 @@
 // (which would be the light level: 1.00, 0.50, 0.25, 0.00).
 #define PORT_A_UNIT LIGHT_UNIT
 #define PULSE_DRIVE 1
+#define SERVO_FACES_INWARD 0   // measure speed as a left-hand wheel: forward toward 180
 #include <Arduino.h>
 #include <Wire.h>
 #include <FastLED.h>

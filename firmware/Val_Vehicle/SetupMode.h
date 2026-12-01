@@ -69,6 +69,12 @@ public:
   // The nerve cell screens (Vehicles 4 and 5): off unless the sketch switches them on
   void setNeuronScreens(bool on) { _neuronScreens = on; }
 
+  // The servo faces inward (its wheel in the middle of the frame, as on the v31 frame):
+  // a servo on Val's left then turns like a right-hand wheel. The mount screen's dot
+  // always shows the side the SERVO is on.
+  void setServoFacesInward(bool inward) { _servoInward = inward; }
+  bool servoOnLeft() const;
+
   // The five strengths (gain) and five self-weights the screens offer
   static const int NEURON_LEVELS = 5;
   static const float GAINS[NEURON_LEVELS];
@@ -89,6 +95,7 @@ private:
   bool         _finished = false;
   bool         _withMount = true;
   bool         _neuronScreens = false;
+  bool         _servoInward = false;
   Canvas       _canvas;
 
   void goTo(Phase p);
