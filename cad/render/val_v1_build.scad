@@ -87,23 +87,23 @@ module caster_cad() {            // the swivel caster, front left, its wheel tra
 
 // ---------- on top: Val's own axes ----------
 module pins()   { for (y=[-8,8]) color(C([0.1,0.1,0.1],12)) translate([16,y,TOP-6]) cylinder(r=2.4, h=12); }
-module motion() {                // the Atom Motion lying lengthwise on the frame, its cradle up
+module motion() {                // the Atom Motion lying lengthwise, filling the frame from end beam to end beam
     color(C(GREY,1)) difference() {
-        translate([-30,-12,TOP]) cube([56,24,14]);
-        translate([-27,-10,TOP+7]) cube([30,20,10]);        // the battery's cradle
+        translate([-36,-12,TOP]) cube([72,24,14]);
+        translate([-33,-10,TOP+7]) cube([42,20,10]);        // the battery's cradle
     }
-    color(C([0.85,0.2,0.3],7)) translate([-18,-12.4,TOP+4]) cube([30,0.6,5]);   // its S1-S4 labels, on the left
-    color(C(WHITE,3)) translate([-6,12,TOP+6]) cube([8,1.5,5]);                 // Port B, on the right
+    color(C([0.85,0.2,0.3],7)) translate([-24,-12.4,TOP+4]) cube([36,0.6,5]);   // its S1-S4 labels, on the left
+    color(C(WHITE,3)) translate([-4,12,TOP+6]) cube([8,1.5,5]);                 // Port B, on the right
 }
 module battery() {               // the 18350 cell, + toward the front
-    color(C(BLUE,2)) translate([-26,0,TOP+16]) rotate([0,90,0]) cylinder(r=9, h=28);
-    color(C(LIGHTGREY,9)) translate([-27,0,TOP+16]) rotate([0,90,0]) cylinder(r=3, h=1.5);
+    color(C(BLUE,2)) translate([-30,0,TOP+16]) rotate([0,90,0]) cylinder(r=9, h=35);
+    color(C(LIGHTGREY,9)) translate([-31,0,TOP+16]) rotate([0,90,0]) cylinder(r=3, h=1.5);
 }
 module matrix() {                // the Atom Matrix plugged onto the back end of the Motion
-    color(C(LIGHTGREY,3)) translate([3,-12,TOP+14]) cube([24,24,12]);
-    color(C([0.12,0.12,0.14],4)) translate([5,-10,TOP+26]) cube([20,20,0.6]);
+    color(C(LIGHTGREY,3)) translate([12,-12,TOP+14]) cube([24,24,12]);
+    color(C([0.12,0.12,0.14],4)) translate([14,-10,TOP+26]) cube([20,20,0.6]);
     for (r=[0:4]) for (c=[0:4]) if (search([[r,c]], [[1,1],[1,3],[3,1],[3,2],[3,3]])[0] != [])
-        color(C([0.35,0.55,1],5)) translate([7+r*3.6,-8+c*3.6,TOP+26.4]) cube([2.4,2.4,0.6]);
+        color(C([0.35,0.55,1],5)) translate([16+r*3.6,-8+c*3.6,TOP+26.4]) cube([2.4,2.4,0.6]);
 }
 module dlight() {                // the DLight on the cross block's upward pins, looking up
     color(C(WHITE,3)) translate([-62,-12,TOP]) cube([24,24,10]);
@@ -113,8 +113,8 @@ module dlight() {                // the DLight on the cross block's upward pins,
 module cable() {                 // the DLight's cable, round Val's right side to Port B
     color(C(WHITE,3)) for (i=[0:11]) {
         hull() {
-            translate([-40 + 38*i/12, 10 + 16*sin(180*i/12), TOP+5]) sphere(1.3);
-            translate([-40 + 38*(i+1)/12, 10 + 16*sin(180*(i+1)/12), TOP+5]) sphere(1.3);
+            translate([-40 + 40*i/12, 10 + 16*sin(180*i/12), TOP+5]) sphere(1.3);
+            translate([-40 + 40*(i+1)/12, 10 + 16*sin(180*(i+1)/12), TOP+5]) sphere(1.3);
         }
     }
 }
@@ -123,14 +123,14 @@ module laid(v) { if (explode) translate(v) children(); else children(); }
 module scene() {
     if (step >= 1 || explode) laid([0,0,0]) turned() frame_cad();
     if (step >= 1 || explode) laid([-70,-40,-2]) pins();
-    if (step >= 2 || explode) laid([-20,-80,-4]) motion();
-    if (step >= 3 || explode) laid([50,-80,-20]) battery();
-    if (step >= 4 || explode) laid([62,-80,-18]) matrix();
+    if (step >= 2 || explode) laid([-14,-80,-4]) motion();
+    if (step >= 3 || explode) laid([66,-80,-20]) battery();
+    if (step >= 4 || explode) laid([66,-80,-18]) matrix();
     if (step >= 5 || explode) laid([-66,-112,20]) turned() servo_cad();
     if (step >= 5 || explode) laid([-24,-142,18]) turned() wheel_cad();
     if (step >= 6 || explode) laid([78,-142,14]) turned() m12_cad();
     if (step >= 7 || explode) laid([150,-142,0]) turned() front_cad();
-    if (step >= 7 || explode) laid([165,-80,-4]) dlight();
+    if (step >= 7 || explode) laid([182,-80,-4]) dlight();
     if (step >= 7 || explode) laid([200,-124,10]) turned() caster_cad();
     if (step >= 8 && !explode) cable();
 }
