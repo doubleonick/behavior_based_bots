@@ -161,6 +161,19 @@ Newest first, about the last two weeks. Each names the entry to search for below
 
 ## The web guide (`web/`)
 
+- **Vehicle 1's build, from the owner's photos and answers (2026-12-01):** the frame's
+  smooth side is up; its central indent is where the drive wheel sits. Front: with the
+  frame's top in view and the two beam ends sticking out to the right, the top is the
+  front; the Matrix is at the back. The Motion is held by two pins in the middle of the
+  frame (its only mounting, enough so far). Battery + away from the Matrix. The power
+  switch is at the back end of the Motion, under the Atom, easy to reach. The servo
+  (on the left) pegs to pins on the underside (where the cavity is). Drive wheel: the
+  grey pulley with an orange O-ring and a printed black tire side by side; both touch
+  the floor. With the servo on the left, the wheel first turns in reverse when its dot
+  is on the left (a note for the setup and the guide). The M12 is as far forward as the
+  downward-facing peg holes allow, nowhere near the switch. The two long pins and the
+  1x3 with pins out each side hold the sensor (DLight) and start the caster mount; the
+  caster is a Lego wheel at the front. Still to come: caster photos; setup-screen photos.
 - **Photos for Build and Setup (owner, 2026-11-29): step-by-step pictures of assembling
   and setting up Val, a notebook in the shots for scale and style.** The Build and Setup
   spreads in the waypoint mock-ups were written from the docs, not from Val; they are
