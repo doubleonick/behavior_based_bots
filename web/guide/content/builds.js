@@ -1,0 +1,90 @@
+/* The guide's builds (2026-12-01): LEGO-style instructions, made of reusable modules.
+
+   Three layers, so a new build reuses what it shares with the others:
+   - PARTS: every part, once: its drawing (art/notebook/build/<build>/p_<id>.webp, drawn
+     to one scale) and its name (for screen readers; the pages show no words).
+   - MODULES: a piece of building that more than one build can use (the base, the drive
+     wheel, the counterweight, the front with its sensor and caster, a cable, the setup
+     cards). Each is a list of pages; each page a list of blocks:
+       { step: 'art', parts: [[part, count], ...], w: width, chip: 'S1' }  a numbered step
+           (numbered through the whole build; a part '@art' is a finished sub-assembly)
+       { turn: true }                       turn Val over (or back)
+       { sub: [ { parts, art, w }, ... ], result: 'art' or [art, ...] }   a sub-assembly
+           in its own box, with its own small numbers, and what it makes
+       { cards: [ { photo, press: [...] }, ... ] }   setup cards: photos of Val's screen,
+           and the press that answers each ('short', 'long', 'hand', 'lamp')
+       { title: 'Build Val', small: 'Vehicle 1' }, { art, w }, { placeholder: '...' }
+   - BUILDS: a build is its drawings folder, a parts overview and a list of modules. The
+     pages pair into spreads in order.
+
+   The drawings are made by cad/render/render_build_<build>.sh and packaged by
+   cad/render/package_build.py; the setup photos come from web/reference/setup_<build>/.
+   Modules name their drawings; a build whose drawings differ (a two-module Val) gives
+   its own folder, and its modules can be the same.
+   [Placeholders] in square brackets. */
+
+window.GUIDE = window.GUIDE || {};
+window.GUIDE.build = {
+  heading: 'Build Val',
+  setupHeading: 'Set Val up',
+  runhead: 'Build Val',
+  runheadSetup: 'Set Val up',
+  turnLabel: 'Turn Val over',
+  press: { short: 'short press', long: 'long press', hand: 'cover the sensor with your hand', lamp: 'shine the lamp on it' },
+
+  parts: {
+    pin: 'a black pin', motion: 'the Atom Motion', battery: 'the battery', matrix: 'the Atom Matrix',
+    servo: 'the 360° servo in its frame', pulley: 'the grey pulley with its orange ring', tyre: 'the printed tyre',
+    m12holder: 'the M12 holder', m12nut: 'the M12 nut', greybeam: 'a grey 1x3 beam',
+    crossblock: 'a grey cross block (48989)', frontpins: 'two black 3L pins', dlight: 'the DLight',
+    c_42003: 'a white connector (42003)', c_axle: 'a tan capped axle', c_conn: 'a tan axle connector',
+    c_32013: 'a grey angled connector (32013)', c_short: 'a short capped axle', c_conn2: 'a light grey axle connector',
+    c_wheel: 'the caster wheel'
+  },
+
+  modules: {
+    // the frame, the Motion on its two pins, the battery (+ toward the front), the Matrix
+    base: [
+      [{ step: 's1', parts: [['pin', 2]], w: 250 }, { step: 's2', parts: [['motion', 1]], w: 250 }],
+      [{ step: 's3', parts: [['battery', 1]], w: 250, chip: '+ ←' }, { step: 's4', parts: [['matrix', 1]], w: 250 }]
+    ],
+    // underneath: the servo on the left, its cable in S1; the wheel over the middle
+    'drive-left': [
+      [{ turn: true }, { step: 's5', parts: [['servo', 1]], w: 240, chip: 'S1' }, { step: 's6', parts: [['pulley', 1], ['tyre', 1]], w: 240 }]
+    ],
+    // the M12 counterweight, put together, then pegged on through a grey 1x3
+    counterweight: [
+      [{ sub: [{ parts: [['m12holder', 1], ['m12nut', 1]] }], result: 'm12sub', w: 170 }],
+      [{ step: 's7', parts: [['@m12sub', 1], ['greybeam', 1], ['pin', 2]], w: 330 }]
+    ],
+    // the front: the cross block with the DLight, the swivel caster, both onto Val
+    'front-dlight-caster': [
+      [{ sub: [{ parts: [['crossblock', 1], ['frontpins', 1]], art: 'frontsub1', w: 130 },
+               { parts: [['dlight', 1]], art: 'frontsub', w: 150 }] }],
+      [{ sub: [{ parts: [['c_42003', 1], ['c_axle', 1], ['c_conn', 1], ['c_32013', 1], ['c_short', 1], ['c_conn2', 1], ['c_wheel', 1]] }],
+         result: ['castersub', 'castersub2'], w: 150 }],
+      [{ turn: true }, { step: 's8', parts: [['@frontsub', 1], ['@castersub', 1]], w: 340 }]
+    ],
+    // the sensor's cable to Port B
+    'cable-port-b': [
+      [{ step: 's9', parts: [], chip: 'DLight → Port B', w: 340 }]
+    ],
+    // the setup cards for a Vehicle: Val's real screens, and the press that answers each
+    'setup-vehicle': [
+      [{ title: 'setup' }, { legend: true },
+       { cards: [{ photo: '01_face_greeting', alt: "Val's face, talking" },
+                 { photo: '02_mount_servo_left', alt: 'Which side is the servo on: a blue arrow, an amber dot bottom-left', press: ['short', 'long'] },
+                 { photo: '03_wire_plus', alt: 'The wire: a green plus', press: ['short', 'long'] }] }],
+      [{ cards: [{ photo: '04_dark_point_moon', alt: 'Dark: the moon, with the meter', press: ['hand', 'long'] },
+                 { photo: '05_bright_point_sun', alt: 'Bright: the sun, with the meter', press: ['lamp', 'long'] },
+                 { photo: '06_check', alt: 'Done: a check mark' }], top: 44 },
+       { placeholder: '[Still to photograph] the static as setup starts; − and ×; "no sensor".' }]
+    ]
+  },
+
+  builds: {
+    // Vehicle 1: one module, one wheel, the DLight looking up (waypoint 1)
+    v1: { art: 'v1', title: 'Vehicle 1', overview: 'parts',
+          modules: ['base', 'drive-left', 'counterweight', 'front-dlight-caster', 'cable-port-b', 'setup-vehicle'] }
+  }
+};

@@ -293,9 +293,24 @@
       });
       leaf.prepend(body);
     });
+    numberPages(id);
     if (id !== 'cover') { ribbonOn(id); }
     VIEWS.forEach((v) => { $(v).hidden = v !== id; });
     window.scrollTo(0, 0);
+  }
+
+  // ---------- page numbers (2026-12-01): counted in reading order, so a spread added
+  // anywhere (a build's pages) renumbers everything after it ----------
+  function readingOrder() {
+    const build = (window.GuideBuild && G.stop1 && G.stop1.build) ? window.GuideBuild.views(G.stop1.build) : [];
+    return ['prologue1', 'prologue2', 'prologue3', 'meet-val', 'button', 'stop1'].concat(build, ['watch', 'describe', 'look', 'try']);
+  }
+  function numberPages(id) {
+    const i = readingOrder().indexOf(id);
+    if (i < 0) { return; }
+    const l = $(id).querySelector('.leaf.left .pageno'), r = $(id).querySelector('.leaf.right .pageno');
+    if (l) { l.textContent = 2 * i + 1; }
+    if (r) { r.textContent = 2 * i + 2; }
   }
 
   // ---------- the ribbon bookmark ----------

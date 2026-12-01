@@ -31,9 +31,12 @@ const { chromium } = require('playwright');
     await p.waitForTimeout(800);
   }
   const route = await p.evaluate(() => document.querySelectorAll('#map svg.route path').length);
-  // then on through stop 1, by clicks: its opening, Watch, What are they doing?, Look inside, Try it
+  // then on through stop 1, by clicks: its opening, the build, Watch, What are they doing?, Look inside, Try it
   const stop1 = [
-    ['map', '#map .place.next'], ['stop1', '#stop1 [data-go="watch"]'], ['watch', '#watch [data-go="describe"]'],
+    ['map', '#map .place.next'], ['stop1', '#stop1 .leaf.right .turn'],
+    // the build's spreads (content/builds.js), each turned by its corner link
+    ...[1, 2, 3, 4, 5, 6].map((k) => ['build-v1-' + k, '#build-v1-' + k + ' .leaf.right .turn']),
+    ['watch', '#watch [data-go="describe"]'],
     ['describe', '[data-choice="light"]'], ['describe', '#describe [data-go="look"]'],
     ['look', '[data-answer="yes"]'], ['look', '#look [data-go="try"]'], ['try', '[data-change="minus"]'],
   ];

@@ -38,6 +38,10 @@
     return `<figure class="window"><canvas id="${id}" aria-label="${K().esc(label)}"></canvas><figcaption>${K().esc(label)}</figcaption></figure>`;
   }
 
+  // the build (content/builds.js, builds.js): its spreads go between the opening spread
+  // and Watch (2026-12-01)
+  const BUILD = (window.GuideBuild && S().build) ? window.GuideBuild.register(S().build, 'stop1', 'watch', 'Waypoint 1') : [];
+
   // ---------- the opening spread ----------
   P.stop1 = function () {
     const T = S().intro, e = K().esc, L = T.jellyLabels;
@@ -57,12 +61,9 @@
       </div>
       <div class="leaf right">
         <p class="write pen">${e(T.valToo)}</p>
-        <p class="sub">${e(T.build)}</p>
-        <ol class="build">${T.buildSteps.map((b) => `<li>${e(b)}</li>`).join('')}</ol>
-        <div class="placeholder">${e(T.setupCards)}</div>
         <p class="pencilnote">${e(T.pulse)}</p>
         ${slip(T.grownUp)}
-        <button class="turn" type="button" data-go="watch">${e(T.next)} →</button>
+        <button class="turn" type="button" data-go="${BUILD[0] || 'watch'}">${e(BUILD.length ? T.toBuild : T.next)} →</button>
         <span class="pageno">12</span>
       </div>
     </div>`;
@@ -77,7 +78,7 @@
         ${head(T.heading)}
         <p class="write">${e(T.text)}</p>
         ${windowHTML('wVal', T.valWindow)}
-        <button class="turn back" type="button" data-go="stop1">← ${e(NAV().back)}</button>
+        <button class="turn back" type="button" data-go="${BUILD[BUILD.length - 1] || 'stop1'}">← ${e(NAV().back)}</button>
         <span class="pageno">13</span>
       </div>
       <div class="leaf right">

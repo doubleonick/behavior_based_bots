@@ -11,6 +11,10 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-01** · Vehicle 1's build is in the guide (waypoint 1, between its opening and
+  Watch), made of reusable modules (`web/guide/content/builds.js`: base, drive-left,
+  counterweight, front-dlight-caster, cable-port-b, setup-vehicle). Page numbers now follow
+  reading order. Next builds (two-module Val) reuse the modules with their own drawings.
 - **2026-12-01** · Vehicle 1's build mock-up as LEGO-style instructions (owner): numbered steps,
   parts callouts at one scale, the M12 holder, front (cross block + DLight) and caster as
   sub-assemblies, a turn-over mark, almost no words; setup cards with press symbols. The grey

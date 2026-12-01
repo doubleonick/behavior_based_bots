@@ -365,6 +365,36 @@ button{font:inherit}
 .checks{list-style:none;padding:0;margin:6px 0 16px;display:flex;gap:10px 22px;flex-wrap:wrap;font:400 24px var(--hand)}
 .checks li::before{content:"☐ ";font-size:28px}
 
+
+/* ================= builds (2026-12-01): LEGO-style instructions ================= */
+/* a step: a big number, a callout of the parts (one scale), the drawing */
+.build .lg{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:start;margin:0 0 10px}
+.build .lg .num{font:700 40px/1 var(--hand);color:var(--ink);min-width:30px}
+.build .call{display:inline-flex;flex-wrap:wrap;align-items:flex-end;gap:4px 12px;background:rgba(255,253,246,.75);border:1.5px solid var(--label-rule);border-radius:6px;padding:6px 10px;justify-self:start}
+.build .call span{display:inline-flex;align-items:flex-end;gap:2px;font:700 18px/1 var(--hand);color:var(--ink)}
+.build .call img{display:block;height:auto}
+.build .bigart{grid-column:1/-1;display:block;max-width:100%;height:auto;margin:0 auto}
+.build .overview{display:block;max-width:100%;height:auto;margin:18px auto 0}
+.build .chip{display:inline-block;font:700 15px var(--read);color:#fff;background:var(--pen);border-radius:4px;padding:1px 7px;margin-left:4px;vertical-align:middle}
+.build .turnover{margin:0 0 4px}
+.build .tv-body{fill:none;stroke:var(--ink);stroke-width:2}
+.build .tv-arrow{fill:none;stroke:var(--pen);stroke-width:2.5}
+/* a sub-assembly: its own box, its own small numbers, and what it makes */
+.build .subasm{border:2px solid var(--ink);border-radius:8px;background:rgba(255,253,246,.45);padding:8px 10px;margin:0 0 10px}
+.build .subasm .lg .num{font-size:26px}
+.build .arrow{font:700 28px var(--hand);color:var(--ink);text-align:center;margin:-4px 0}
+.build .results{display:flex;justify-content:center;align-items:flex-end;gap:10px}
+.build .results img{height:auto}
+/* setup cards: the photo of Val's screen taped in, and the press that answers it */
+.build .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.build .card{display:flex;flex-direction:column;align-items:center;gap:4px}
+.build .card img{width:118px;height:118px;object-fit:cover;border-radius:4px;transform:rotate(-1.2deg);box-shadow:0 1px 3px rgba(0,0,0,.35);border:3px solid #fbf8f0}
+.build .card:nth-child(even) img{transform:rotate(1deg)}
+.build .prs{display:inline-flex;align-items:center;gap:6px;height:22px;font-size:18px}
+.build .dot{width:14px;height:14px;border-radius:50%;background:var(--pen)}
+.build .bar{width:44px;height:14px;border-radius:7px;background:var(--pen)}
+.build .legend{display:flex;gap:18px;align-items:center;justify-content:center;margin:2px 0 10px}
+
 @media (prefers-reduced-motion:reduce){.band,.ribbon,.pagemark{transition:none}.touch i{animation:none!important;opacity:1}.place.next::before{animation:none;opacity:1}}
 
 /* on a phone the map keeps a readable size and slides sideways (after the rule that

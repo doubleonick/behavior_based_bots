@@ -7,6 +7,8 @@
 window.GUIDE = window.GUIDE || {};
 window.GUIDE.stop1 = {
   place: 'The Jelly Shallows',
+  // the build for this waypoint (content/builds.js), between the opening spread and Watch
+  build: 'v1',
 
   intro: {
     heading: 'Vehicle 1',
@@ -29,6 +31,7 @@ window.GUIDE.stop1 = {
     setupCards: '[The setup cards for Vehicle 1 go here.]',
     pulse: "This Val pushes in beats, like a jelly's bell: the more it feels, the more often it pushes.",
     grownUp: '[For the grown-up: Vehicle 1 uses the pulse drive (PULSE_DRIVE 1, PUSH_GLIDE in Val_Vehicle). The Handbook has the steps and why.]',
+    toBuild: 'build Val',
     next: 'start: 1 · Watch'
   },
 

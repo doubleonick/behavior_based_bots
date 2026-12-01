@@ -130,6 +130,13 @@ Decided by the owner:
     The ribbon out of the closed notebook opens it where the bookmark is; the cover and
     "open the notebook" still open it at the inside cover. Remembered in this browser
     only, like the rest of the explorer's progress.
+  - **Builds are LEGO-style instructions made of reusable modules (owner, 2026-12-01):**
+    numbered steps, each with a callout of its parts drawn to one scale; sub-assemblies in
+    boxes; a turn-over mark; almost no words; setup cards are photos of Val's real screens
+    with press symbols. A build is a list of modules (the base, the drive wheel, the
+    counterweight, the front with its sensor and caster, a cable, the setup cards), so
+    later builds reuse the common steps. Waypoint 1's build sits between its opening and
+    Watch. The drawings are the CAD, sketched over (`cad/render/`).
   - **The map says where to go next:** a corner link ("go to waypoint 1, the Jelly
     Shallows →", or before Val is met, "start at Val's Workshop →") and a pencilled ring
     that breathes round the place. "Stop" is "waypoint" everywhere the reader sees it.

@@ -53,10 +53,22 @@ must); the only ways on are the blue links in the page corners; waypoint 1's ste
 running head, not a row of boxes; the map's corner link and a pencilled ring say where to
 go next; "stop" is "waypoint" in everything the reader sees.
 
+**Builds (2026-12-01):** LEGO-style build instructions, made of reusable modules.
+`content/builds.js` holds the parts (each once), the modules (the base, the drive wheel,
+the counterweight, the front with its sensor and caster, a cable, the setup cards: each a
+list of pages of steps, sub-assemblies, turn-over marks and setup cards) and the builds
+(a build = its drawings folder, a parts overview and a list of modules). `builds.js`
+lays a build out as spreads (`#build-v1-1` to `-6` for waypoint 1, between its opening
+spread and Watch), numbering the steps through the build. Page numbers are counted in
+reading order (`app.js`), so added spreads renumber what follows. The drawings come from
+`cad/render/render_build_v1.sh` and `cad/render/package_build.py` (into
+`art/notebook/build/v1/`); the setup photos from `web/reference/setup_v1/` (into
+`art/notebook/setup/v1/`). A new build reuses the modules and gives its own drawings.
+
 ## Checking it
 
 `node tests/web/clickthrough.js` (and `... 390` for a phone) clicks from the cover to
-the map and back, as a reader would, and fails if any step can't be clicked.
+the map and back, then through waypoint 1 and its build, as a reader would, and fails if any step can't be clicked.
 
 ## Not yet
 
