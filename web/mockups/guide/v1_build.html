@@ -121,7 +121,7 @@ table.trials{width:100%;border-collapse:collapse;font:400 17px var(--hand);margi
 <li>The build follows the owner's own order. The drawings are the CAD (the v31 frame) with the bought parts as simple shapes placed from the photos, sketched over in the notebook's ink and wash; their sizes are approximate.</li>
 <li>The setup cards are stills from the owner's timelapse of a real setup (<code>web/reference/setup_v1/</code>), taped in. Still to photograph: the static as setup starts, the − and "off" signs, "no sensor".</li>
 <li>The mount screen's dot shows the side the servo is on (fixed in Val_Vehicle 2026-12-01, <code>SERVO_FACES_INWARD</code>; not yet tried on the robot).</li>
-<li>To confirm: the name of the Motion's Grove port the DLight uses (here "the port on the Motion's right side"); that the servo's cable goes in S1 (the firmware's choice).</li>
+<li>Confirmed by the owner (2026-12-01): the DLight's cable goes to Port B; the servo's to S1.</li>
 <li>Made by <code>cad/render/val_v1_build.scad</code>, <code>render_build_v1.sh</code> and <code>make_v1_build.py</code>: change the CAD or the photos, run them again, and the pages follow.</li>
 </ul></div>
 </div>
@@ -150,9 +150,9 @@ const SPREADS = [
   { tab: 'Build Val', l: () => `<div class="step"><span class="n">7</span><p>Turn Val back over. Push the <b>front mount</b> into the holes at the front. Peg the <b>DLight</b> on it, its window <b>looking up</b>, and the <b>caster</b> beside it.</p>
         <img src="${ART.front}" alt="The front mount, the DLight looking up, the caster"></div>
       <p class="pencil">The caster's wheel swings round to follow Val.</p>`,
-    r: () => `<div class="step"><span class="n">8</span><p>Plug the <b>DLight's cable</b> in, and take it round Val's right side to the port on the Motion's side.</p>
+    r: () => `<div class="step"><span class="n">8</span><p>Plug the <b>DLight's cable</b> in, and take it round Val's right side to <b class="pen">Port B</b> on the Motion's side.</p>
         <img src="${ART.done}" alt="Val built, the DLight's cable round the right side"></div>
-      <div class="ph"><b>[Port]</b> the name of that port, from the label: to confirm.</div>` },
+` },
   { tab: 'Set Val up', l: () => `<h2>Set Val up</h2><span class="uline"></span>
       <p>Switch Val on. The first time, Val shows you each picture in turn. A <span class="press">short press</span> on the screen changes it; a <span class="press">long press</span> says yes.</p>
       <div class="card"><img src="${ART.s01}" alt="Val's face, talking"><p>Val wakes up and says hello.</p></div>

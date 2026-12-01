@@ -13,7 +13,8 @@ Newest first, about the last two weeks. Each names the entry to search for below
 
 - **2026-12-01** · Vehicle 1's build mock-up reworked from the owner's photos and timelapse:
   eight steps in the owner's order, the drawings redone from a corrected CAD scene, the
-  setup cards are stills of Val's real screens. Open: the port's name; static, −/×, no sensor.
+  setup cards are stills of Val's real screens. Port B and S1 confirmed. Open: static, −/×,
+  no sensor.
 - **2026-12-01** · Val_Vehicle: the mount screen's dot now shows the servo's side
   (`SERVO_FACES_INWARD`, on for the v31 frame); untested on the robot. Setup-screen stills in
   `web/reference/setup_v1/`.
@@ -181,7 +182,8 @@ Newest first, about the last two weeks. Each names the entry to search for below
   is on the left (a note for the setup and the guide). The M12 is as far forward as the
   downward-facing peg holes allow, nowhere near the switch. The two long pins and the
   1x3 with pins out each side hold the sensor (DLight) and start the caster mount; the
-  caster is a Lego wheel at the front. Still to come: caster photos; setup-screen photos.
+  caster is a Lego wheel at the front. The DLight's cable goes to Port B and the servo's
+  to S1 (owner, 2026-12-01).
 - **Vehicle 1's setup screens, from the owner's photos (2026-12-01):** matched against
   `SetupMode::draw()`: the mount screen (blue "forward" arrow, amber corner dot for the
   side: bottom-left = LEFT, bottom-right = RIGHT; the wheel turns slowly "forward" while
