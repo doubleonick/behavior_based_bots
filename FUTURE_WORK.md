@@ -11,6 +11,10 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-01** · Vehicle 1's build mock-up as LEGO-style instructions (owner): numbered steps,
+  parts callouts at one scale, the M12 holder, front (cross block + DLight) and caster as
+  sub-assemblies, a turn-over mark, almost no words; setup cards with press symbols. The grey
+  1x3 is flush with the M12 shell (owner).
 - **2026-12-01** · Correction, Vehicle 1's build drawings (owner): the frame is used upside down
   from the CAD; the servo lies flat on the 1x5 at the back left, pointing in, its wheel over
   the middle near the back (the tyres' gap on the middle line); the M12 at the front, tabs

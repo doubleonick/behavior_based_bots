@@ -5,54 +5,52 @@
 <div class="wrap">
 <div class="mockhead"><b>Vehicle 1: build Val (mock-up)</b><span>Drawn from the CAD, sketched over. Dashed boxes are placeholders.</span></div>
 <main id="view"></main>
-<div class="note"><b>About this mock-up (reworked 2026-12-01 from the owner's photos and timelapse).</b><ul>
-<li>Corrected 2026-12-01 from the owner's notes: the frame is used upside down from the CAD (its beams hang underneath); the servo lies flat at the back left, its wheel over the middle near the back; the M12 at the front, nut down; the front is a LEGO cross block (48989) on two black pins; the Matrix plugs onto the Motion.</li>
-<li>The build follows the owner's own order. The drawings are the CAD (the v31 frame) with the bought parts as simple shapes placed from the photos, sketched over in the notebook's ink and wash; their sizes are approximate.</li>
-<li>The setup cards are stills from the owner's timelapse of a real setup (<code>web/reference/setup_v1/</code>), taped in. Still to photograph: the static as setup starts, the − and "off" signs, "no sensor".</li>
-<li>The mount screen's dot shows the side the servo is on (fixed in Val_Vehicle 2026-12-01, <code>SERVO_FACES_INWARD</code>; not yet tried on the robot).</li>
-<li>Confirmed by the owner (2026-12-01): the DLight's cable goes to Port B; the servo's to S1.</li>
-<li>Made by <code>cad/render/val_v1_build.scad</code>, <code>render_build_v1.sh</code> and <code>make_v1_build.py</code>: change the CAD or the photos, run them again, and the pages follow.</li>
+<div class="note"><b>About this mock-up (2026-12-01).</b><ul>
+<li>LEGO-style (owner, 2026-12-01): each step is a number, a callout of the parts it uses (all drawn to the same scale) and the drawing; the M12 holder, the front (the cross block with the DLight) and the caster are sub-assemblies in their own boxes; the turn-over arrow marks the steps underneath; almost no words.</li>
+<li>Setup cards: stills of Val's real screens, with the press that answers each (a dot = short press, a bar = long press; a hand = cover the DLight, a bulb = shine the lamp).</li>
+<li>The drawings are the CAD (the v31 frame, used upside down) with the bought parts as simple shapes, sketched over in ink and wash. Made by <code>cad/render/render_build_v1.sh</code>; change the CAD and run it again.</li>
+<li>Grown-up notes moved out of the steps: charge the battery first; the M12 nut is a counterweight (move it a hole at a time if Val curves); the firmware is Val_Vehicle with PULSE_DRIVE 1, and the mount dot shows the servo's side (<code>SERVO_FACES_INWARD</code>, not yet tried on Val).</li>
 </ul></div>
 </div>
 <script>
 const ART = {{ART}};
+// LEGO-style helpers: a parts callout (icon, count), a step, a sub-assembly
+const ic = (k, n) => `<span><img src="${ART['p_' + k] || ART[k]}" alt="">${n > 1 ? n + '×' : ''}</span>`;
+const call = (...items) => `<div class="call">${items.join('')}</div>`;
+const step = (n, callout, img, w, tag) => `<div class="lg"><div class="num">${n}</div><div>${callout}${tag || ''}</div><img class="big" src="${ART[img]}" alt="" style="width:${w}px"></div>`;
+const TURN = `<svg viewBox="0 0 60 34" width="60" height="34" aria-label="turn Val over"><rect x="14" y="16" width="32" height="12" rx="2" fill="none" stroke="#33251a" stroke-width="2"/><path d="M10 18 C10 4 50 4 50 14" fill="none" stroke="#1f5fa8" stroke-width="2.5"/><path d="M45 9 l5 5 l5 -6" fill="none" stroke="#1f5fa8" stroke-width="2.5"/></svg>`;
+const SHORT = `<span class="press" title="short press"><span class="dot"></span></span>`;
+const LONG = `<span class="press" title="long press"><span class="bar"></span></span>`;
 const SPREADS = [
   { tab: 'Build Val', l: () => `<h2>Build Val <small>Vehicle 1</small></h2><span class="uline"></span>
-      <h3>You will need</h3>
-      <img src="${ART.parts}" alt="The parts laid out" style="display:block;width:100%;max-width:400px;margin:0 auto">
-      <ul class="parts"><li>the frame</li><li>2 pins</li><li>the Atom Motion</li><li>the battery</li><li>the Atom Matrix</li><li>the servo, in its frame</li><li>the wheel and its tyre</li><li>the M12 nut and holder, a grey 1x3 and 2 pins</li><li>the grey cross block and 2 black pins</li><li>the DLight and its cable</li><li>the caster, and a black 1x3 with a pin</li></ul>
-      <p class="pencil">Ask a grown-up to charge the battery first.</p>`,
-    r: () => `<div class="step"><span class="n">1</span><p>Push the <b>2 pins</b> into the two holes in the middle of the <b>frame</b>. They will hold the Motion.</p>
-        <img src="${ART.frame}" alt="The frame with two pins standing in its middle holes"></div>` },
-  { tab: 'Build Val', l: () => `<div class="step pair"><span class="n">2</span><p>Press the <b>Atom Motion</b> onto the two pins, lying along the frame.</p>
-        <img src="${ART.motion}" alt="The Motion on the frame"></div>
-      <div class="step pair"><span class="n">3</span><p>Click the <b>battery</b> into the Motion, its <b>+</b> end toward the front.</p>
-        <img src="${ART.battery}" alt="The battery in the Motion, + toward the front"></div>`,
-    r: () => `<div class="step"><span class="n">4</span><p>Press the <b>Atom Matrix</b> onto the back end of the Motion, its screen up. That end is Val's back.</p>
-        <img src="${ART.matrix}" alt="The Matrix on the back end"></div>
-      <p class="pencil">Val's power switch is under the Matrix, at the back end of the Motion.</p>` },
-  { tab: 'Build Val', l: () => `<div class="step"><span class="n">5</span><p>Turn Val over. Lay the <b>servo</b>, in its grey frame, flat on the beam at the back on Val's <b>left</b>, pointing in. Push the <b>wheel</b> on: it sits over the middle, near the back. Plug the servo's cable into <b class="pen">S1</b>.</p>
-        <img src="${ART.servo}" alt="Upside down: the servo flat at the back left, the wheel over the middle near the back"></div>`,
-    r: () => `<div class="step"><span class="n">6</span><p>Put the <b>M12 nut</b> in its holder, flat side down. Push 2 pins through a <b>grey 1x3</b> and the holder's left tab, then into the frame's inside row, 2 holes in front of the servo. The nut faces down.</p>
-        <img src="${ART.m12}" alt="Upside down: the M12 holder under the front, the nut facing down"></div>
-      <div class="slip">[For the grown-up: the nut is a counterweight. Val has one wheel, so it would lean and pull to one side; the nut balances it. If Val curves, move the holder one hole at a time.]</div>` },
-  { tab: 'Build Val', l: () => `<div class="step"><span class="n">7</span><p>Turn Val back over. Push the <b>2 black pins</b> through the <b>grey cross block</b> and into the front of the frame. Press the <b>DLight</b> onto the block's top pins, its window <b>looking up</b>. Fix the <b>caster</b> to the block's left bottom pin and the black 1x3.</p>
-        <img src="${ART.front}" alt="The cross block at the front, the DLight on it looking up, the caster below on the left"></div>
-      <p class="pencil">The caster's wheel swings round to follow Val. The M12 nut sits just behind it.</p>`,
-    r: () => `<div class="step"><span class="n">8</span><p>Plug the <b>DLight's cable</b> in, and take it round Val's right side to <b class="pen">Port B</b> on the Motion's side.</p>
-        <img src="${ART.done}" alt="Val built, the DLight's cable round the right side"></div>
-` },
+      <img src="${ART.parts}" alt="Every part, laid out" style="display:block;width:100%;max-width:440px;margin:18px auto 0">`,
+    r: () => step(1, call(ic('pin', 2)), 's1', 250) + step(2, call(ic('motion', 1)), 's2', 250) },
+  { tab: 'Build Val', l: () => step(3, call(ic('battery', 1)), 's3', 250, '<span class="chip">+ ←</span>') + step(4, call(ic('matrix', 1)), 's4', 250),
+    r: () => `<div class="turnover">${TURN}</div>` + step(5, call(ic('servo', 1)), 's5', 240, '<span class="chip">S1</span>') + step(6, call(ic('pulley', 1), ic('tyre', 1)), 's6', 240) },
+  { tab: 'Build Val', l: () => `<div class="sub"><div class="lg"><div class="num">1</div><div>${call(ic('m12holder', 1), ic('m12nut', 1))}</div></div>
+        <div class="arrow">↓</div><img src="${ART.m12sub}" alt="The nut in its holder" style="display:block;width:170px;margin:0 auto"></div>`,
+    r: () => step(7, call(`<span><img src="${ART.m12sub}" alt="" style="width:70px"></span>`, ic('greybeam', 1), ic('pin', 2)), 's7', 330) },
+  { tab: 'Build Val', l: () => `<div class="sub"><div class="lg"><div class="num">1</div><div>${call(ic('crossblock', 1), ic('frontpins', 1))}</div></div>
+        <img src="${ART.frontsub1}" alt="" style="display:block;width:130px;margin:0 auto">
+        <div class="lg"><div class="num">2</div><div>${call(ic('dlight', 1))}</div></div>
+        <img src="${ART.frontsub}" alt="The cross block with the DLight on it" style="display:block;width:150px;margin:0 auto"></div>`,
+    r: () => `<div class="sub"><div class="lg"><div class="num">1</div><div>${call(ic('c_beam', 1), ic('c_arm', 1), ic('c_axle', 1), ic('c_bush', 2), ic('c_l', 1), ic('c_wheel', 1))}</div></div>
+        <div class="arrow">↓</div><img src="${ART.castersub}" alt="The caster, put together" style="display:block;width:170px;margin:0 auto"></div>` },
+  { tab: 'Build Val', l: () => `<div class="turnover">${TURN}</div>` + step(8, call(`<span><img src="${ART.frontsub}" alt="" style="width:70px"></span>`, `<span><img src="${ART.castersub}" alt="" style="width:70px"></span>`), 's8', 340),
+    r: () => step(9, call('<span class="chip" style="margin:0">DLight → Port B</span>'), 's9', 340) },
   { tab: 'Set Val up', l: () => `<h2>Set Val up</h2><span class="uline"></span>
-      <p>Switch Val on. The first time, Val shows you each picture in turn. A <span class="press">short press</span> on the screen changes it; a <span class="press">long press</span> says yes.</p>
-      <div class="card"><img src="${ART.s01}" alt="Val's face, talking"><p>Val wakes up and says hello.</p></div>
-      <div class="card"><img src="${ART.s02}" alt="A blue arrow with an amber dot in the bottom-left corner"><p><b>Which side is the servo on?</b> The amber dot shows it. The wheel turns slowly forward. <span class="press">short press</span> to change sides, <span class="press">long press</span> when it's right.</p></div>
-      <div class="card"><img src="${ART.s03}" alt="A green plus"><p><b>The wire.</b> Green <b>+</b>: more light, more push. <span class="press">short press</span>: red <b>−</b>, then grey <b>×</b> (off). <span class="press">long press</span> to choose.</p></div>`,
-    r: () => `<div class="card"><img src="${ART.s04}" alt="A blue moon, with a meter down the side"><p><b>Dark.</b> Cover the DLight with your hand. The meter on the side shows what Val feels. <span class="press">long press</span>.</p></div>
-      <div class="card"><img src="${ART.s05}" alt="An amber sun, with the meter"><p><b>Bright.</b> Shine the lamp on the DLight. <span class="press">long press</span>.</p></div>
-      <div class="card"><img src="${ART.s06}" alt="A green check mark"><p><b>Done!</b> Val is ready to go.</p></div>
-      <div class="ph"><b>[Still to photograph]</b> the static as setup starts; the − and × signs; "no sensor" (if the DLight isn't plugged in).</div>
-      <p class="pencil">To set Val up again later, hold the screen for 2 seconds.</p>
-      <div class="slip">[For the grown-up: the firmware goes on Val once, from a computer (Val_Vehicle, with PULSE_DRIVE 1 for the jellies). The Handbook has the steps.]</div>` },
+      <div class="legend">${SHORT}<span class="pencil">·</span>${LONG}</div>
+      <div class="cards">
+        <div class="card"><img src="${ART.ph01}" alt="Val's face, talking"></div>
+        <div class="card"><img src="${ART.ph02}" alt="Which side is the servo on: a blue arrow, an amber dot bottom-left"><div>${SHORT} ${LONG}</div></div>
+        <div class="card"><img src="${ART.ph03}" alt="The wire: a green plus"><div>${SHORT} ${LONG}</div></div>
+      </div>`,
+    r: () => `<div class="cards" style="margin-top:44px">
+        <div class="card"><img src="${ART.ph04}" alt="Dark: the moon, with the meter"><div>✋ ${LONG}</div></div>
+        <div class="card"><img src="${ART.ph05}" alt="Bright: the sun, with the meter"><div>💡 ${LONG}</div></div>
+        <div class="card"><img src="${ART.ph06}" alt="Done: a check mark"></div>
+      </div>
+      <div class="ph" style="margin-top:16px"><b>[Still to photograph]</b> the static as setup starts; − and ×; "no sensor".</div>` },
 ];
 let at = 0;
 function show(i) {

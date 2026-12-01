@@ -8,7 +8,7 @@
 // own axes (module under_frame) and turned over with it: there the CAD's +z is down
 // and its +y is Val's left.
 //
-//   step    = how far the build has got (1 to 8, see below)
+//   step    = how far the build has got (1 to 9, see below)
 //   explode = 1: the parts laid out flat, apart
 //   flip    = 1: upside down (for the steps underneath)
 //   ids     = 1: each part a bright colour of its own (render_build_v1.sh uses it to
@@ -23,16 +23,18 @@
 //     1x5 at the back left, pointing inward; the wheel on it over the middle, toward the
 //     back, almost touching the back beams (a grey pulley with an orange O-ring and a
 //     printed black tyre, the gap between them on the frame's middle line)
-//   6 underneath: the M12 module across the front, the nut facing down (flush with its
+//   6 underneath: the wheel onto the servo
+//   7 underneath: the M12 module across the front, the nut facing down (flush with its
 //     shell), just behind the caster; its left tab pegged to the inside row of upward
 //     holes, 2 holes in front of the servo, by 2x1 pegs through a grey 1x3 and the tab
-//   7 the front: a LEGO cross block (3 with four pins, 48989) on two black 1x2 pins
+//   8 the front: a LEGO cross block (3 with four pins, 48989) on two black 1x2 pins
 //     (half in the frame's front, half out the front); the DLight on its upward pins,
 //     looking up; the swivel caster on its left downward pin and a black 1x3 with a pin
-//   8 the DLight's cable round Val's right side to Port B on the Motion
+//   9 the DLight's cable round Val's right side to Port B on the Motion
+// (show = a part's or sub-assembly's name draws it alone, for the instructions' callouts)
 use <../vehicles_v31.scad>
 include <../foundational_modules.scad>
-step = 8;
+step = 9;
 flip = 0;
 explode = 0;
 ids = 0;
@@ -55,48 +57,69 @@ module servo_cad() {             // on its broad side on the 1x5 at the back lef
     color(C(GREY,1)) translate([2,24,12]) cube([31,4,12.5]);                 // its grey frame's ears
     color(C([0.88,0.15,0.35],7)) translate([9,14,24.6]) cube([16,16,0.6]);  // the red "360" label
 }
-module wheel_cad() {             // over the middle, toward the back: pulley + O-ring, then the printed tyre
+// the drive wheel: a grey pulley with an orange O-ring, and the printed black tyre beside it
+module pulley_cad() {
     translate([17,0,18.25]) rotate([90,0,0]) {
         color(C(GREY,9)) translate([0,0,-3.5]) cylinder(r=14.5, h=6, center=true);
         color(C([0.95,0.4,0.2],10)) translate([0,0,-3.5]) rotate_extrude() translate([14.6,0]) circle(r=1.7);
+    }
+}
+module tyre_cad() {
+    translate([17,0,18.25]) rotate([90,0,0]) {
         color(C(BLACK,8)) translate([0,0,6.5]) cylinder(r=16.3, h=12, center=true);
         color(C(BLACK,8)) for (a=[45:90:315]) translate([7*cos(a),7*sin(a),12.6]) cylinder(r=2.2, h=0.8);
     }
 }
-module m12_cad() {               // the M12 module under the front, across the frame (owner, 2026-12-01)
-    // Its two black 1x3 tabs lie flat, holes up and down. The left one is pegged to the
-    // frame's inside row of upward-facing holes, starting 2 holes in front of the
-    // servo: 2x1 pegs go through a grey 1x3, then the tab, then into the frame. The
-    // shell sits across the middle; the nut faces down, flush with the shell.
-    translate([-24,0,0]) {
-        for (y=[-16,16]) color(C(BLACK,11)) translate([0,y,16]) rotate([0,0,90]) technic_beam_odd(3);   // along the frame
+module wheel_cad() { pulley_cad(); tyre_cad(); }
+
+// the M12 module under the front, across the frame (owner, 2026-12-01). Its two black
+// 1x3 tabs lie flat, holes up and down; the left one is pegged to the frame's inside row
+// of upward-facing holes, starting 2 holes in front of the servo: 2x1 pegs go through a
+// grey 1x3, then the tab, then into the frame. The nut faces down, flush with the shell,
+// and the grey 1x3's face is flush with the shell's too.
+M12X = -24;
+module m12_holder_cad() {        // the printed holder: the shell and its two tabs
+    translate([M12X,0,0]) {
+        for (y=[-16,16]) color(C(BLACK,11)) translate([0,y,16]) rotate([0,0,90]) technic_beam_odd(3);
         color(C(BLACK,11)) difference() {
-            translate([-12,-12.5,8]) cube([24,25,16]);
-            translate([0,0,16]) cylinder(r=11.2, h=9, $fn=6);
+            translate([-12,-12.5,12]) cube([24,25,16]);
+            translate([0,0,20]) cylinder(r=11.2, h=9, $fn=6);
         }
-        color(C(LIGHTGREY,13)) translate([0,0,16]) difference() {
-            cylinder(r=11, h=8, $fn=6); translate([0,0,-1]) cylinder(r=6, h=10);
-        }
-        color(C(GREY,9)) translate([0,16,24]) rotate([0,0,90]) technic_beam_odd(3);
-        for (x=[-8,8]) color(C([0.1,0.1,0.1],12)) translate([x,16,4]) cylinder(r=2.4, h=24);
     }
 }
-module front_cad() {             // the cross block on two black 1x2 pins in the frame's front
-    for (y=[-8,8]) color(C([0.1,0.1,0.1],12)) translate([-60,y,0]) rotate([0,90,0]) cylinder(r=2.4, h=16);
+module m12_nut_cad() {
+    color(C(LIGHTGREY,13)) translate([M12X,0,20]) difference() {
+        cylinder(r=11, h=8, $fn=6); translate([0,0,-1]) cylinder(r=6, h=10);
+    }
+}
+module m12_beam_cad() { color(C(GREY,9)) translate([M12X,16,24]) rotate([0,0,90]) technic_beam_odd(3); }
+module m12_pins_cad() { for (x=[-8,8]) color(C([0.1,0.1,0.1],12)) translate([M12X+x,16,4]) cylinder(r=2.4, h=24); }
+module m12_cad() { m12_holder_cad(); m12_nut_cad(); m12_beam_cad(); m12_pins_cad(); }
+
+// the front: a LEGO cross block (3 with four pins, 48989) on two black 1x2 pins
+module front_pins_cad() { for (y=[-8,8]) color(C([0.1,0.1,0.1],12)) translate([-60,y,0]) rotate([0,90,0]) cylinder(r=2.4, h=16); }
+module cross_block_cad() {
     color(C(GREY,9)) translate([-52,-12,-4]) cube([8,24,8]);
     for (y=[-8,8]) color(C(GREY,9)) translate([-48,y,-12]) cylinder(r=2.4, h=24);   // its four pins, up and down
 }
-module caster_cad() {            // the swivel caster, front left, its wheel trailing
-    color(C([0.1,0.1,0.1],12)) translate([-56,6,4]) cube([8,24,8]);           // the black 1x3 (and its pin)
-    color(C(WHITE,3)) translate([-66,10,12]) cube([20,8,6]);                   // the white arm
-    color(C(TAN,10)) translate([-62,14,12]) cylinder(r=1.8, h=12);             // the upright axle
-    color(C(TAN,10)) translate([-62,14,17]) cylinder(r=3, h=2);
-    color(C(GREY,9)) translate([-66,10,22]) cube([8,8,6]);
+module front_cad() { front_pins_cad(); cross_block_cad(); }
+
+// the swivel caster, front left, its wheel trailing
+module caster_beam_cad() {       // a black 1x3, with a pin standing out of it
+    color(C([0.1,0.1,0.1],12)) translate([-52,18,8]) technic_beam_odd(3);
+    color(C([0.1,0.1,0.1],12)) translate([-52,26,4]) cylinder(r=2.4, h=14);
+}
+module caster_arm_cad()   { color(C(WHITE,3)) translate([-56,14,15]) rotate([0,0,90]) technic_beam_odd(2); }
+module caster_axle_cad()  { color(C(TAN,10)) translate([-62,14,12]) cylinder(r=1.8, h=13); }
+module caster_bush_cad()  { for (z=[17,20.5]) color(C(TAN,10)) translate([-62,14,z]) cylinder(r=3, h=2); }
+module caster_l_cad()     { color(C(GREY,9)) translate([-66,10,23]) cube([8,8,6]); color(C(GREY,9)) translate([-62,14,26]) rotate([90,0,0]) cylinder(r=2.4, h=10, center=true); }
+module caster_wheel_cad() {
     translate([-56,14,-FLOOR-8]) rotate([90,0,0]) {
         color(C(BLACK,8)) cylinder(r=8, h=7, center=true);
         color(C(LIGHTGREY,13)) cylinder(r=4.5, h=7.4, center=true);
     }
 }
+module caster_cad() { caster_beam_cad(); caster_arm_cad(); caster_axle_cad(); caster_bush_cad(); caster_l_cad(); caster_wheel_cad(); }
 
 // ---------- on top: Val's own axes ----------
 module pins()   { for (y=[-8,8]) color(C([0.1,0.1,0.1],12)) translate([16,y,TOP-6]) cylinder(r=2.4, h=12); }
@@ -140,11 +163,39 @@ module scene() {
     if (step >= 3 || explode) laid([66,-80,-20]) battery();
     if (step >= 4 || explode) laid([66,-80,-18]) matrix();
     if (step >= 5 || explode) laid([-66,-112,20]) turned() servo_cad();
-    if (step >= 5 || explode) laid([-24,-142,18]) turned() wheel_cad();
-    if (step >= 6 || explode) laid([78,-142,14]) turned() m12_cad();
-    if (step >= 7 || explode) laid([150,-142,0]) turned() front_cad();
-    if (step >= 7 || explode) laid([182,-80,-4]) dlight();
-    if (step >= 7 || explode) laid([200,-124,10]) turned() caster_cad();
-    if (step >= 8 && !explode) cable();
+    if (step >= 6 || explode) laid([-24,-142,18]) turned() wheel_cad();
+    if (step >= 7 || explode) laid([78,-142,14]) turned() m12_cad();
+    if (step >= 8 || explode) laid([150,-142,0]) turned() front_cad();
+    if (step >= 8 || explode) laid([182,-80,-4]) dlight();
+    if (step >= 8 || explode) laid([200,-124,10]) turned() caster_cad();
+    if (step >= 9 && !explode) cable();
 }
-if (flip) { rotate([180,0,0]) scene(); } else { scene(); }
+// show = "" for the build; or one part, or one sub-assembly, alone (for the callouts)
+show = "";
+module piece() {
+    if (show == "pin")        { pins(); }
+    if (show == "motion")     { motion(); }
+    if (show == "battery")    { battery(); }
+    if (show == "matrix")     { matrix(); }
+    if (show == "servo")      { turned() servo_cad(); }
+    if (show == "pulley")     { turned() pulley_cad(); }
+    if (show == "tyre")       { turned() tyre_cad(); }
+    if (show == "m12holder")  { m12_holder_cad(); }
+    if (show == "m12nut")     { m12_nut_cad(); }
+    if (show == "m12sub")     { m12_holder_cad(); m12_nut_cad(); }
+    if (show == "greybeam")   { m12_beam_cad(); }
+    if (show == "crossblock") { cross_block_cad(); }
+    if (show == "frontpins")  { front_pins_cad(); }
+    if (show == "frontsub")   { turned() front_cad(); dlight(); }
+    if (show == "frontsub1")  { turned() front_cad(); }
+    if (show == "dlight")     { dlight(); }
+    if (show == "c_beam")     { turned() caster_beam_cad(); }
+    if (show == "c_arm")      { turned() caster_arm_cad(); }
+    if (show == "c_axle")     { turned() caster_axle_cad(); }
+    if (show == "c_bush")     { turned() caster_bush_cad(); }
+    if (show == "c_l")        { turned() caster_l_cad(); }
+    if (show == "c_wheel")    { turned() caster_wheel_cad(); }
+    if (show == "castersub")  { turned() caster_cad(); }
+}
+if (show != "") { piece(); }
+else if (flip) { rotate([180,0,0]) scene(); } else { scene(); }
