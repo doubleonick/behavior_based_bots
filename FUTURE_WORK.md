@@ -18,6 +18,10 @@ Newest first, about the last two weeks. Each names the entry to search for below
   black 1x2 pins, the DLight on its top pins, the caster on its left bottom pin and a black
   1x3; the Matrix plugs onto the Motion (it had been drawn as a tall block beside it).
   The Motion fills the frame from end beam to end beam, no gap (owner, 2026-12-01).
+  The M12 module (owner, 2026-12-01): the nut flush with its shell, facing down; its 1x3
+  tabs turned 90 degrees (holes up and down); 2x1 pegs go through a grey 1x3, then the
+  module's left tab, then into the frame's inside row of upward holes, starting 2 holes in
+  front of the servo. (`vehicles_v31.scad`'s m12_mount still has the upright tabs.)
 - **2026-12-01** · Vehicle 1's build mock-up reworked from the owner's photos and timelapse:
   eight steps in the owner's order, the drawings redone from a corrected CAD scene, the
   setup cards are stills of Val's real screens. Port B and S1 confirmed. Open: static, −/×,

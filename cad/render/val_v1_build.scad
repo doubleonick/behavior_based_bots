@@ -23,8 +23,9 @@
 //     1x5 at the back left, pointing inward; the wheel on it over the middle, toward the
 //     back, almost touching the back beams (a grey pulley with an orange O-ring and a
 //     printed black tyre, the gap between them on the frame's middle line)
-//   6 underneath: the M12 holder at the front, its 1x3 tabs left and right, the nut
-//     facing down, just behind the caster
+//   6 underneath: the M12 module across the front, the nut facing down (flush with its
+//     shell), just behind the caster; its left tab pegged to the inside row of upward
+//     holes, 2 holes in front of the servo, by 2x1 pegs through a grey 1x3 and the tab
 //   7 the front: a LEGO cross block (3 with four pins, 48989) on two black 1x2 pins
 //     (half in the frame's front, half out the front); the DLight on its upward pins,
 //     looking up; the swivel caster on its left downward pin and a black 1x3 with a pin
@@ -62,10 +63,22 @@ module wheel_cad() {             // over the middle, toward the back: pulley + O
         color(C(BLACK,8)) for (a=[45:90:315]) translate([7*cos(a),7*sin(a),12.6]) cylinder(r=2.2, h=0.8);
     }
 }
-module m12_cad() {               // the M12 holder at the front, tabs left and right, the nut facing down
-    color(C(BLACK,11)) translate([-30,0,14]) rotate([-90,0,0]) m12_mount();
-    color(C(LIGHTGREY,13)) translate([-30,0,22.8]) difference() {
-        cylinder(r=9.5, h=1, $fn=6, center=true); cylinder(r=5.5, h=2, center=true);
+module m12_cad() {               // the M12 module under the front, across the frame (owner, 2026-12-01)
+    // Its two black 1x3 tabs lie flat, holes up and down. The left one is pegged to the
+    // frame's inside row of upward-facing holes, starting 2 holes in front of the
+    // servo: 2x1 pegs go through a grey 1x3, then the tab, then into the frame. The
+    // shell sits across the middle; the nut faces down, flush with the shell.
+    translate([-24,0,0]) {
+        for (y=[-16,16]) color(C(BLACK,11)) translate([0,y,16]) rotate([0,0,90]) technic_beam_odd(3);   // along the frame
+        color(C(BLACK,11)) difference() {
+            translate([-12,-12.5,8]) cube([24,25,16]);
+            translate([0,0,16]) cylinder(r=11.2, h=9, $fn=6);
+        }
+        color(C(LIGHTGREY,13)) translate([0,0,16]) difference() {
+            cylinder(r=11, h=8, $fn=6); translate([0,0,-1]) cylinder(r=6, h=10);
+        }
+        color(C(GREY,9)) translate([0,16,24]) rotate([0,0,90]) technic_beam_odd(3);
+        for (x=[-8,8]) color(C([0.1,0.1,0.1],12)) translate([x,16,4]) cylinder(r=2.4, h=24);
     }
 }
 module front_cad() {             // the cross block on two black 1x2 pins in the frame's front
