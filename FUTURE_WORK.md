@@ -11,6 +11,12 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-01** · Correction, Vehicle 1's build drawings (owner): the frame is used upside down
+  from the CAD; the servo lies flat on the 1x5 at the back left, pointing in, its wheel over
+  the middle near the back (the tyres' gap on the middle line); the M12 at the front, tabs
+  left and right, nut down, behind the caster; the front is a LEGO cross block (48989) on two
+  black 1x2 pins, the DLight on its top pins, the caster on its left bottom pin and a black
+  1x3; the Matrix plugs onto the Motion (it had been drawn as a tall block beside it).
 - **2026-12-01** · Vehicle 1's build mock-up reworked from the owner's photos and timelapse:
   eight steps in the owner's order, the drawings redone from a corrected CAD scene, the
   setup cards are stills of Val's real screens. Port B and S1 confirmed. Open: static, −/×,
