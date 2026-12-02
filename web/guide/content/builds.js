@@ -80,6 +80,20 @@ window.GUIDE.build = {
                  { photo: '05_bright_point_sun', alt: 'Bright: the sun, with the meter', press: ['lamp', 'long'] },
                  { photo: '06_check', alt: 'Done: a check mark' }], top: 44 },
        { placeholder: '[Still to photograph] the static as setup starts; − and ×; "no sensor".' }]
+    ],
+
+    // Vehicles 2a and 2b (2026-12-02): two Val 1 modules side by side, a DLight each.
+    // [Placeholders] until the two-module Val is settled and drawn from the CAD.
+    'v2-second': [
+      [{ placeholder: '[A second Val, built as at waypoints 0 and 1: its body, a drive wheel, and a DLight at the front. Its wheel goes on the other side, so the two modules mirror each other.]' }],
+      [{ placeholder: '[Join the two side by side: the left module drives the left wheel, the right module the right wheel. The drawings come from the CAD once the two-module frame is settled.]' }]
+    ],
+    'v2-cables-same': [
+      [{ placeholder: "[The cables, same side (ipsilateral): each DLight into its own module's Port B. To cross them later, swap the two cables.]" }]
+    ],
+    'setup-v2': [
+      [{ title: 'setup' }, { legend: true },
+       { placeholder: "[Set each module up as at waypoint 1: the servo's side (left module: left; right module: right), a + wire, then dark and bright. Photos to come.]" }]
     ]
   },
 
@@ -88,6 +102,8 @@ window.GUIDE.build = {
     // Waypoint 0: Val's body (the brain, the face, the battery); Val wakes up but can't move
     v0: { art: 'v1', title: "Val's body", modules: ['base'] },
     // Vehicle 1: one wheel, the DLight looking up (waypoint 1), on the body from waypoint 0
-    v1: { art: 'v1', title: 'Vehicle 1', modules: ['drive-left', 'counterweight', 'front-dlight-caster', 'cable-port-b', 'setup-vehicle'] }
+    v1: { art: 'v1', title: 'Vehicle 1', modules: ['drive-left', 'counterweight', 'front-dlight-caster', 'cable-port-b', 'setup-vehicle'] },
+    // Vehicles 2a and 2b: a second module joined beside the first (waypoint 2) [placeholder pages]
+    v2: { art: 'v1', title: 'Vehicles 2a and 2b', modules: ['v2-second', 'v2-cables-same', 'setup-v2'] }
   }
 };

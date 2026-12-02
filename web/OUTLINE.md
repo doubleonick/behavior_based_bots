@@ -364,6 +364,27 @@ Entry, with a parting footnote (an aquarium's jellies; a woodlouse under a log, 
 words) and the badge, which opens the checklist (`checklist.js`). The woodlouse is no longer
 watched in waypoint 1 (owner: it made it heavy). The gold checklist bookmark is not built.
 
+**Waypoint 2 in the guide (2026-12-02).** The owner: waypoint 2 has both 2a and 2b, the
+same structure as waypoint 1 but "an explicit 2a and 2b, not just a bonus". So the loop
+runs twice, then one Field Entry:
+- **2a, the flatworm** (same-side + wires): arrive (two eyespots, a left and a right; the
+  question gives the factors); Watch (a stream bed from above, a sunbeam, a flat stone's
+  shade); rank Restless, Aggressive, Afraid, In love (best: Afraid); Can Val do that? (two
+  Val 1 modules side by side; which wheel does each sensor drive: same side or crossed?);
+  the build (placeholder pages); Try it (lamp ahead, to the left / to the right: turned
+  toward, turned away, straight on); Look inside (flip Afraid).
+- **2b, the sea turtle hatchling** (crossed + wires): arrive (two eyes; the sky over the
+  sea a little brighter at night); Watch (the beach at night from above, dunes, nest,
+  sea); rank In love, Afraid, Aggressive, Explorer (best: Aggressive); Can Val do that?
+  (no new parts: the answer is in the wires); Try it (swap the cables); Look inside (flip
+  Afraid and Aggressive: crossing two wires turns one into the other).
+- **Field Entry** for both (is the flatworm / the hatchling an agent? can Val do what they
+  do? is Val an agent?), the flatworm badge (the checklist's "turns toward or away"), and
+  a drafted footnote for the owner to rewrite.
+Not asked, so chosen as defaults for the owner to change: the hands of cards; the
+habitats; the build as placeholder pages (not yet rendered from the CAD); the trial
+outcomes. The waypoint 1 and 2 pages are now made by one file (`web/guide/waypoint.js`).
+
 **The question gives the factors, not the answer (owner, 2026-12-02).** The arrival page
 first told where the jelly ends up (the dim water) and then asked how; the watching only
 explained an answer already given. Now it says what the creature can sense and do, and

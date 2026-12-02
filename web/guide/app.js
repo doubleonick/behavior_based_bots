@@ -9,7 +9,7 @@
   'use strict';
   const G = window.GUIDE;
   const STYLE = 'notebook';
-  // the opening's views, then any pages other files add (stop1.js adds stop 1's)
+  // the opening's views, then any pages other files add (stop1.js and stop2.js add their waypoints')
   // waypoint 0's build (Val's body), between Meet Val and Wake Val up: its spreads are
   // registered before the list of views is made
   if (window.GuideBuild && G.meetVal.build) { window.GuideBuild.register(G.meetVal.build, 'meet-val', 'wake', 'Waypoint 0'); }
@@ -187,10 +187,10 @@
   function renderMap() {
     const M = G.map;
     const metVal = !!saved.metVal;
-    // waypoint 1 is done once its Field Entry's questions are answered (2026-12-02):
-    // then the route goes on toward waypoint 2, with a teaser, before waypoint 2 exists
-    const rep = saved.report || {};
-    const w1done = !!(G.stop1 && G.stop1.report && G.stop1.report.questions.every((q) => rep[q.id]));
+    // a waypoint is done once its Field Entry's questions are answered (2026-12-02): then
+    // the route goes on to the next, and past the last one built, a teaser (waypoint.js)
+    const stage = window.GuideWaypoint ? window.GuideWaypoint.stage() : 0;
+    const w1done = stage >= 1, w2done = stage >= 2;
     const stopAt = {};
     M.stops.forEach((s) => { stopAt[s.place] = s; });
     const places = M.places.map((p) => {
@@ -205,8 +205,12 @@
         cls += w1done ? ' open' : ' next open';
         tag = w1done ? '' : `<span class="tag">${esc(M.nextStop)}</span>`;
       } else if (stop && stop.n === 2 && w1done) {
+        go = ' data-go="stop2"';
+        cls += w2done ? ' open' : ' next open';
+        tag = w2done ? '' : `<span class="tag">${esc(M.nextStop2)}</span>`;
+      } else if (stop && stop.n === 3 && w2done) {
         cls += ' next soon';
-        tag = `<span class="tag">${esc(M.teaser2)}</span><span class="tag soon">${esc(M.soon)}</span>`;
+        tag = `<span class="tag">${esc(M.teaser3)}</span><span class="tag soon">${esc(M.soon)}</span>`;
       }
       const label = go ? 'button' : 'div';
       if (!go && stop) { go = ` title="${esc(M.notYet)}"`; }   // a waypoint not reached yet
@@ -214,9 +218,10 @@
         ${p.creatures.map(creatureHTML).join('')}<span class="name">${esc(p.name)}</span>${tag}</${label}>`;
     }).join('');
     // the route is drawn only as far as the explorer has gone
-    const legs = M.stops.filter((s) => s.route && ((metVal && s.n === 1) || (w1done && s.n === 2)))
+    const legs = M.stops.filter((s) => s.route && ((metVal && s.n === 1) || (w1done && s.n === 2) || (w2done && s.n === 3)))
       .map((s) => `<path d="M${s.route.map((pt) => pt.join(' ')).join(' L')}"/>`).join('');
-    const onward = w1done ? `<span class="turn soon">${esc(M.mapSoon)}</span>`
+    const onward = w2done ? `<span class="turn soon">${esc(M.mapSoon)}</span>`
+                 : w1done ? `<button class="turn" type="button" data-go="stop2">${esc(M.mapNext2)} →</button>`
                  : metVal ? `<button class="turn" type="button" data-go="stop1">${esc(M.mapNext)} →</button>`
                           : `<button class="turn" type="button" data-go="meet-val">${esc(M.mapStart)} →</button>`;
     $('map').innerHTML = `<p class="slide">${esc(M.slide)}</p>
@@ -314,9 +319,10 @@
   // ---------- page numbers (2026-12-01): counted in reading order, so a spread added
   // anywhere (a build's pages) renumbers everything after it ----------
   function readingOrder() {
-    const build = (window.GuideBuild && G.stop1 && G.stop1.build) ? window.GuideBuild.views(G.stop1.build) : [];
+    // each waypoint's spreads, in order, as stop1.js and stop2.js give them (waypoint.js)
     const v0 = (window.GuideBuild && G.meetVal.build) ? window.GuideBuild.views(G.meetVal.build) : [];
-    return ['prologue1', 'prologue2', 'prologue3', 'meet-val'].concat(v0, ['wake', 'stop1', 'watch', 'describe', 'canval'], build, ['try', 'whatif', 'look', 'report']);
+    const ways = window.GuideWaypoint ? window.GuideWaypoint.order.flat() : [];
+    return ['prologue1', 'prologue2', 'prologue3', 'meet-val'].concat(v0, ['wake'], ways);
   }
   function numberPages(id) {
     const i = readingOrder().indexOf(id);

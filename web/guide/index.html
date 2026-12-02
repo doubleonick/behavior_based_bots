@@ -9,7 +9,7 @@
 </head>
 <body>
 <!-- The pages are empty frames; app.js fills them from content/ and art/.
-     One view at a time; the view is kept in the address (#cover, #inside, #prologue1 to 3, #map, #meet-val, #button, then waypoint 1's #stop1, #watch, #describe, #canval, the build, #try, #whatif, #look, #report, and #checklist). -->
+     One view at a time; the view is kept in the address (#cover, #inside, #prologue1 to 3, #map, #meet-val, #button, then waypoint 1's #stop1, #watch, #describe, #canval, the build, #try, #whatif, #look, #report; waypoint 2's #stop2, #w2a-..., #stop2b, #w2b-..., #report2; and #checklist). -->
 <main>
   <section class="view" id="cover" aria-label="The notebook's cover"></section>
   <section class="view" id="inside" aria-label="Inside the cover" hidden></section>
@@ -27,12 +27,26 @@
   <section class="view" id="try" aria-label="Waypoint 1: Try it" hidden></section>
   <section class="view" id="whatif" aria-label="Waypoint 1: What if?" hidden></section>
   <section class="view" id="report" aria-label="Waypoint 1: Field Entry" hidden></section>
+  <section class="view" id="stop2" aria-label="Waypoint 2, Vehicles 2a and 2b" hidden></section>
+  <section class="view" id="w2a-watch" aria-label="Waypoint 2a: Watch" hidden></section>
+  <section class="view" id="w2a-describe" aria-label="Waypoint 2a: What is it doing?" hidden></section>
+  <section class="view" id="w2a-canval" aria-label="Waypoint 2a: Can Val do that?" hidden></section>
+  <section class="view" id="w2a-try" aria-label="Waypoint 2a: Try it" hidden></section>
+  <section class="view" id="w2a-look" aria-label="Waypoint 2a: Look inside" hidden></section>
+  <section class="view" id="stop2b" aria-label="Waypoint 2b, the hatchling" hidden></section>
+  <section class="view" id="w2b-watch" aria-label="Waypoint 2b: Watch" hidden></section>
+  <section class="view" id="w2b-describe" aria-label="Waypoint 2b: What is it doing?" hidden></section>
+  <section class="view" id="w2b-canval" aria-label="Waypoint 2b: Can Val do that?" hidden></section>
+  <section class="view" id="w2b-try" aria-label="Waypoint 2b: Try it" hidden></section>
+  <section class="view" id="w2b-look" aria-label="Waypoint 2b: Look inside" hidden></section>
+  <section class="view" id="report2" aria-label="Waypoint 2: Field Entry" hidden></section>
   <section class="view" id="checklist" aria-label="Val's agent checklist" hidden></section>
 </main>
 <!-- The content (words, places, creatures), then the code that lays it out. -->
 <script src="content/opening.js"></script>
 <script src="content/prologue.js"></script>
 <script src="content/stop1.js"></script>
+<script src="content/stop2.js"></script>
 <script src="content/builds.js"></script>
 <script src="content/cards.js"></script>
 <script src="content/checklist.js"></script>
@@ -41,7 +55,9 @@
 <script src="builds.js"></script>
 <script src="cards.js"></script>
 <script src="checklist.js"></script>
+<script src="waypoint.js"></script>
 <script src="stop1.js"></script>
+<script src="stop2.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

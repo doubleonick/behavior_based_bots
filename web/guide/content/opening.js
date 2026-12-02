@@ -101,10 +101,13 @@ window.GUIDE = {
     // to tap was unclear)
     mapStart: "start at Val's Workshop",
     mapNext: 'go to waypoint 1, the Jelly Shallows',
-    // once waypoint 1's Field Entry is done (2026-12-02): the route goes on, with a teaser
-    teaser2: 'Something out there can turn…',
+    // once waypoint 1's Field Entry is done: on to waypoint 2 (built 2026-12-02)
+    nextStop2: 'Next: waypoint 2',
+    mapNext2: 'go to waypoint 2, [Hatchling Beach]',
+    // once waypoint 2's Field Entry is done: the route goes on, with a teaser
+    teaser3: 'Something out there can stay…',
     soon: 'coming soon',
-    mapSoon: 'waypoint 2 is next: coming soon',
+    mapSoon: 'waypoint 3 is next: coming soon',
     notYet: 'Not yet: the route will reach here.'
   },
 

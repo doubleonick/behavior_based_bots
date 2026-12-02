@@ -1,4 +1,4 @@
-// Walks the guide from the cover, through the prologue, Meet Val and the button, to the map, then through stop 1, by clicks only.
+// Walks the guide from the cover, through the prologue, Meet Val and the button, to the map, then through waypoints 1 and 2, by clicks only.
 // Run: node tests/web/clickthrough.js [width]   (Playwright with Chromium; default 1100, try 390 too)
 // Walk the guide by clicking only, as a reader would; fail if any step can't be clicked.
 const { chromium } = require('playwright');
@@ -61,6 +61,45 @@ const { chromium } = require('playwright');
     }
     await p.waitForTimeout(500);
   }
+  // then waypoint 2 (2026-12-02): 2a the flatworm, the build, 2b the hatchling, one Field Entry
+  const half = (h, pred) => [
+    [`w2${h}-watch`, `#w2${h}-watch .leaf.right .turn`],
+    [`w2${h}-describe`, `#w2${h}-describe .mini`], [`w2${h}-describe`, `#w2${h}-describe [data-zone="well"] .slot`],
+    [`w2${h}-describe`, `#w2${h}-describe [data-rank="submit"]`], [`w2${h}-describe`, `#w2${h}-describe [data-rank="go"]`],
+    [`w2${h}-describe`, `#w2${h}-describe [data-rank="submit"]`], [`w2${h}-describe`, `#w2${h}-describe [data-rank="go"]`],
+    [`w2${h}-describe`, `#w2${h}-describe .leaf.right .turn`],
+    [`w2${h}-canval`, `#w2${h}-canval [data-key="w2${h}Guess"]`], [`w2${h}-canval`, `#w2${h}-canval [data-key="w2${h}Wire"]`],
+    [`w2${h}-canval`, `#w2${h}-canval .leaf.right .turn`]];
+  const stop2 = [
+    ['map', '#map .place.next'], ['stop2', '#stop2 .leaf.right .turn'],
+    ...half('a'),
+    ...[1, 2, 3].map((k) => ['build-v2-' + k, '#build-v2-' + k + ' .leaf.right .turn']),
+    ['w2a-try', '#w2a-try [data-trial="a1"][data-pred="turned away"]'], ['w2a-try', '#w2a-try .leaf.right .turn'],
+    ['w2a-look', '#w2a-look .bcard'], ['w2a-look', '#w2a-look [data-key="w2aFinal"]'], ['w2a-look', '#w2a-look .leaf.right .turn'],
+    ['stop2b', '#stop2b .leaf.right .turn'],
+    ...half('b'),
+    ['w2b-try', '#w2b-try [data-trial="b1"][data-pred="turned toward"]'], ['w2b-try', '#w2b-try .leaf.right .turn'],
+    ['w2b-look', '#w2b-look .bcard'], ['w2b-look', '#w2b-look [data-key="w2bFinal"]'], ['w2b-look', '#w2b-look .leaf.right .turn'],
+    ['report2', '#report2 [data-key="rq_flatworm"]'], ['report2', '#report2 [data-key="rq_hatchling"]'], ['report2', '#report2 [data-key="rq_canval"]'], ['report2', '#report2 [data-key="rq_val"]'],
+    ['report2', '#report2 .sticker-spot'], ['checklist', '#checklist .leaf.right .turn'],
+  ];
+  if (!errs.length) {
+    for (const [view, sel] of stop2) {
+      const shown = await p.evaluate(v => !document.getElementById(v).hidden, view);
+      if (!shown) { errs.push('not on ' + view); break; }
+      try {
+        await p.locator(sel).first().click({ timeout: 3000 });
+      } catch (e) {
+        errs.push('could not click ' + sel + ' on ' + view);
+        break;
+      }
+      await p.waitForTimeout(400);
+    }
+  }
+  const route2 = await p.evaluate(() => document.querySelectorAll('#map svg.route path').length);
+  const kept2 = await p.evaluate(() => { const v = JSON.parse(localStorage.getItem('val-guide') || '{}'); return !!(v.report2 && v.report2.val && v.trials.a1 && v.trials.b1 && v.w2aRank && v.w2aRank.tries === 2 && v.w2bRank.tries === 2); });
+  if (!kept2) { errs.push('waypoint 2 answers were not kept'); }
+  if (route2 !== 3) { errs.push('route legs after waypoint 2: ' + route2); }
   // the Field Entry remembers the answer; Try it kept the prediction
   const kept = await p.evaluate(() => { const v = JSON.parse(localStorage.getItem('val-guide') || '{}'); return !!(v.report && v.report.val && v.trials && v.trials.t1 && v.trials.t1.pred && v.trials.t2 && v.rank && v.rank.tries === 2); });
   if (!kept) { errs.push('the trial prediction or the report answer was not kept'); }

@@ -301,6 +301,12 @@ button{font:inherit}
 .jellysketch .n.round{right:0;top:82%;text-align:right}
 .jellysketch.small{max-width:340px;aspect-ratio:2.1/1;margin-top:-6px;margin-bottom:0}
 .jellysketch.small img{height:78%;top:8%}
+/* waypoint 2's creatures on their opening pages (2026-12-02) */
+.creaturesketch{max-width:330px;aspect-ratio:1.1/1}
+.creaturesketch img{height:70%;top:14%;image-rendering:auto}
+.creaturesketch .n.a{right:0;top:0;text-align:right}
+.creaturesketch .n.b{left:0;top:42%;max-width:30%}
+.creaturesketch .n.c{right:0;top:84%;text-align:right}
 /* the round observation windows */
 .window{margin:8px auto 4px;max-width:300px;text-align:center}
 .window canvas{width:100%;height:auto;aspect-ratio:1;display:block}

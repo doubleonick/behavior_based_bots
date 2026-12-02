@@ -7,11 +7,9 @@
   const P = (window.GUIDE_PAGES = window.GUIDE_PAGES || {});
   const T = () => window.GUIDE.checklist;
   const K = () => window.GuideKit;
-  // how far the expedition has come: 0 after Meet Val, 1 once waypoint 1's Field Entry is done
-  function stage() {
-    const S = window.GUIDE.stop1, rep = K().saved().report || {};
-    return S && S.report.questions.every((q) => rep[q.id]) ? 1 : 0;
-  }
+  // how far the expedition has come (waypoint.js): 0 after Meet Val, 1 once waypoint 1's
+  // Field Entry is done, 2 once waypoint 2's is
+  const stage = () => window.GuideWaypoint.stage();
   function badge(name, earned, next) {
     const e = K().esc;
     if (earned && name === 'val-badge') {
@@ -37,7 +35,7 @@
         <h2 class="head"><span>${e(C.heading)}</span></h2><span class="uline" aria-hidden="true"></span>
         <div class="cl-legend"><span><span class="b"></span>${e(C.seen)}</span><span><span class="v">☐</span>${e(C.valCan)}</span></div>
         ${strand(C.strands[0], st)}${strand(C.strands[1], st)}
-        <button class="turn back" type="button" data-go="report">← ${e(C.back)}</button>
+        <button class="turn back" type="button" data-go="${st >= 2 ? 'report2' : 'report'}">← ${e(C.back)}</button>
         <span class="pageno"></span>
       </div>
       <div class="leaf right">
