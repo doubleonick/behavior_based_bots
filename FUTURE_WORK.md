@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-02** · `web/mockups/guide/vehicle_cards.html`: the cards' paths are now simulated from each wiring (Braitenberg's rules, in `make_vehicle_cards.py`), with a dot every equal tick of time (spacing = speed); an arrow if it keeps going, a dot if it stops. Print sheet added (`vehicle_cards_print.html`).
 - **2026-12-02** · `web/mockups/guide/vehicle_cards.html`: the vehicle cards mocked up: landscape 5:3 flash cards, three to a page; front the word and its path, back what it does and the wiring. Size, front drawing, corner mark and dealing still to decide.
 - **2026-12-02** · `web/OUTLINE.md`: two-sided behaviour cards everywhere (front: the word it
   looks like, *aggressive*; back: the mundane description); flipping is "Look inside". Proposal.
