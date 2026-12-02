@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Val, No Build</title>
+<!-- Mock-up (2026-12-02): Waypoint 0 without a build. Val says "Hello, my name is, Val"
+     on the page, with the same mouth shapes and timing as firmware/shared/Face.cpp
+     (HELLO_VAL, 150 ms a shape, then the neutral face's blinks and glances). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@300;400;700&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wood:#5a3a26; --paper:#f2ead6; --dot:#a9b3c0; --label:#efe6cf; --label-rule:#6f6248;
+  --ink:#33251a; --pencil:#5d5148; --pen:#1f5fa8; --hilite:rgba(243,210,122,.75); --focus:#ffd27a;
+  --note-bg:#fbf7ec; --note-ink:#2c2a26; --note-rule:#d8cdb2;
+  --read:"Atkinson Hyperlegible",Verdana,sans-serif;
+  --hand:"Kalam","Comic Sans MS",cursive;
+  --print-sc:"IM Fell English SC",Georgia,serif;
+  color-scheme:light;
+}
+/* the notebook is paper on a desk in both themes, as in the guide */
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --note-bg:#2a2622; --note-ink:#eee6d6; --note-rule:#4a4238; } }
+:root[data-theme="dark"]{ --note-bg:#2a2622; --note-ink:#eee6d6; --note-rule:#4a4238; }
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:18px/1.5 var(--read);padding:26px 16px 48px;
+  background:linear-gradient(90deg,rgba(0,0,0,.08),transparent 30%,rgba(0,0,0,.06) 70%,transparent),var(--wood)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button{font:inherit}
+
+.spread{display:grid;grid-template-columns:1fr 1fr;max-width:1040px;margin:0 auto;aspect-ratio:917/632;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}
+.leaf{position:relative;overflow:hidden;display:flex;flex-direction:column;background-color:var(--paper);
+  background-image:radial-gradient(circle,var(--dot) 1.05px,transparent 1.5px);background-size:18px 18px;background-position:9px 9px}
+.leaf.left{border-radius:16px 2px 2px 16px;box-shadow:inset -22px 0 26px -18px rgba(70,50,20,.45)}
+.leaf.right{border-radius:2px 16px 16px 2px;box-shadow:inset 22px 0 26px -18px rgba(70,50,20,.45)}
+.pagebody{flex:1;min-height:0;overflow:auto;margin-bottom:46px;padding:34px 34px 12px 40px}
+.turn{position:absolute;bottom:12px;right:72px;font:400 20px var(--hand);color:var(--pen);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px}
+.turn.back{right:auto;left:56px}
+.pageno{position:absolute;bottom:16px;font:15px var(--hand);color:var(--pencil)}
+.left .pageno{left:26px}.right .pageno{right:44px}
+.runhead{font:13px var(--print-sc);letter-spacing:.12em;color:var(--pencil);margin:-14px 0 10px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;font:400 34px/1.1 var(--hand);margin:0}
+.head .date{font:400 21px var(--hand)}
+.uline{display:block;width:100%;height:12px;margin:2px 0 6px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 12' preserveAspectRatio='none'><path d='M2 6 C90 9 170 3 250 7 S350 8 398 5' fill='none' stroke='%2333251a' stroke-width='2.2' stroke-linecap='round'/></svg>") 0 0/100% 100% no-repeat}
+.sub{font:400 23px/1.25 var(--hand);margin:2px 0 14px}
+.write{font:400 20px/1.5 var(--hand);max-width:40ch;margin:0 0 12px}
+.write.pen{color:var(--pen)}
+.write.big{font-size:27px;line-height:1.3}
+.pencilnote{font:300 18px/1.3 var(--hand);color:var(--pencil)}
+.placeholder{border:1.5px dashed #b4a988;background:rgba(255,255,255,.35);padding:10px 12px;font:15px/1.45 var(--read);color:#6b5d44;margin:12px 0;border-radius:4px}
+.fill{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;font:20px var(--hand)}
+.fill input{flex:1;min-width:160px;font:22px var(--hand);color:var(--pen);background:transparent;border:none;border-bottom:1.5px dashed var(--pencil);padding:0 4px}
+.tag{font:400 20px var(--hand);color:var(--ink);background:var(--label);border:1.5px solid var(--label-rule);border-radius:3px 14px 14px 3px;padding:3px 16px 3px 12px;cursor:pointer;position:relative;box-shadow:1px 2px 0 rgba(51,37,26,.2)}
+.tag::before{content:"";position:absolute;left:-5px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--paper);border:1.5px solid var(--label-rule)}
+.tag[disabled]{opacity:.45;cursor:default}
+
+/* ---- Val's face: the Atom Matrix, 24 mm square, 5x5 LEDs under a milky cover ---- */
+.stage{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0 4px;min-height:226px;position:relative}
+.atom{width:190px;height:190px;border-radius:16px;padding:20px;background:#2b2d31;
+  box-shadow:inset 0 0 0 4px #3b3e44,inset 0 0 0 5px #1b1c1f,3px 5px 0 rgba(51,37,26,.25);display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.atom i{border-radius:5px;background:#3a3c40;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);transition:none}
+.bubble{position:absolute;left:calc(50% + 104px);top:-6px;min-width:150px;font:700 26px/1.1 var(--hand);color:var(--pen);
+  background:#fffdf6;border:2px solid var(--ink);border-radius:18px;padding:8px 14px;opacity:0;transition:opacity .15s}
+.bubble::after{content:"";position:absolute;left:-14px;bottom:10px;border:8px solid transparent;border-right:12px solid var(--ink)}
+.bubble.on{opacity:1}
+.controls{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:6px 0 14px}
+.body{display:block;width:190px;max-width:100%;margin:0 auto 10px}
+.after{opacity:0;transition:opacity .6s}
+.after.on{opacity:1}
+
+/* ---- the notes for the owner, under the notebook ---- */
+.notes{max-width:1040px;margin:28px auto 0;background:var(--note-bg);color:var(--note-ink);border-radius:10px;padding:22px 26px;font:16px/1.55 var(--read)}
+.notes h2{font:700 19px var(--read);margin:0 0 8px}
+.notes h3{font:700 16px var(--read);margin:18px 0 6px}
+.notes ol,.notes ul{margin:4px 0 8px;padding-left:22px}
+.notes .flow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.notes .flow > div{border:1px solid var(--note-rule);border-radius:8px;padding:10px 14px}
+.notes .gone{text-decoration:line-through;opacity:.6}
+.notes .new{font-weight:700}
+
+@media (max-width:760px){
+  .spread{grid-template-columns:1fr;gap:10px;aspect-ratio:auto}
+  .leaf{min-height:calc((100vw - 32px) * 632 / 458)}
+  .leaf.left,.leaf.right{border-radius:6px 16px 16px 6px}
+  .pagebody{overflow:visible;padding:26px 22px 12px 26px}
+  .atom{width:160px;height:160px;padding:16px;gap:8px}
+  .bubble{left:auto;right:6px}
+  .notes .flow{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.bubble,.after{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="spread">
+  <div class="leaf left">
+    <div class="pagebody">
+      <h2 class="head"><span>Meet Val</span><span class="date" id="today"></span></h2>
+      <span class="uline" aria-hidden="true"></span>
+      <p class="sub">Waypoint 0: your companion</p>
+      <div class="placeholder">[The story for this waypoint: in the workshop, the robot you will take on the expedition. The owner writes it.]</div>
+      <p class="write">Val Brooks is a robot. It will come with you on the whole expedition.</p>
+      <p class="write">Val starts with almost nothing, like the first cells: no senses, no way to move. Just a little brain, a battery, and a face.</p>
+      <img class="body" src="../../guide/art/notebook/build/v1/s4.webp" alt="Val's body: the frame, the Atom Motion with its battery, and the Atom Matrix, its face, at the back">
+      <label class="fill">What do you think Val will do when it is switched on? <input id="predict" type="text" maxlength="60"></label>
+    </div>
+    <button class="turn back" type="button">← back</button><span class="pageno">8</span>
+  </div>
+
+  <div class="leaf right">
+    <div class="pagebody">
+      <p class="runhead">Waypoint 0 · Wake Val up</p>
+      <div class="stage">
+        <div class="atom" id="atom" role="img" aria-label="Val's face: 25 lights, dark"></div>
+        <div class="bubble" id="bubble" aria-live="polite"></div>
+      </div>
+      <div class="controls">
+        <button class="tag" type="button" id="switch">switch Val on</button>
+        <button class="tag" type="button" id="again" disabled>say it again</button>
+      </div>
+      <div class="after" id="after">
+        <p class="write">Val is awake! It has a face, and it can show you what it is doing.</p>
+        <p class="write">But it can't feel anything yet, and it can't move. Like the first cells, it can't do what agents do. Not yet.</p>
+        <p class="write big pen">Will Val become an agent?</p>
+      </div>
+    </div>
+    <button class="turn" type="button">turn the page for the map →</button><span class="pageno">9</span>
+  </div>
+</div>
+
+<section class="notes" aria-label="Notes for the owner">
+  <h2>Mock-up: Waypoint 0 without a build (2026-12-02)</h2>
+  <p>Press <b>switch Val on</b>. The face on the page plays exactly what Val's firmware does when it is switched on: the mouth shapes of <code>sayHello()</code> in <code>firmware/shared/Face.cpp</code>, 150 ms each, in Val's blue and amber, then the resting face's blinks and glances. The words in the bubble are timed to the mouth. Meet Val and Wake Val up become one spread, and the prediction comes before the switch, as it does at every waypoint.</p>
+
+  <h3>What would change in the flow</h3>
+  <div class="flow">
+    <div>
+      <b>Now</b>
+      <ol>
+        <li>Prologue</li>
+        <li>Meet Val</li>
+        <li>Build Val's body (2 spreads: frame, Motion, battery, Matrix)</li>
+        <li>Wake Val up (switch the real Val on)</li>
+        <li>Map → Waypoint 1 … build Vehicle 1 from step 5 (the servo) on</li>
+        <li>Waypoint 2: the right side's body points back to Waypoint 0's build, the rest to Waypoint 1's</li>
+      </ol>
+    </div>
+    <div>
+      <b>Proposed</b>
+      <ol>
+        <li>Prologue</li>
+        <li class="new">Meet Val: predict, then Val says hello on the page (this spread)</li>
+        <li class="gone">Build Val's body</li>
+        <li class="gone">Wake Val up (its own spread)</li>
+        <li>Map → Waypoint 1 … <span class="new">build Vehicle 1 whole</span>: body, wheel and sensor in one go (steps 1–9, one spread longer); at the end, "Switch Val on. Does it say hello, like on page 9?"</li>
+        <li>Waypoint 2: both sides point to Waypoint 1 only</li>
+      </ol>
+    </div>
+  </div>
+  <p>The child first builds Val when Val has something to do (Waypoint 1's "Can Val do that?"), so no build without a reason. The opening goes straight from the prologue to the map in two spreads fewer.</p>
+</section>
+
+<script>
+(function () {
+  'use strict';
+  // the colours and layouts are firmware/shared/Palette.h and Face.cpp's
+  const EYE = [0, 150, 255], MOUTH = [255, 110, 0], BASE = 0.6;
+  const TALK = [
+    ['.....', '.E.E.', '.....', '.MMM.', '.....'],   // closed
+    ['.....', '.E.E.', '.....', '.MMM.', '.MMM.'],   // half
+    ['.E.E.', '.....', '.MMM.', '.M.M.', '.MMM.'],   // wide
+    ['.....', '.E.E.', '.....', 'MMMMM', '.....'],   // stretched
+    ['.E.E.', '.....', '..M..', '.M.M.', '..M..'],   // round
+    ['.....', '.E.E.', '.....', '..M..', '.....']    // small
+  ];
+  const C = 0, H = 1, W = 2, S = 3, R = 4, SM = 5;
+  // "Hello, my name is, Val": HELLO_VAL, with the word each shape belongs to
+  const HELLO = [
+    [H, 'Hello,'], [S, 'Hello,'], [H, 'Hello,'], [R, 'Hello,'], [SM, 'Hello,'], [C, 'Hello,'], [C, 'Hello,'],
+    [C, 'my'], [W, 'my'], [S, 'my'],
+    [H, 'name'], [S, 'name'], [S, 'name'], [C, 'name'],
+    [S, 'is,'], [H, 'is,'], [C, 'is,'],
+    [H, 'Val!'], [W, 'Val!'], [W, 'Val!'], [H, 'Val!'], [C, 'Val!'], [C, 'Val!']
+  ];
+  const FRAME_MS = 150;
+  const MOUTH_NEUTRAL = ['.....', '.....', '.....', '.MMM.', '.....'];
+
+  const atom = document.getElementById('atom');
+  const bubble = document.getElementById('bubble');
+  const cells = [];
+  for (let k = 0; k < 25; k++) { const i = document.createElement('i'); atom.appendChild(i); cells.push(i); }
+
+  // a canvas like Canvas: 25 pixels, the brighter one wins
+  let px;
+  const clear = () => { px = Array.from({ length: 25 }, () => ({ c: [0, 0, 0], i: 0 })); };
+  function put(r, c, col, i) {
+    if (r < 0 || r > 4 || c < 0 || c > 4 || i <= 0) { return; }
+    const p = px[r * 5 + c];
+    if (i > p.i) { p.i = Math.min(1, i); p.c = col; }
+  }
+  function putSoft(row, col, color, i) {
+    const r0 = Math.floor(row), c0 = Math.floor(col);
+    for (let r = r0; r <= r0 + 1; r++) {
+      for (let k = c0; k <= c0 + 1; k++) {
+        put(r, k, color, i * Math.max(0, 1 - Math.abs(r - row)) * Math.max(0, 1 - Math.abs(k - col)));
+      }
+    }
+  }
+  function addRows(rows) {
+    rows.forEach((line, r) => [...line].forEach((ch, c) => {
+      if (ch === 'E') { put(r, c, EYE, BASE); }
+      if (ch === 'M') { put(r, c, MOUTH, BASE); }
+    }));
+  }
+  // an LED on the page: off is the cover's grey; lit is its colour, glowing
+  function push() {
+    px.forEach((p, k) => {
+      if (p.i <= 0.02) { cells[k].style.background = ''; cells[k].style.boxShadow = ''; return; }
+      const s = Math.min(1, p.i / BASE);
+      const [r, g, b] = p.c.map((v) => Math.round(58 + (v - 58) * s));
+      cells[k].style.background = `rgb(${r},${g},${b})`;
+      cells[k].style.boxShadow = `0 0 ${6 + 10 * s}px ${2 + 3 * s}px rgba(${p.c.join(',')},${0.55 * s})`;
+    });
+  }
+  // the resting face: blink, glance left, glance right, double blink (7 s), as drawNeutral
+  const smooth = (x) => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+  const ramp = (x, a, b) => smooth((x - a) / (b - a));
+  const blink = (x, times) => times.reduce((o, t) => Math.min(o, smooth(Math.abs(x - t) / 0.14)), 1);
+  function neutral(t) {
+    const x = t % 7;
+    const drift = -ramp(x, 2.0, 2.4) + ramp(x, 3.2, 3.6) + ramp(x, 4.2, 4.6) - ramp(x, 5.4, 5.8);
+    const lids = blink(x, [1.0, 6.3, 6.65]);
+    addRows(MOUTH_NEUTRAL);
+    putSoft(1, 1 + drift, EYE, BASE * lids);
+    putSoft(1, 3 + drift, EYE, BASE * lids);
+  }
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let start = null, raf = 0;
+  function frame(now) {
+    const ms = now - start;
+    const n = Math.floor(ms / FRAME_MS);
+    clear();
+    if (n < HELLO.length) {
+      addRows(TALK[HELLO[n][0]]);
+      bubble.textContent = HELLO.slice(0, n + 1).map((f) => f[1]).filter((w, k, a) => a.indexOf(w) === k).join(' ');
+      bubble.classList.add('on');
+    } else {
+      neutral(reduce ? 0 : (ms - HELLO.length * FRAME_MS) / 1000);
+      document.getElementById('after').classList.add('on');
+      document.getElementById('again').disabled = false;
+      atom.setAttribute('aria-label', "Val's face: two blue eyes and an amber mouth");
+      if (ms > HELLO.length * FRAME_MS + 1800) { bubble.classList.remove('on'); }
+    }
+    push();
+    raf = requestAnimationFrame(frame);
+  }
+  function hello() {
+    cancelAnimationFrame(raf);
+    start = performance.now();
+    atom.setAttribute('aria-label', 'Val\'s face, talking: "Hello, my name is, Val!"');
+    raf = requestAnimationFrame(frame);
+  }
+  document.getElementById('switch').onclick = (e) => { e.target.disabled = true; e.target.textContent = 'Val is on'; hello(); };
+  document.getElementById('again').onclick = hello;
+
+  clear(); push();
+  const d = new Date();
+  document.getElementById('today').textContent = d.toISOString().slice(0, 10);
+})();
+</script>
+</body>
+</html>
