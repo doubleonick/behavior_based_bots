@@ -14,8 +14,9 @@
        { cards: [ { photo, press: [...] }, ... ] }   setup cards: photos of Val's screen,
            and the press that answers each ('short', 'long', 'hand', 'lamp')
        { title: 'Build Val', small: 'Vehicle 1' }, { art, w }, { placeholder: '...' }
-   - BUILDS: a build is its drawings folder, a parts overview and a list of modules. The
-     pages pair into spreads in order.
+   - BUILDS: a build is its drawings folder, a title, a list of modules and (optionally)
+     a page of every part laid out. The pages pair into spreads in order; a builds can
+     follow another (waypoint 0 builds the body, waypoint 1 adds to it).
 
    The drawings are made by cad/render/render_build_<build>.sh and packaged by
    cad/render/package_build.py; the setup photos come from web/reference/setup_<build>/.
@@ -50,7 +51,7 @@ window.GUIDE.build = {
     ],
     // underneath: the servo on the left, its cable in S1; the wheel over the middle
     'drive-left': [
-      [{ turn: true }, { step: 's5', parts: [['servo', 1]], w: 240, chip: 'S1' }, { step: 's6', parts: [['pulley', 1], ['tyre', 1]], w: 240 }]
+      [{ turn: true }, { step: 's5', parts: [['servo', 1]], w: 215, chip: 'S1' }, { step: 's6', parts: [['pulley', 1], ['tyre', 1]], w: 215 }]
     ],
     // the M12 counterweight, put together, then pegged on through a grey 1x3
     counterweight: [
@@ -84,7 +85,9 @@ window.GUIDE.build = {
 
   builds: {
     // Vehicle 1: one module, one wheel, the DLight looking up (waypoint 1)
-    v1: { art: 'v1', title: 'Vehicle 1', overview: 'parts',
-          modules: ['base', 'drive-left', 'counterweight', 'front-dlight-caster', 'cable-port-b', 'setup-vehicle'] }
+    // Waypoint 0: Val's body (the brain, the face, the battery); Val wakes up but can't move
+    v0: { art: 'v1', title: "Val's body", modules: ['base'] },
+    // Vehicle 1: one wheel, the DLight looking up (waypoint 1), on the body from waypoint 0
+    v1: { art: 'v1', title: 'Vehicle 1', modules: ['drive-left', 'counterweight', 'front-dlight-caster', 'cable-port-b', 'setup-vehicle'] }
   }
 };

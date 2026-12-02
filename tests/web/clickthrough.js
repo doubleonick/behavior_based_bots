@@ -16,8 +16,9 @@ const { chromium } = require('playwright');
     ['prologue1', '#prologue1 [data-go="prologue2"]'],
     ['prologue2', '#prologue2 [data-go="prologue3"]'],
     ['prologue3', '#prologue3 [data-go="meet-val"]'],
-    ['meet-val', '#meet-val [data-go="button"]'],
-    ['button', '#toMap'],
+    ['meet-val', '#meet-val .leaf.right .turn'],
+    ['build-v0-1', '#build-v0-1 .leaf.right .turn'],
+    ['wake', '#toMap'],
   ];
   for (const [view, sel] of steps) {
     const shown = await p.evaluate(v => !document.getElementById(v).hidden, view);
@@ -33,12 +34,14 @@ const { chromium } = require('playwright');
   const route = await p.evaluate(() => document.querySelectorAll('#map svg.route path').length);
   // then on through stop 1, by clicks: its opening, the build, Watch, What are they doing?, Look inside, Try it
   const stop1 = [
-    ['map', '#map .place.next'], ['stop1', '#stop1 .leaf.right .turn'],
+    ['map', '#map .place.next'], ['stop1', '#stop1 .leaf.right .turn'], ['watch', '#watch .leaf.right .turn'],
+    ['describe', '[data-choice="light"]'], ['describe', '#describe .leaf.right .turn'],
+    ['canval', '[data-key="canValGuess"]'], ['canval', '[data-key="canValWire"]'], ['canval', '#canval .leaf.right .turn'],
     // the build's spreads (content/builds.js), each turned by its corner link
-    ...[1, 2, 3, 4, 5, 6].map((k) => ['build-v1-' + k, '#build-v1-' + k + ' .leaf.right .turn']),
-    ['watch', '#watch [data-go="describe"]'],
-    ['describe', '[data-choice="light"]'], ['describe', '#describe [data-go="look"]'],
-    ['look', '[data-answer="yes"]'], ['look', '#look [data-go="try"]'], ['try', '[data-change="minus"]'],
+    ...[1, 2, 3, 4, 5].map((k) => ['build-v1-' + k, '#build-v1-' + k + ' .leaf.right .turn']),
+    ['try', '[data-pred="in the dark"]'], ['try', '#try .leaf.right .turn'],
+    ['look', '[data-answer="yes"]'], ['look', '#look .leaf.right .turn'],
+    ['report', '[data-key="rq_val"]'],
   ];
   for (const [view, sel] of stop1) {
     const shown = await p.evaluate(v => !document.getElementById(v).hidden, view);
@@ -51,8 +54,9 @@ const { chromium } = require('playwright');
     }
     await p.waitForTimeout(500);
   }
-  const predictShown = await p.evaluate(() => !!document.querySelector('#try [data-predict]'));
-  if (!predictShown) { errs.push('Try it: no prediction choices after a change'); }
+  // the Creature Report remembers the answer; Try it kept the prediction
+  const kept = await p.evaluate(() => { const v = JSON.parse(localStorage.getItem('val-guide') || '{}'); return !!(v.report && v.report.val && v.trials && v.trials.t1 && v.trials.t1.pred); });
+  if (!kept) { errs.push('the trial prediction or the report answer was not kept'); }
   await p.evaluate(() => { location.hash = '#map'; });
   await p.waitForTimeout(400);
   const end = await p.evaluate(() => location.hash);

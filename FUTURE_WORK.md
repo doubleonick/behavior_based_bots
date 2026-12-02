@@ -11,6 +11,12 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-02** · The guide follows *The story*: Meet Val is short (build Val's body, the base
+  module; wake Val up; "Will Val become an agent?"), the button tour is gone (the setup cards
+  carry the presses); waypoint 1 is the shared loop: arrive and the mystery, Watch (two jellies,
+  + and −, and the woodlouse), What are they doing?, Can Val do that? (predict), build and set
+  up, Try it (trials on the real Val, a simulated Val beside), Look inside, Creature Report
+  (is it an agent? can Val do that? is Val an agent?) with the Jelly Shallows sticker.
 - **2026-12-02** · `web/OUTLINE.md`, *The story: your expedition, Val your companion*: the
   owner's flow, Val as companion (not guide), one notebook (the Handbook dropped), the agent
   checklist with badges (rungs tentative), the Catch Unit for "grabs and carries", and the

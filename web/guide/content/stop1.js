@@ -14,44 +14,33 @@ window.GUIDE.stop1 = {
   valArt: 'build/v1/top.webp',
 
   intro: {
-    heading: 'Vehicle 1',
-    sub: 'Waypoint 1: one sense, one push',
-    story: '[The story for this waypoint: arriving at the Jelly Shallows. The owner writes it.]',
+    heading: 'The Jelly Shallows',
+    sub: 'Waypoint 1',
+    story: '[The story for this waypoint: arriving at the Jelly Shallows, warm bright water near the shore. The owner writes it.]',
     jellies: [
       'Jellies have swum in the sea for more than 500 million years.',
       'A jelly has no front and no back, no left and no right: its body is round.',
       'It has one way to move: it squeezes its bell. What it feels makes it squeeze faster or slower.'
     ],
     jellyLabels: { bell: ['the bell', '(squeezes to push)'], net: ['a net of nerves', '(no brain)'], round: ['no left, no right', ''] },
-    valToo: 'Val can be like that too: one sense, one wheel, no sides.',
-    build: 'Build',
-    buildSteps: [
-      'One wheel on Val.',
-      'A light sensor, pointing up at the light.',
-      'A lamp fixed above one half of the floor.',
-      'On Val, set it up: the setup cards show every picture Val will show you.'
-    ],
-    setupCards: '[The setup cards for Vehicle 1 go here.]',
-    pulse: "This Val pushes in beats, like a jelly's bell: the more it feels, the more often it pushes.",
-    grownUp: '[For the grown-up: Vehicle 1 uses the pulse drive (PULSE_DRIVE 1, PUSH_GLIDE in Val_Vehicle). The Handbook has the steps and why.]',
-    toBuild: 'build Val',
-    next: 'start: 1 · Watch'
+    mysteryKicker: 'The mystery',
+    mystery: 'Some jellies always end up in the shade. Others always end up in the sun. But a jelly has no brain, and nothing in it knows where the shade is.',
+    mysteryAsk: 'How?',
+    toWatch: 'go and watch'
   },
 
-  // the running head over each step's spread (2026-11-30: replaces the row of step boxes)
-  runhead: 'Waypoint 1',
-  of: 'of',
-  steps: ['Watch', 'What are they doing?', 'Look inside', 'Try it'],
+  steps: ['Watch', 'What are they doing?', 'Can Val do that?', 'Try it', 'Look inside', 'Creature Report'],
 
   watch: {
     heading: '1 · Watch',
-    text: 'Val and a woodlouse both feel light, under the same pool of it. Press Play and watch where each one spends its time.',
-    woodlouse: "The woodlouse is a living cousin: it came long after the jellies, but it still uses their oldest trick.",
-    valWindow: 'Val',
-    louseWindow: 'Specimen · woodlouse',
-    play: 'Play both',
+    text: 'Two jellies in the same pool of light. One pulses more when it is bright; the other pulses less.',
+    jellyPlus: 'jelly · more light, more pulses',
+    jellyMinus: 'jelly · more light, fewer pulses',
+    louseWindow: 'woodlouse · more light, faster',
+    woodlouse: 'The woodlouse came long after the jellies, but it still uses their oldest trick.',
+    play: 'Play',
     pause: 'Pause',
-    note: '[For now Val is simulated, pushing in beats; real runs of Val, filmed from above, will replace it.]',
+    note: 'Watch where each one spends its time: the orange shows it.',
     next: 'next: 2 · What are they doing?'
   },
 
@@ -73,11 +62,41 @@ window.GUIDE.stop1 = {
     picked: 'You picked:',
     tryAgain: 'Try one more.',
     grownUp: '[For the grown-up: every choice sounds reasonable, and none is marked wrong. The words describe how it looks from outside. A useful question: "Does it ever turn toward or away from anything?"]',
-    next: 'next: 3 · Look inside'
+    next: 'next: 3 · Can Val do that?'
+  },
+
+  // 3: before building, the explorer predicts (2026-12-02: the build answers this question)
+  canVal: {
+    heading: '3 · Can Val do that?',
+    text: 'Val will have one light sensor and one wheel: no front sensor and back sensor, no left and right. A bit like a jelly.',
+    ask: 'Could Val end up in the shade, like the first jelly?',
+    answers: ['yes', 'no', 'not sure'],
+    wireAsk: 'Which wire do you think it needs?',
+    wires: ['+ more light, more push', '− more light, less push', "I'm not sure"],
+    then: "There's only one way to find out: build it.",
+    toBuild: 'build Val'
+  },
+
+  // 4: trials on the real Val, on the floor
+  trials: {
+    heading: '4 · Try it',
+    text: 'Set Val down on the dim side, a lamp on the other. For each trial: predict first, then run Val three times and mark where it stopped.',
+    list: [
+      { id: 't1', what: '+ wire', why: 'more light, more pushes' },
+      { id: 't2', what: '− wire', why: 'more light, fewer pushes' },
+      { id: 't3', what: '+ wire, lamp moved', why: 'the lamp on the other side' }
+    ],
+    where: ['in the dark', 'in the light', 'at the wall'],
+    cols: ['I change', 'I predict:', 'Val stopped:'],
+    noVal: "No Val to hand? This one is simulated:",
+    valWindow: 'Val (simulated)',
+    play: 'Play',
+    pause: 'Pause',
+    next: 'next: 5 · Look inside'
   },
 
   inside: {
-    heading: '3 · Look inside',
+    heading: '5 · Look inside',
     ask: ['Could Val', 'with just one light sensor joined to one wheel: more light, more pushes?'],
     yes: 'Yes',
     no: 'No way',
@@ -97,31 +116,26 @@ window.GUIDE.stop1 = {
     ],
     moral: "It looks complicated from outside, and it's simple inside.",
     grownUp: "[For the grown-up: Braitenberg's point: it is easier to build behaviour than to work out how it is built from watching it. The child's word describes the outside; the wiring is one line. Woodlice lose water easily, and light usually means sun and dry air. The jelly examples: surface-avoiding jellies (medium confidence for jellies in general); Cassiopea in sunny shallows.]",
-    next: 'next: 4 · Try it'
+    next: 'next: 6 · Creature Report'
   },
 
-  tryIt: {
-    heading: '4 · Try it',
-    text: 'Change one thing. Predict where the woodlouse will end up, then watch. Val runs with the same wiring beside it.',
-    changes: [
-      { id: 'plus', label: '+ wire', note: 'More light, more pushes.' },
-      { id: 'minus', label: '− wire', note: 'More light, fewer pushes.' },
-      { id: 'move', label: 'Move the light to the other side', note: 'The lamp shines on the other half now.' }
+  // 6: the Creature Report, and the expedition's questions (2026-12-02)
+  report: {
+    heading: '6 · Creature Report',
+    sub: 'Waypoint 1 · The Jelly Shallows',
+    observed: 'What I observed:',
+    questions: [
+      { id: 'jelly', q: 'Is the jelly an agent?' },
+      { id: 'louse', q: 'Is the woodlouse an agent?' },
+      { id: 'canval', q: 'Can Val do what they do?' },
+      { id: 'val', q: 'Is Val an agent?' }
     ],
-    predictAsk: 'Where will the woodlouse end up?',
-    predictions: ['in the dim', 'in the light', 'all over'],
-    watching: 'Watching…',
-    seconds: 'of 20 seconds',
-    verdictRight: 'You said {p}. It ended up {o}.',
-    whyPlus: 'With a + wire, more light means more pushes: it hurries out of the light and lingers in the dim.',
-    whyMinus: 'With a − wire, more light means fewer pushes: it lingers in the light and hurries through the dim.',
-    whyAll: 'This time it wandered about evenly. The wobble is random: try the same thing again.',
-    whyOdd: 'This time it went the other way: the wobble is random, and 20 seconds is short. Try the same thing again and see.',
-    timeDim: 'It spent {n}% of its time in the dim half.',
-    timeLight: 'It spent {n}% of its time in the lit half.',
-    again: 'Change something else to try again.',
-    notebook: 'My notebook',
-    cols: ['#', 'I changed', 'I predicted', 'It ended up'],
+    answers: ['yes', 'no', 'not sure'],
+    why: 'Why do you think so?',
+    rung: 'New on the checklist: moves more or less with what it senses',
+    sticker: 'Your Jelly Shallows sticker',
+    stickerWait: 'Your sticker goes here when the report is done',
     toMap: 'back to the map'
   }
+
 };

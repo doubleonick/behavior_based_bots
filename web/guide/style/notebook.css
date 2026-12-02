@@ -394,6 +394,36 @@ button{font:inherit}
 .build .bar{width:44px;height:14px;border-radius:7px;background:var(--pen)}
 .build .legend{display:flex;gap:18px;align-items:center;justify-content:center;margin:2px 0 10px}
 
+
+/* ================= waypoint 1's loop (2026-12-02) ================= */
+.mystery{border:2px solid var(--ink);border-radius:6px;padding:10px 14px;background:rgba(255,253,246,.6);transform:rotate(-.6deg);margin-top:10px}
+.mystery .kicker{font:13px var(--print-sc);letter-spacing:.14em;color:var(--label-rule)}
+.mystery .write{margin:4px 0}
+textarea.notes{width:100%;min-height:96px;font:20px/1.5 var(--hand);color:var(--pen);background:repeating-linear-gradient(transparent 0 29px,#c9bfa6 29px 30px);border:none;border-bottom:1px solid #c9bfa6;resize:vertical;padding:0 4px;line-height:30px}
+.qline{margin:8px 0 0}
+.qline + .choices{margin:4px 0 6px}
+.log.trials td{vertical-align:top;font-size:16px}
+.log.trials .picks{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.log.trials .pick{font:400 15px var(--hand);background:none;border:1.2px solid #b9a982;border-radius:12px;padding:0 8px;cursor:pointer;color:var(--ink)}
+.log.trials .pick.picked{background:var(--hilite);border-color:var(--ink)}
+.log.trials .tally{font-size:15px;line-height:1.7}
+.log.trials .marks{color:var(--pen);letter-spacing:1px}
+.sticker-spot{width:110px;height:110px;border:2px dashed #b4a988;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font:15px var(--hand);color:var(--pencil);margin:8px auto;padding:10px}
+.sticker-spot.on{border:none;padding:0}
+.sticker-spot img{width:100%;filter:drop-shadow(2px 0 0 #fbf8f0) drop-shadow(-2px 0 0 #fbf8f0) drop-shadow(0 2px 0 #fbf8f0) drop-shadow(0 -2px 0 #fbf8f0) drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+/* a photo of Val's screen, taped into the notebook */
+.taped{display:block;width:150px;height:150px;object-fit:cover;margin:10px auto;border-radius:4px;transform:rotate(-1.5deg);box-shadow:0 1px 3px rgba(0,0,0,.35);border:4px solid #fbf8f0}
+
+
+.trial{margin:0 0 12px}
+.trial .write{margin:0 0 4px}
+.trial .row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:3px 0}
+.trial .lbl{font:13px var(--print-sc);letter-spacing:.06em;color:var(--pencil);min-width:84px}
+.trial .pick{font:400 15px var(--hand);background:none;border:1.2px solid #b9a982;border-radius:12px;padding:0 8px;cursor:pointer;color:var(--ink)}
+.trial .pick.picked{background:var(--hilite);border-color:var(--ink)}
+.trial .marks{color:var(--pen);letter-spacing:1px}
+.small-window .window{max-width:220px}
+
 @media (prefers-reduced-motion:reduce){.band,.ribbon,.pagemark{transition:none}.touch i{animation:none!important;opacity:1}.place.next::before{animation:none;opacity:1}}
 
 /* on a phone the map keeps a readable size and slides sideways (after the rule that

@@ -299,6 +299,15 @@ gates alternate above). "The very first cells only kept themselves going" is the
 starting line, not settled science (bacteria swim toward food); an early waypoint or side
 trail can say so.
 
+**In the guide (2026-12-02):** Meet Val is a short meeting: the companion, building Val's
+body (the base module), waking it up, and the question "Will Val become an agent?"; the
+tour of Val's parts and the button page are gone (the setup cards carry the presses).
+Waypoint 1 runs the loop: arrive and the mystery; 1 Watch (two jellies, + and −, and the
+woodlouse); 2 What are they doing?; 3 Can Val do that? (a prediction, before building);
+the build and setup; 4 Try it (trials on the real Val, with a simulated Val for anyone
+without one); 5 Look inside; 6 the Creature Report (is the jelly / the woodlouse an agent?
+can Val do what they do? is Val an agent?) and the sticker.
+
 ### The agent checklist and badges (concept 2026-12-02; rungs tentative)
 
 A page in the notebook: Val's own checklist, filled in pencil as the expedition goes, so

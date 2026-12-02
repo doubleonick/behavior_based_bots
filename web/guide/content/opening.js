@@ -104,35 +104,36 @@ window.GUIDE = {
     notYet: 'Not yet: the route will reach here.'
   },
 
+  // Waypoint 0 (owner, 2026-12-02): meeting a companion, not a tour of its mechanics.
+  // Build Val's body (the base module, content/builds.js), wake Val up, then the map.
   meetVal: {
     heading: 'Meet Val',
-    sub: 'Waypoint 0: Val wakes up',
-    story: '[Val has a face, but it can\'t feel anything or move yet, like the very first living things. The story for this waypoint goes here.]',
-    tryIt: '[TRY IT] Switch Val on and listen: what does it say? Watch its face.',
-    predict: 'What I think Val will say:',
-    labels: {
-      face: ['the face', "(it's the button too!)"],
-      sockets: ["sockets for Val's senses", '(later)'],
-      wheel: ['the wheel', '']
-    },
+    sub: 'Waypoint 0: your companion',
+    story: '[The story for this waypoint: in the workshop, the robot you will take on the expedition. The owner writes it.]',
+    lines: [
+      'Val Brooks is a robot. It will come with you on the whole expedition.',
+      "Val starts with almost nothing, like the first cells: no senses, no way to move. At every waypoint, you'll give it something new, and test whether it can do what the creatures do."
+    ],
+    bodyArt: 'build/v1/s4.webp',
+    bodyAlt: "Val's body: the frame, the Atom Motion with its battery, and the Atom Matrix on the back end",
+    toBuildLine: "First, put Val's body together: a brain, a face and a battery.",
+    toBuild: "build Val's body",
+    build: 'v0',
     valArt: 'build/v1/top.webp',   // Val as built (Vehicle 1), from above, in the build's ink and wash (2026-12-02)
-    valAlt: 'Val seen from above: a black frame with a blue battery, a face screen at the back, and wheels at the sides',
-    next: "Next: learn Val's one button.",
-    toButton: "learn Val's button",
-    grownUp: '[For the grown-up: before waypoint 0 the firmware goes on Val once, from a computer, and the battery needs charging. The Handbook has the steps.]'
+    valAlt: 'Val seen from above: a black frame with a blue battery, a face screen at the back, and a light sensor at the front'
   },
 
-  button: {
-    heading: "Val's one button",
-    lede: "Val's face is also its only button. You answer Val's questions by pressing it in three ways.",
-    presses: [
-      { kind: 'short', name: 'Short press', how: 'a quick tap', means: 'change the answer' },
-      { kind: 'long', name: 'Long press', how: 'hold, count "one", let go', means: 'keep the answer' },
-      { kind: 'hold', name: 'Hold 2 seconds', how: 'while Val is driving or resting', means: 'start setup again' }
+  wake: {
+    heading: 'Wake Val up',
+    switchOn: "Turn Val over. The switch is at the back, under Val's face. Switch it on, and watch the face.",
+    predict: 'What do you think Val will do?',
+    photo: 'setup/v1/01_face_greeting.webp',
+    photoAlt: "Val's face: two blue eyes and an amber mouth",
+    promise: [
+      'Val is awake! It has a face, and it can show you what it is doing.',
+      "But it can't feel anything yet, and it can't move. Like the first cells, it can't do what agents do. Not yet."
     ],
-    tryHeading: 'Try it on Val',
-    tryIt: '[TRY IT: what to try with the button at waypoint 0, for the owner to write.]',
-    later: 'At every waypoint, the setup cards show each picture Val will show you, and which press answers it.',
+    question: 'Will Val become an agent?',
     toMap: 'turn the page for the map'
   },
 

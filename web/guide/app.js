@@ -2,7 +2,7 @@
    art/<style>/ and the look in style/<style>.css. Holds no words of its own (they are
    all in the content) and no colours (they are all in the style).
 
-   One view at a time, named in the address: #cover, #inside, #map, #meet-val, #button.
+   One view at a time, named in the address: #cover, #inside, #map, #meet-val, #wake, ...
    The explorer's name, cover colour and progress are remembered in this browser only
    (saving that travels between machines is planned: see web/OUTLINE.md, Progress). */
 (function () {
@@ -10,7 +10,10 @@
   const G = window.GUIDE;
   const STYLE = 'notebook';
   // the opening's views, then any pages other files add (stop1.js adds stop 1's)
-  const VIEWS = ['cover', 'inside', 'map', 'meet-val', 'button'].concat(Object.keys(window.GUIDE_PAGES || {}));
+  // waypoint 0's build (Val's body), between Meet Val and Wake Val up: its spreads are
+  // registered before the list of views is made
+  if (window.GuideBuild && G.meetVal.build) { window.GuideBuild.register(G.meetVal.build, 'meet-val', 'wake', 'Waypoint 0'); }
+  const VIEWS = ['cover', 'inside', 'map', 'meet-val', 'wake'].concat(Object.keys(window.GUIDE_PAGES || {}));
   const MAP_W = 1040, MAP_H = 840;
 
   // ---------- small helpers ----------
@@ -215,72 +218,60 @@
         <div class="maptitle">${esc(M.title)}</div>
         <div class="uncharted">${esc(M.uncharted)}</div>
         ${places}
-        <button class="turn back" type="button" data-go="button">← ${esc(G.nav.back)}</button>
+        <button class="turn back" type="button" data-go="wake">← ${esc(G.nav.back)}</button>
         ${onward}
       </div></div>`;
   }
 
-  // ---------- Meet Val ----------
+  // ---------- Meet Val (waypoint 0): a short meeting, not a tour (owner, 2026-12-02) ----------
+  // Meet Val -> build Val's body (the base module) -> wake Val up -> the map
+  const V0 = () => (window.GuideBuild && G.meetVal.build) ? window.GuideBuild.views(G.meetVal.build) : [];
   function renderMeetVal() {
-    const V = G.meetVal, L = V.labels;
-    const n = (cls, [a, b]) => `<span class="n ${cls}">${esc(a)}${b ? `<br><span class="pencilnote">${esc(b)}</span>` : ''}</span>`;
+    const V = G.meetVal;
     $('meet-val').innerHTML = `<div class="spread">
       <div class="leaf left">
         <h2 class="head"><span>${esc(V.heading)}</span><span class="date">${esc(today())}</span></h2>
         <span class="uline" aria-hidden="true"></span>
         <p class="sub">${esc(V.sub)}</p>
-        <p class="write">${esc(V.story)}</p>
-        <div class="placeholder">${esc(V.tryIt)}</div>
-        <label class="fill">${esc(V.predict)} <input id="predict" type="text" maxlength="60" value="${esc(saved.predict || '')}"></label>
+        <div class="placeholder">${esc(V.story)}</div>
+        ${V.lines.map((l) => `<p class="write">${esc(l)}</p>`).join('')}
         <button class="turn back" type="button" data-go="prologue3">← ${esc(G.nav.back)}</button>
-        <span class="pageno">7</span>
+        <span class="pageno"></span>
       </div>
       <div class="leaf right">
-        <div class="sketch">
-          <img src="${art(V.valArt)}" alt="${esc(V.valAlt)}">
-          <svg viewBox="0 0 400 400" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <path d="M70 336 C110 336 140 314 156 300"/><path d="M146 298 l11 1 l-5 9"/>
-            <path d="M330 120 C300 118 260 116 230 130"/><path d="M240 124 l-11 7 l11 4"/>
-            <path d="M336 300 C330 280 320 262 310 248"/><path d="M306 258 l3 -11 l8 8"/>
-          </svg>
-          ${n('face', L.face)}${n('sockets', L.sockets)}${n('wheel', L.wheel)}
-        </div>
-        <p class="write">${esc(V.next)}</p>
-        <button class="turn" type="button" data-go="button">${esc(V.toButton)} →</button>
-        <div class="slip">${esc(V.grownUp)}</div>
-        <span class="pageno">8</span>
+        <img class="pro-art" src="${art(V.bodyArt)}" alt="${esc(V.bodyAlt)}" style="max-width:300px">
+        <p class="write">${esc(V.toBuildLine)}</p>
+        <button class="turn" type="button" data-go="${V0()[0] || 'wake'}">${esc(V.toBuild)} →</button>
+        <span class="pageno"></span>
+      </div>
+    </div>`;
+  }
+
+  function renderWake() {
+    const W = G.wake;
+    $('wake').innerHTML = `<div class="spread">
+      <div class="leaf left">
+        <h2 class="head"><span>${esc(W.heading)}</span></h2>
+        <span class="uline" aria-hidden="true"></span>
+        <p class="write">${esc(W.switchOn)}</p>
+        <label class="fill">${esc(W.predict)} <input id="predict" type="text" maxlength="60" value="${esc(saved.predict || '')}"></label>
+        <div class="cards one"><img class="taped" src="${art(W.photo)}" alt="${esc(W.photoAlt)}"></div>
+        <button class="turn back" type="button" data-go="${V0()[V0().length - 1] || 'meet-val'}">← ${esc(G.nav.back)}</button>
+        <span class="pageno"></span>
+      </div>
+      <div class="leaf right">
+        ${W.promise.map((l) => `<p class="write">${esc(l)}</p>`).join('')}
+        <p class="write big pen">${esc(W.question)}</p>
+        <button class="turn" type="button" id="toMap">${esc(W.toMap)} →</button>
+        <span class="pageno"></span>
       </div>
     </div>`;
     $('predict').oninput = (e) => save({ predict: e.target.value });
-  }
-
-  // ---------- Val's button ----------
-  function renderButton() {
-    const B = G.button;
-    const presses = B.presses.map((p) => `<div class="press"><span class="touch ${p.kind}" aria-hidden="true"><b><i></i></b></span>
-        <span><b>${esc(p.name)}</b><small>${esc(p.how)}: ${esc(p.means)}</small></span></div>`).join('');
-    $('button').innerHTML = `<div class="spread">
-      <div class="leaf left">
-        <h2 class="head"><span>${esc(B.heading)}</span></h2>
-        <span class="uline" aria-hidden="true"></span>
-        <p class="write">${esc(B.lede)}</p>
-        <div class="presses">${presses}</div>
-        <button class="turn back" type="button" data-go="meet-val">← ${esc(G.nav.back)}</button>
-        <span class="pageno">9</span>
-      </div>
-      <div class="leaf right">
-        <p class="sub">${esc(B.tryHeading)}</p>
-        <div class="placeholder">${esc(B.tryIt)}</div>
-        <p class="write">${esc(B.later)}</p>
-        <button class="turn" type="button" id="toMap">${esc(B.toMap)} →</button>
-        <span class="pageno">10</span>
-      </div>
-    </div>`;
     $('toMap').onclick = () => { save({ metVal: true }); location.hash = '#map'; };
   }
 
   // ---------- one view at a time ----------
-  const RENDER = Object.assign({ cover: renderCover, inside: renderInside, map: renderMap, 'meet-val': renderMeetVal, button: renderButton },
+  const RENDER = Object.assign({ cover: renderCover, inside: renderInside, map: renderMap, 'meet-val': renderMeetVal, wake: renderWake },
                                window.GUIDE_PAGES || {});
   function show() {
     const id = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'cover';
@@ -303,7 +294,8 @@
   // anywhere (a build's pages) renumbers everything after it ----------
   function readingOrder() {
     const build = (window.GuideBuild && G.stop1 && G.stop1.build) ? window.GuideBuild.views(G.stop1.build) : [];
-    return ['prologue1', 'prologue2', 'prologue3', 'meet-val', 'button', 'stop1'].concat(build, ['watch', 'describe', 'look', 'try']);
+    const v0 = (window.GuideBuild && G.meetVal.build) ? window.GuideBuild.views(G.meetVal.build) : [];
+    return ['prologue1', 'prologue2', 'prologue3', 'meet-val'].concat(v0, ['wake', 'stop1', 'watch', 'describe', 'canval'], build, ['try', 'look', 'report']);
   }
   function numberPages(id) {
     const i = readingOrder().indexOf(id);

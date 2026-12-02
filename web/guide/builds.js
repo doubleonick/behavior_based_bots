@@ -17,8 +17,16 @@
   // the pages of a build: its overview, then each module's pages in turn
   function pagesOf(name) {
     const b = B().builds[name];
-    const pages = [[{ title: 'build', small: b.title }, { art: b.overview, w: 440 }]];
-    b.modules.forEach((m) => { B().modules[m].forEach((pg) => pages.push(pg)); });
+    const title = { title: 'build', small: b.title };
+    const pages = [];
+    b.modules.forEach((m) => {
+      B().modules[m].forEach((pg) => {
+        // the setup cards begin on a left-hand page, so they fill a spread
+        if (pg.some((x) => x.title === 'setup') && pages.length % 2) { pages.push([]); }
+        pages.push(pg);
+      });
+    });
+    if (b.overview) { pages.unshift([title, { art: b.overview, w: 440 }]); } else { pages[0] = [title].concat(pages[0]); }
     if (pages.length % 2) { pages.push([]); }
     return pages;
   }

@@ -65,6 +65,10 @@ reading order (`app.js`), so added spreads renumber what follows. The drawings c
 `art/notebook/build/v1/`); the setup photos from `web/reference/setup_v1/` (into
 `art/notebook/setup/v1/`). A new build reuses the modules and gives its own drawings.
 
+**Since 2026-12-02 (*The story* in `web/OUTLINE.md`):** `#prologue3` → `#meet-val` →
+`#build-v0-1` (Val's body) → `#wake` → `#map` → `#stop1` (arrive) → `#watch` → `#describe` →
+`#canval` → `#build-v1-1`…`-5` → `#try` → `#look` → `#report` → `#map`. The button tour is gone.
+
 ## Checking it
 
 `node tests/web/clickthrough.js` (and `... 390` for a phone) clicks from the cover to
