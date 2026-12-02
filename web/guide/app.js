@@ -284,6 +284,15 @@
   function show() {
     const id = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'cover';
     RENDER[id]();
+    paged(id);
+    if (id !== 'cover') { ribbonOn(id); }
+    VIEWS.forEach((v) => { $(v).hidden = v !== id; });
+    window.scrollTo(0, 0);
+  }
+
+  // each page's words go in a page body that scrolls inside the leaf, clear of the corner
+  // links; a page that redraws itself after a click calls this again (GuideKit.redraw)
+  function paged(id) {
     $(id).querySelectorAll('.leaf').forEach((leaf) => {
       const body = document.createElement('div');
       body.className = 'pagebody';
@@ -293,9 +302,13 @@
       leaf.prepend(body);
     });
     numberPages(id);
-    if (id !== 'cover') { ribbonOn(id); }
-    VIEWS.forEach((v) => { $(v).hidden = v !== id; });
-    window.scrollTo(0, 0);
+  }
+  // redraw the page on view (after a click), keeping where its pages were scrolled
+  function redraw(id) {
+    const tops = [...$(id).querySelectorAll('.pagebody')].map((b) => b.scrollTop);
+    RENDER[id]();
+    paged(id);
+    $(id).querySelectorAll('.pagebody').forEach((b, i) => { b.scrollTop = tops[i] || 0; });
   }
 
   // ---------- page numbers (2026-12-01): counted in reading order, so a spread added
@@ -303,7 +316,7 @@
   function readingOrder() {
     const build = (window.GuideBuild && G.stop1 && G.stop1.build) ? window.GuideBuild.views(G.stop1.build) : [];
     const v0 = (window.GuideBuild && G.meetVal.build) ? window.GuideBuild.views(G.meetVal.build) : [];
-    return ['prologue1', 'prologue2', 'prologue3', 'meet-val'].concat(v0, ['wake', 'stop1', 'watch', 'describe', 'canval'], build, ['try', 'look', 'report']);
+    return ['prologue1', 'prologue2', 'prologue3', 'meet-val'].concat(v0, ['wake', 'stop1', 'watch', 'describe', 'canval'], build, ['try', 'whatif', 'look', 'report']);
   }
   function numberPages(id) {
     const i = readingOrder().indexOf(id);
@@ -376,7 +389,7 @@
   window.addEventListener('resize', fit);
 
   load();
-  window.GuideKit = { esc, art, today, save, saved: () => saved, $ };
+  window.GuideKit = { esc, art, today, save, saved: () => saved, $, redraw };
   document.documentElement.dataset.cover = coverColour();
   window.addEventListener('hashchange', show);
   show();

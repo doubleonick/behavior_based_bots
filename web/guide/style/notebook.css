@@ -174,7 +174,9 @@ button{font:inherit}
   /* at least page-shaped; a page this small grows rather than scrolls */
   .leaf{height:auto;min-height:calc((100vw - 32px) * 632 / 458)}
   .pagebody{overflow:visible}
-  .pagebody{padding:26px 22px 12px 26px}
+  .pagebody{padding:26px 22px 12px 26px;flex:none}
+  .mini{width:136px;grid-template-columns:1fr 64px}.mini svg{width:62px;height:62px}
+  .bcard{zoom:.95}
   .leaf.left,.leaf.right{border-radius:6px 16px 16px 6px;box-shadow:inset 22px 0 26px -18px rgba(70,50,20,.45)}
 }
 .pageno{position:absolute;bottom:16px;font:15px var(--hand);color:var(--pencil)}
@@ -436,3 +438,82 @@ textarea.notes{width:100%;min-height:96px;font:20px/1.5 var(--hand);color:var(--
 /* on a phone the map keeps a readable size and slides sideways (after the rule that
    shrinks the notebook to fit, so it wins) */
 @media (max-width:760px){.mapspread{width:740px;zoom:1}}
+
+/* ---------- waypoint structure (2026-12-02): habitats, the cards, ranking, the checklist ---------- */
+.center{text-align:center}
+.right-al{text-align:right;margin:8px 4px 0}
+.habitat .window{max-width:300px;margin-top:18px}
+.linkish{font:400 20px var(--hand);color:var(--pen);background:none;border:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px 6px}
+/* the behaviour cards: two-sided, landscape (5:3), one ink, one pip in two corners */
+.bcard{display:block;width:330px;height:198px;perspective:900px;cursor:pointer;background:none;border:none;padding:0;font:inherit;color:inherit;margin:0 auto}
+.bcard .in{display:block;position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.bcard.flipped .in{transform:rotateY(180deg)}
+.bcard .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;background:#fbf7ec;border:1.5px solid #6f6248;box-shadow:0 2px 0 rgba(51,37,26,.12),0 4px 10px rgba(51,37,26,.25);overflow:hidden;display:grid;text-align:left}
+.bcard .face.back{transform:rotateY(180deg);grid-template-columns:112px 1fr;align-items:center;padding:10px 24px 10px 18px;background:#f4efe0}
+.bcard .frame{position:absolute;inset:6px;border:1px solid #6f6248;border-radius:8px;opacity:.45;pointer-events:none}
+.bcard .corner{position:absolute;width:20px;height:20px;line-height:0}
+.bcard .corner svg{width:20px;height:20px}
+.bcard .corner.tl{left:10px;top:10px}.bcard .corner.br{right:10px;bottom:10px;transform:rotate(180deg)}
+.bcard .front{grid-template-columns:1fr 132px;align-items:center;padding:14px 16px 14px 40px}
+.bcard .front .word{font:400 34px/1 var(--print);color:var(--ink)}
+.bcard .front .q{font:300 14px var(--hand);color:var(--pencil);margin-top:6px}
+.bcard .front > svg{width:128px;height:128px}
+.bcard .back > svg{width:112px;height:140px}
+.bcard .does{font:400 16.5px/1.25 var(--hand);color:var(--ink)}
+.bcard .how{font:13px var(--print-sc);letter-spacing:.06em;color:var(--pencil);margin-top:6px}
+.bcard .found{font:300 13px var(--hand);color:var(--pencil);margin-top:5px}
+.bcard .found span{display:inline-block;min-width:70px;border-bottom:1px solid #b9ae9c;margin-left:4px;color:var(--pen)}
+.lookcards{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.lookcards .bcard{zoom:.8}
+.cardkey{display:flex;gap:10px;align-items:center;font:300 15px/1.35 var(--hand);color:var(--pencil)}
+.cardkey svg{flex:none;width:40px;height:40px}
+/* ranking: the hand and three rows of small cards */
+.hand,.rankrow .slot{display:flex;flex-wrap:wrap;gap:8px;min-height:104px;padding:8px;border:1.5px dashed #b9ae9c;border-radius:10px;align-content:flex-start}
+.hand{border-style:dotted;background:rgba(255,255,255,.25);margin:8px 0}
+.hand.over,.rankrow.over .slot{background:rgba(31,95,168,.08);border-color:var(--pen)}
+.rows{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.rankrow .name{font:400 19px var(--hand);color:var(--ink);margin:0 0 3px 4px}
+.mini{width:150px;height:90px;flex:none;position:relative;border-radius:8px;background:#fbf7ec;border:1.2px solid #6f6248;box-shadow:0 1px 0 rgba(51,37,26,.12),0 3px 6px rgba(51,37,26,.2);
+  display:grid;grid-template-columns:1fr 72px;align-items:center;padding:4px 4px 4px 12px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.mini .w{font:400 19px/1 var(--print);color:var(--ink)}
+.mini .q{font:300 11px var(--hand);color:var(--pencil);margin-top:3px}
+.mini svg{width:70px;height:70px}
+.mini.sel{outline:3px solid var(--pen);outline-offset:2px}
+.mini.ghost{position:fixed;z-index:50;pointer-events:none;transform:rotate(-3deg);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.mini.lifted{opacity:.3}
+.feedback{margin-top:8px;padding:8px 12px;background:#fffaf0;border:1px solid #d8ccb4;border-left:4px solid var(--pen);border-radius:4px;font:400 16.5px/1.4 var(--hand);color:var(--ink)}
+.feedback p{margin:0 0 6px}
+.feedback .said{font:14px/1.45 var(--read);color:#3d3128}
+.feedback .acts{display:flex;gap:10px}
+.cardline{display:flex;gap:10px;align-items:center}
+.cardline .mini{cursor:default}
+/* the Field Entry's parting footnote */
+.footnote{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:start;margin-top:8px;padding-top:6px;border-top:1px dashed #c9bfa6;font:300 14px/1.35 var(--hand);color:var(--pencil)}
+.footnote img{width:44px}
+.footnote p{margin:0}
+button.sticker-spot{background:none;cursor:pointer}
+/* the checklist */
+.cl-legend{display:flex;gap:22px;align-items:center;font:15px var(--hand);color:var(--pencil);margin:2px 0 6px}
+.cl-legend .b{display:inline-block;width:22px;height:22px;border-radius:50%;border:1.5px dashed #b4a988;vertical-align:middle;margin-right:4px}
+.cl-legend .v{font:700 20px var(--hand);color:var(--ink);margin-right:4px}
+.checklist .strand{font:15px var(--print-sc);letter-spacing:.14em;color:var(--pencil);margin:10px 0 2px;border-bottom:1.5px solid #b9ae9c}
+.checklist .rung{display:grid;grid-template-columns:44px 1fr 30px;gap:8px;align-items:center;padding:2px 0;border-bottom:1px dashed #d3c8ab}
+.checklist .badge{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.checklist .badge.empty{border:1.5px dashed #c4b99d}
+.checklist .badge.next{border:2px dashed var(--pen)}
+.checklist .badge img{width:38px;height:38px;filter:drop-shadow(1.5px 0 0 #fbf8f0) drop-shadow(-1.5px 0 0 #fbf8f0) drop-shadow(0 1.5px 0 #fbf8f0) drop-shadow(0 -1.5px 0 #fbf8f0) drop-shadow(0 1px 1.5px rgba(0,0,0,.4))}
+.checklist .badge.valb{position:relative}
+.checklist .badge.valb img.v{position:absolute;left:12px;top:4px;width:14px;height:30px;filter:none}
+.checklist .badge .q{font:700 18px var(--hand);color:#c4b99d}
+.checklist .rung .t{font:400 17px/1.15 var(--hand);color:var(--ink)}
+.checklist .rung .w{display:block;font:300 13px var(--hand);color:var(--pencil)}
+.checklist .rung.locked .t{color:#a89b80}
+.checklist .rung.next .t{color:var(--pen)}
+.checklist .box{width:24px;height:24px;border:1.6px solid var(--pencil);border-radius:3px;display:flex;align-items:center;justify-content:center;font:700 22px/1 var(--hand);color:var(--pencil);transform:rotate(-2deg)}
+.checklist .last{margin:12px 0 0;border:2px dashed #b9ae9c;border-radius:8px;padding:8px 12px}
+.checklist .last .t{font:400 19px var(--hand)}
+.checklist .last .w{font:15px var(--print-sc);letter-spacing:.14em;color:var(--pencil)}
+.checklist .count{font:400 19px var(--hand);color:var(--pen);margin:6px 0 0}
+.pair.compact .window{max-width:150px;margin-top:0}
+.pair.compact{justify-items:center}
+.cardline .mini{zoom:.8}

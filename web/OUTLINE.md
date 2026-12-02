@@ -354,6 +354,16 @@ Mock-up of steps 3 and 4: `web/mockups/guide/waypoint1_flow.html`.
 *Superseded:* the loop's Describe as "pick the word that fits best, two tries" (stop1.js),
 and Watch labels that named each jelly's rule.
 
+**In the guide (2026-12-02, after the owner's answers):** waypoint 1 now runs this
+structure in `web/guide/`: arrive and the question (one jelly); 1 Watch (the jelly in its
+sea, `tray.js`); 2 What is it doing? (rank Restless, Lazy, Afraid, Explorer in three rows,
+`cards.js`); 3 Can Val do that? (predict); the build; 4 Try it (the + wire); 5 What if?
+(the − wire: predict, set up, run, then the follow-up, the second jelly and its card);
+6 Look inside (flip the two cards; "So: can Val do what the jelly does?"); 7 the Field
+Entry, with a parting footnote (an aquarium's jellies; a woodlouse under a log, owner's
+words) and the badge, which opens the checklist (`checklist.js`). The woodlouse is no longer
+watched in waypoint 1 (owner: it made it heavy). The gold checklist bookmark is not built.
+
 ### The agent checklist and badges (concept 2026-12-02; rungs tentative)
 
 A page in the notebook: Val's own checklist, filled in pencil as the expedition goes, so

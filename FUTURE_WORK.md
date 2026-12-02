@@ -11,6 +11,8 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-02** · `web/guide/`: waypoint 1 rebuilt to the waypoint structure (one jelly in its sea; rank the cards; What if? with the − wire; flip the cards; Field Entry with the woodlouse footnote; the badge opens a checklist spread). New: `cards.js`, `checklist.js`, `content/cards.js`, `content/checklist.js`.
+- **2026-12-02** · Correction: a page that redrew itself after a click (ticking an answer) lost its page body, so long content ran under the corner links (seen on phones). Redraws now go through `GuideKit.redraw`, which wraps the page again.
 - **2026-12-02** · Owner's answers: the report is the **Field Entry** (renamed in the guide); always "scientists who study [x]"; one target creature and behaviour first, alternates only after the main experiment ("What if we ...?"). `waypoint1_flow.html` now shows one jelly, then a What if? spread.
 - **2026-12-02** · `web/OUTLINE.md`, *The waypoint structure*: the owner's eight steps (one target behaviour; rank the cards in three rows; predict, build, run, then the alternate; Look inside; the report, to rename). Mock-up `waypoint1_flow.html` (habitats, ranking). Cards: a *Lazy* (− Vehicle 1) card; excitatory / inhibitory, ipsilateral / contralateral on the backs.
 - **2026-12-02** · `web/OUTLINE.md`: cards in the loop decided (Describe = choose a front, Look inside = flip); proposed: the badge opens the updated checklist, and a fixed gold bookmark jumps to the checklist from anywhere.
