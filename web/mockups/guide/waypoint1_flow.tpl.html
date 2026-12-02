@@ -1,0 +1,308 @@
+<title>Waypoint 1 flow mock-up</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@300;400;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
+{{STYLE}}
+<style>
+/* Waypoint 1, the revised flow (owner, 2026-12-02): Watch in the creatures' own habitats,
+   then rank the cards for the one target behaviour. */
+.h2{font:400 30px/1.1 var(--print);color:var(--ink);margin:0}
+.lede{font:400 18px/1.4 var(--hand);color:var(--ink);margin:6px 0 10px}
+.small{font:300 15px/1.35 var(--hand);color:var(--pencil)}
+/* the observation windows: a round frame (it organises the page), the habitat inside */
+.windows{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.win{display:flex;flex-direction:column;align-items:center;gap:2px}
+.win canvas{width:216px;height:216px}
+.win.big canvas{width:270px;height:270px}
+.win .lab{font:400 17px var(--hand);color:var(--ink)}
+.playtag{display:block;margin:8px auto 0;font:400 18px var(--hand);color:var(--pen);background:none;border:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* ranking: the hand, three rows; drag a card, or tap it then tap a row */
+.hand,.row .slot{display:flex;flex-wrap:wrap;gap:8px;min-height:104px;padding:8px;border:1.5px dashed #b9ae9c;border-radius:10px;align-content:flex-start}
+.hand{border-style:dotted;background:rgba(255,255,255,.25)}
+.hand.over,.row.over .slot{background:rgba(31,95,168,.08);border-color:var(--pen)}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row .name{font:400 19px var(--hand);color:var(--ink);margin:0 0 3px 4px}
+.row .name span{font-weight:300;color:var(--pencil);font-size:15px}
+.mini{width:150px;height:90px;flex:none;position:relative;border-radius:8px;background:#fbf7ec;border:1.2px solid #6f6248;box-shadow:0 1px 0 rgba(51,37,26,.12),0 3px 6px rgba(51,37,26,.2);
+  display:grid;grid-template-columns:1fr 72px;align-items:center;padding:4px 4px 4px 12px;cursor:grab;touch-action:none;user-select:none}
+.mini .w{font:400 19px/1 var(--print);color:var(--ink)}
+.mini .q{font:300 11px var(--hand);color:var(--pencil);margin-top:3px}
+.mini svg{width:70px;height:70px}
+.mini.sel{outline:3px solid var(--pen);outline-offset:2px}
+.mini.ghost{position:fixed;z-index:50;pointer-events:none;transform:rotate(-3deg);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.mini.lifted{opacity:.3}
+.submit{font:400 20px var(--hand);color:var(--pen);background:none;border:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px 4px}
+.fb{margin-top:10px;padding:10px 12px;background:#fffaf0;border:1px solid #d8ccb4;border-left:4px solid var(--pen);border-radius:4px;font:400 16.5px/1.4 var(--hand);color:var(--ink)}
+.fb p{margin:0 0 6px}.fb .acts{display:flex;gap:14px}
+.fb .said{font-family:var(--read);font-size:14px;line-height:1.45;color:#3d3128}
+:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+.spreadwrap{margin-bottom:22px}
+.stamp{font:12px var(--read);color:#f3e6cf;text-align:center;margin:0 0 6px;letter-spacing:.04em}
+</style>
+<div class="wrap">
+<div class="mockhead"><b>Waypoint 1: Watch, then rank the cards (mock-up)</b><span>Two spreads of the revised flow. Press Play; then drag the cards (or tap a card, then a row).</span></div>
+
+<p class="stamp">SPREAD A · 3 · WATCH</p>
+<div class="spreadwrap"><div class="spread"><section class="leaf l"><div class="pagebody">
+  <p class="runhead">Waypoint 1 · The Jelly Shallows</p>
+  <h2 class="h2">Watch</h2><span class="uline" aria-hidden="true"></span>
+  <p class="lede">Two jellies in the same sea. Sunlight comes down from the surface; the deep is dim.</p>
+  <div class="windows">
+    <div class="win"><canvas id="jA" aria-label="Jelly A swimming in the sea"></canvas><span class="lab">Jelly A</span></div>
+    <div class="win"><canvas id="jB" aria-label="Jelly B swimming in the sea"></canvas><span class="lab">Jelly B</span></div>
+  </div>
+  <button class="playtag" type="button" data-play>Play</button>
+  <p class="small" style="text-align:center;margin:4px 0 0">The orange shows where each one spends its time.</p>
+  </div><span class="pageno">12</span></section>
+<section class="leaf r"><div class="pagebody">
+  <p class="lede" style="margin-top:28px">A modern cousin: a woodlouse on the forest floor. Under the log it is shady and damp; out in the sun it is bright and dry.</p>
+  <div class="windows"><div class="win big"><canvas id="wL" aria-label="A woodlouse on the forest floor"></canvas><span class="lab">woodlouse</span></div></div>
+  <button class="playtag" type="button" data-play>Play</button>
+  <p class="small" style="margin-top:8px">The woodlouse came long after the jellies, but it uses their oldest trick.</p>
+  </div><span class="pageno">13</span></section></div></div>
+
+<p class="stamp">SPREAD B · 4 · WHAT IS JELLY A DOING?</p>
+<div class="spreadwrap"><div class="spread"><section class="leaf l"><div class="pagebody">
+  <p class="runhead">Waypoint 1 · The Jelly Shallows</p>
+  <h2 class="h2">What is Jelly A doing?</h2><span class="uline" aria-hidden="true"></span>
+  <p class="lede">Rank the cards by how well you think they fit what Jelly A did. Any number can go in a row; cards that tie share a row. Leave a card here if you don't know.</p>
+  <div class="hand" id="hand" data-zone="hand" aria-label="Cards not ranked yet"></div>
+  <div id="fb" aria-live="polite"></div>
+  </div><span class="pageno">14</span></section>
+<section class="leaf r"><div class="pagebody">
+  <div class="rows" style="margin-top:10px">
+    <div class="row" data-zone="well"><p class="name">Well suited</p><div class="slot" aria-label="Well suited"></div></div>
+    <div class="row" data-zone="some"><p class="name">Somewhat fits</p><div class="slot" aria-label="Somewhat fits"></div></div>
+    <div class="row" data-zone="not"><p class="name">Definitely not</p><div class="slot" aria-label="Definitely not"></div></div>
+  </div>
+  <p style="text-align:right;margin:10px 4px 0"><button class="submit" type="button" id="submit">Submit</button></p>
+  </div><span class="pageno">15</span></section></div></div>
+
+<div class="note"><b>About this mock-up (2026-12-02).</b><ul>
+<li><b>Habitats, not trays.</b> The round frame stays, to organise the page; inside it is the place the creature lives. The jellies are seen from the side, in a column of sea: light from the surface, dim below, sand and weed on the floor. Each pulse of the bell pushes it the way its bell faces, and it sinks a little between pulses. Jelly A pulses more in bright water; Jelly B less. The woodlouse is seen from above on the forest floor, with a log's shade (damp) and a sunny patch (dry); it walks faster where it is bright and dry. Simulations, drawn simply, until filmed.</li>
+<li>The labels are neutral (Jelly A, Jelly B): "more light, more pulses" under a window gave the answer away.</li>
+<li><b>Ranking</b> (owner's design): three rows; any number of cards in a row; ties share a row; cards left in the hand count as "I don't know". The hand is the right card and three decoys (Restless; Lazy, the other Vehicle 1 wire; Afraid; Explorer). First Submit with cards left over: Back or Continue. Then a nudge, chosen by what is in Well suited, and a chance to re-rank. Second Submit: "Did you rank this way because ...?" and what scientists who watch jellies say.</li>
+<li>Asked of the owner: "fellow explorers" or "scientists"? Here: scientists, because the answer is written for the guide, not gathered from other readers; "fellow explorers have said" would claim other children said it.</li>
+</ul></div>
+</div>
+<script>
+// ---------------- the habitats ----------------
+const IMG = { louse: new Image() }; IMG.louse.src = '{{LOUSE}}';
+function gauss() { return Math.sqrt(-2 * Math.log(Math.random() + 1e-9)) * Math.cos(2 * Math.PI * Math.random()); }
+const Z = 300, R = 146, C = 150;   // canvas size, frame radius, centre
+// the sea, from the side: surface at 62, sand from 262
+const SURF = 62, SAND = 262;
+const seaLight = (y) => Math.exp(-Math.max(0, y - SURF) / 70);
+function drawSea(g) {
+  const sky = g.createLinearGradient(0, 0, 0, SURF); sky.addColorStop(0, '#f4ead2'); sky.addColorStop(1, '#fbf3df');
+  g.fillStyle = sky; g.fillRect(0, 0, Z, SURF);
+  // the sun, low in the sky
+  g.fillStyle = '#f2c879'; g.beginPath(); g.arc(214, 30, 13, 0, 7); g.fill();
+  const sea = g.createLinearGradient(0, SURF, 0, SAND); sea.addColorStop(0, '#cfe6e4'); sea.addColorStop(.45, '#7fa6b3'); sea.addColorStop(1, '#3f5c6e');
+  g.fillStyle = sea; g.fillRect(0, SURF, Z, Z - SURF);
+  // light coming down through the water
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 6; i++) {
+    const x = 40 + i * 46, lg = g.createLinearGradient(0, SURF, 0, SURF + 150);
+    lg.addColorStop(0, 'rgba(255,248,220,.12)'); lg.addColorStop(1, 'rgba(255,248,220,0)');
+    g.fillStyle = lg; g.beginPath(); g.moveTo(x, SURF); g.lineTo(x + 14, SURF); g.lineTo(x + 44, SURF + 150); g.lineTo(x + 22, SURF + 150); g.closePath(); g.fill();
+  }
+  g.restore();
+  // the surface: a wavy ink line
+  g.strokeStyle = '#33251a'; g.lineWidth = 1.6; g.beginPath();
+  for (let x = 0; x <= Z; x += 4) { const y = SURF + 2 * Math.sin(x / 11); x ? g.lineTo(x, y) : g.moveTo(x, y); }
+  g.stroke();
+  // the sand and a little weed
+  g.fillStyle = '#c9b48a'; g.beginPath(); g.moveTo(0, SAND + 8);
+  for (let x = 0; x <= Z; x += 10) { g.lineTo(x, SAND + 6 * Math.sin(x / 37)); }
+  g.lineTo(Z, Z); g.lineTo(0, Z); g.fill();
+  g.strokeStyle = '#4f6b45'; g.lineWidth = 2.2; g.lineCap = 'round';
+  [[60, 1], [74, -1], [230, 1], [244, 1]].forEach(([x, s]) => { g.beginPath(); g.moveTo(x, SAND + 4); g.bezierCurveTo(x + 8 * s, SAND - 14, x - 8 * s, SAND - 26, x + 4 * s, SAND - 40); g.stroke(); });
+}
+// the forest floor, from above: the log's shade on the left, sun on the right
+const floorLight = (x) => 1 / (1 + Math.exp(-(x - 150) / 16));
+let floorCache = null;
+function drawFloor(g) {
+  if (floorCache) { g.drawImage(floorCache, 0, 0); return; }
+  const cv = document.createElement('canvas'); cv.width = cv.height = Z; const f = cv.getContext('2d');
+  f.fillStyle = '#d9c39a'; f.fillRect(0, 0, Z, Z);                 // dry soil in the sun
+  // leaves: a fixed scatter (seeded)
+  let s = 7; const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  for (let i = 0; i < 46; i++) {
+    const x = r() * Z, y = r() * Z, a = r() * 6.3, l = 14 + r() * 14, c = ['#b98a4e', '#a0773f', '#c9a25e', '#8f8a4a'][Math.floor(r() * 4)];
+    f.save(); f.translate(x, y); f.rotate(a); f.fillStyle = c; f.beginPath(); f.ellipse(0, 0, l, l * .45, 0, 0, 7); f.fill();
+    f.strokeStyle = 'rgba(51,37,26,.55)'; f.lineWidth = 1; f.beginPath(); f.moveTo(-l, 0); f.lineTo(l, 0); f.stroke(); f.restore();
+  }
+  // the shade: dark and damp toward the log, fading out at the middle
+  const sh = f.createLinearGradient(118, 0, 182, 0); sh.addColorStop(0, 'rgba(38,40,46,.62)'); sh.addColorStop(1, 'rgba(38,40,46,0)');
+  f.fillStyle = 'rgba(38,40,46,.62)'; f.fillRect(0, 0, 118, Z); f.fillStyle = sh; f.fillRect(118, 0, 64, Z);
+  // moss in the damp
+  f.fillStyle = 'rgba(90,120,70,.55)';
+  for (let i = 0; i < 30; i++) { f.beginPath(); f.arc(20 + r() * 90, r() * Z, 2 + r() * 4, 0, 7); f.fill(); }
+  // the log along the left edge
+  f.fillStyle = '#6b4a2e'; f.fillRect(0, 0, 44, Z);
+  f.strokeStyle = 'rgba(30,20,12,.7)'; f.lineWidth = 1.4;
+  for (let i = 0; i < 9; i++) { f.beginPath(); const x = 6 + i * 4.5; f.moveTo(x, 0); for (let y = 0; y <= Z; y += 10) { f.lineTo(x + 1.5 * Math.sin(y / 13 + i), y); } f.stroke(); }
+  f.strokeStyle = '#33251a'; f.lineWidth = 2; f.beginPath(); f.moveTo(44, 0); f.lineTo(44, Z); f.stroke();
+  // sun flecks
+  f.fillStyle = 'rgba(255,246,210,.45)';
+  for (let i = 0; i < 14; i++) { f.beginPath(); f.ellipse(190 + r() * 100, r() * Z, 6 + r() * 8, 4 + r() * 5, r() * 3, 0, 7); f.fill(); }
+  floorCache = cv; g.drawImage(cv, 0, 0);
+}
+function drawJelly(g, x, y, h, sq) {
+  g.save(); g.translate(x, y); g.rotate(h + Math.PI / 2); g.scale(1.45 * (1 - .22 * sq), 1.45 * (1 + .12 * sq));
+  g.shadowColor = 'rgba(255,250,235,.9)'; g.shadowBlur = 6;
+  g.fillStyle = 'rgba(250,236,240,.85)'; g.strokeStyle = '#33251a'; g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(-13, 3); g.bezierCurveTo(-13, -16, 13, -16, 13, 3); g.quadraticCurveTo(0, 6, -13, 3); g.fill(); g.stroke();
+  g.shadowBlur = 0; g.lineWidth = 1.1;
+  for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(i * 5, 5); g.bezierCurveTo(i * 5 + 3, 11, i * 5 - 3, 16, i * 5 + 1 - sq * 2, 22 - sq * 4); g.stroke(); }
+  g.restore();
+}
+class Window {
+  constructor(cv, kind, wire) {
+    this.cv = cv; this.g = cv.getContext('2d'); cv.width = cv.height = Z; this.kind = kind; this.wire = wire;
+    this.heat = new Float32Array(30 * 30); this.hmax = 1; this.playing = false;
+    if (kind === 'jelly') { this.x = 90 + Math.random() * 120; this.y = 150; this.h = -Math.PI / 2; this.v = 0; this.ph = Math.random(); this.beat = -1; }
+    else { this.x = 150; this.y = 150; this.h = Math.random() * 6.3; }
+    this.draw();
+  }
+  inside(x, y) { return Math.hypot(x - C, y - C) < R - 14; }
+  step(dt) {
+    if (this.kind === 'jelly') {
+      const L = seaLight(this.y), f = this.wire > 0 ? L : 1 - L;
+      this.ph += (0.2 + 1.8 * f) * dt;
+      if (this.ph >= 1) { this.ph -= 1; this.v += 38; this.beat = 0; }
+      if (this.beat >= 0) { this.beat += dt; if (this.beat > .35) { this.beat = -1; } }
+      this.v *= Math.exp(-2.2 * dt);
+      this.h += gauss() * .9 * Math.sqrt(dt) + (-Math.PI / 2 - this.h) * .15 * dt;   // turns at random, a little upright
+      let nx = this.x + Math.cos(this.h) * this.v * dt, ny = this.y + Math.sin(this.h) * this.v * dt + 3 * dt;   // and sinks a little
+      if (ny < SURF + 12) { ny = SURF + 12; this.h = Math.PI / 2 + (Math.random() - .5); }
+      if (ny > SAND - 12) { ny = SAND - 12; this.h = -Math.PI / 2 + (Math.random() - .5); }
+      if (!this.inside(nx, ny)) { this.h = Math.atan2(C - this.y, C - this.x) + (Math.random() - .5); nx = this.x; ny = this.y; }
+      this.x = nx; this.y = ny;
+    } else {
+      const f = floorLight(this.x);
+      this.v = 8 + 100 * f; this.h += gauss() * .8 * Math.sqrt(dt);
+      const nx = this.x + Math.cos(this.h) * this.v * dt, ny = this.y + Math.sin(this.h) * this.v * dt;
+      if (this.inside(nx, ny) && nx > 52) { this.x = nx; this.y = ny; } else { this.h = Math.atan2(C - this.y, C - this.x) + (Math.random() - .5) * 1.6; }
+    }
+    const i = Math.min(29, Math.max(0, Math.floor(this.x / 10))) + 30 * Math.min(29, Math.max(0, Math.floor(this.y / 10)));
+    this.heat[i] += dt; this.hmax = Math.max(this.hmax, this.heat[i]);
+  }
+  draw() {
+    const g = this.g; g.clearRect(0, 0, Z, Z);
+    g.save(); g.beginPath(); g.arc(C, C, R, 0, 7); g.clip();
+    if (this.kind === 'jelly') { drawSea(g); } else { drawFloor(g); }
+    g.fillStyle = '#E07A2E';
+    for (let i = 0; i < 900; i++) { if (this.heat[i] > 0) { g.globalAlpha = .1 + .5 * this.heat[i] / this.hmax; g.fillRect((i % 30) * 10 + 3, Math.floor(i / 30) * 10 + 3, 4, 4); } }
+    g.globalAlpha = 1;
+    if (this.kind === 'jelly') { drawJelly(g, this.x, this.y, this.h, this.beat >= 0 ? Math.sin(Math.PI * this.beat / .35) : 0); }
+    else if (IMG.louse.complete) { g.save(); g.translate(this.x, this.y); g.rotate(this.h + Math.PI / 2); g.shadowColor = 'rgba(255,250,235,1)'; g.shadowBlur = 10; g.drawImage(IMG.louse, -19, -19, 38, 38); g.drawImage(IMG.louse, -19, -19, 38, 38); g.restore(); }
+    g.restore();
+    g.strokeStyle = '#33251a'; g.lineWidth = 6; g.beginPath(); g.arc(C, C, R, 0, 7); g.stroke();
+  }
+}
+const W = [new Window(document.getElementById('jA'), 'jelly', 1), new Window(document.getElementById('jB'), 'jelly', -1), new Window(document.getElementById('wL'), 'louse', 1)];
+IMG.louse.onload = () => W[2].draw();
+let playing = false, last = 0;
+function tick(t) {
+  if (!playing) { return; }
+  const dt = Math.min(.25, (t - last) / 1000); last = t; const n = Math.max(1, Math.ceil(dt * 240));
+  W.forEach((w) => { for (let k = 0; k < n; k++) { w.step(dt / n); } w.draw(); });
+  requestAnimationFrame(tick);
+}
+document.querySelectorAll('[data-play]').forEach((b) => b.addEventListener('click', () => {
+  playing = !playing; document.querySelectorAll('[data-play]').forEach((x) => { x.textContent = playing ? 'Pause' : 'Play'; });
+  if (playing) { last = performance.now(); requestAnimationFrame(tick); }
+}));
+
+// ---------------- ranking ----------------
+{{CARDJS}}
+const HAND = ['Restless', 'Lazy', 'Afraid', 'Explorer'];
+const deck = CARDS.filter((c) => HAND.includes(c.word));
+// a fixed shuffle, so the right card is not first
+const order = ['Afraid', 'Restless', 'Explorer', 'Lazy'];
+const place = {}; order.forEach((w) => { place[w] = 'hand'; });
+function miniPath(c) { return c.path; }
+function mini(c) { return `<div class="mini" tabindex="0" role="button" data-w="${c.word}" aria-label="${c.word} ${c.q}"><div><div class="w">${c.word}</div><div class="q">${c.q}</div></div>${c.path}</div>`; }
+function render() {
+  const zones = { hand: document.getElementById('hand') };
+  document.querySelectorAll('.row').forEach((r) => { zones[r.dataset.zone] = r.querySelector('.slot'); });
+  Object.values(zones).forEach((z) => { z.innerHTML = ''; });
+  order.forEach((w) => { zones[place[w]].insertAdjacentHTML('beforeend', mini(deck.find((c) => c.word === w))); });
+  if (!order.some((w) => place[w] === 'hand')) { zones.hand.innerHTML = '<p class="small" style="margin:30px auto">Every card is ranked.</p>'; }
+}
+render();
+// tap a card, then a row (or the hand); or drag it there. Nothing is rebuilt while a card is held.
+let sel = null, drag = null;
+function zoneAt(x, y) { const el = document.elementFromPoint(x, y); const z = el && el.closest('[data-zone]'); return z ? z.dataset.zone : null; }
+function move(w, zone) { if (zone && place[w] !== zone) { place[w] = zone; } sel = null; render(); }
+document.addEventListener('pointerdown', (e) => {
+  const m = e.target.closest('.mini'); if (!m) { return; }
+  drag = { w: m.dataset.w, el: m, x0: e.clientX, y0: e.clientY, ghost: null };
+});
+document.addEventListener('pointermove', (e) => {
+  if (!drag) { return; }
+  if (!drag.ghost && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 6) {
+    const r = drag.el.getBoundingClientRect(); drag.dx = e.clientX - r.left; drag.dy = e.clientY - r.top;
+    drag.ghost = drag.el.cloneNode(true); drag.ghost.classList.add('ghost'); document.body.appendChild(drag.ghost); drag.el.classList.add('lifted');
+  }
+  if (drag.ghost) {
+    drag.ghost.style.left = (e.clientX - drag.dx) + 'px'; drag.ghost.style.top = (e.clientY - drag.dy) + 'px';
+    document.querySelectorAll('.over').forEach((x) => x.classList.remove('over'));
+    const z = zoneAt(e.clientX, e.clientY); if (z) { document.querySelector(`[data-zone="${z}"]`).classList.add('over'); }
+  }
+});
+document.addEventListener('pointerup', (e) => {
+  if (!drag) { return; }
+  const d = drag; drag = null; document.querySelectorAll('.over').forEach((x) => x.classList.remove('over'));
+  if (d.ghost) { d.ghost.remove(); move(d.w, zoneAt(e.clientX, e.clientY)); return; }
+  // a tap: select the card; tap again to let go
+  sel = sel === d.w ? null : d.w; render();
+  if (sel) { document.querySelector(`.mini[data-w="${sel}"]`).classList.add('sel'); }
+});
+document.addEventListener('click', (e) => {
+  if (!sel || e.target.closest('.mini')) { return; }
+  const z = e.target.closest('[data-zone]'); if (z) { move(sel, z.dataset.zone); }
+});
+document.addEventListener('keydown', (e) => {
+  const m = e.target.closest && e.target.closest('.mini'); if (!m) { return; }
+  const k = { '1': 'well', '2': 'some', '3': 'not', '0': 'hand' }[e.key]; if (k) { move(m.dataset.w, k); }
+});
+
+// ---------------- feedback ----------------
+const NUDGE = {
+  Restless: 'You may be onto something. Watch Jelly A once more: where does it pulse most, and where does it end up?',
+  Afraid: 'Afraid turns away from the source. Watch Jelly A again: does it ever turn away from the light, or does it just pulse more there?',
+  Lazy: 'Lazy slows down near the source and stays there. Watch Jelly A again: where does it end up, in the bright water or the deep?',
+  Explorer: 'Explorer slows near the source, then turns away. Does Jelly A ever slow down near the light?',
+  none: 'Nothing is in Well suited yet. Watch again: is any card close?'
+};
+const BECAUSE = {
+  Restless: 'Jelly A pulses most in the bright water, and spends its time in the deep',
+  Afraid: 'Jelly A ends up away from the light',
+  Lazy: 'Jelly A seems to settle in one place',
+  Explorer: 'Jelly A wanders up toward the light and back down',
+  none: 'none of the cards seemed quite right'
+};
+const SAID = 'Restless fits best. More light, more pulses: it rushes about in the bright water and drifts in the dim, so it spends its time in the deep without ever turning away from the light. Afraid fits somewhat: it ends up away from the light, but by turning, and Jelly A never turns toward or away from anything. Lazy and Explorer don\'t fit: both slow down near the source, and Jelly A speeds up there.';
+let tries = 0;
+const fb = (html) => { document.getElementById('fb').innerHTML = `<div class="fb">${html}</div>`; };
+const topCard = () => ['Restless', 'Afraid', 'Lazy', 'Explorer'].find((w) => place[w] === 'well') || 'none';
+function judge() {
+  tries += 1;
+  if (tries === 1) {
+    fb(`<p>${NUDGE[topCard()]}</p><p class="small">Change your rankings if you like, then Submit again.</p>`);
+  } else {
+    fb(`<p>Did you rank this way because ${BECAUSE[topCard()]}?</p><p class="said">Here is what scientists who watch jellies say: ${SAID}</p><p class="small">Your ranking stays yours. Change it if you've changed your mind.</p><div class="acts"><button class="submit" type="button">go on: Can Val do that? →</button></div>`);
+  }
+}
+document.getElementById('submit').addEventListener('click', () => {
+  if (order.some((w) => place[w] === 'hand')) {
+    fb(`<p>Some cards have not been ranked. If you want to rank them now, press Back; otherwise, press Continue.</p><div class="acts"><button class="submit" type="button" id="fbBack">Back</button><button class="submit" type="button" id="fbGo">Continue</button></div>`);
+    document.getElementById('fbBack').onclick = () => { document.getElementById('fb').innerHTML = ''; };
+    document.getElementById('fbGo').onclick = judge;
+  } else { judge(); }
+});
+function fit() { document.documentElement.style.setProperty('--fit', Math.min(1, (document.documentElement.clientWidth - 24) / 1040).toFixed(4)); }
+fit(); window.addEventListener('resize', fit);
+</script>

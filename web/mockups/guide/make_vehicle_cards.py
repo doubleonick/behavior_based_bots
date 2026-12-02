@@ -22,6 +22,9 @@ def run(kind, x, y, h, steps=900, dt=0.25):
         if kind == '1':                       # one sensor, + to both: faster in the light
             vl = vr = 0.35 + 6.0 * light(x, y, 22)
             wobble = 0.03 * math.sin(i * 0.25)  # Braitenberg's friction: never quite straight
+        elif kind == '1-':                    # one sensor, - to both: slower in the light, stops
+            vl = vr = max(0.0, 1.5 - 2.1 * light(x, y, 22))
+            wobble = 0.03 * math.sin(i * 0.25)
         elif kind == '2a':                    # + not crossed: the near wheel faster, turns away
             vl, vr = 0.5 + 6 * sl, 0.5 + 6 * sr
         elif kind == '2b':                    # + crossed: the far wheel faster, turns toward
@@ -44,8 +47,8 @@ def run(kind, x, y, h, steps=900, dt=0.25):
     while len(pts) > 2 and math.dist(pts[-1], pts[-2]) < 0.02:
         pts.pop()
     return pts
-STARTS = {'1': (4, 110, -0.70), '2a': (10, 120, -0.84), '2b': (8, 118, -0.5), '3a': (8, 120, -0.45), '3b': (8, 118, -0.74)}
-STOPS = {'2b', '3a'}
+STARTS = {'1': (4, 110, -0.70), '1-': (4, 116, -0.80), '2a': (10, 120, -0.84), '2b': (8, 118, -0.5), '3a': (8, 120, -0.45), '3b': (8, 118, -0.74)}
+STOPS = {'2b', '3a', '1-'}
 RUNS = {}
 for k, (x, y, h) in STARTS.items():
     p = run(k, x, y, h)

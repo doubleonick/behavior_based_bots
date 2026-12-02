@@ -1,0 +1,461 @@
+<title>Waypoint 1 flow mock-up</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@300;400;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
+<style>
+/* Layout: waypoint 1 as a notebook, one two-page spread at a time (since 2026-11-30 one size, no tabs: a running head names
+   its sections along the top and page turns at the bottom. Placeholders are marked
+   with a dashed box. Single look on purpose: the notebook on a wooden desk. */
+:root{--wood:#5a3a26;--paper:#f2ead6;--dot:#a9b3c0;--ink:#33251a;--pencil:#5d5148;--pen:#1f5fa8;
+  --label:#efe6cf;--rule:#6f6248;--hi:rgba(243,210,122,.75);--tab:#e8dcc0;--tab-on:#f2ead6;
+  --tray-dark:#5c6676;--tray-lit:#fff6cf;--trail:#E07A2E;--right:#1F8A4C;--wrong:#C2364A;
+  --read:"Atkinson Hyperlegible",Verdana,sans-serif;--hand:"Kalam","Comic Sans MS",cursive;
+  --print:"IM Fell English",Georgia,serif;--print-sc:"IM Fell English SC",Georgia,serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:18px/1.5 var(--read);padding-block:18px 40px;overflow-x:clip;
+  padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));
+  background:linear-gradient(90deg,rgba(0,0,0,.08),transparent 30%,rgba(0,0,0,.06) 70%,transparent),url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MjAiIGhlaWdodD0iOTAwIiB2aWV3Qm94PSIwIDAgNDIwIDkwMCI+CiAgPCEtLSBBIHN0YWluZWQgaGFyZHdvb2QgZGVzaywgZ3JhaW4gcnVubmluZyB1cCBhbmQgZG93biAoMjAyNi0xMS0yOSkuIFRpbGVzIHNlYW1sZXNzbHk6CiAgICAgICB0aHJlZSBwbGFua3Mgb2YgMTQwLCBlYWNoIGEgc2xpZ2h0bHkgZGlmZmVyZW50IHRvbmUsIHRoZSBncmFpbiBmcm9tIHN0cmV0Y2hlZAogICAgICAgbm9pc2UgKGZpbmUgYWNyb3NzLCBsb25nIGRvd24pLCBubyBrbm90cy4gLS0+CiAgPGRlZnM+CiAgICA8IS0tIHRoZSBncmFpbjogbG93LWZyZXF1ZW5jeSBub2lzZSwgc3RyZXRjaGVkIGRvd24gdGhlIGJvYXJkLCBjdXQgaW50byBtYW55IHRoaW4KICAgICAgICAgYmFuZHMgKGxpa2UgZ3Jvd3RoIHJpbmdzIHNhd24gbGVuZ3Rod2lzZSksIGtlcHQgb25seSBhcyBhIGZhaW50IGRhcmsgc3RhaW4gLS0+CiAgICA8ZmlsdGVyIGlkPSJncmFpbiIgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSI+CiAgICAgIDxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjAxOCAwLjAwMjIiIG51bU9jdGF2ZXM9IjMiIHNlZWQ9IjExIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+CiAgICAgIDxmZUNvbXBvbmVudFRyYW5zZmVyPgogICAgICAgIDxmZUZ1bmNSIHR5cGU9InRhYmxlIiB0YWJsZVZhbHVlcz0iMCAxIDAgMSAwIDEgMCAxIDAgMSAwIDEgMCAxIDAgMSAwIDEgMCAxIDAiLz4KICAgICAgPC9mZUNvbXBvbmVudFRyYW5zZmVyPgogICAgICA8ZmVDb2xvck1hdHJpeCB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwLjEzICAwIDAgMCAwIDAuMDcgIDAgMCAwIDAgMC4wMyAgMC4zIDAgMCAwIDAiLz4KICAgIDwvZmlsdGVyPgogICAgPCEtLSBhIGZpbmUsIGZhaW50IHN0cmVhayBvdmVyIGFsbCAtLT4KICAgIDxmaWx0ZXIgaWQ9ImZpbmUiIHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPgogICAgICA8ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC41IDAuMDEyIiBudW1PY3RhdmVzPSIyIiBzZWVkPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+CiAgICAgIDxmZUNvbG9yTWF0cml4IHR5cGU9Im1hdHJpeCIgdmFsdWVzPSIwIDAgMCAwIDAuMSAgMCAwIDAgMCAwLjA1ICAwIDAgMCAwIDAuMDIgIDAuMzUgMCAwIDAgLTAuMTIiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTQwIiBoZWlnaHQ9IjkwMCIgZmlsbD0iIzVhM2EyNiIvPgogIDxyZWN0IHg9IjE0MCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSI5MDAiIGZpbGw9IiM1NTM3MjIiLz4KICA8cmVjdCB4PSIyODAiIHdpZHRoPSIxNDAiIGhlaWdodD0iOTAwIiBmaWxsPSIjNWUzZDI4Ii8+CiAgPHJlY3Qgd2lkdGg9IjQyMCIgaGVpZ2h0PSI5MDAiIGZpbHRlcj0idXJsKCNncmFpbikiLz4KICA8cmVjdCB3aWR0aD0iNDIwIiBoZWlnaHQ9IjkwMCIgZmlsdGVyPSJ1cmwoI2ZpbmUpIiBvcGFjaXR5PSIuNiIvPgogIDwhLS0gdGhlIHNlYW1zIGJldHdlZW4gcGxhbmtzIC0tPgogIDxwYXRoIGQ9Ik0wLjUgMCBWOTAwIE0xNDAuNSAwIFY5MDAgTTI4MC41IDAgVjkwMCIgc3Ryb2tlPSIjM2UyNzE2IiBzdHJva2Utd2lkdGg9IjEuMiIgb3BhY2l0eT0iLjciLz4KICA8cGF0aCBkPSJNMiAwIFY5MDAgTTE0MiAwIFY5MDAgTTI4MiAwIFY5MDAiIHN0cm9rZT0iIzdhNWEzZSIgc3Ryb2tlLXdpZHRoPSIuOCIgb3BhY2l0eT0iLjM1Ii8+Cjwvc3ZnPgo=") 0 0/420px 900px repeat,var(--wood)}
+.wrap{max-width:1060px;margin:0 auto}
+.mockhead{color:#f3e6cf;font:15px var(--read);margin:0 0 10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mockhead b{font-size:17px}
+/* the spread */
+/* every spread one size, as in the guide: the map's shape, shrunk whole on a smaller
+   screen; what doesn't fit scrolls inside the page, the corner links stay put */
+.spread{display:grid;grid-template-columns:1fr 1fr;width:1040px;margin:0 auto;aspect-ratio:917/632;zoom:var(--fit,1);filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+.leaf{position:relative;height:100%;overflow:hidden;display:flex;flex-direction:column;background-color:var(--paper);
+  background-image:radial-gradient(circle,var(--dot) 1.05px,transparent 1.5px);background-size:18px 18px;background-position:9px 9px}
+.leaf.l{border-radius:14px 2px 2px 14px;box-shadow:inset -22px 0 26px -18px rgba(70,50,20,.45)}
+.leaf.r{border-radius:2px 14px 14px 2px;box-shadow:inset 22px 0 26px -18px rgba(70,50,20,.45)}
+.pagebody{flex:1;min-height:0;overflow:auto;margin-bottom:46px;padding:30px 32px 12px 38px;scrollbar-width:thin;scrollbar-color:#c9bfa6 transparent}
+.runhead{font:13px var(--print-sc);letter-spacing:.12em;color:var(--pencil);margin:-14px 0 4px}
+@media (max-width:780px){.spread{grid-template-columns:1fr;gap:10px;width:100%;aspect-ratio:auto;zoom:1}.leaf{height:auto;min-height:calc((100vw - 24px) * 632 / 458)}.pagebody{overflow:visible;padding:24px 20px 12px 24px}.leaf.l,.leaf.r{border-radius:6px 14px 14px 6px}}
+.pageno{position:absolute;bottom:16px;font:15px var(--hand);color:var(--pencil)}
+.l .pageno{left:24px}.r .pageno{right:24px}
+.turn{position:absolute;bottom:12px;font:400 20px var(--hand);color:var(--pen);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px}
+.r .turn{right:52px}.l .turn{left:52px}
+/* writing */
+h2{font:400 34px/1.1 var(--hand);margin:0;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+h2 small{font:400 20px var(--hand)}
+.uline{display:block;height:10px;margin:2px 0 8px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 12' preserveAspectRatio='none'><path d='M2 6 C90 9 170 3 250 7 S350 8 398 5' fill='none' stroke='%2333251a' stroke-width='2.2' stroke-linecap='round'/></svg>") 0 0/100% 100% no-repeat}
+h3{font:400 24px/1.2 var(--hand);margin:12px 0 6px}
+p,li{font:400 19px/1.5 var(--hand)}
+p{margin:0 0 10px}
+.pen{color:var(--pen)}
+.pencil{color:var(--pencil);font-weight:300}
+.big{font-size:25px;line-height:1.3}
+u{text-underline-offset:4px}
+.ph{border:1.5px dashed #b4a988;background:rgba(255,255,255,.4);padding:9px 12px;font:15px/1.45 var(--read);color:#6b5d44;margin:10px 0;border-radius:4px}
+.ph b{color:#5b4a33}
+.slip{margin-top:12px;padding:7px 11px;border-left:3px solid #E07A2E;font:14px/1.45 var(--read);color:#5b4a33;background:rgba(255,244,232,.65)}
+.mystery{border:2px solid var(--ink);border-radius:6px;padding:10px 14px;background:rgba(255,253,246,.6);transform:rotate(-.6deg)}
+.mystery .k{font:13px var(--print-sc);letter-spacing:.14em;color:var(--rule)}
+img.art{display:block;margin:6px auto;max-width:100%;height:auto}
+/* round observation windows */
+.windows{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+figure{margin:0;text-align:center}
+figure canvas{width:100%;max-width:230px;aspect-ratio:1;display:block;margin:0 auto}
+figcaption{font:13px var(--print-sc);letter-spacing:.1em;color:var(--pencil)}
+/* notebook-object controls: a paper tag to press, pencilled boxes to tick */
+.tag{font:400 19px var(--hand);color:var(--ink);background:var(--label);border:1.5px solid var(--rule);border-radius:3px 14px 14px 3px;padding:3px 16px 3px 12px;cursor:pointer;position:relative;box-shadow:1px 2px 0 rgba(51,37,26,.2)}
+.tag::before{content:"";position:absolute;left:-5px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--paper);border:1.5px solid var(--rule)}
+.tag[aria-pressed="true"]{background:var(--hi)}
+.boxes{list-style:none;padding:0;margin:6px 0;display:flex;flex-direction:column;gap:4px}
+.boxes.row{flex-direction:row;flex-wrap:wrap;gap:4px 16px}
+.boxes button{font:400 19px var(--hand);color:var(--ink);background:none;border:none;cursor:pointer;padding:2px 0;text-align:left}
+.boxes button::before{content:"☐ ";font-size:22px}
+.boxes button[aria-pressed="true"]::before{content:"☑ ";color:var(--pen)}
+textarea{width:100%;min-height:92px;font:20px/1.5 var(--hand);color:var(--pen);background:repeating-linear-gradient(transparent 0 29px,#c9bfa6 29px 30px);border:none;border-bottom:1px solid #c9bfa6;resize:vertical;padding:0 4px;line-height:30px}
+/* the Creature Report's agent questions sit close together */
+.agentq{margin:4px 0 0}
+.agentq+.boxes{margin:0 0 2px}
+/* the trials table */
+table.trials{width:100%;border-collapse:collapse;font:400 17px var(--hand);margin:6px 0 10px}
+.trials th{font:12px var(--print-sc);letter-spacing:.08em;color:var(--pencil);text-align:left;border-bottom:1.5px solid var(--pencil);padding:2px 4px}
+.trials td{border-bottom:1px dashed #c4b99d;padding:3px 4px;vertical-align:top}
+.trials .what{font-weight:700}
+.trials .pick{display:flex;gap:4px;flex-wrap:wrap}
+.trials .pick button{font:400 15px var(--hand);background:none;border:1.2px solid #b9a982;border-radius:12px;padding:0 8px;cursor:pointer;color:var(--ink)}
+.trials .pick button[aria-pressed="true"]{background:var(--hi);border-color:var(--ink)}
+.tally{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tally button{font:400 15px var(--hand);background:none;border:1.2px solid #b9a982;border-radius:4px;padding:0 6px;cursor:pointer;color:var(--ink)}
+.tally .marks{font:400 20px var(--hand);color:var(--pen);letter-spacing:1px;min-width:2.5em}
+/* the evidence chart, drawn as in pencil */
+.chart{display:block;width:100%;height:auto}
+.sticker-spot{width:100px;height:100px;border:2px dashed #b4a988;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font:15px var(--hand);color:var(--pencil);margin:8px auto;padding:10px}
+.sticker-spot.on{border:none;padding:0}
+.sticker-spot img{width:100%;filter:drop-shadow(2px 0 0 #fbf8f0) drop-shadow(-2px 0 0 #fbf8f0) drop-shadow(0 2px 0 #fbf8f0) drop-shadow(0 -2px 0 #fbf8f0) drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.side{border:2px dashed var(--pen);border-radius:8px;padding:10px 14px;margin:8px 0}
+.side .k{font:13px var(--print-sc);letter-spacing:.14em;color:var(--pen)}
+.note{max-width:1060px;margin:16px auto 0;background:#fff8ef;border-left:4px solid #E07A2E;border-radius:4px;padding:10px 14px;font-size:15px;color:#3a2f24}
+.note li{font:15px/1.45 var(--read)}
+:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+</style>
+<style>
+/* Waypoint 1, the revised flow (owner, 2026-12-02): Watch in the creatures' own habitats,
+   then rank the cards for the one target behaviour. */
+.h2{font:400 30px/1.1 var(--print);color:var(--ink);margin:0}
+.lede{font:400 18px/1.4 var(--hand);color:var(--ink);margin:6px 0 10px}
+.small{font:300 15px/1.35 var(--hand);color:var(--pencil)}
+/* the observation windows: a round frame (it organises the page), the habitat inside */
+.windows{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.win{display:flex;flex-direction:column;align-items:center;gap:2px}
+.win canvas{width:216px;height:216px}
+.win.big canvas{width:270px;height:270px}
+.win .lab{font:400 17px var(--hand);color:var(--ink)}
+.playtag{display:block;margin:8px auto 0;font:400 18px var(--hand);color:var(--pen);background:none;border:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+/* ranking: the hand, three rows; drag a card, or tap it then tap a row */
+.hand,.row .slot{display:flex;flex-wrap:wrap;gap:8px;min-height:104px;padding:8px;border:1.5px dashed #b9ae9c;border-radius:10px;align-content:flex-start}
+.hand{border-style:dotted;background:rgba(255,255,255,.25)}
+.hand.over,.row.over .slot{background:rgba(31,95,168,.08);border-color:var(--pen)}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row .name{font:400 19px var(--hand);color:var(--ink);margin:0 0 3px 4px}
+.row .name span{font-weight:300;color:var(--pencil);font-size:15px}
+.mini{width:150px;height:90px;flex:none;position:relative;border-radius:8px;background:#fbf7ec;border:1.2px solid #6f6248;box-shadow:0 1px 0 rgba(51,37,26,.12),0 3px 6px rgba(51,37,26,.2);
+  display:grid;grid-template-columns:1fr 72px;align-items:center;padding:4px 4px 4px 12px;cursor:grab;touch-action:none;user-select:none}
+.mini .w{font:400 19px/1 var(--print);color:var(--ink)}
+.mini .q{font:300 11px var(--hand);color:var(--pencil);margin-top:3px}
+.mini svg{width:70px;height:70px}
+.mini.sel{outline:3px solid var(--pen);outline-offset:2px}
+.mini.ghost{position:fixed;z-index:50;pointer-events:none;transform:rotate(-3deg);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.mini.lifted{opacity:.3}
+.submit{font:400 20px var(--hand);color:var(--pen);background:none;border:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px 4px}
+.fb{margin-top:10px;padding:10px 12px;background:#fffaf0;border:1px solid #d8ccb4;border-left:4px solid var(--pen);border-radius:4px;font:400 16.5px/1.4 var(--hand);color:var(--ink)}
+.fb p{margin:0 0 6px}.fb .acts{display:flex;gap:14px}
+.fb .said{font-family:var(--read);font-size:14px;line-height:1.45;color:#3d3128}
+:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+.spreadwrap{margin-bottom:22px}
+.stamp{font:12px var(--read);color:#f3e6cf;text-align:center;margin:0 0 6px;letter-spacing:.04em}
+</style>
+<div class="wrap">
+<div class="mockhead"><b>Waypoint 1: Watch, then rank the cards (mock-up)</b><span>Two spreads of the revised flow. Press Play; then drag the cards (or tap a card, then a row).</span></div>
+
+<p class="stamp">SPREAD A · 3 · WATCH</p>
+<div class="spreadwrap"><div class="spread"><section class="leaf l"><div class="pagebody">
+  <p class="runhead">Waypoint 1 · The Jelly Shallows</p>
+  <h2 class="h2">Watch</h2><span class="uline" aria-hidden="true"></span>
+  <p class="lede">Two jellies in the same sea. Sunlight comes down from the surface; the deep is dim.</p>
+  <div class="windows">
+    <div class="win"><canvas id="jA" aria-label="Jelly A swimming in the sea"></canvas><span class="lab">Jelly A</span></div>
+    <div class="win"><canvas id="jB" aria-label="Jelly B swimming in the sea"></canvas><span class="lab">Jelly B</span></div>
+  </div>
+  <button class="playtag" type="button" data-play>Play</button>
+  <p class="small" style="text-align:center;margin:4px 0 0">The orange shows where each one spends its time.</p>
+  </div><span class="pageno">12</span></section>
+<section class="leaf r"><div class="pagebody">
+  <p class="lede" style="margin-top:28px">A modern cousin: a woodlouse on the forest floor. Under the log it is shady and damp; out in the sun it is bright and dry.</p>
+  <div class="windows"><div class="win big"><canvas id="wL" aria-label="A woodlouse on the forest floor"></canvas><span class="lab">woodlouse</span></div></div>
+  <button class="playtag" type="button" data-play>Play</button>
+  <p class="small" style="margin-top:8px">The woodlouse came long after the jellies, but it uses their oldest trick.</p>
+  </div><span class="pageno">13</span></section></div></div>
+
+<p class="stamp">SPREAD B · 4 · WHAT IS JELLY A DOING?</p>
+<div class="spreadwrap"><div class="spread"><section class="leaf l"><div class="pagebody">
+  <p class="runhead">Waypoint 1 · The Jelly Shallows</p>
+  <h2 class="h2">What is Jelly A doing?</h2><span class="uline" aria-hidden="true"></span>
+  <p class="lede">Rank the cards by how well you think they fit what Jelly A did. Any number can go in a row; cards that tie share a row. Leave a card here if you don't know.</p>
+  <div class="hand" id="hand" data-zone="hand" aria-label="Cards not ranked yet"></div>
+  <div id="fb" aria-live="polite"></div>
+  </div><span class="pageno">14</span></section>
+<section class="leaf r"><div class="pagebody">
+  <div class="rows" style="margin-top:10px">
+    <div class="row" data-zone="well"><p class="name">Well suited</p><div class="slot" aria-label="Well suited"></div></div>
+    <div class="row" data-zone="some"><p class="name">Somewhat fits</p><div class="slot" aria-label="Somewhat fits"></div></div>
+    <div class="row" data-zone="not"><p class="name">Definitely not</p><div class="slot" aria-label="Definitely not"></div></div>
+  </div>
+  <p style="text-align:right;margin:10px 4px 0"><button class="submit" type="button" id="submit">Submit</button></p>
+  </div><span class="pageno">15</span></section></div></div>
+
+<div class="note"><b>About this mock-up (2026-12-02).</b><ul>
+<li><b>Habitats, not trays.</b> The round frame stays, to organise the page; inside it is the place the creature lives. The jellies are seen from the side, in a column of sea: light from the surface, dim below, sand and weed on the floor. Each pulse of the bell pushes it the way its bell faces, and it sinks a little between pulses. Jelly A pulses more in bright water; Jelly B less. The woodlouse is seen from above on the forest floor, with a log's shade (damp) and a sunny patch (dry); it walks faster where it is bright and dry. Simulations, drawn simply, until filmed.</li>
+<li>The labels are neutral (Jelly A, Jelly B): "more light, more pulses" under a window gave the answer away.</li>
+<li><b>Ranking</b> (owner's design): three rows; any number of cards in a row; ties share a row; cards left in the hand count as "I don't know". The hand is the right card and three decoys (Restless; Lazy, the other Vehicle 1 wire; Afraid; Explorer). First Submit with cards left over: Back or Continue. Then a nudge, chosen by what is in Well suited, and a chance to re-rank. Second Submit: "Did you rank this way because ...?" and what scientists who watch jellies say.</li>
+<li>Asked of the owner: "fellow explorers" or "scientists"? Here: scientists, because the answer is written for the guide, not gathered from other readers; "fellow explorers have said" would claim other children said it.</li>
+</ul></div>
+</div>
+<script>
+// ---------------- the habitats ----------------
+const IMG = { louse: new Image() }; IMG.louse.src = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+CjxnIHN0cm9rZT0iIzRlM2IyNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIj4KICAgICAgPGVsbGlwc2UgY3g9IjUwIiBjeT0iNTIiIHJ4PSIyMiIgcnk9IjM2IiBmaWxsPSIjNGUzYjI2IiBmaWxsLW9wYWNpdHk9Ii4zIiBzdHJva2Utd2lkdGg9IjMiLz4KICAgICAgPHBhdGggZD0iTTMwIDMyIFE1MCAyNiA3MCAzMiBNMjggNDIgUTUwIDM2IDcyIDQyIE0yOCA1MiBRNTAgNDYgNzIgNTIgTTI4IDYyIFE1MCA1NiA3MiA2MiBNMzAgNzIgUTUwIDY2IDcwIDcyIE0zNCA4MCBRNTAgNzYgNjYgODAiIHN0cm9rZS13aWR0aD0iMi4yIi8+CiAgICAgIDxwYXRoIGQ9Ik00MiAxOCBRMzQgOCAyNCA2IE01OCAxOCBRNjYgOCA3NiA2IE00NCA4OCBsLTQgOCBNNTYgODggbDQgOCIgc3Ryb2tlLXdpZHRoPSIyLjYiLz48L2c+Cjwvc3ZnPgo=';
+function gauss() { return Math.sqrt(-2 * Math.log(Math.random() + 1e-9)) * Math.cos(2 * Math.PI * Math.random()); }
+const Z = 300, R = 146, C = 150;   // canvas size, frame radius, centre
+// the sea, from the side: surface at 62, sand from 262
+const SURF = 62, SAND = 262;
+const seaLight = (y) => Math.exp(-Math.max(0, y - SURF) / 70);
+function drawSea(g) {
+  const sky = g.createLinearGradient(0, 0, 0, SURF); sky.addColorStop(0, '#f4ead2'); sky.addColorStop(1, '#fbf3df');
+  g.fillStyle = sky; g.fillRect(0, 0, Z, SURF);
+  // the sun, low in the sky
+  g.fillStyle = '#f2c879'; g.beginPath(); g.arc(214, 30, 13, 0, 7); g.fill();
+  const sea = g.createLinearGradient(0, SURF, 0, SAND); sea.addColorStop(0, '#cfe6e4'); sea.addColorStop(.45, '#7fa6b3'); sea.addColorStop(1, '#3f5c6e');
+  g.fillStyle = sea; g.fillRect(0, SURF, Z, Z - SURF);
+  // light coming down through the water
+  g.save(); g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 6; i++) {
+    const x = 40 + i * 46, lg = g.createLinearGradient(0, SURF, 0, SURF + 150);
+    lg.addColorStop(0, 'rgba(255,248,220,.12)'); lg.addColorStop(1, 'rgba(255,248,220,0)');
+    g.fillStyle = lg; g.beginPath(); g.moveTo(x, SURF); g.lineTo(x + 14, SURF); g.lineTo(x + 44, SURF + 150); g.lineTo(x + 22, SURF + 150); g.closePath(); g.fill();
+  }
+  g.restore();
+  // the surface: a wavy ink line
+  g.strokeStyle = '#33251a'; g.lineWidth = 1.6; g.beginPath();
+  for (let x = 0; x <= Z; x += 4) { const y = SURF + 2 * Math.sin(x / 11); x ? g.lineTo(x, y) : g.moveTo(x, y); }
+  g.stroke();
+  // the sand and a little weed
+  g.fillStyle = '#c9b48a'; g.beginPath(); g.moveTo(0, SAND + 8);
+  for (let x = 0; x <= Z; x += 10) { g.lineTo(x, SAND + 6 * Math.sin(x / 37)); }
+  g.lineTo(Z, Z); g.lineTo(0, Z); g.fill();
+  g.strokeStyle = '#4f6b45'; g.lineWidth = 2.2; g.lineCap = 'round';
+  [[60, 1], [74, -1], [230, 1], [244, 1]].forEach(([x, s]) => { g.beginPath(); g.moveTo(x, SAND + 4); g.bezierCurveTo(x + 8 * s, SAND - 14, x - 8 * s, SAND - 26, x + 4 * s, SAND - 40); g.stroke(); });
+}
+// the forest floor, from above: the log's shade on the left, sun on the right
+const floorLight = (x) => 1 / (1 + Math.exp(-(x - 150) / 16));
+let floorCache = null;
+function drawFloor(g) {
+  if (floorCache) { g.drawImage(floorCache, 0, 0); return; }
+  const cv = document.createElement('canvas'); cv.width = cv.height = Z; const f = cv.getContext('2d');
+  f.fillStyle = '#d9c39a'; f.fillRect(0, 0, Z, Z);                 // dry soil in the sun
+  // leaves: a fixed scatter (seeded)
+  let s = 7; const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  for (let i = 0; i < 46; i++) {
+    const x = r() * Z, y = r() * Z, a = r() * 6.3, l = 14 + r() * 14, c = ['#b98a4e', '#a0773f', '#c9a25e', '#8f8a4a'][Math.floor(r() * 4)];
+    f.save(); f.translate(x, y); f.rotate(a); f.fillStyle = c; f.beginPath(); f.ellipse(0, 0, l, l * .45, 0, 0, 7); f.fill();
+    f.strokeStyle = 'rgba(51,37,26,.55)'; f.lineWidth = 1; f.beginPath(); f.moveTo(-l, 0); f.lineTo(l, 0); f.stroke(); f.restore();
+  }
+  // the shade: dark and damp toward the log, fading out at the middle
+  const sh = f.createLinearGradient(118, 0, 182, 0); sh.addColorStop(0, 'rgba(38,40,46,.62)'); sh.addColorStop(1, 'rgba(38,40,46,0)');
+  f.fillStyle = 'rgba(38,40,46,.62)'; f.fillRect(0, 0, 118, Z); f.fillStyle = sh; f.fillRect(118, 0, 64, Z);
+  // moss in the damp
+  f.fillStyle = 'rgba(90,120,70,.55)';
+  for (let i = 0; i < 30; i++) { f.beginPath(); f.arc(20 + r() * 90, r() * Z, 2 + r() * 4, 0, 7); f.fill(); }
+  // the log along the left edge
+  f.fillStyle = '#6b4a2e'; f.fillRect(0, 0, 44, Z);
+  f.strokeStyle = 'rgba(30,20,12,.7)'; f.lineWidth = 1.4;
+  for (let i = 0; i < 9; i++) { f.beginPath(); const x = 6 + i * 4.5; f.moveTo(x, 0); for (let y = 0; y <= Z; y += 10) { f.lineTo(x + 1.5 * Math.sin(y / 13 + i), y); } f.stroke(); }
+  f.strokeStyle = '#33251a'; f.lineWidth = 2; f.beginPath(); f.moveTo(44, 0); f.lineTo(44, Z); f.stroke();
+  // sun flecks
+  f.fillStyle = 'rgba(255,246,210,.45)';
+  for (let i = 0; i < 14; i++) { f.beginPath(); f.ellipse(190 + r() * 100, r() * Z, 6 + r() * 8, 4 + r() * 5, r() * 3, 0, 7); f.fill(); }
+  floorCache = cv; g.drawImage(cv, 0, 0);
+}
+function drawJelly(g, x, y, h, sq) {
+  g.save(); g.translate(x, y); g.rotate(h + Math.PI / 2); g.scale(1.45 * (1 - .22 * sq), 1.45 * (1 + .12 * sq));
+  g.shadowColor = 'rgba(255,250,235,.9)'; g.shadowBlur = 6;
+  g.fillStyle = 'rgba(250,236,240,.85)'; g.strokeStyle = '#33251a'; g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(-13, 3); g.bezierCurveTo(-13, -16, 13, -16, 13, 3); g.quadraticCurveTo(0, 6, -13, 3); g.fill(); g.stroke();
+  g.shadowBlur = 0; g.lineWidth = 1.1;
+  for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(i * 5, 5); g.bezierCurveTo(i * 5 + 3, 11, i * 5 - 3, 16, i * 5 + 1 - sq * 2, 22 - sq * 4); g.stroke(); }
+  g.restore();
+}
+class Window {
+  constructor(cv, kind, wire) {
+    this.cv = cv; this.g = cv.getContext('2d'); cv.width = cv.height = Z; this.kind = kind; this.wire = wire;
+    this.heat = new Float32Array(30 * 30); this.hmax = 1; this.playing = false;
+    if (kind === 'jelly') { this.x = 90 + Math.random() * 120; this.y = 150; this.h = -Math.PI / 2; this.v = 0; this.ph = Math.random(); this.beat = -1; }
+    else { this.x = 150; this.y = 150; this.h = Math.random() * 6.3; }
+    this.draw();
+  }
+  inside(x, y) { return Math.hypot(x - C, y - C) < R - 14; }
+  step(dt) {
+    if (this.kind === 'jelly') {
+      const L = seaLight(this.y), f = this.wire > 0 ? L : 1 - L;
+      this.ph += (0.2 + 1.8 * f) * dt;
+      if (this.ph >= 1) { this.ph -= 1; this.v += 38; this.beat = 0; }
+      if (this.beat >= 0) { this.beat += dt; if (this.beat > .35) { this.beat = -1; } }
+      this.v *= Math.exp(-2.2 * dt);
+      this.h += gauss() * .9 * Math.sqrt(dt) + (-Math.PI / 2 - this.h) * .15 * dt;   // turns at random, a little upright
+      let nx = this.x + Math.cos(this.h) * this.v * dt, ny = this.y + Math.sin(this.h) * this.v * dt + 3 * dt;   // and sinks a little
+      if (ny < SURF + 12) { ny = SURF + 12; this.h = Math.PI / 2 + (Math.random() - .5); }
+      if (ny > SAND - 12) { ny = SAND - 12; this.h = -Math.PI / 2 + (Math.random() - .5); }
+      if (!this.inside(nx, ny)) { this.h = Math.atan2(C - this.y, C - this.x) + (Math.random() - .5); nx = this.x; ny = this.y; }
+      this.x = nx; this.y = ny;
+    } else {
+      const f = floorLight(this.x);
+      this.v = 8 + 100 * f; this.h += gauss() * .8 * Math.sqrt(dt);
+      const nx = this.x + Math.cos(this.h) * this.v * dt, ny = this.y + Math.sin(this.h) * this.v * dt;
+      if (this.inside(nx, ny) && nx > 52) { this.x = nx; this.y = ny; } else { this.h = Math.atan2(C - this.y, C - this.x) + (Math.random() - .5) * 1.6; }
+    }
+    const i = Math.min(29, Math.max(0, Math.floor(this.x / 10))) + 30 * Math.min(29, Math.max(0, Math.floor(this.y / 10)));
+    this.heat[i] += dt; this.hmax = Math.max(this.hmax, this.heat[i]);
+  }
+  draw() {
+    const g = this.g; g.clearRect(0, 0, Z, Z);
+    g.save(); g.beginPath(); g.arc(C, C, R, 0, 7); g.clip();
+    if (this.kind === 'jelly') { drawSea(g); } else { drawFloor(g); }
+    g.fillStyle = '#E07A2E';
+    for (let i = 0; i < 900; i++) { if (this.heat[i] > 0) { g.globalAlpha = .1 + .5 * this.heat[i] / this.hmax; g.fillRect((i % 30) * 10 + 3, Math.floor(i / 30) * 10 + 3, 4, 4); } }
+    g.globalAlpha = 1;
+    if (this.kind === 'jelly') { drawJelly(g, this.x, this.y, this.h, this.beat >= 0 ? Math.sin(Math.PI * this.beat / .35) : 0); }
+    else if (IMG.louse.complete) { g.save(); g.translate(this.x, this.y); g.rotate(this.h + Math.PI / 2); g.shadowColor = 'rgba(255,250,235,1)'; g.shadowBlur = 10; g.drawImage(IMG.louse, -19, -19, 38, 38); g.drawImage(IMG.louse, -19, -19, 38, 38); g.restore(); }
+    g.restore();
+    g.strokeStyle = '#33251a'; g.lineWidth = 6; g.beginPath(); g.arc(C, C, R, 0, 7); g.stroke();
+  }
+}
+const W = [new Window(document.getElementById('jA'), 'jelly', 1), new Window(document.getElementById('jB'), 'jelly', -1), new Window(document.getElementById('wL'), 'louse', 1)];
+IMG.louse.onload = () => W[2].draw();
+let playing = false, last = 0;
+function tick(t) {
+  if (!playing) { return; }
+  const dt = Math.min(.25, (t - last) / 1000); last = t; const n = Math.max(1, Math.ceil(dt * 240));
+  W.forEach((w) => { for (let k = 0; k < n; k++) { w.step(dt / n); } w.draw(); });
+  requestAnimationFrame(tick);
+}
+document.querySelectorAll('[data-play]').forEach((b) => b.addEventListener('click', () => {
+  playing = !playing; document.querySelectorAll('[data-play]').forEach((x) => { x.textContent = playing ? 'Pause' : 'Play'; });
+  if (playing) { last = performance.now(); requestAnimationFrame(tick); }
+}));
+
+// ---------------- ranking ----------------
+// the source: anything Val's sensor picks up (light, a colour, a sound, a wall up close),
+// drawn as Braitenberg's sun is meant: generic. A dot giving off rings, in a pale field
+// that fades with distance. SOURCE(x, y, s) draws it anywhere, at any size.
+function SOURCE(x, y, s) {
+  const rings = [7, 11.5, 16].map((r, i) => `<circle cx="${x}" cy="${y}" r="${r * s}" fill="none" stroke="#33251a" stroke-width="${1.3 * Math.max(s, .6)}" opacity="${[0.85, 0.55, 0.3][i]}"/>`).join('');
+  return `<circle cx="${x}" cy="${y}" r="${3.6 * s}" fill="#33251a"/>${rings}`;
+}
+const LAMP = SOURCE(96, 32, 1);
+const glow = `<defs><radialGradient id="fieldg"><stop offset="0" stop-color="#f6e3b0" stop-opacity=".9"/><stop offset="1" stop-color="#f6e3b0" stop-opacity="0"/></radialGradient></defs><circle cx="96" cy="32" r="32" fill="url(#fieldg)"/>`;
+const PIP = `<svg viewBox="-10 -10 20 20" aria-hidden="true">${SOURCE(0, 0, 0.55)}</svg>`;
+// Val's path, simulated from the vehicle's wiring (make_vehicle_cards.py puts RUNS here):
+// a line, a dot at every equal tick of time (far apart = fast, close = slow), an open
+// circle where it starts, an arrow if it is still going, a dot where it stops
+const RUNS = {"1":{"pts":[[4,110],[4.3,109.7],[4.6,109.5],[5.0,109.3],[5.3,109.1],[5.7,108.9],[6.1,108.7],[6.4,108.5],[6.7,108.2],[7.1,108.0],[7.4,107.7],[7.7,107.5],[8.1,107.2],[8.5,107.1],[8.8,106.9],[9.2,106.6],[9.6,106.4],[9.9,106.1],[10.2,105.9],[10.6,105.6],[10.9,105.4],[11.3,105.2],[11.7,105.0],[12.1,104.8],[12.4,104.5],[12.8,104.3],[13.1,104.0],[13.4,103.7],[13.8,103.5],[14.2,103.3],[14.6,103.1],[15.0,102.9],[15.3,102.6],[15.7,102.4],[16.0,102.1],[16.4,101.8],[16.8,101.5],[17.1,101.3],[17.5,101.1],[18.0,100.9],[18.3,100.7],[18.7,100.4],[19.1,100.1],[19.4,99.8],[19.8,99.5],[20.2,99.3],[20.6,99.1],[21.0,98.9],[21.4,98.6],[21.8,98.4],[22.2,98.1],[22.6,97.8],[22.9,97.5],[23.3,97.2],[23.7,97.0],[24.2,96.8],[24.6,96.5],[25.0,96.3],[25.4,96.0],[25.8,95.7],[26.2,95.4],[26.6,95.1],[27.0,94.8],[27.4,94.6],[27.9,94.4],[28.3,94.1],[28.8,93.8],[29.1,93.5],[29.5,93.2],[30.0,92.9],[30.4,92.6],[30.8,92.3],[31.3,92.1],[31.8,91.8],[32.2,91.6],[32.6,91.2],[33.1,90.9],[33.5,90.6],[33.9,90.2],[34.4,90.0],[34.9,89.7],[35.4,89.5],[35.8,89.2],[36.3,88.9],[36.7,88.5],[37.2,88.1],[37.6,87.8],[38.1,87.5],[38.6,87.2],[39.2,87.0],[39.7,86.7],[40.2,86.4],[40.6,86.0],[41.1,85.6],[41.6,85.2],[42.1,84.9],[42.6,84.6],[43.2,84.3],[43.7,84.0],[44.3,83.7],[44.8,83.3],[45.3,82.9],[45.8,82.5],[46.3,82.1],[46.9,81.8],[47.5,81.5],[48.1,81.2],[48.7,80.8],[49.2,80.4],[49.8,80.0],[50.3,79.5],[50.9,79.1],[51.5,78.7],[52.1,78.4],[52.8,78.0],[53.5,77.7],[54.1,77.2],[54.7,76.8],[55.3,76.3],[55.9,75.8],[56.6,75.3],[57.3,74.9],[58.1,74.5],[58.8,74.1],[59.6,73.7],[60.3,73.2],[61.0,72.6],[61.7,72.0],[62.4,71.5],[63.3,71.0],[64.1,70.5],[65.0,70.1],[65.9,69.6],[66.8,69.0],[67.6,68.3],[68.5,67.6],[69.4,66.9],[70.4,66.2],[71.4,65.7],[72.6,65.1],[73.7,64.5],[74.8,63.8],[76.0,62.9],[77.1,62.0],[78.3,61.0],[79.6,60.1],[81.1,59.2],[82.7,58.4],[84.4,57.5],[86.1,56.5],[87.9,55.2],[89.7,53.8],[91.6,52.2],[93.8,50.5],[96.3,49.0],[99.1,47.5],[102.0,46.1],[104.9,44.5],[107.6,42.6],[110.1,40.7],[112.5,38.7],[114.8,36.9],[117.0,35.4],[119.2,34.1],[121.3,33.1],[123.2,32.1],[124.9,31.0],[126.4,29.9],[127.8,28.8],[129.1,27.7],[130.4,26.8],[131.7,26.0]],"tick":7,"stops":false},"1-":{"pts":[[4,116],[4.8,115.2],[5.5,114.5],[6.4,113.8],[7.3,113.2],[8.2,112.6],[9.1,112.0],[9.9,111.4],[10.7,110.6],[11.4,109.9],[12.2,109.1],[13.0,108.4],[13.9,107.8],[14.8,107.2],[15.7,106.7],[16.5,106.0],[17.3,105.3],[18.1,104.6],[18.8,103.8],[19.6,103.1],[20.4,102.5],[21.3,101.9],[22.2,101.3],[23.1,100.7],[23.9,100.0],[24.6,99.3],[25.4,98.6],[26.1,97.8],[26.9,97.2],[27.8,96.6],[28.7,96.0],[29.5,95.5],[30.4,94.8],[31.1,94.1],[31.8,93.4],[32.6,92.6],[33.4,92.0],[34.2,91.4],[35.0,90.8],[35.9,90.2],[36.7,89.6],[37.5,89.0],[38.2,88.3],[38.9,87.5],[39.7,86.9],[40.5,86.2],[41.3,85.7],[42.2,85.1],[43.0,84.6],[43.8,83.9],[44.5,83.3],[45.2,82.5],[45.9,81.9],[46.6,81.2],[47.4,80.7],[48.3,80.1],[49.1,79.6],[49.9,79.0],[50.6,78.4],[51.2,77.7],[51.9,77.0],[52.6,76.4],[53.4,75.8],[54.2,75.3],[55.0,74.8],[55.7,74.2],[56.4,73.6],[57.1,73.0],[57.7,72.3],[58.4,71.7],[59.1,71.2],[59.8,70.7],[60.6,70.2],[61.3,69.7],[62.0,69.1],[62.7,68.5],[63.3,67.9],[63.9,67.3],[64.5,66.8],[65.2,66.3],[65.9,65.8],[66.6,65.4],[67.2,64.9],[67.8,64.4],[68.4,63.8],[68.9,63.3],[69.5,62.7],[70.1,62.3],[70.7,61.9],[71.4,61.5],[72.0,61.0],[72.5,60.6],[73.0,60.1],[73.5,59.6],[74.0,59.1],[74.5,58.7],[75.1,58.3],[75.6,58.0],[76.2,57.6],[76.7,57.2],[77.1,56.8],[77.5,56.4],[77.9,56.0],[78.4,55.6],[78.8,55.3],[79.3,55.0],[79.7,54.7],[80.1,54.4],[80.5,54.1],[80.9,53.7],[81.2,53.4],[81.5,53.1],[81.9,52.8],[82.3,52.5],[82.6,52.3],[83.0,52.1],[83.3,51.8],[83.6,51.6],[83.8,51.3],[84.1,51.0],[84.3,50.8],[84.6,50.6],[84.9,50.4],[85.2,50.3],[85.4,50.1],[85.6,49.9],[85.8,49.7],[86.0,49.5],[86.2,49.3],[86.4,49.2],[86.6,49.0],[86.8,48.9],[87.0,48.8],[87.2,48.6],[87.3,48.5],[87.5,48.3],[87.6,48.2],[87.8,48.1],[87.9,48.0],[88.1,47.9],[88.2,47.8],[88.3,47.7],[88.5,47.6],[88.6,47.5],[88.7,47.4],[88.8,47.3],[88.9,47.2],[89.0,47.1],[89.1,47.1],[89.2,47.0],[89.3,46.9],[89.3,46.8],[89.4,46.8],[89.5,46.7],[89.6,46.6],[89.6,46.6],[89.7,46.5],[89.8,46.5],[89.9,46.4],[89.9,46.4],[90.0,46.3],[90.0,46.3],[90.1,46.2],[90.1,46.2],[90.2,46.2],[90.2,46.1]],"tick":7,"stops":true},"2a":{"pts":[[10,120],[10.5,119.5],[11.0,118.9],[11.5,118.4],[12.0,117.8],[12.4,117.3],[12.9,116.7],[13.4,116.1],[14.0,115.6],[14.5,115.0],[15.0,114.4],[15.5,113.9],[16.0,113.3],[16.5,112.7],[17.0,112.1],[17.6,111.5],[18.1,110.9],[18.6,110.3],[19.2,109.7],[19.7,109.1],[20.3,108.5],[20.8,107.9],[21.4,107.2],[21.9,106.6],[22.5,106.0],[23.0,105.3],[23.6,104.7],[24.2,104.0],[24.8,103.4],[25.4,102.7],[25.9,102.0],[26.5,101.3],[27.1,100.6],[27.8,99.9],[28.4,99.2],[29.0,98.5],[29.6,97.8],[30.2,97.1],[30.9,96.3],[31.5,95.6],[32.2,94.8],[32.9,94.0],[33.5,93.3],[34.2,92.5],[34.9,91.6],[35.6,90.8],[36.3,90.0],[37.0,89.1],[37.7,88.3],[38.5,87.4],[39.2,86.5],[40.0,85.6],[40.7,84.7],[41.5,83.7],[42.3,82.7],[43.1,81.7],[43.9,80.7],[44.8,79.7],[45.6,78.6],[46.5,77.5],[47.4,76.4],[48.3,75.2],[49.2,74.0],[50.2,72.7],[51.1,71.4],[52.1,70.1],[53.1,68.7],[54.2,67.2],[55.2,65.7],[56.3,64.1],[57.4,62.4],[58.5,60.6],[59.6,58.7],[60.7,56.7],[61.9,54.5],[63.0,52.2],[64.0,49.8],[65.0,47.2],[65.9,44.4],[66.6,41.5],[67.2,38.5],[67.5,35.5],[67.5,32.4],[67.4,29.5],[67.0,26.7],[66.5,24.0],[65.9,21.5],[65.2,19.1],[64.4,16.9],[63.6,14.7],[62.8,12.8],[62.0,10.9],[61.1,9.1],[60.3,7.4],[59.4,5.8],[58.6,4.3],[57.7,2.8],[56.9,1.4],[56.1,0.0],[55.3,-1.3],[54.5,-2.6],[53.7,-3.8]],"tick":7,"stops":false},"2b":{"pts":[[8,118],[8.6,117.7],[9.3,117.3],[9.9,116.9],[10.6,116.6],[11.2,116.2],[11.9,115.9],[12.5,115.5],[13.2,115.1],[13.8,114.8],[14.5,114.4],[15.2,114.0],[15.8,113.6],[16.5,113.2],[17.2,112.8],[17.9,112.4],[18.6,112.0],[19.2,111.6],[19.9,111.2],[20.6,110.8],[21.3,110.4],[22.0,110.0],[22.8,109.6],[23.5,109.1],[24.2,108.7],[24.9,108.3],[25.6,107.8],[26.4,107.4],[27.1,106.9],[27.9,106.4],[28.6,106.0],[29.4,105.5],[30.1,105.0],[30.9,104.5],[31.7,104.0],[32.5,103.5],[33.3,103.0],[34.0,102.5],[34.9,101.9],[35.7,101.4],[36.5,100.8],[37.3,100.3],[38.1,99.7],[39.0,99.1],[39.8,98.6],[40.7,98.0],[41.6,97.3],[42.4,96.7],[43.3,96.1],[44.2,95.4],[45.1,94.8],[46.1,94.1],[47.0,93.4],[48.0,92.7],[48.9,92.0],[49.9,91.2],[50.9,90.4],[51.9,89.6],[52.9,88.8],[54.0,88.0],[55.0,87.1],[56.1,86.2],[57.2,85.3],[58.3,84.4],[59.5,83.4],[60.7,82.3],[61.9,81.3],[63.1,80.2],[64.4,79.0],[65.7,77.8],[67.0,76.5],[68.4,75.2],[69.8,73.7],[71.3,72.2],[72.8,70.6],[74.4,68.9],[76.1,67.1],[77.8,65.1],[79.6,62.9],[81.6,60.6],[83.6,58.0],[85.7,55.2],[87.9,52.1],[90.3,48.7],[92.7,45.0]],"tick":7,"stops":true},"3a":{"pts":[[8,120],[9.2,119.4],[10.4,118.8],[11.6,118.2],[12.8,117.6],[14.1,117.1],[15.3,116.5],[16.4,115.9],[17.6,115.3],[18.8,114.7],[20.0,114.1],[21.2,113.5],[22.4,113.0],[23.5,112.4],[24.7,111.8],[25.9,111.2],[27.0,110.6],[28.2,110.0],[29.3,109.5],[30.5,108.9],[31.6,108.3],[32.8,107.7],[33.9,107.1],[35.0,106.6],[36.1,106.0],[37.2,105.4],[38.3,104.8],[39.4,104.2],[40.5,103.7],[41.6,103.1],[42.7,102.5],[43.8,101.9],[44.8,101.3],[45.9,100.8],[46.9,100.2],[48.0,99.6],[49.0,99.0],[50.0,98.4],[51.0,97.9],[52.1,97.3],[53.1,96.7],[54.0,96.1],[55.0,95.6],[56.0,95.0],[57.0,94.4],[57.9,93.8],[58.8,93.3],[59.8,92.7],[60.7,92.1],[61.6,91.6],[62.5,91.0],[63.4,90.4],[64.3,89.8],[65.1,89.3],[66.0,88.7],[66.8,88.1],[67.6,87.6],[68.4,87.0],[69.2,86.4],[70.0,85.9],[70.8,85.3],[71.5,84.8],[72.3,84.2],[73.0,83.6],[73.7,83.1],[74.4,82.5],[75.1,82.0],[75.7,81.4],[76.4,80.9],[77.0,80.3],[77.6,79.8],[78.2,79.3],[78.8,78.7],[79.4,78.2],[80.0,77.7],[80.5,77.2],[81.0,76.6],[81.5,76.1],[82.0,75.6],[82.5,75.1],[83.0,74.6],[83.4,74.1],[83.8,73.6],[84.2,73.2],[84.6,72.7],[85.0,72.2],[85.4,71.8],[85.7,71.3],[86.1,70.9],[86.4,70.4],[86.7,70.0],[87.0,69.6],[87.3,69.2],[87.5,68.8],[87.8,68.4],[88.0,68.0],[88.3,67.6],[88.5,67.2],[88.7,66.9],[88.9,66.5],[89.1,66.2],[89.3,65.9],[89.5,65.5],[89.6,65.2],[89.8,64.9],[89.9,64.6],[90.1,64.3],[90.2,64.0],[90.3,63.7],[90.4,63.5],[90.5,63.2],[90.6,63.0],[90.7,62.7],[90.8,62.5],[90.9,62.3],[91.0,62.0],[91.1,61.8],[91.1,61.6],[91.2,61.4],[91.3,61.2],[91.3,61.0],[91.4,60.9],[91.5,60.7],[91.5,60.5],[91.6,60.4],[91.6,60.2],[91.6,60.0],[91.7,59.9],[91.7,59.8],[91.8,59.6],[91.8,59.5],[91.8,59.4],[91.9,59.2],[91.9,59.1],[91.9,59.0],[91.9,58.9],[92.0,58.8],[92.0,58.7],[92.0,58.6],[92.0,58.5],[92.1,58.4],[92.1,58.3],[92.1,58.2],[92.1,58.1],[92.1,58.1],[92.1,58.0],[92.2,57.9],[92.2,57.8],[92.2,57.8],[92.2,57.7],[92.2,57.6],[92.2,57.6]],"tick":7,"stops":true},"3b":{"pts":[[8,118],[9.0,117.1],[10.0,116.2],[11.0,115.3],[12.0,114.4],[13.0,113.5],[13.9,112.6],[14.9,111.7],[15.9,110.8],[16.9,109.9],[17.8,109.0],[18.8,108.1],[19.8,107.3],[20.7,106.4],[21.7,105.5],[22.6,104.6],[23.6,103.8],[24.5,102.9],[25.5,102.1],[26.4,101.2],[27.4,100.4],[28.3,99.5],[29.2,98.7],[30.1,97.8],[31.1,97.0],[32.0,96.2],[32.9,95.3],[33.8,94.5],[34.7,93.7],[35.6,92.9],[36.5,92.1],[37.4,91.3],[38.2,90.5],[39.1,89.7],[40.0,88.9],[40.8,88.2],[41.7,87.4],[42.5,86.6],[43.4,85.9],[44.2,85.1],[45.0,84.4],[45.9,83.7],[46.7,83.0],[47.5,82.2],[48.3,81.5],[49.1,80.8],[49.9,80.1],[50.6,79.5],[51.4,78.8],[52.2,78.1],[52.9,77.5],[53.6,76.8],[54.4,76.2],[55.1,75.5],[55.8,74.9],[56.5,74.3],[57.2,73.7],[57.9,73.1],[58.5,72.6],[59.2,72.0],[59.9,71.5],[60.5,70.9],[61.1,70.4],[61.8,69.9],[62.4,69.4],[63.0,68.9],[63.6,68.4],[64.1,67.9],[64.7,67.5],[65.3,67.0],[65.8,66.6],[66.4,66.2],[66.9,65.8],[67.4,65.4],[67.9,65.0],[68.4,64.6],[68.9,64.3],[69.4,63.9],[69.8,63.6],[70.3,63.3],[70.8,63.0],[71.2,62.7],[71.6,62.4],[72.1,62.1],[72.5,61.9],[72.9,61.6],[73.3,61.4],[73.7,61.1],[74.1,60.9],[74.5,60.7],[74.8,60.5],[75.2,60.3],[75.6,60.2],[75.9,60.0],[76.3,59.9],[76.6,59.7],[77.0,59.6],[77.3,59.5],[77.7,59.3],[78.0,59.2],[78.3,59.1],[78.7,59.1],[79.0,59.0],[79.3,58.9],[79.7,58.9],[80.0,58.8],[80.3,58.8],[80.7,58.8],[81.0,58.7],[81.3,58.7],[81.7,58.7],[82.0,58.8],[82.4,58.8],[82.7,58.8],[83.1,58.9],[83.4,58.9],[83.8,59.0],[84.1,59.1],[84.5,59.2],[84.9,59.3],[85.2,59.4],[85.6,59.6],[86.0,59.8],[86.4,59.9],[86.7,60.1],[87.1,60.3],[87.5,60.5],[87.9,60.8],[88.3,61.0],[88.7,61.3],[89.1,61.6],[89.5,61.9],[89.9,62.2],[90.3,62.6],[90.7,62.9],[91.1,63.3],[91.5,63.7],[92.0,64.1],[92.4,64.5],[92.8,65.0],[93.2,65.4],[93.6,65.9],[94.1,66.4],[94.5,66.9],[94.9,67.5],[95.3,68.0],[95.8,68.6],[96.2,69.1],[96.6,69.7],[97.0,70.4],[97.5,71.0],[97.9,71.6],[98.4,72.3],[98.8,73.0],[99.3,73.7],[99.7,74.4],[100.1,75.1],[100.6,75.9],[101.1,76.6],[101.5,77.4],[102.0,78.2],[102.4,79.0],[102.9,79.8],[103.4,80.6],[103.8,81.5],[104.3,82.3],[104.8,83.2],[105.2,84.1],[105.7,85.0],[106.2,85.9],[106.7,86.8],[107.2,87.7],[107.7,88.7],[108.2,89.6],[108.7,90.6],[109.2,91.6],[109.7,92.5],[110.2,93.5],[110.7,94.5],[111.2,95.6],[111.7,96.6],[112.2,97.6],[112.7,98.6],[113.2,99.7],[113.7,100.7],[114.3,101.8],[114.8,102.9],[115.3,104.0],[115.8,105.0],[116.4,106.1],[116.9,107.2]],"tick":7,"stops":false}};
+function path(run) {
+  const r = RUNS[run], p = r.pts, n = p.length;
+  const d = 'M' + p.map(([x, y]) => `${x} ${y}`).join(' L');
+  const ticks = p.filter((_, i) => i % r.tick === 0 && i > 0).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.1" fill="#33251a"/>`).join('');
+  const [x0, y0] = p[0], [x1, y1] = p[n - 1], [xa, ya] = p[n - 3];
+  const ang = Math.atan2(y1 - ya, x1 - xa) * 180 / Math.PI;
+  const end = r.stops ? `<circle cx="${x1}" cy="${y1}" r="3.6" fill="#33251a"/>`
+    : `<path d="M0 0 L-8 -4.5 L-6 0 L-8 4.5 Z" fill="#33251a" transform="translate(${x1} ${y1}) rotate(${ang.toFixed(1)})"/>`;
+  return `<svg viewBox="0 0 128 128" aria-hidden="true">${glow}${LAMP}<path d="${d}" fill="none" stroke="#33251a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `${ticks}<circle cx="${x0}" cy="${y0}" r="3" fill="#fbf7ec" stroke="#33251a" stroke-width="1.4"/>${end}</svg>`;
+}
+// Val from above: a body, its sensor(s) at the front, its wheel(s), the wires
+function wiring(kind) {
+  const body = `<rect x="22" y="26" width="68" height="96" rx="8" fill="#fbf7ec" stroke="#33251a" stroke-width="1.8"/>`;
+  const sensor = (x) => `<rect x="${x}" y="18" width="16" height="12" rx="2" fill="#fff" stroke="#33251a" stroke-width="1.6"/>`;
+  const wheel = (x) => `<rect x="${x}" y="82" width="10" height="30" rx="3" fill="#33251a"/>`;
+  const sign = (t, x, y, c) => `<text x="${x}" y="${y}" font-family="Kalam" font-size="20" font-weight="700" fill="${c}" text-anchor="middle">${t}</text>`;
+  if (kind === 'one' || kind === 'one-') {
+    const c = kind === 'one' ? '#1F8A4C' : '#C2364A';
+    return `<svg viewBox="0 0 112 140" aria-hidden="true">${body}${sensor(48)}<rect x="51" y="82" width="10" height="30" rx="3" fill="#33251a"/>
+      <path d="M56 30 L56 82" stroke="${c}" stroke-width="3"/>${sign(kind === 'one' ? '+' : '−', 68, 60, c)}</svg>`;
+  }
+  const [crossed, plus] = kind;
+  const c = plus ? '#1F8A4C' : '#C2364A';
+  const wires = crossed ? `<path d="M34 30 C40 60 72 60 84 84 M78 30 C72 60 40 60 28 84" fill="none" stroke="${c}" stroke-width="3"/>`
+                        : `<path d="M34 30 C34 55 26 65 26 84 M78 30 C78 55 86 65 86 84" fill="none" stroke="${c}" stroke-width="3"/>`;
+  return `<svg viewBox="0 0 112 140" aria-hidden="true">${body}${sensor(26)}${sensor(70)}${wheel(14)}${wheel(88)}${wires}${sign(plus ? '+' : '−', 56, 112, c)}</svg>`;
+}
+const CARDS = [
+  { wp: 1, kind: 'speed', word: 'Restless', q: 'near the source', path: path('1'),
+    does: 'The stronger the source, the faster it goes: it hurries near it, and dawdles far away.', how: 'one sensor · + excitatory · one wheel', wire: 'one' },
+  { wp: 1, kind: 'speed', word: 'Lazy', q: 'near the source', path: path('1-'),
+    does: 'The stronger the source, the slower it goes: it hurries far away, and stops near it.', how: 'one sensor · − inhibitory · one wheel', wire: 'one-' },
+  { wp: 2, kind: 'avoid', word: 'Afraid', q: 'of the source', path: path('2a'),
+    does: 'Turns away from the source: the sensor nearer it speeds up the wheel on its own side.', how: '+ excitatory · same side (ipsilateral)', wire: [false, true] },
+  { wp: 2, kind: 'seek', word: 'Aggressive', q: 'toward the source', path: path('2b'),
+    does: 'Turns toward the source, faster the closer it gets, and runs into it.', how: '+ excitatory · crossed (contralateral)', wire: [true, true] },
+  { wp: 3, kind: 'seek', word: 'In love', q: 'with the source', path: path('3a'),
+    does: 'Turns toward the source, slower and slower, and stops facing it.', how: '− inhibitory · same side (ipsilateral)', wire: [false, false] },
+  { wp: 3, kind: 'explore', word: 'Explorer', q: 'of sources', path: path('3b'),
+    does: 'Slows near the source, then turns away and moves on to find another.', how: '− inhibitory · crossed (contralateral)', wire: [true, false] },
+];
+const KEY = `<svg viewBox="0 0 44 44" aria-hidden="true">${SOURCE(22, 22, 1.25)}</svg>`;
+const KEYTEXT = 'A <b>source</b>: anything Val’s sensors notice. Light, a colour, a sound, a wall up close.';
+function frontFace(c) {
+  return `<div class="face front"><div class="frame"></div><div class="corner tl">${PIP}</div><div class="corner br">${PIP}</div>
+    <div><div class="word">${c.word}</div><div class="q">${c.q}</div></div>${c.path}</div>`;
+}
+function backFace(c) {
+  return `<div class="face back"><div class="frame"></div>${wiring(c.wire)}
+    <div><div class="does">${c.does}</div><div class="how">${c.how}</div><div class="found">found at<span></span></div></div></div>`;
+}
+
+const HAND = ['Restless', 'Lazy', 'Afraid', 'Explorer'];
+const deck = CARDS.filter((c) => HAND.includes(c.word));
+// a fixed shuffle, so the right card is not first
+const order = ['Afraid', 'Restless', 'Explorer', 'Lazy'];
+const place = {}; order.forEach((w) => { place[w] = 'hand'; });
+function miniPath(c) { return c.path; }
+function mini(c) { return `<div class="mini" tabindex="0" role="button" data-w="${c.word}" aria-label="${c.word} ${c.q}"><div><div class="w">${c.word}</div><div class="q">${c.q}</div></div>${c.path}</div>`; }
+function render() {
+  const zones = { hand: document.getElementById('hand') };
+  document.querySelectorAll('.row').forEach((r) => { zones[r.dataset.zone] = r.querySelector('.slot'); });
+  Object.values(zones).forEach((z) => { z.innerHTML = ''; });
+  order.forEach((w) => { zones[place[w]].insertAdjacentHTML('beforeend', mini(deck.find((c) => c.word === w))); });
+  if (!order.some((w) => place[w] === 'hand')) { zones.hand.innerHTML = '<p class="small" style="margin:30px auto">Every card is ranked.</p>'; }
+}
+render();
+// tap a card, then a row (or the hand); or drag it there. Nothing is rebuilt while a card is held.
+let sel = null, drag = null;
+function zoneAt(x, y) { const el = document.elementFromPoint(x, y); const z = el && el.closest('[data-zone]'); return z ? z.dataset.zone : null; }
+function move(w, zone) { if (zone && place[w] !== zone) { place[w] = zone; } sel = null; render(); }
+document.addEventListener('pointerdown', (e) => {
+  const m = e.target.closest('.mini'); if (!m) { return; }
+  drag = { w: m.dataset.w, el: m, x0: e.clientX, y0: e.clientY, ghost: null };
+});
+document.addEventListener('pointermove', (e) => {
+  if (!drag) { return; }
+  if (!drag.ghost && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 6) {
+    const r = drag.el.getBoundingClientRect(); drag.dx = e.clientX - r.left; drag.dy = e.clientY - r.top;
+    drag.ghost = drag.el.cloneNode(true); drag.ghost.classList.add('ghost'); document.body.appendChild(drag.ghost); drag.el.classList.add('lifted');
+  }
+  if (drag.ghost) {
+    drag.ghost.style.left = (e.clientX - drag.dx) + 'px'; drag.ghost.style.top = (e.clientY - drag.dy) + 'px';
+    document.querySelectorAll('.over').forEach((x) => x.classList.remove('over'));
+    const z = zoneAt(e.clientX, e.clientY); if (z) { document.querySelector(`[data-zone="${z}"]`).classList.add('over'); }
+  }
+});
+document.addEventListener('pointerup', (e) => {
+  if (!drag) { return; }
+  const d = drag; drag = null; document.querySelectorAll('.over').forEach((x) => x.classList.remove('over'));
+  if (d.ghost) { d.ghost.remove(); move(d.w, zoneAt(e.clientX, e.clientY)); return; }
+  // a tap: select the card; tap again to let go
+  sel = sel === d.w ? null : d.w; render();
+  if (sel) { document.querySelector(`.mini[data-w="${sel}"]`).classList.add('sel'); }
+});
+document.addEventListener('click', (e) => {
+  if (!sel || e.target.closest('.mini')) { return; }
+  const z = e.target.closest('[data-zone]'); if (z) { move(sel, z.dataset.zone); }
+});
+document.addEventListener('keydown', (e) => {
+  const m = e.target.closest && e.target.closest('.mini'); if (!m) { return; }
+  const k = { '1': 'well', '2': 'some', '3': 'not', '0': 'hand' }[e.key]; if (k) { move(m.dataset.w, k); }
+});
+
+// ---------------- feedback ----------------
+const NUDGE = {
+  Restless: 'You may be onto something. Watch Jelly A once more: where does it pulse most, and where does it end up?',
+  Afraid: 'Afraid turns away from the source. Watch Jelly A again: does it ever turn away from the light, or does it just pulse more there?',
+  Lazy: 'Lazy slows down near the source and stays there. Watch Jelly A again: where does it end up, in the bright water or the deep?',
+  Explorer: 'Explorer slows near the source, then turns away. Does Jelly A ever slow down near the light?',
+  none: 'Nothing is in Well suited yet. Watch again: is any card close?'
+};
+const BECAUSE = {
+  Restless: 'Jelly A pulses most in the bright water, and spends its time in the deep',
+  Afraid: 'Jelly A ends up away from the light',
+  Lazy: 'Jelly A seems to settle in one place',
+  Explorer: 'Jelly A wanders up toward the light and back down',
+  none: 'none of the cards seemed quite right'
+};
+const SAID = 'Restless fits best. More light, more pulses: it rushes about in the bright water and drifts in the dim, so it spends its time in the deep without ever turning away from the light. Afraid fits somewhat: it ends up away from the light, but by turning, and Jelly A never turns toward or away from anything. Lazy and Explorer don\'t fit: both slow down near the source, and Jelly A speeds up there.';
+let tries = 0;
+const fb = (html) => { document.getElementById('fb').innerHTML = `<div class="fb">${html}</div>`; };
+const topCard = () => ['Restless', 'Afraid', 'Lazy', 'Explorer'].find((w) => place[w] === 'well') || 'none';
+function judge() {
+  tries += 1;
+  if (tries === 1) {
+    fb(`<p>${NUDGE[topCard()]}</p><p class="small">Change your rankings if you like, then Submit again.</p>`);
+  } else {
+    fb(`<p>Did you rank this way because ${BECAUSE[topCard()]}?</p><p class="said">Here is what scientists who watch jellies say: ${SAID}</p><p class="small">Your ranking stays yours. Change it if you've changed your mind.</p><div class="acts"><button class="submit" type="button">go on: Can Val do that? →</button></div>`);
+  }
+}
+document.getElementById('submit').addEventListener('click', () => {
+  if (order.some((w) => place[w] === 'hand')) {
+    fb(`<p>Some cards have not been ranked. If you want to rank them now, press Back; otherwise, press Continue.</p><div class="acts"><button class="submit" type="button" id="fbBack">Back</button><button class="submit" type="button" id="fbGo">Continue</button></div>`);
+    document.getElementById('fbBack').onclick = () => { document.getElementById('fb').innerHTML = ''; };
+    document.getElementById('fbGo').onclick = judge;
+  } else { judge(); }
+});
+function fit() { document.documentElement.style.setProperty('--fit', Math.min(1, (document.documentElement.clientWidth - 24) / 1040).toFixed(4)); }
+fit(); window.addEventListener('resize', fit);
+</script>

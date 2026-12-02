@@ -6,7 +6,7 @@
 /* the cards: landscape, like flash cards (5:3), three fit top to bottom on a page.
    Front: the word it looks like, and its path round a source. Back: what it does, and the
    wiring. Click (or Enter) to flip. */
-.deck{display:flex;flex-direction:column;gap:14px;align-items:center;margin-top:4px}
+.deck{display:flex;flex-direction:column;gap:10px;align-items:center;margin-top:4px}
 .card{width:330px;height:198px;perspective:900px;cursor:pointer;background:none;border:none;padding:0;font:inherit;color:inherit}
 .card .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
 .card.flipped .in{transform:rotateY(180deg)}
@@ -35,6 +35,7 @@
 .cardhint{font:300 15px var(--hand);color:var(--pencil);text-align:center;margin:6px 0 0}
 .key{display:flex;gap:10px;align-items:center;width:330px;margin:14px auto 0;font:300 15px/1.35 var(--hand);color:var(--pencil)}
 .key svg{flex:none;width:44px;height:44px}
+.keystrip{display:flex;justify-content:center;margin-top:10px}.keystrip .key{width:auto;margin:0;padding:4px 14px;background:#fbf7ec;border-radius:10px}
 .flipall{display:block;margin:8px auto 0;font:15px var(--read);color:#f3e6cf;background:rgba(0,0,0,.25);border:1px solid #c9a88a;border-radius:14px;padding:3px 14px;cursor:pointer}
 :focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 </style>
@@ -42,6 +43,7 @@
 <div class="mockhead"><b>Vehicle cards (mock-up)</b><span>Click a card to flip it: the word it looks like, then what it does.</span></div>
 <main id="view"></main>
 <button class="flipall" type="button" id="flipall">flip every card</button>
+<div class="keystrip" id="keystrip"></div>
 <div class="note"><b>About this mock-up (2026-12-02; revised the same day).</b><ul>
 <li>Landscape, like flash cards (5:3), so three fit top to bottom on a notebook page; a page could hold four smaller. Rounded corners, an inner line and a pip in two corners, as on playing cards.</li>
 <li><b>Nothing on a card gives it away.</b> Every card is the same ink, with the same pip; no waypoint mark and no colour by kind (owner: "W1" on one card and "W2", "W3" on the others gives the prediction away). The back has a pencilled <i>found at ____</i>, filled in once the card has been met, so at later waypoints it reminds the reader where a behaviour came from.</li>
@@ -82,9 +84,10 @@ function wiring(kind) {
   const sensor = (x) => `<rect x="${x}" y="18" width="16" height="12" rx="2" fill="#fff" stroke="#33251a" stroke-width="1.6"/>`;
   const wheel = (x) => `<rect x="${x}" y="82" width="10" height="30" rx="3" fill="#33251a"/>`;
   const sign = (t, x, y, c) => `<text x="${x}" y="${y}" font-family="Kalam" font-size="20" font-weight="700" fill="${c}" text-anchor="middle">${t}</text>`;
-  if (kind === 'one') {
+  if (kind === 'one' || kind === 'one-') {
+    const c = kind === 'one' ? '#1F8A4C' : '#C2364A';
     return `<svg viewBox="0 0 112 140" aria-hidden="true">${body}${sensor(48)}<rect x="51" y="82" width="10" height="30" rx="3" fill="#33251a"/>
-      <path d="M56 30 L56 82" stroke="#1F8A4C" stroke-width="3"/>${sign('+', 68, 60, '#1F8A4C')}</svg>`;
+      <path d="M56 30 L56 82" stroke="${c}" stroke-width="3"/>${sign(kind === 'one' ? '+' : '−', 68, 60, c)}</svg>`;
   }
   const [crossed, plus] = kind;
   const c = plus ? '#1F8A4C' : '#C2364A';
@@ -94,15 +97,17 @@ function wiring(kind) {
 }
 const CARDS = [
   { wp: 1, kind: 'speed', word: 'Restless', q: 'near the source', path: path('1'),
-    does: 'The stronger the source, the faster it goes: it hurries near it, and dawdles far away.', how: 'one sensor · + wire · one wheel', wire: 'one' },
+    does: 'The stronger the source, the faster it goes: it hurries near it, and dawdles far away.', how: 'one sensor · + excitatory · one wheel', wire: 'one' },
+  { wp: 1, kind: 'speed', word: 'Lazy', q: 'near the source', path: path('1-'),
+    does: 'The stronger the source, the slower it goes: it hurries far away, and stops near it.', how: 'one sensor · − inhibitory · one wheel', wire: 'one-' },
   { wp: 2, kind: 'avoid', word: 'Afraid', q: 'of the source', path: path('2a'),
-    does: 'Turns away from the source: the sensor nearer it speeds up the wheel on its own side.', how: 'two sensors · + wires · not crossed', wire: [false, true] },
+    does: 'Turns away from the source: the sensor nearer it speeds up the wheel on its own side.', how: '+ excitatory · same side (ipsilateral)', wire: [false, true] },
   { wp: 2, kind: 'seek', word: 'Aggressive', q: 'toward the source', path: path('2b'),
-    does: 'Turns toward the source, faster the closer it gets, and runs into it.', how: 'two sensors · + wires · crossed', wire: [true, true] },
+    does: 'Turns toward the source, faster the closer it gets, and runs into it.', how: '+ excitatory · crossed (contralateral)', wire: [true, true] },
   { wp: 3, kind: 'seek', word: 'In love', q: 'with the source', path: path('3a'),
-    does: 'Turns toward the source, slower and slower, and stops facing it.', how: 'two sensors · − wires · not crossed', wire: [false, false] },
+    does: 'Turns toward the source, slower and slower, and stops facing it.', how: '− inhibitory · same side (ipsilateral)', wire: [false, false] },
   { wp: 3, kind: 'explore', word: 'Explorer', q: 'of sources', path: path('3b'),
-    does: 'Slows near the source, then turns away and moves on to find another.', how: 'two sensors · − wires · crossed', wire: [true, false] },
+    does: 'Slows near the source, then turns away and moves on to find another.', how: '− inhibitory · crossed (contralateral)', wire: [true, false] },
 ];
 const KEY = `<svg viewBox="0 0 44 44" aria-hidden="true">${SOURCE(22, 22, 1.25)}</svg>`;
 const KEYTEXT = 'A <b>source</b>: anything Val’s sensors notice. Light, a colour, a sound, a wall up close.';
@@ -122,8 +127,10 @@ document.getElementById('view').innerHTML = `<div class="spread"><section class=
     <p class="runhead">Your expedition · the cards</p>
     <div class="deck">${CARDS.slice(0, 3).map(card).join('')}</div></div><span class="pageno">41</span></section>
   <section class="leaf r"><div class="pagebody">
-    <div class="deck" style="margin-top:22px">${CARDS.slice(3).map((c, i) => card(c, i + 3)).join('')}</div>
-    <p class="cardhint">More cards along the way.</p><div class="key">${KEY}<div>${KEYTEXT}</div></div></div><span class="pageno">42</span></section></div>`;
+    <div class="deck" style="margin-top:8px">${CARDS.slice(3).map((c, i) => card(c, i + 3)).join('')}</div>
+    </div><span class="pageno">42</span></section></div>`;
+document.getElementById('keystrip').innerHTML = `<div class="key">${KEY}<div>${KEYTEXT}</div></div>`;
+// the key sits under the spread in this mock-up; in the guide it would head the cards' pages
 document.addEventListener('click', (e) => {
   const b = e.target.closest('.card'); if (b) { b.classList.toggle('flipped'); b.setAttribute('aria-pressed', b.classList.contains('flipped')); return; }
   if (e.target.id === 'flipall') { const all = [...document.querySelectorAll('.card')]; const to = !all.every(x => x.classList.contains('flipped')); all.forEach(x => { x.classList.toggle('flipped', to); x.setAttribute('aria-pressed', to); }); }

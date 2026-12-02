@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-02** · `web/OUTLINE.md`, *The waypoint structure*: the owner's eight steps (one target behaviour; rank the cards in three rows; predict, build, run, then the alternate; Look inside; the report, to rename). Mock-up `waypoint1_flow.html` (habitats, ranking). Cards: a *Lazy* (− Vehicle 1) card; excitatory / inhibitory, ipsilateral / contralateral on the backs.
 - **2026-12-02** · `web/OUTLINE.md`: cards in the loop decided (Describe = choose a front, Look inside = flip); proposed: the badge opens the updated checklist, and a fixed gold bookmark jumps to the checklist from anywhere.
 - **2026-12-02** · vehicle cards revised (owner): no waypoint marks or kind colours (they gave predictions away; a pencilled *found at* on the back instead); *source*, not light, with a generic source symbol and key. See `web/OUTLINE.md`, *The cards' look*.
 - **2026-12-02** · `web/mockups/guide/vehicle_cards.html`: the cards' paths are now simulated from each wiring (Braitenberg's rules, in `make_vehicle_cards.py`), with a dot every equal tick of time (spacing = speed); an arrow if it keeps going, a dot if it stops. Print sheet added (`vehicle_cards_print.html`).

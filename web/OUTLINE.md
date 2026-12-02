@@ -308,6 +308,45 @@ the build and setup; 4 Try it (trials on the real Val, with a simulated Val for 
 without one); 5 Look inside; 6 the Creature Report (is the jelly / the woodlouse an agent?
 can Val do what they do? is Val an agent?) and the sticker.
 
+### The waypoint structure (owner, 2026-12-02: decided; replaces the loop's steps above)
+
+From the owner's notebook page "Waypoint Structure, 02 Dec '26", and answers the same day.
+Mock-up of steps 3 and 4: `web/mockups/guide/waypoint1_flow.html`.
+
+1. **Overview of the creature** (arrive; the mystery).
+2. **How does *x* behaviour happen?** (the waypoint's question).
+3. **Watch: two versions, plus a modern cousin** (waypoint 1: Jelly A, Jelly B and the
+   woodlouse). In the creature's own habitat, not an abstract tray: the jellies from the
+   side in a column of sea (light from the surface, dim below), the woodlouse from above
+   on a forest floor (a log's damp shade, a dry sunny patch). The round frame stays, to
+   organise the page. Labels are neutral (Jelly A, Jelly B), so they don't give the answer.
+4. **What is it doing? Rank the cards.** There is **one target behaviour** (waypoint 1:
+   Jelly A, the + wire); an alternate, if any, comes in step 5.
+   - The hand: the right card and two or three decoys, not the whole deck.
+   - Three rows: **Well suited**, **Somewhat fits**, **Definitely not**. Any number of cards
+     in a row; ties share a row. A card left in the hand counts as "I don't know".
+   - Submit with cards left unranked: "Some cards have not been ranked; if you want to rank
+     them now, press Back, otherwise press Continue."
+   - First Submit: a nudge (chosen by what is in Well suited), and a chance to re-rank.
+   - Second Submit: "Did you rank this way because [a plausible reason]? Here is what
+     [scientists / fellow explorers] say: [the official answer]." Which word is open:
+     *scientists* is honest about an answer written for the guide; *fellow explorers have
+     said* would claim other readers said it.
+5. **Can Val do that?** Predict before building; build; set up; run; observe the target
+   behaviour. **If there is an alternate behaviour that is not a later waypoint**, predict
+   it, then set up again, run, observe, and note it. Waypoint 1's alternate: the inhibitory
+   (−) wire instead of the excitatory (+) one (Jelly B; the *Lazy* card, name to confirm).
+6. **Look inside** (flip the cards) **and finish answering "Can Val do that?"**
+7. **The report**, to be renamed: "Creature Report" is the Octonauts' term (owner, IP).
+8. **Earn the badge → click it to see the checklist** (and the gold bookmark, above).
+
+**The jargon, introduced gently (owner):** + is an *excitatory* connection, − an
+*inhibitory* one; on the cards' backs, *same side (ipsilateral)* and *crossed
+(contralateral)*, so the words are met beside what they mean.
+
+*Superseded:* the loop's Describe as "pick the word that fits best, two tries" (stop1.js),
+and Watch labels that named each jelly's rule.
+
 ### The agent checklist and badges (concept 2026-12-02; rungs tentative)
 
 A page in the notebook: Val's own checklist, filled in pencil as the expedition goes, so
