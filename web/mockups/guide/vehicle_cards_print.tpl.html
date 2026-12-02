@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vehicle cards to print</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@300;400;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
+<style>
+/* A sheet to print the vehicle cards (2026-12-02): each card's front and back side by side,
+   joined along a fold line. Cut round the pair, fold on the dashed line, glue or tape:
+   the back comes out the right way up when the card is turned over side to side.
+   Cards are 3.5 x 2.1 in (89 x 53 mm), the same 5:3 as the mock-up; letter or A4. */
+@page{size:auto;margin:0.45in}
+:root{--ink:#33251a;--pencil:#5d5148;--hand:"Kalam","Comic Sans MS",cursive;--print:"IM Fell English",Georgia,serif;
+  --print-sc:"IM Fell English SC",Georgia,serif;--read:"Atkinson Hyperlegible",Verdana,sans-serif}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:var(--read)}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:7.4in;margin:0 auto;padding:.1in 0}
+.sheet + .sheet{break-before:page}
+h1{font:400 22px var(--print);margin:0 0 4px}
+.how{font-size:11.5px;line-height:1.4;color:var(--pencil);margin:0 0 .18in}
+.how b{color:var(--ink)}
+/* a pair: front | fold | back, with a thin cut line round it */
+.pair{display:flex;width:7in;height:2.1in;margin:0 auto .32in;outline:.5px solid #b9b1a3;position:relative}
+.pair .face{position:relative;width:3.5in;height:2.1in;border-radius:0;box-shadow:none}
+.pair .fold{position:absolute;left:3.5in;top:-.16in;bottom:-.16in;border-left:1px dashed #8a8174}
+.pair .fold span{position:absolute;top:-.02in;left:4px;font-size:9px;color:#8a8174;white-space:nowrap}
+.pair .tag{position:absolute;right:0;top:-.19in;font-size:9px;color:#8a8174}
+/* the faces, as in the mock-up, but flat */
+{{FACECSS}}
+.face{backface-visibility:visible}
+.face.back{transform:none}
+.front{padding:14px 16px 14px 40px}
+@media screen{body{background:#e9e4da}.sheet{background:#fff;margin:.3in auto;padding:.45in;width:8.3in;box-shadow:0 2px 10px rgba(0,0,0,.2)}}
+</style></head><body>
+<div id="out"></div>
+<script>
+{{CARDJS}}
+function face(c, side) {
+  const mark = c.kind === 'seek' ? '→' : c.kind === 'avoid' ? '←' : c.kind === 'explore' ? '↷' : '≈';
+  if (side === 'front') {
+    return `<div class="face front k-${c.kind}"><div class="frame"></div>
+      <div class="corner tl">W${c.wp}<b>${mark}</b></div><div class="corner br">W${c.wp}<b>${mark}</b></div>
+      <div><div class="word">${c.word}</div><div class="q">${c.q}</div></div>${c.path}</div>`;
+  }
+  return `<div class="face back k-${c.kind}"><div class="frame"></div>${wiring(c.wire)}
+    <div><div class="does">${c.does}</div><div class="how">${c.how}</div></div><div class="band"></div></div>`;
+}
+const pair = (c) => `<div class="pair"><span class="tag">${c.word}</span>${face(c, 'front')}<div class="fold"><span>fold</span></div>${face(c, 'back')}</div>`;
+const HOW = `<h1>Vehicle cards, to print</h1><p class="how">Print at <b>100% / actual size</b> on card stock or plain paper (letter or A4). For each card:
+  <b>cut</b> round the outside line, <b>fold</b> back along the dashed line so the two sides face out, and <b>glue or tape</b> them together.
+  Front: the word it looks like. Back: what it does. Each card is 3.5 × 2.1 in (89 × 53 mm).</p>`;
+document.getElementById('out').innerHTML =
+  `<div class="sheet">${HOW}${CARDS.slice(0, 3).map(pair).join('')}</div>` +
+  `<div class="sheet">${CARDS.slice(3).map(pair).join('')}</div>`;
+</script></body></html>
