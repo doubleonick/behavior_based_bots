@@ -1,0 +1,195 @@
+<title>Vehicle cards mock-up</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@300;400;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
+<style>
+/* Layout: the vehicle cards, one spread (waypoint1.html's frame), one two-page spread at a time (since 2026-11-30 one size, no tabs: a running head names
+   its sections along the top and page turns at the bottom. Placeholders are marked
+   with a dashed box. Single look on purpose: the notebook on a wooden desk. */
+:root{--wood:#5a3a26;--paper:#f2ead6;--dot:#a9b3c0;--ink:#33251a;--pencil:#5d5148;--pen:#1f5fa8;
+  --label:#efe6cf;--rule:#6f6248;--hi:rgba(243,210,122,.75);--tab:#e8dcc0;--tab-on:#f2ead6;
+  --tray-dark:#5c6676;--tray-lit:#fff6cf;--trail:#E07A2E;--right:#1F8A4C;--wrong:#C2364A;
+  --read:"Atkinson Hyperlegible",Verdana,sans-serif;--hand:"Kalam","Comic Sans MS",cursive;
+  --print:"IM Fell English",Georgia,serif;--print-sc:"IM Fell English SC",Georgia,serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:18px/1.5 var(--read);padding-block:18px 40px;overflow-x:clip;
+  padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));
+  background:linear-gradient(90deg,rgba(0,0,0,.08),transparent 30%,rgba(0,0,0,.06) 70%,transparent),url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MjAiIGhlaWdodD0iOTAwIiB2aWV3Qm94PSIwIDAgNDIwIDkwMCI+CiAgPCEtLSBBIHN0YWluZWQgaGFyZHdvb2QgZGVzaywgZ3JhaW4gcnVubmluZyB1cCBhbmQgZG93biAoMjAyNi0xMS0yOSkuIFRpbGVzIHNlYW1sZXNzbHk6CiAgICAgICB0aHJlZSBwbGFua3Mgb2YgMTQwLCBlYWNoIGEgc2xpZ2h0bHkgZGlmZmVyZW50IHRvbmUsIHRoZSBncmFpbiBmcm9tIHN0cmV0Y2hlZAogICAgICAgbm9pc2UgKGZpbmUgYWNyb3NzLCBsb25nIGRvd24pLCBubyBrbm90cy4gLS0+CiAgPGRlZnM+CiAgICA8IS0tIHRoZSBncmFpbjogbG93LWZyZXF1ZW5jeSBub2lzZSwgc3RyZXRjaGVkIGRvd24gdGhlIGJvYXJkLCBjdXQgaW50byBtYW55IHRoaW4KICAgICAgICAgYmFuZHMgKGxpa2UgZ3Jvd3RoIHJpbmdzIHNhd24gbGVuZ3Rod2lzZSksIGtlcHQgb25seSBhcyBhIGZhaW50IGRhcmsgc3RhaW4gLS0+CiAgICA8ZmlsdGVyIGlkPSJncmFpbiIgeD0iMCIgeT0iMCIgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSI+CiAgICAgIDxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjAxOCAwLjAwMjIiIG51bU9jdGF2ZXM9IjMiIHNlZWQ9IjExIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+CiAgICAgIDxmZUNvbXBvbmVudFRyYW5zZmVyPgogICAgICAgIDxmZUZ1bmNSIHR5cGU9InRhYmxlIiB0YWJsZVZhbHVlcz0iMCAxIDAgMSAwIDEgMCAxIDAgMSAwIDEgMCAxIDAgMSAwIDEgMCAxIDAiLz4KICAgICAgPC9mZUNvbXBvbmVudFRyYW5zZmVyPgogICAgICA8ZmVDb2xvck1hdHJpeCB0eXBlPSJtYXRyaXgiIHZhbHVlcz0iMCAwIDAgMCAwLjEzICAwIDAgMCAwIDAuMDcgIDAgMCAwIDAgMC4wMyAgMC4zIDAgMCAwIDAiLz4KICAgIDwvZmlsdGVyPgogICAgPCEtLSBhIGZpbmUsIGZhaW50IHN0cmVhayBvdmVyIGFsbCAtLT4KICAgIDxmaWx0ZXIgaWQ9ImZpbmUiIHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPgogICAgICA8ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC41IDAuMDEyIiBudW1PY3RhdmVzPSIyIiBzZWVkPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+CiAgICAgIDxmZUNvbG9yTWF0cml4IHR5cGU9Im1hdHJpeCIgdmFsdWVzPSIwIDAgMCAwIDAuMSAgMCAwIDAgMCAwLjA1ICAwIDAgMCAwIDAuMDIgIDAuMzUgMCAwIDAgLTAuMTIiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTQwIiBoZWlnaHQ9IjkwMCIgZmlsbD0iIzVhM2EyNiIvPgogIDxyZWN0IHg9IjE0MCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSI5MDAiIGZpbGw9IiM1NTM3MjIiLz4KICA8cmVjdCB4PSIyODAiIHdpZHRoPSIxNDAiIGhlaWdodD0iOTAwIiBmaWxsPSIjNWUzZDI4Ii8+CiAgPHJlY3Qgd2lkdGg9IjQyMCIgaGVpZ2h0PSI5MDAiIGZpbHRlcj0idXJsKCNncmFpbikiLz4KICA8cmVjdCB3aWR0aD0iNDIwIiBoZWlnaHQ9IjkwMCIgZmlsdGVyPSJ1cmwoI2ZpbmUpIiBvcGFjaXR5PSIuNiIvPgogIDwhLS0gdGhlIHNlYW1zIGJldHdlZW4gcGxhbmtzIC0tPgogIDxwYXRoIGQ9Ik0wLjUgMCBWOTAwIE0xNDAuNSAwIFY5MDAgTTI4MC41IDAgVjkwMCIgc3Ryb2tlPSIjM2UyNzE2IiBzdHJva2Utd2lkdGg9IjEuMiIgb3BhY2l0eT0iLjciLz4KICA8cGF0aCBkPSJNMiAwIFY5MDAgTTE0MiAwIFY5MDAgTTI4MiAwIFY5MDAiIHN0cm9rZT0iIzdhNWEzZSIgc3Ryb2tlLXdpZHRoPSIuOCIgb3BhY2l0eT0iLjM1Ii8+Cjwvc3ZnPgo=") 0 0/420px 900px repeat,var(--wood)}
+.wrap{max-width:1060px;margin:0 auto}
+.mockhead{color:#f3e6cf;font:15px var(--read);margin:0 0 10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mockhead b{font-size:17px}
+/* the spread */
+/* every spread one size, as in the guide: the map's shape, shrunk whole on a smaller
+   screen; what doesn't fit scrolls inside the page, the corner links stay put */
+.spread{display:grid;grid-template-columns:1fr 1fr;width:1040px;margin:0 auto;aspect-ratio:917/632;zoom:var(--fit,1);filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+.leaf{position:relative;height:100%;overflow:hidden;display:flex;flex-direction:column;background-color:var(--paper);
+  background-image:radial-gradient(circle,var(--dot) 1.05px,transparent 1.5px);background-size:18px 18px;background-position:9px 9px}
+.leaf.l{border-radius:14px 2px 2px 14px;box-shadow:inset -22px 0 26px -18px rgba(70,50,20,.45)}
+.leaf.r{border-radius:2px 14px 14px 2px;box-shadow:inset 22px 0 26px -18px rgba(70,50,20,.45)}
+.pagebody{flex:1;min-height:0;overflow:auto;margin-bottom:46px;padding:30px 32px 12px 38px;scrollbar-width:thin;scrollbar-color:#c9bfa6 transparent}
+.runhead{font:13px var(--print-sc);letter-spacing:.12em;color:var(--pencil);margin:-14px 0 4px}
+@media (max-width:780px){.spread{grid-template-columns:1fr;gap:10px;width:100%;aspect-ratio:auto;zoom:1}.leaf{height:auto;min-height:calc((100vw - 24px) * 632 / 458)}.pagebody{overflow:visible;padding:24px 20px 12px 24px}.leaf.l,.leaf.r{border-radius:6px 14px 14px 6px}}
+.pageno{position:absolute;bottom:16px;font:15px var(--hand);color:var(--pencil)}
+.l .pageno{left:24px}.r .pageno{right:24px}
+.turn{position:absolute;bottom:12px;font:400 20px var(--hand);color:var(--pen);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px}
+.r .turn{right:52px}.l .turn{left:52px}
+/* writing */
+h2{font:400 34px/1.1 var(--hand);margin:0;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+h2 small{font:400 20px var(--hand)}
+.uline{display:block;height:10px;margin:2px 0 8px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 12' preserveAspectRatio='none'><path d='M2 6 C90 9 170 3 250 7 S350 8 398 5' fill='none' stroke='%2333251a' stroke-width='2.2' stroke-linecap='round'/></svg>") 0 0/100% 100% no-repeat}
+h3{font:400 24px/1.2 var(--hand);margin:12px 0 6px}
+p,li{font:400 19px/1.5 var(--hand)}
+p{margin:0 0 10px}
+.pen{color:var(--pen)}
+.pencil{color:var(--pencil);font-weight:300}
+.big{font-size:25px;line-height:1.3}
+u{text-underline-offset:4px}
+.ph{border:1.5px dashed #b4a988;background:rgba(255,255,255,.4);padding:9px 12px;font:15px/1.45 var(--read);color:#6b5d44;margin:10px 0;border-radius:4px}
+.ph b{color:#5b4a33}
+.slip{margin-top:12px;padding:7px 11px;border-left:3px solid #E07A2E;font:14px/1.45 var(--read);color:#5b4a33;background:rgba(255,244,232,.65)}
+.mystery{border:2px solid var(--ink);border-radius:6px;padding:10px 14px;background:rgba(255,253,246,.6);transform:rotate(-.6deg)}
+.mystery .k{font:13px var(--print-sc);letter-spacing:.14em;color:var(--rule)}
+img.art{display:block;margin:6px auto;max-width:100%;height:auto}
+/* round observation windows */
+.windows{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+figure{margin:0;text-align:center}
+figure canvas{width:100%;max-width:230px;aspect-ratio:1;display:block;margin:0 auto}
+figcaption{font:13px var(--print-sc);letter-spacing:.1em;color:var(--pencil)}
+/* notebook-object controls: a paper tag to press, pencilled boxes to tick */
+.tag{font:400 19px var(--hand);color:var(--ink);background:var(--label);border:1.5px solid var(--rule);border-radius:3px 14px 14px 3px;padding:3px 16px 3px 12px;cursor:pointer;position:relative;box-shadow:1px 2px 0 rgba(51,37,26,.2)}
+.tag::before{content:"";position:absolute;left:-5px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--paper);border:1.5px solid var(--rule)}
+.tag[aria-pressed="true"]{background:var(--hi)}
+.boxes{list-style:none;padding:0;margin:6px 0;display:flex;flex-direction:column;gap:4px}
+.boxes.row{flex-direction:row;flex-wrap:wrap;gap:4px 16px}
+.boxes button{font:400 19px var(--hand);color:var(--ink);background:none;border:none;cursor:pointer;padding:2px 0;text-align:left}
+.boxes button::before{content:"☐ ";font-size:22px}
+.boxes button[aria-pressed="true"]::before{content:"☑ ";color:var(--pen)}
+textarea{width:100%;min-height:92px;font:20px/1.5 var(--hand);color:var(--pen);background:repeating-linear-gradient(transparent 0 29px,#c9bfa6 29px 30px);border:none;border-bottom:1px solid #c9bfa6;resize:vertical;padding:0 4px;line-height:30px}
+/* the Creature Report's agent questions sit close together */
+.agentq{margin:4px 0 0}
+.agentq+.boxes{margin:0 0 2px}
+/* the trials table */
+table.trials{width:100%;border-collapse:collapse;font:400 17px var(--hand);margin:6px 0 10px}
+.trials th{font:12px var(--print-sc);letter-spacing:.08em;color:var(--pencil);text-align:left;border-bottom:1.5px solid var(--pencil);padding:2px 4px}
+.trials td{border-bottom:1px dashed #c4b99d;padding:3px 4px;vertical-align:top}
+.trials .what{font-weight:700}
+.trials .pick{display:flex;gap:4px;flex-wrap:wrap}
+.trials .pick button{font:400 15px var(--hand);background:none;border:1.2px solid #b9a982;border-radius:12px;padding:0 8px;cursor:pointer;color:var(--ink)}
+.trials .pick button[aria-pressed="true"]{background:var(--hi);border-color:var(--ink)}
+.tally{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tally button{font:400 15px var(--hand);background:none;border:1.2px solid #b9a982;border-radius:4px;padding:0 6px;cursor:pointer;color:var(--ink)}
+.tally .marks{font:400 20px var(--hand);color:var(--pen);letter-spacing:1px;min-width:2.5em}
+/* the evidence chart, drawn as in pencil */
+.chart{display:block;width:100%;height:auto}
+.sticker-spot{width:100px;height:100px;border:2px dashed #b4a988;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font:15px var(--hand);color:var(--pencil);margin:8px auto;padding:10px}
+.sticker-spot.on{border:none;padding:0}
+.sticker-spot img{width:100%;filter:drop-shadow(2px 0 0 #fbf8f0) drop-shadow(-2px 0 0 #fbf8f0) drop-shadow(0 2px 0 #fbf8f0) drop-shadow(0 -2px 0 #fbf8f0) drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.side{border:2px dashed var(--pen);border-radius:8px;padding:10px 14px;margin:8px 0}
+.side .k{font:13px var(--print-sc);letter-spacing:.14em;color:var(--pen)}
+.note{max-width:1060px;margin:16px auto 0;background:#fff8ef;border-left:4px solid #E07A2E;border-radius:4px;padding:10px 14px;font-size:15px;color:#3a2f24}
+.note li{font:15px/1.45 var(--read)}
+:focus-visible{outline:3px solid #ffd27a;outline-offset:2px}
+</style>
+<style>
+/* the cards: landscape, like flash cards (5:3), three fit top to bottom on a page.
+   Front: the word it looks like, and its path round a lamp. Back: what it does, and the
+   wiring. Click (or Enter) to flip. */
+.deck{display:flex;flex-direction:column;gap:14px;align-items:center;margin-top:4px}
+.card{width:330px;height:198px;perspective:900px;cursor:pointer;background:none;border:none;padding:0;font:inherit;color:inherit}
+.card .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card.flipped .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;background:#fbf7ec;border:1.5px solid #6f6248;
+  box-shadow:0 2px 0 rgba(51,37,26,.12),0 4px 10px rgba(51,37,26,.25);overflow:hidden;display:grid}
+.face.back{transform:rotateY(180deg)}
+/* the corner marks, as on playing cards: the waypoint, and the kind of behaviour */
+.corner{position:absolute;font:13px/1 var(--print-sc);letter-spacing:.06em;color:var(--kind);text-align:center}
+.corner b{display:block;font:700 15px/1 var(--hand);margin-top:2px}
+.corner.tl{left:9px;top:8px}.corner.br{right:9px;bottom:8px;transform:rotate(180deg)}
+.frame{position:absolute;inset:6px;border:1px solid var(--kind);border-radius:8px;opacity:.55;pointer-events:none}
+/* front */
+.front{grid-template-columns:1fr 132px;align-items:center;padding:14px 16px 14px 40px}
+.front .word{font:400 34px/1 var(--print);color:var(--ink)}
+.front .q{font:300 14px var(--hand);color:var(--pencil);margin-top:6px}
+.front svg{width:128px;height:128px}
+/* back */
+.back{grid-template-columns:118px 1fr;align-items:center;padding:12px 30px 12px 22px;background:#f4efe0}
+.back .does{font:400 18px/1.3 var(--hand);color:var(--ink)}
+.back .how{font:13px var(--print-sc);letter-spacing:.06em;color:var(--kind);margin-top:6px}
+.back svg{width:112px;height:140px}
+.band{position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--kind);opacity:.75}
+.k-speed{--kind:#8a7a52}.k-avoid{--kind:#2f6a9e}.k-seek{--kind:#b23a1c}.k-explore{--kind:#4f7a3a}
+.cardhint{font:300 15px var(--hand);color:var(--pencil);text-align:center;margin:6px 0 0}
+.flipall{display:block;margin:8px auto 0;font:15px var(--read);color:#f3e6cf;background:rgba(0,0,0,.25);border:1px solid #c9a88a;border-radius:14px;padding:3px 14px;cursor:pointer}
+:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+</style>
+<div class="wrap">
+<div class="mockhead"><b>Vehicle cards (mock-up)</b><span>Click a card to flip it: the word it looks like, then what it does.</span></div>
+<main id="view"></main>
+<button class="flipall" type="button" id="flipall">flip every card</button>
+<div class="note"><b>About this mock-up (2026-12-02).</b><ul>
+<li>Landscape, like flash cards (5:3), so three fit top to bottom on a notebook page; a page could hold four smaller. Rounded corners, an inner line and corner marks as on playing cards; the corner shows the waypoint and the kind of behaviour.</li>
+<li><b>Front:</b> the word it looks like (Braitenberg's psychological words), and its path round a lamp as you'd see it from above. <b>Back:</b> what it actually does, in plain words, the wiring drawn small, and the kind's colour as a band: speed (kinesis), turn away, turn toward, explore. Flipping is "Look inside".</li>
+<li>The kinds' colours echo the web hierarchy builder's categories (seek, avoid, escape, cruise); the twelve hierarchy cards would use the same design with their own words.</li>
+<li>To decide: card size (three or four to a page); whether the front shows the path drawing or only the word (a word alone makes the child guess more); whether the corner mark is the waypoint or a kind symbol; how cards are dealt into the notebook (a pocket page per waypoint, or a hand at the back).</li>
+</ul></div>
+</div>
+<script>
+// a lamp at (100, 30) and Val's path round it, in a 128-square; the paths are sketches
+const LAMP = `<circle cx="96" cy="32" r="9" fill="#f2c879" stroke="#33251a" stroke-width="1.6"/>` +
+  [0, 45, 90, 135, 180, 225, 270, 315].map(a => { const r = a * Math.PI / 180; return `<path d="M${96 + 12 * Math.cos(r)} ${32 + 12 * Math.sin(r)} L${96 + 17 * Math.cos(r)} ${32 + 17 * Math.sin(r)}" stroke="#33251a" stroke-width="1.4" stroke-linecap="round"/>`; }).join('');
+const glow = `<circle cx="96" cy="32" r="44" fill="#fff3c4" opacity=".7"/>`;
+function path(d, dots) {
+  return `<svg viewBox="0 0 128 128" aria-hidden="true">${glow}${LAMP}<path d="${d}" fill="none" stroke="#33251a" stroke-width="2" stroke-dasharray="${dots ? '2 4' : '0'}" stroke-linecap="round"/>` +
+    `<path d="${d.split(' ').slice(-2).join(' ').replace(/^/, 'M')} l0 0" stroke="#33251a" stroke-width="7" stroke-linecap="round"/></svg>`;
+}
+// Val from above: a body, its sensor(s) at the front, its wheel(s), the wires
+function wiring(kind) {
+  const body = `<rect x="22" y="26" width="68" height="96" rx="8" fill="#fbf7ec" stroke="#33251a" stroke-width="1.8"/>`;
+  const sensor = (x) => `<rect x="${x}" y="18" width="16" height="12" rx="2" fill="#fff" stroke="#33251a" stroke-width="1.6"/>`;
+  const wheel = (x) => `<rect x="${x}" y="82" width="10" height="30" rx="3" fill="#33251a"/>`;
+  const sign = (t, x, y, c) => `<text x="${x}" y="${y}" font-family="Kalam" font-size="20" font-weight="700" fill="${c}" text-anchor="middle">${t}</text>`;
+  if (kind === 'one') {
+    return `<svg viewBox="0 0 112 140" aria-hidden="true">${body}${sensor(48)}<rect x="51" y="82" width="10" height="30" rx="3" fill="#33251a"/>
+      <path d="M56 30 L56 82" stroke="#1F8A4C" stroke-width="3"/>${sign('+', 68, 60, '#1F8A4C')}</svg>`;
+  }
+  const [crossed, plus] = kind;
+  const c = plus ? '#1F8A4C' : '#C2364A';
+  const wires = crossed ? `<path d="M34 30 C40 60 72 60 84 84 M78 30 C72 60 40 60 28 84" fill="none" stroke="${c}" stroke-width="3"/>`
+                        : `<path d="M34 30 C34 55 26 65 26 84 M78 30 C78 55 86 65 86 84" fill="none" stroke="${c}" stroke-width="3"/>`;
+  return `<svg viewBox="0 0 112 140" aria-hidden="true">${body}${sensor(26)}${sensor(70)}${wheel(14)}${wheel(88)}${wires}${sign(plus ? '+' : '−', 56, 112, c)}</svg>`;
+}
+const CARDS = [
+  { wp: 1, kind: 'speed', word: 'Restless', q: 'in the light', path: path('M14 112 C30 100 24 92 36 86 C52 78 46 66 60 62 C74 56 70 44 84 46 C92 48 74 64 62 70', true),
+    does: 'More light, more pushes. It hurries where it is bright, and lingers where it is dim.', how: 'one sensor · + wire · one wheel', wire: 'one' },
+  { wp: 2, kind: 'avoid', word: 'Afraid', q: 'of the light', path: path('M30 110 C44 92 56 78 70 66 C78 60 78 74 64 86 C50 98 30 106 14 118'),
+    does: 'Turns away from the light: the side nearer the lamp spins its own wheel faster.', how: 'two sensors · + wires · not crossed', wire: [false, true] },
+  { wp: 2, kind: 'seek', word: 'Aggressive', q: 'toward the light', path: path('M14 116 C30 108 40 96 52 82 C64 66 76 52 88 40'),
+    does: 'Turns toward the light, and goes faster the closer it gets.', how: 'two sensors · + wires · crossed', wire: [true, true] },
+  { wp: 3, kind: 'seek', word: 'In love', q: 'with the light', path: path('M14 118 C30 104 46 88 58 74 C66 64 72 58 76 54'),
+    does: 'Comes to the light, slower and slower, and stops facing it.', how: 'two sensors · − wires · not crossed', wire: [false, false] },
+  { wp: 3, kind: 'explore', word: 'Explorer', q: 'of the light', path: path('M10 116 C28 102 44 86 58 72 C66 64 72 62 74 66 C78 76 92 90 116 100'),
+    does: 'Slows near the light, then turns away and moves on, looking for the next one.', how: 'two sensors · − wires · crossed', wire: [true, false] },
+];
+function card(c, i) {
+  return `<button type="button" class="card k-${c.kind}" data-i="${i}" aria-pressed="false" aria-label="${c.word}: click to see what it does">
+    <div class="in">
+      <div class="face front"><div class="frame"></div>
+        <div class="corner tl">W${c.wp}<b>${c.kind === 'seek' ? '→' : c.kind === 'avoid' ? '←' : c.kind === 'explore' ? '↷' : '≈'}</b></div>
+        <div class="corner br">W${c.wp}<b>${c.kind === 'seek' ? '→' : c.kind === 'avoid' ? '←' : c.kind === 'explore' ? '↷' : '≈'}</b></div>
+        <div><div class="word">${c.word}</div><div class="q">${c.q}</div></div>${c.path}</div>
+      <div class="face back"><div class="frame"></div>${wiring(c.wire)}
+        <div><div class="does">${c.does}</div><div class="how">${c.how}</div></div><div class="band"></div></div>
+    </div></button>`;
+}
+document.getElementById('view').innerHTML = `<div class="spread"><section class="leaf l"><div class="pagebody">
+    <p class="runhead">Your expedition · the cards</p>
+    <div class="deck">${CARDS.slice(0, 3).map(card).join('')}</div></div><span class="pageno">41</span></section>
+  <section class="leaf r"><div class="pagebody">
+    <div class="deck" style="margin-top:22px">${CARDS.slice(3).map((c, i) => card(c, i + 3)).join('')}</div>
+    <p class="cardhint">More cards along the way.</p></div><span class="pageno">42</span></section></div>`;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.card'); if (b) { b.classList.toggle('flipped'); b.setAttribute('aria-pressed', b.classList.contains('flipped')); return; }
+  if (e.target.id === 'flipall') { const all = [...document.querySelectorAll('.card')]; const to = !all.every(x => x.classList.contains('flipped')); all.forEach(x => { x.classList.toggle('flipped', to); x.setAttribute('aria-pressed', to); }); }
+});
+function fit() { document.documentElement.style.setProperty('--fit', Math.min(1, (document.documentElement.clientWidth - 24) / 1040).toFixed(4)); }
+fit(); window.addEventListener('resize', fit);
+</script>
