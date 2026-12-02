@@ -387,6 +387,24 @@ names would naturally match PAW's `verb_target` behaviour names (`approach_light
 `avoid_object`, `escape_front`, `cruise_straight`): a chance of a matching format to point
 out, not to force.
 
+**What the cards are (clarified 2026-12-02).** Pages in the notebook, on screen like
+the rest of it: a field guide at the back, one card per behaviour, each with its name, a
+small drawing of what it looks like from outside (Val's path curving toward a lamp), the
+sense it uses, and the face symbol Val shows on a hint. Each card may carry a short looping
+animation of that behaviour alone, drawn like the observation windows, to help match what
+is seen on the floor to a card; the mystery itself is always the real Val.
+- **It should feel like moving playing cards around on the page (owner).** The mechanics
+  are a hierarchy builder's, with the tokens changed to cards: a hand of cards (the pool)
+  and Val's stack (the hierarchy, top card wins); cards are dragged from the hand onto the
+  stack, reordered by dragging, and dragged back. In PAW-Robotics the same mechanics are
+  the Hierarchy Builder (`games/ethology/hierarchy_builder.py`: a behaviour pool, an
+  ordered hierarchy, move and reorder); the owner's "web hierarchy" may be a web version
+  of it not in the checkout seen here. Borrow the mechanics; nothing copied.
+- **Physical or NFC cards: a later option.** Printed cards could double as the way to load
+  a wiring onto Val (the NFC idea in `FUTURE_WORK.md`): stack the cards and tap the stack
+  onto Val; a mystery is a sealed "specimen card" a grown-up taps. It needs an NFC reader on
+  Val and new firmware. Draw the notebook's cards so they can be printed later.
+
 **Val plays charades (owner, 2026-12-02): it becomes more helpful only if asked.** A hint
 ladder (puzzle-game style, medium-high confidence it suits the age):
 1. Watch: no help; fill the ethogram.
