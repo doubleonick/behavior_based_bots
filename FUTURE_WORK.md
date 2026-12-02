@@ -11,6 +11,8 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-02** · `web/OUTLINE.md`: two-sided behaviour cards everywhere (front: the word it
+  looks like, *aggressive*; back: the mundane description); flipping is "Look inside". Proposal.
 - **2026-12-02** · `web/OUTLINE.md`, *Proposal: an ethology variant of the loop*: the hierarchy
   waypoint as a field study (ethogram, time budget, a Val with hidden wiring to infer); twelve
   behaviour cards (light, 3 colours and objects in approach/avoid pairs, escape front, cruise);

@@ -398,12 +398,33 @@ is seen on the floor to a card; the mystery itself is always the real Val.
   and Val's stack (the hierarchy, top card wins); cards are dragged from the hand onto the
   stack, reordered by dragging, and dragged back. In PAW-Robotics the same mechanics are
   the Hierarchy Builder (`games/ethology/hierarchy_builder.py`: a behaviour pool, an
-  ordered hierarchy, move and reorder); the owner's "web hierarchy" may be a web version
-  of it not in the checkout seen here. Borrow the mechanics; nothing copied.
+  ordered hierarchy, move and reorder). The owner means PAW's **web hierarchy builder**, a
+  lab tool for a real-life ethology exercise (not in the checkout seen 2026-12-02). Borrow
+  the mechanics; nothing copied.
 - **Physical or NFC cards: a later option.** Printed cards could double as the way to load
   a wiring onto Val (the NFC idea in `FUTURE_WORK.md`): stack the cards and tap the stack
   onto Val; a mystery is a sealed "specimen card" a grown-up taps. It needs an NFC reader on
   Val and new firmware. Draw the notebook's cards so they can be printed later.
+
+**Cards everywhere, two-sided (owner, 2026-12-02; proposal).** Behaviour cards could be
+the guide's token for behaviour at every waypoint, not just the hierarchy one. **Front:
+the word it looks like** (Braitenberg's psychological words); **back: the mundane
+description** ("Aggressive" = one way of approaching something). Flipping a card is the
+"Look inside" moment: uphill analysis, then downhill invention.
+- Waypoint 1: *restless in the light* / more light, more pushes (+ wire, one wheel).
+- Waypoint 2: *afraid* / turns away from it (uncrossed +); *aggressive* / turns toward it,
+  faster as it gets closer (crossed +).
+- Waypoint 3: *loves* / slows and stays facing it (uncrossed −); *explorer* / slows near
+  it, then turns away and moves on (crossed −).
+- Later: Vehicles 4 and 5 (the neurons), the potential field, and the twelve hierarchy
+  cards (*hungry*? / approach colour; *startled* / escape front; *bored* / cruise).
+How it fits: Describe becomes choosing a front; Look inside becomes flipping it; the
+Creature Report lists the cards met; the cards collected along the way become the hand
+dealt at the hierarchy waypoint, so earlier waypoints build the later one's vocabulary.
+It is one notebook object used throughout (*Visual consistency*: controls are notebook
+objects), and a deck that could be printed later. Risks: the deck grows (keep each
+waypoint to two or three cards); the fronts are meant to tempt the anthropomorphic
+reading, so the flip must always come (high confidence the flip is what makes it teach).
 
 **Val plays charades (owner, 2026-12-02): it becomes more helpful only if asked.** A hint
 ladder (puzzle-game style, medium-high confidence it suits the age):
