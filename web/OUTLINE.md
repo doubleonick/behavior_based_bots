@@ -337,6 +337,73 @@ into rungs, plus a strand for what happens inside.
 Ten or so waypoints can't hold every rung, so some badges may be side trails. The last
 rung stays empty on purpose: it is where the frontier begins.
 
+### Proposal: an ethology variant of the loop (2026-12-02; not decided)
+
+For the hierarchy (subsumption) waypoint, and in small doses before it (owner's idea,
+2026-12-02). Ethology is disciplined looking: describe what an animal does, not what it
+feels; count it; then ask what lies behind it, which is the Braitenberg lesson done
+properly. Tinbergen's model of instinct (1951) is itself a hierarchy of behaviours, one
+blocking or releasing another, close kin to Brooks's layers (high confidence on Tinbergen's
+model; medium on calling Brooks's layers its descendant). PAW-Robotics' *Robot Ethology*
+already tests the mechanic (infer a robot's hidden hierarchy by watching it; `FUTURE_WORK.md`
+FW-006, FW-008 there): an idea borrowed informally, nothing copied.
+
+**The variant reverses the loop's direction.** Waypoints 1 to 3 go forward (creature,
+predict, build, test). Here a creature (the jawless fish: forage below, escape above) is
+watched as a field study, and a Val arrives **already wired with a hidden hierarchy**:
+observe, record, infer the layers, rebuild to check. The checklist rung ("puts one goal
+ahead of another"), the badges and the Creature Report stay the same.
+
+| loop step | at the ethology waypoint |
+|---|---|
+| Watch | an **ethogram**: the creature's behaviours in neutral words, ticked as seen |
+| Describe | a **time budget**: how often each happens, what comes before it |
+| Can Val do that? | **What's inside this Val?** the same study of a Val with hidden wiring |
+| Build | rebuild the guessed hierarchy and compare |
+
+**The tools come in gradually,** so this waypoint is a culmination, not a jump: waypoint 1's
+Describe says plainly that ethologists write what they see, not what they think the animal
+feels; the trays' orange trails are named a time budget; waypoints 2 and 3 tick a small
+ethogram. Tinbergen's four questions, cut to two for this age, could frame the Creature
+Report: how does it do it? how does it help? Keep sheets to ticks and tallies, not prose.
+
+**A field guide of twelve behaviour cards (owner, 2026-12-02).** An ethologist gets no
+list; this audience gets one, as a small field guide at the back of the notebook. With
+the Color, ToF and Key units, light and up to three colours:
+
+| sense | approach | avoid |
+|---|---|---|
+| light (Color Unit) | approach light | avoid light |
+| colour 1, 2, 3 (Color Unit) | approach colour (x3) | avoid colour (x3) |
+| objects (ToF) | approach object | avoid object |
+| touch (Key) | | escape front |
+| (nothing felt) | cruise | |
+
+Twelve cards: ten in approach/avoid pairs, plus **escape front** (the Key) and **cruise**
+(what Val does when nothing else fires) unpaired. The task: which cards is this Val using,
+and which wins when two fire at once? Mystery wirings use 2 or 3 layers from what is
+plugged in (ordering 3 of 12 freely gives 1,320 possibilities: far too many). The cards'
+names would naturally match PAW's `verb_target` behaviour names (`approach_light`,
+`avoid_object`, `escape_front`, `cruise_straight`): a chance of a matching format to point
+out, not to force.
+
+**Val plays charades (owner, 2026-12-02): it becomes more helpful only if asked.** A hint
+ladder (puzzle-game style, medium-high confidence it suits the age):
+1. Watch: no help; fill the ethogram.
+2. "Which cards could it be?": Val's face shows which senses are plugged in, ruling cards out.
+3. "Act one out": Val runs one layer alone for a few seconds.
+4. "Show me what you're doing": while driving, Val's face shows a symbol for the behaviour
+   winning right now, so the hierarchy can be seen switching (this is the checklist's
+   Communicate rung, "shows what's going on inside": Val helping is Val communicating).
+5. Reveal: the wiring, drawn as the card stack.
+The notebook can note which hint an answer needed, without scoring it ("How confident are
+you?").
+
+**Needs from the firmware (later; a design question):** hidden preset hierarchies a
+grown-up chooses without seeing them (a setup screen or NFC cards); a hint press; running
+one behaviour alone; a face symbol for each of the twelve. Val_Brooks has the behaviours and
+the arbitration; presets, hints and symbols are new.
+
 ### The ending (owner's words, 2026-12-02)
 
 > We finished our checklist. Val can now behave like creatures we would feel pretty
