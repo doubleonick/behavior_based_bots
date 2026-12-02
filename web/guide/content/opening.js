@@ -101,7 +101,7 @@ window.GUIDE = {
     // to tap was unclear)
     mapStart: "start at Val's Workshop",
     mapNext: 'go to waypoint 1, the Jelly Shallows',
-    // once waypoint 1's Creature Report is done (2026-12-02): the route goes on, with a teaser
+    // once waypoint 1's Field Entry is done (2026-12-02): the route goes on, with a teaser
     teaser2: 'Something out there can turn…',
     soon: 'coming soon',
     mapSoon: 'waypoint 2 is next: coming soon',

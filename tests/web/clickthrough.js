@@ -54,7 +54,7 @@ const { chromium } = require('playwright');
     }
     await p.waitForTimeout(500);
   }
-  // the Creature Report remembers the answer; Try it kept the prediction
+  // the Field Entry remembers the answer; Try it kept the prediction
   const kept = await p.evaluate(() => { const v = JSON.parse(localStorage.getItem('val-guide') || '{}'); return !!(v.report && v.report.val && v.trials && v.trials.t1 && v.trials.t1.pred); });
   if (!kept) { errs.push('the trial prediction or the report answer was not kept'); }
   await p.evaluate(() => { location.hash = '#map'; });

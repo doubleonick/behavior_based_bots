@@ -315,13 +315,14 @@ Mock-up of steps 3 and 4: `web/mockups/guide/waypoint1_flow.html`.
 
 1. **Overview of the creature** (arrive; the mystery).
 2. **How does *x* behaviour happen?** (the waypoint's question).
-3. **Watch: two versions, plus a modern cousin** (waypoint 1: Jelly A, Jelly B and the
-   woodlouse). In the creature's own habitat, not an abstract tray: the jellies from the
+3. **Watch: one target creature, one target behaviour** (owner, 2026-12-02: waypoint 1
+   shows only the jelly with the + rule; Jelly B and the woodlouse are not shown here).
+   In the creature's own habitat, not an abstract tray: the jellies from the
    side in a column of sea (light from the surface, dim below), the woodlouse from above
    on a forest floor (a log's damp shade, a dry sunny patch). The round frame stays, to
-   organise the page. Labels are neutral (Jelly A, Jelly B), so they don't give the answer.
+   organise the page. No label names the rule, so nothing gives the answer.
 4. **What is it doing? Rank the cards.** There is **one target behaviour** (waypoint 1:
-   Jelly A, the + wire); an alternate, if any, comes in step 5.
+   the jelly with the + rule); an alternate, if any, comes in step 5.
    - The hand: the right card and two or three decoys, not the whole deck.
    - Three rows: **Well suited**, **Somewhat fits**, **Definitely not**. Any number of cards
      in a row; ties share a row. A card left in the hand counts as "I don't know".
@@ -329,15 +330,21 @@ Mock-up of steps 3 and 4: `web/mockups/guide/waypoint1_flow.html`.
      them now, press Back, otherwise press Continue."
    - First Submit: a nudge (chosen by what is in Well suited), and a chance to re-rank.
    - Second Submit: "Did you rank this way because [a plausible reason]? Here is what
-     [scientists / fellow explorers] say: [the official answer]." Which word is open:
-     *scientists* is honest about an answer written for the guide; *fellow explorers have
-     said* would claim other readers said it.
+     scientists who study [jellies] say: [the official answer]." Always *scientists*, and
+     always name what they study (owner, 2026-12-02: a rule for every waypoint).
 5. **Can Val do that?** Predict before building; build; set up; run; observe the target
-   behaviour. **If there is an alternate behaviour that is not a later waypoint**, predict
-   it, then set up again, run, observe, and note it. Waypoint 1's alternate: the inhibitory
-   (−) wire instead of the excitatory (+) one (Jelly B; the *Lazy* card, name to confirm).
+   behaviour. The answer is settled.
+   **Then, if and only if there is an alternate behaviour or creature that is not solely
+   another waypoint's** (owner, 2026-12-02), and only after the main experiment: "We just
+   saw [this wiring lead to this behaviour], and Val performed its version. You said Val
+   can[not] perform the [target] behaviour. What if we [make this change]? What do you think
+   Val will do now?" Predict; build and/or set up; run; a follow-up response. Waypoint 1's
+   alternate: the inhibitory (−) wire instead of the excitatory (+); the jelly that does it
+   and its card (*Lazy*, a placeholder; no better name yet) come after. Where the woodlouse
+   (the same + trick, a modern cousin) goes is to place by the same rule.
 6. **Look inside** (flip the cards) **and finish answering "Can Val do that?"**
-7. **The report**, to be renamed: "Creature Report" is the Octonauts' term (owner, IP).
+7. **The Field Entry** (owner, 2026-12-02; it is a field notebook). *Superseded:* "Creature
+   Report", the Octonauts' term (IP). Renamed in the guide the same day.
 8. **Earn the badge → click it to see the checklist** (and the gold bookmark, above).
 
 **The jargon, introduced gently (owner):** + is an *excitatory* connection, − an

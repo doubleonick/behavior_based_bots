@@ -33,38 +33,32 @@
 .submit{font:400 20px var(--hand);color:var(--pen);background:none;border:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px 4px}
 .fb{margin-top:10px;padding:10px 12px;background:#fffaf0;border:1px solid #d8ccb4;border-left:4px solid var(--pen);border-radius:4px;font:400 16.5px/1.4 var(--hand);color:var(--ink)}
 .fb p{margin:0 0 6px}.fb .acts{display:flex;gap:14px}
+.choices{display:flex;flex-wrap:wrap;gap:4px 14px}.choices .on{text-decoration-thickness:3px;font-weight:700}
 .fb .said{font-family:var(--read);font-size:14px;line-height:1.45;color:#3d3128}
 :focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 .spreadwrap{margin-bottom:22px}
 .stamp{font:12px var(--read);color:#f3e6cf;text-align:center;margin:0 0 6px;letter-spacing:.04em}
 </style>
 <div class="wrap">
-<div class="mockhead"><b>Waypoint 1: Watch, then rank the cards (mock-up)</b><span>Two spreads of the revised flow. Press Play; then drag the cards (or tap a card, then a row).</span></div>
+<div class="mockhead"><b>Waypoint 1: Watch, then rank the cards (mock-up)</b><span>Three spreads of the revised flow. Press Play; drag the cards (or tap a card, then a row); try the What if?</span></div>
 
-<p class="stamp">SPREAD A · 3 · WATCH</p>
+<p class="stamp">SPREAD A · 3 · WATCH (one creature, one behaviour)</p>
 <div class="spreadwrap"><div class="spread"><section class="leaf l"><div class="pagebody">
   <p class="runhead">Waypoint 1 · The Jelly Shallows</p>
   <h2 class="h2">Watch</h2><span class="uline" aria-hidden="true"></span>
-  <p class="lede">Two jellies in the same sea. Sunlight comes down from the surface; the deep is dim.</p>
-  <div class="windows">
-    <div class="win"><canvas id="jA" aria-label="Jelly A swimming in the sea"></canvas><span class="lab">Jelly A</span></div>
-    <div class="win"><canvas id="jB" aria-label="Jelly B swimming in the sea"></canvas><span class="lab">Jelly B</span></div>
-  </div>
-  <button class="playtag" type="button" data-play>Play</button>
-  <p class="small" style="text-align:center;margin:4px 0 0">The orange shows where each one spends its time.</p>
+  <p class="lede">A jelly in the shallows. Sunlight comes down from the surface; the deep is dim. Watch where it goes, and where it spends its time.</p>
+  <p class="small">The orange shows where it has been.</p>
   </div><span class="pageno">12</span></section>
 <section class="leaf r"><div class="pagebody">
-  <p class="lede" style="margin-top:28px">A modern cousin: a woodlouse on the forest floor. Under the log it is shady and damp; out in the sun it is bright and dry.</p>
-  <div class="windows"><div class="win big"><canvas id="wL" aria-label="A woodlouse on the forest floor"></canvas><span class="lab">woodlouse</span></div></div>
+  <div class="windows" style="margin-top:20px"><div class="win big"><canvas id="jA" aria-label="A jelly swimming in the sea"></canvas><span class="lab">the jelly</span></div></div>
   <button class="playtag" type="button" data-play>Play</button>
-  <p class="small" style="margin-top:8px">The woodlouse came long after the jellies, but it uses their oldest trick.</p>
   </div><span class="pageno">13</span></section></div></div>
 
-<p class="stamp">SPREAD B · 4 · WHAT IS JELLY A DOING?</p>
+<p class="stamp">SPREAD B · 4 · WHAT IS THE JELLY DOING?</p>
 <div class="spreadwrap"><div class="spread"><section class="leaf l"><div class="pagebody">
   <p class="runhead">Waypoint 1 · The Jelly Shallows</p>
-  <h2 class="h2">What is Jelly A doing?</h2><span class="uline" aria-hidden="true"></span>
-  <p class="lede">Rank the cards by how well you think they fit what Jelly A did. Any number can go in a row; cards that tie share a row. Leave a card here if you don't know.</p>
+  <h2 class="h2">What is the jelly doing?</h2><span class="uline" aria-hidden="true"></span>
+  <p class="lede">Rank the cards by how well you think they fit what the jelly did. Any number can go in a row; cards that tie share a row. Leave a card here if you don't know.</p>
   <div class="hand" id="hand" data-zone="hand" aria-label="Cards not ranked yet"></div>
   <div id="fb" aria-live="polite"></div>
   </div><span class="pageno">14</span></section>
@@ -77,11 +71,33 @@
   <p style="text-align:right;margin:10px 4px 0"><button class="submit" type="button" id="submit">Submit</button></p>
   </div><span class="pageno">15</span></section></div></div>
 
-<div class="note"><b>About this mock-up (2026-12-02).</b><ul>
-<li><b>Habitats, not trays.</b> The round frame stays, to organise the page; inside it is the place the creature lives. The jellies are seen from the side, in a column of sea: light from the surface, dim below, sand and weed on the floor. Each pulse of the bell pushes it the way its bell faces, and it sinks a little between pulses. Jelly A pulses more in bright water; Jelly B less. The woodlouse is seen from above on the forest floor, with a log's shade (damp) and a sunny patch (dry); it walks faster where it is bright and dry. Simulations, drawn simply, until filmed.</li>
-<li>The labels are neutral (Jelly A, Jelly B): "more light, more pulses" under a window gave the answer away.</li>
-<li><b>Ranking</b> (owner's design): three rows; any number of cards in a row; ties share a row; cards left in the hand count as "I don't know". The hand is the right card and three decoys (Restless; Lazy, the other Vehicle 1 wire; Afraid; Explorer). First Submit with cards left over: Back or Continue. Then a nudge, chosen by what is in Well suited, and a chance to re-rank. Second Submit: "Did you rank this way because ...?" and what scientists who watch jellies say.</li>
-<li>Asked of the owner: "fellow explorers" or "scientists"? Here: scientists, because the answer is written for the guide, not gathered from other readers; "fellow explorers have said" would claim other children said it.</li>
+<p class="stamp">SPREAD C · 5b · WHAT IF? (after the main experiment is settled)</p>
+<div class="spreadwrap"><div class="spread"><section class="leaf l"><div class="pagebody">
+  <p class="runhead">Waypoint 1 · The Jelly Shallows</p>
+  <h2 class="h2">What if?</h2><span class="uline" aria-hidden="true"></span>
+  <p class="lede">We just saw one sensor and an <b>excitatory (+)</b> wire to one wheel make Val hurry in the bright and slow in the dim, and end up in the dim: Val's version of the jelly. You said Val <span class="pen">can</span> do what the jelly does.</p>
+  <p class="lede">What if we change the wire to <b>inhibitory (−)</b>? What do you think Val will do now?</p>
+  <div class="choices" id="whatif">
+    <button type="button" class="submit" data-p="dim">end up in the dim</button>
+    <button type="button" class="submit" data-p="bright">end up in the bright</button>
+    <button type="button" class="submit" data-p="same">the same as before</button>
+    <button type="button" class="submit" data-p="unsure">I'm not sure</button>
+  </div>
+  <p class="small" id="whatifMark" style="margin-top:6px"></p>
+  <p class="small">Then: change the wire on Val's setup screens (the − card), run it a few times, tally where Val stops.</p>
+  </div><span class="pageno">22</span></section>
+<section class="leaf r"><div class="pagebody">
+  <p class="lede" style="margin-top:24px">[After the runs] <b>The follow-up</b>: what Val did, beside the prediction. Then, only because it belongs to this waypoint and no other: a jelly that does this.</p>
+  <div class="windows"><div class="win"><canvas id="jB" aria-label="A second jelly swimming in the sea"></canvas><span class="lab">another jelly</span></div></div>
+  <button class="playtag" type="button" data-play>Play</button>
+  <p class="small" style="margin-top:6px">Its card: <i>Lazy</i> (name to confirm). One more card for the deck.</p>
+  </div><span class="pageno">23</span></section></div></div>
+
+<div class="note"><b>About this mock-up (2026-12-02; revised the same day).</b><ul>
+<li><b>One creature, one behaviour first</b> (owner). Watch shows only the target jelly. Anything else (an alternate behaviour, an alternate creature) comes only if it belongs to no other waypoint, and only after the main experiment has settled whether Val can do the target behaviour: "What if we change the wire?" Predict, set up, run, follow-up (Spread C, sketched; the 2 opposite jellies and the woodlouse are no longer shown together at the start).</li>
+<li><b>Habitats, not trays.</b> The round frame stays, to organise the page; inside it is the place the creature lives: the jelly seen from the side in a column of sea (light from the surface, dim below, sand and weed). Each pulse pushes it the way its bell faces; it sinks a little between pulses; it pulses more in bright water. A simulation, drawn simply, until filmed.</li>
+<li><b>Ranking</b> (owner's design): three rows; any number of cards in a row; ties share a row; cards left in the hand count as "I don't know". The hand is the right card and three decoys. First Submit with cards left over: Back or Continue. Then a nudge, chosen by what is in Well suited, and a chance to re-rank. Second Submit: "Did you rank this way because ...?" and what <b>scientists who study jellies</b> say (owner: always name what they study).</li>
+<li>The report is now the <b>Field Entry</b> (owner; "Creature Report" is the Octonauts' term).</li>
 </ul></div>
 </div>
 <script>
@@ -201,8 +217,7 @@ class Window {
     g.strokeStyle = '#33251a'; g.lineWidth = 6; g.beginPath(); g.arc(C, C, R, 0, 7); g.stroke();
   }
 }
-const W = [new Window(document.getElementById('jA'), 'jelly', 1), new Window(document.getElementById('jB'), 'jelly', -1), new Window(document.getElementById('wL'), 'louse', 1)];
-IMG.louse.onload = () => W[2].draw();
+const W = [new Window(document.getElementById('jA'), 'jelly', 1), new Window(document.getElementById('jB'), 'jelly', -1)];
 let playing = false, last = 0;
 function tick(t) {
   if (!playing) { return; }
@@ -271,20 +286,20 @@ document.addEventListener('keydown', (e) => {
 
 // ---------------- feedback ----------------
 const NUDGE = {
-  Restless: 'You may be onto something. Watch Jelly A once more: where does it pulse most, and where does it end up?',
-  Afraid: 'Afraid turns away from the source. Watch Jelly A again: does it ever turn away from the light, or does it just pulse more there?',
-  Lazy: 'Lazy slows down near the source and stays there. Watch Jelly A again: where does it end up, in the bright water or the deep?',
-  Explorer: 'Explorer slows near the source, then turns away. Does Jelly A ever slow down near the light?',
+  Restless: 'You may be onto something. Watch the jelly once more: where does it pulse most, and where does it end up?',
+  Afraid: 'Afraid turns away from the source. Watch the jelly again: does it ever turn away from the light, or does it just pulse more there?',
+  Lazy: 'Lazy slows down near the source and stays there. Watch the jelly again: where does it end up, in the bright water or the deep?',
+  Explorer: 'Explorer slows near the source, then turns away. Does the jelly ever slow down near the light?',
   none: 'Nothing is in Well suited yet. Watch again: is any card close?'
 };
 const BECAUSE = {
-  Restless: 'Jelly A pulses most in the bright water, and spends its time in the deep',
-  Afraid: 'Jelly A ends up away from the light',
-  Lazy: 'Jelly A seems to settle in one place',
-  Explorer: 'Jelly A wanders up toward the light and back down',
+  Restless: 'the jelly pulses most in the bright water, and spends its time in the deep',
+  Afraid: 'the jelly ends up away from the light',
+  Lazy: 'the jelly seems to settle in one place',
+  Explorer: 'the jelly wanders up toward the light and back down',
   none: 'none of the cards seemed quite right'
 };
-const SAID = 'Restless fits best. More light, more pulses: it rushes about in the bright water and drifts in the dim, so it spends its time in the deep without ever turning away from the light. Afraid fits somewhat: it ends up away from the light, but by turning, and Jelly A never turns toward or away from anything. Lazy and Explorer don\'t fit: both slow down near the source, and Jelly A speeds up there.';
+const SAID = 'Restless fits best. More light, more pulses: it rushes about in the bright water and drifts in the dim, so it spends its time in the deep without ever turning away from the light. Afraid fits somewhat: it ends up away from the light, but by turning, and the jelly never turns toward or away from anything. Lazy and Explorer don\'t fit: both slow down near the source, and the jelly speeds up there.';
 let tries = 0;
 const fb = (html) => { document.getElementById('fb').innerHTML = `<div class="fb">${html}</div>`; };
 const topCard = () => ['Restless', 'Afraid', 'Lazy', 'Explorer'].find((w) => place[w] === 'well') || 'none';
@@ -293,9 +308,14 @@ function judge() {
   if (tries === 1) {
     fb(`<p>${NUDGE[topCard()]}</p><p class="small">Change your rankings if you like, then Submit again.</p>`);
   } else {
-    fb(`<p>Did you rank this way because ${BECAUSE[topCard()]}?</p><p class="said">Here is what scientists who watch jellies say: ${SAID}</p><p class="small">Your ranking stays yours. Change it if you've changed your mind.</p><div class="acts"><button class="submit" type="button">go on: Can Val do that? →</button></div>`);
+    fb(`<p>Did you rank this way because ${BECAUSE[topCard()]}?</p><p class="said">Here is what scientists who study jellies say: ${SAID}</p><p class="small">Your ranking stays yours. Change it if you've changed your mind.</p><div class="acts"><button class="submit" type="button">go on: Can Val do that? →</button></div>`);
   }
 }
+document.getElementById('whatif').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-p]'); if (!b) { return; }
+  document.querySelectorAll('#whatif [data-p]').forEach((x) => x.classList.toggle('on', x === b));
+  document.getElementById('whatifMark').textContent = 'Your prediction is written down. Now set Val up and try it.';
+});
 document.getElementById('submit').addEventListener('click', () => {
   if (order.some((w) => place[w] === 'hand')) {
     fb(`<p>Some cards have not been ranked. If you want to rank them now, press Back; otherwise, press Continue.</p><div class="acts"><button class="submit" type="button" id="fbBack">Back</button><button class="submit" type="button" id="fbGo">Continue</button></div>`);

@@ -29,7 +29,7 @@ window.GUIDE.stop1 = {
     toWatch: 'go and watch'
   },
 
-  steps: ['Watch', 'What are they doing?', 'Can Val do that?', 'Try it', 'Look inside', 'Creature Report'],
+  steps: ['Watch', 'What are they doing?', 'Can Val do that?', 'Try it', 'Look inside', 'Field Entry'],
 
   watch: {
     heading: '1 · Watch',
@@ -116,12 +116,12 @@ window.GUIDE.stop1 = {
     ],
     moral: "It looks complicated from outside, and it's simple inside.",
     grownUp: "[For the grown-up: Braitenberg's point: it is easier to build behaviour than to work out how it is built from watching it. The child's word describes the outside; the wiring is one line. Woodlice lose water easily, and light usually means sun and dry air. The jelly examples: surface-avoiding jellies (medium confidence for jellies in general); Cassiopea in sunny shallows.]",
-    next: 'next: 6 · Creature Report'
+    next: 'next: 6 · Field Entry'
   },
 
-  // 6: the Creature Report, and the expedition's questions (2026-12-02)
+  // 6: the Field Entry, and the expedition's questions (2026-12-02)
   report: {
-    heading: '6 · Creature Report',
+    heading: '6 · Field Entry',
     sub: 'Waypoint 1 · The Jelly Shallows',
     observed: 'What I observed:',
     questions: [

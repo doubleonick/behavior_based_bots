@@ -187,7 +187,7 @@
   function renderMap() {
     const M = G.map;
     const metVal = !!saved.metVal;
-    // waypoint 1 is done once its Creature Report's questions are answered (2026-12-02):
+    // waypoint 1 is done once its Field Entry's questions are answered (2026-12-02):
     // then the route goes on toward waypoint 2, with a teaser, before waypoint 2 exists
     const rep = saved.report || {};
     const w1done = !!(G.stop1 && G.stop1.report && G.stop1.report.questions.every((q) => rep[q.id]));

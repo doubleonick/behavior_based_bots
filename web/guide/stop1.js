@@ -2,7 +2,7 @@
    waypoint shares (owner, 2026-12-02): arrive (the jellies and the mystery); 1 Watch
    (two jellies, + and −, and the woodlouse); 2 What are they doing?; 3 Can Val do that?
    (predict); then build and set Val up (builds.js, content/builds.js); 4 Try it (trials
-   on the real Val); 5 Look inside (kinesis); 6 the Creature Report (is it an agent? can
+   on the real Val); 5 Look inside (kinesis); 6 the Field Entry (is it an agent? can
    Val do that? is Val an agent?). Each a spread. Uses app.js's helpers (GuideKit) and
    tray.js's observation windows. No words or colours of its own. */
 (function () {
@@ -257,7 +257,7 @@
     });
   };
 
-  // ---------- 6 · the Creature Report ----------
+  // ---------- 6 · the Field Entry ----------
   P.report = function () {
     const T = S().report, e = K().esc;
     const rep = K().saved().report || {};
