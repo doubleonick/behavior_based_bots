@@ -73,11 +73,12 @@ const { chromium } = require('playwright');
   const stop2 = [
     ['map', '#map .place.next'], ['stop2', '#stop2 .leaf.right .turn'],
     ...half('a'),
-    ...[1, 2, 3].map((k) => ['build-v2-' + k, '#build-v2-' + k + ' .leaf.right .turn']),
+    ...[1, 2, 3, 4, 5].map((k) => ['build-v2-' + k, '#build-v2-' + k + ' .leaf.right .turn']),
     ['w2a-try', '#w2a-try [data-trial="a1"][data-pred="turned away"]'], ['w2a-try', '#w2a-try .leaf.right .turn'],
     ['w2a-look', '#w2a-look .bcard'], ['w2a-look', '#w2a-look [data-key="w2aFinal"]'], ['w2a-look', '#w2a-look .leaf.right .turn'],
     ['stop2b', '#stop2b .leaf.right .turn'],
     ...half('b'),
+    ...[1].map((k) => ['build-v2b-' + k, '#build-v2b-' + k + ' .leaf.right .turn']),
     ['w2b-try', '#w2b-try [data-trial="b1"][data-pred="turned toward"]'], ['w2b-try', '#w2b-try .leaf.right .turn'],
     ['w2b-look', '#w2b-look .bcard'], ['w2b-look', '#w2b-look [data-key="w2bFinal"]'], ['w2b-look', '#w2b-look .leaf.right .turn'],
     ['report2', '#report2 [data-key="rq_flatworm"]'], ['report2', '#report2 [data-key="rq_hatchling"]'], ['report2', '#report2 [data-key="rq_canval"]'], ['report2', '#report2 [data-key="rq_val"]'],

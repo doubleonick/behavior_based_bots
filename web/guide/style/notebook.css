@@ -523,3 +523,9 @@ button.sticker-spot{background:none;cursor:pointer}
 .pair.compact .window{max-width:150px;margin-top:0}
 .pair.compact{justify-items:center}
 .cardline .mini{zoom:.8}
+
+/* a page that failed to draw says so (app.js) */
+.pageerror{position:relative;z-index:6;margin:8px;padding:8px 12px;background:#fff3e8;border-left:4px solid var(--pen);font:14px/1.4 system-ui,sans-serif;color:var(--ink)}
+.buildlabel{margin:6px 0 2px}
+.buildref{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px 0;text-align:center}
+.buildref img{max-width:100%}

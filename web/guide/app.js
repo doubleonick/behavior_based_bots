@@ -288,7 +288,14 @@
                                window.GUIDE_PAGES || {});
   function show() {
     const id = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'cover';
-    RENDER[id]();
+    // a page that fails to draw still turns, and says what went wrong, so it can be
+    // reported (2026-12-02: a link that did nothing on one device, not seen here)
+    try {
+      RENDER[id]();
+    } catch (err) {
+      $(id).insertAdjacentHTML('afterbegin', `<p class="pageerror">${esc(G.nav.broken || 'This page could not be drawn:')} ${esc(err && err.message ? err.message : String(err))}</p>`);
+      if (window.console) { console.error(err); }
+    }
     paged(id);
     if (id !== 'cover') { ribbonOn(id); }
     VIEWS.forEach((v) => { $(v).hidden = v !== id; });

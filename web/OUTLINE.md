@@ -381,6 +381,11 @@ runs twice, then one Field Entry:
 - **Field Entry** for both (is the flatworm / the hatchling an agent? can Val do what they
   do? is Val an agent?), the flatworm badge (the checklist's "turns toward or away"), and
   a drafted footnote for the owner to rewrite.
+**Waypoint 2's build (owner, 2026-12-02):** the left side is Vehicle 1 (refer to waypoint
+1); then the right side, its mirror (servo on the right); then the two joined [the join is
+not designed yet]; then setup ×2 (each module: its servo's side, a + wire, dark and bright).
+For 2b the DLights stay in Port B, so the two DLight cables are swapped across (each to
+the other module's Port B), then both are set up again.
 Not asked, so chosen as defaults for the owner to change: the hands of cards; the
 habitats; the build as placeholder pages (not yet rendered from the CAD); the trial
 outcomes. The waypoint 1 and 2 pages are now made by one file (`web/guide/waypoint.js`).

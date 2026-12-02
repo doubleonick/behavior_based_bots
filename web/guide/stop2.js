@@ -4,7 +4,8 @@
                         cards); 3 Can Val do that?; build the two-module Val; 4 Try it
                         (same-side wires); 5 Look inside (flip Afraid);
      2b, the hatchling: arrive and the question; 1 Watch; 2 rank; 3 Can Val do that?
-                        (no new parts: swap the cables); 4 Try it (crossed wires);
+                        (no new parts); cross the cables, set both up again;
+                        4 Try it (crossed wires);
                         5 Look inside (flip Afraid and Aggressive);
    then one Field Entry for both, whose badge opens the checklist. The pages are made by
    waypoint.js, as waypoint 1's are. No words or colours of its own. */
@@ -16,6 +17,8 @@
 
   // the build: its spreads go between 2a's "Can Val do that?" and 2a's trials
   const BUILD = (window.GuideBuild && S().build) ? window.GuideBuild.register(S().build, 'w2a-canval', 'w2a-try', 'Waypoint 2') : [];
+  // 2b's: cross the cables, set both up again; between 2b's "Can Val do that?" and its trials
+  const CROSS = (window.GuideBuild && S().buildB) ? window.GuideBuild.register(S().buildB, 'w2b-canval', 'w2b-try', 'Waypoint 2 · 2b') : [];
 
   // each half: where its views are, where its answers are kept, its window's creature,
   // and the wiring of the simulated Val
@@ -23,10 +26,10 @@
     a: { open: 'stop2', p: 'w2a-', who: 'flatworm', wiring: 'same', store: { rank: 'w2aRank', guess: 'w2aGuess', wire: 'w2aWire', final: 'w2aFinal' },
          backOpen: 'map', afterCanval: BUILD[0] || 'w2a-try', beforeTry: BUILD[BUILD.length - 1] || 'w2a-canval', afterLook: 'stop2b' },
     b: { open: 'stop2b', p: 'w2b-', who: 'hatchling', wiring: 'cross', store: { rank: 'w2bRank', guess: 'w2bGuess', wire: 'w2bWire', final: 'w2bFinal' },
-         backOpen: 'w2a-look', afterCanval: 'w2b-try', beforeTry: 'w2b-canval', afterLook: 'report2' }
+         backOpen: 'w2a-look', afterCanval: CROSS[0] || 'w2b-try', beforeTry: CROSS[CROSS.length - 1] || 'w2b-canval', afterLook: 'report2' }
   };
   W().order.push(['stop2', 'w2a-watch', 'w2a-describe', 'w2a-canval'].concat(BUILD,
-    ['w2a-try', 'w2a-look', 'stop2b', 'w2b-watch', 'w2b-describe', 'w2b-canval', 'w2b-try', 'w2b-look', 'report2']));
+    ['w2a-try', 'w2a-look', 'stop2b', 'w2b-watch', 'w2b-describe', 'w2b-canval'], CROSS, ['w2b-try', 'w2b-look', 'report2']));
 
   Object.keys(HALVES).forEach((k) => {
     const H = HALVES[k], T = () => S()[k], v = (name) => H.p + name;

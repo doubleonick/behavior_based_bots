@@ -33,12 +33,26 @@
 //     grey connector, wheel) clicked onto the two long pins' tips
 //   9 the DLight's cable round Val's right side to Port B on the Motion
 // (show = a part's or sub-assembly's name draws it alone, for the instructions' callouts)
+//
+// Waypoint 2 (2026-12-02, owner: "refer to waypoint 1 for the left side, then add the
+// right side, then join the two"):
+//   side    = 1: the right module: the frame and everything under it mirrored (the servo
+//             on Val's right); the Motion, battery, Matrix and DLight are the same way
+//             round as on the left (bought parts can't be mirrored), so its cable still
+//             goes round its right side to Port B
+//   pair    = 1: both modules side by side, PAIR mm apart, not joined (the join is still
+//             to be drawn: the owner's design)
+//   crossed = 1 (with pair): each DLight's cable to the OTHER module's Port B (2b)
 use <../vehicles_v31.scad>
 include <../foundational_modules.scad>
 step = 9;
 flip = 0;
 explode = 0;
 ids = 0;
+side = 0;
+pair = 0;
+crossed = 0;
+PAIR = 70;
 $fn = 40;
 
 function C(c, i) = ids ? [[1,0.3,0.3],[0.3,1,0.3],[0.3,0.3,1],[1,1,0.3],[1,0.3,1],[0.3,1,1],
@@ -188,19 +202,40 @@ module c_wheel() {
 module caster() { c_42003(); c_axle(); c_conn(); c_32013(); c_short(); c_conn2(); c_wheel(); }
 
 module laid(v) { if (explode) translate(v) children(); else children(); }
-module scene() {
-    if (step >= 1 || explode) laid([0,0,0]) turned() frame_cad();
+// under: 1 to mirror the frame and what is under it (the right module)
+module under(m) { mirror([0, m, 0]) children(); }
+module scene(m = side, cab = true) {
+    if (step >= 1 || explode) laid([0,0,0]) under(m) turned() frame_cad();
     if (step >= 1 || explode) laid([-70,-40,-2]) pins();
     if (step >= 2 || explode) laid([-14,-80,-4]) motion();
     if (step >= 3 || explode) laid([66,-80,-20]) battery();
     if (step >= 4 || explode) laid([66,-80,-18]) matrix();
-    if (step >= 5 || explode) laid([-66,-112,20]) turned() servo_cad();
-    if (step >= 6 || explode) laid([-24,-142,18]) turned() wheel_cad();
-    if (step >= 7 || explode) laid([78,-142,14]) turned() m12_cad();
+    if (step >= 5 || explode) laid([-66,-112,20]) under(m) turned() servo_cad();
+    if (step >= 6 || explode) laid([-24,-142,18]) under(m) turned() wheel_cad();
+    if (step >= 7 || explode) laid([78,-142,14]) under(m) turned() m12_cad();
     if (step >= 8 || explode) laid([150,-142,0]) front();
     if (step >= 8 || explode) laid([182,-80,-4]) dlight();
-    if (step >= 8 || explode) laid([200,-124,30]) caster();
-    if (step >= 9 && !explode) cable();
+    if (step >= 8 || explode) laid([200,-124,30]) under(m) caster();
+    if (step >= 9 && !explode && cab) cable();
+}
+// a cable from a to b, rising over the top in between (for the crossed pair)
+module cable_over(a, b, rise) {
+    n = 16;
+    color(C(WHITE,3)) for (i=[0:n-1]) {
+        hull() {
+            for (k=[i, i+1]) translate(a + (b - a) * k / n + [0, 0, rise * sin(180 * k / n)]) sphere(1.3);
+        }
+    }
+}
+// both modules side by side: the left one as built, the right one mirrored underneath
+module pair_scene() {
+    translate([0, -PAIR/2, 0]) scene(0, !crossed);
+    translate([0, PAIR/2, 0]) scene(1, !crossed);
+    if (crossed && step >= 9) {
+        // the left DLight to the right module's Port B, the right DLight to the left's
+        cable_over([-40, -PAIR/2, TOP+10], [0, PAIR/2 + 13, TOP+8], 14);
+        cable_over([-40, PAIR/2, TOP+10], [0, -PAIR/2 + 13, TOP+8], 22);
+    }
 }
 // show = "" for the build; or one part, or one sub-assembly, alone (for the callouts)
 show = "";
@@ -231,4 +266,5 @@ module piece() {
     if (show == "castersub")  { caster(); }
 }
 if (show != "") { piece(); }
+else if (pair) { if (flip) { rotate([180,0,0]) pair_scene(); } else { pair_scene(); } }
 else if (flip) { rotate([180,0,0]) scene(); } else { scene(); }

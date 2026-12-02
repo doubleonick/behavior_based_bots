@@ -13,6 +13,8 @@ window.GUIDE.stop2 = {
   runhead: 'Waypoint 2',
   // the build (content/builds.js): a second module, joined beside the first
   build: 'v2',
+  // 2b's: the DLight cables swapped across, then setup x2 again
+  buildB: 'v2b',
 
   // ================= 2a · the flatworm =================
   a: {
@@ -205,12 +207,12 @@ window.GUIDE.stop2 = {
       wireAsk: 'Each sensor keeps its + wire (excitatory). Which wheel should each sensor drive now?',
       wires: ['same side (ipsilateral): left sensor, left wheel', 'crossed (contralateral): left sensor, right wheel', "I'm not sure"],
       then: 'No new parts this time: the answer is in the wires.',
-      toBuild: 'set Val up'
+      toBuild: 'cross the wires'
     },
 
     trials: {
       heading: '4 · Try it',
-      text: 'Swap the two sensor cables, so each sensor drives the wheel on the other side: crossed + wires. Put the lamp ahead of Val, a little to one side. Predict first, then run Val three times and mark what it did.',
+      text: 'The cables are crossed now: each sensor drives the wheel on the other side. Put the lamp ahead of Val, a little to one side. Predict first, then run Val three times and mark what it did.',
       list: [
         { id: 'b1', what: 'lamp ahead, to the left', why: 'crossed, + wires' },
         { id: 'b2', what: 'lamp ahead, to the right', why: 'crossed, + wires' }

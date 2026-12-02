@@ -23,7 +23,8 @@
       const src = {
         val: window.GUIDE.stop1.valArt || window.GUIDE.meetVal.valArt,
         louse: 'creatures/woodlouse.svg', jelly: 'creatures/jelly.svg',
-        flatworm: 'creatures/flatworm.svg', hatchling: 'creatures/turtle-hatchling.svg'
+        flatworm: 'creatures/flatworm.svg', hatchling: 'creatures/turtle-hatchling.svg',
+        val2: 'build/v2/top2.webp'   // the two modules from above, front up (render_build_v2.sh)
       };
       Object.keys(src).forEach((k) => { images[k] = new Image(); images[k].src = K().art(src[k]); });
     }

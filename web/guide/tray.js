@@ -40,7 +40,7 @@
 
   class Tray {
     // canvas: a <canvas>; who: 'val', 'louse', 'jelly', 'flatworm', 'hatchling' or 'val2';
-    // images: { val, louse, jelly, flatworm, hatchling } (loaded <img>s; val2 draws val twice)
+    // images: { val, val2, louse, jelly, flatworm, hatchling } (loaded <img>s)
     constructor(canvas, who, images) {
       this.cv = canvas; this.ctx = canvas.getContext('2d'); this.who = who; this.img = images;
       canvas.width = SIZE; canvas.height = SIZE;
@@ -226,12 +226,12 @@
       g.globalAlpha = 1;
       // the creature
       g.save(); g.translate(this.x, this.y); g.rotate(this.h + Math.PI / 2); g.imageSmoothingEnabled = true;   // the drawings are ink and wash now, not pixel art
-      const im = this.img[this.who === 'val2' ? 'val' : this.who];
+      const im = this.img[this.who];
       if (this.who === 'val2' && im && im.complete) {
-        // two Val 1 modules side by side (a stand-in until the two-module Val is drawn)
+        // the two modules side by side, from above (drawn from the build's CAD), 44 long
         g.shadowColor = 'rgba(255,250,235,.95)'; g.shadowBlur = 7;
-        const w = 40 * (im.naturalWidth || 34) / (im.naturalHeight || 44);
-        g.drawImage(im, -w, -20, w, 40); g.drawImage(im, 0, -20, w, 40);
+        const w = 44 * (im.naturalWidth || 50) / (im.naturalHeight || 44);
+        g.drawImage(im, -w / 2, -22, w, 44);
         g.restore(); g.restore();
         g.strokeStyle = this.col.rim; g.lineWidth = 6; g.beginPath(); g.arc(C, C, R, 0, Math.PI * 2); g.stroke();
         return;

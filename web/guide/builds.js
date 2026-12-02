@@ -61,9 +61,16 @@
     if (b.turn) { return TURN(); }
     if (b.legend) { return `<div class="legend">${press('short')}<span class="pencilnote">·</span>${press('long')}</div>`; }
     if (b.placeholder) { return `<div class="placeholder">${e(b.placeholder)}</div>`; }
+    // a line of words on the page (which module a group of cards is for, and the like)
+    if (b.label) { return `<p class="write buildlabel">${e(b.label)}</p>`; }
+    // a pointer back to an earlier build: its picture, and a link to its pages
+    if (b.ref) {
+      return `<div class="buildref">${b.ref.art ? `<img src="${K().art('build/' + b.ref.art + '.webp')}" alt="" style="width:${b.ref.w || 160}px">` : ''}
+        <p class="write">${e(b.ref.text)}</p>${b.ref.go ? `<button class="linkish" type="button" data-go="${b.ref.go}">${e(b.ref.link)} →</button>` : ''}</div>`;
+    }
     if (b.cards) {
       return `<div class="cards"${b.top ? ` style="margin-top:${b.top}px"` : ''}>${b.cards.map((c) => `<div class="card">
-        <img src="${K().art('setup/' + build + '/' + c.photo + '.webp')}" alt="${e(c.alt)}">
+        <img src="${K().art('setup/' + (c.photo.includes('/') ? c.photo : build + '/' + c.photo) + '.webp')}" alt="${e(c.alt)}">
         ${c.press ? `<div>${c.press.map(press).join(' ')}</div>` : ''}</div>`).join('')}</div>`;
     }
     if (b.sub) {
