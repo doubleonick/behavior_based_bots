@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-02** · `web/guide/` waypoint 1, the question (page 14): it no longer gives the answer ("spends its days in the dim water... how does it end up in the deep?"). Now, owner's framing: what the jelly can feel and do (its nerve net feels the light; it pulses its bell), then "How does the jelly respond to different levels of light?" Watching answers it. See *The question gives the factors, not the answer* in `web/OUTLINE.md`.
 - **2026-12-02** · `web/guide/`: waypoint 1 rebuilt to the waypoint structure (one jelly in its sea; rank the cards; What if? with the − wire; flip the cards; Field Entry with the woodlouse footnote; the badge opens a checklist spread). New: `cards.js`, `checklist.js`, `content/cards.js`, `content/checklist.js`.
 - **2026-12-02** · Correction: a page that redrew itself after a click (ticking an answer) lost its page body, so long content ran under the corner links (seen on phones). Redraws now go through `GuideKit.redraw`, which wraps the page again.
 - **2026-12-02** · Owner's answers: the report is the **Field Entry** (renamed in the guide); always "scientists who study [x]"; one target creature and behaviour first, alternates only after the main experiment ("What if we ...?"). `waypoint1_flow.html` now shows one jelly, then a What if? spread.

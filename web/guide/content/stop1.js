@@ -27,8 +27,10 @@ window.GUIDE.stop1 = {
     ],
     jellyLabels: { bell: ['the bell', '(squeezes to push)'], net: ['a net of nerves', '(no brain)'], round: ['no left, no right', ''] },
     mysteryKicker: 'The question',
-    mystery: 'This jelly spends its days down in the dim water, away from the sunlit surface. But a jelly has no brain, and nothing in it knows where the sun is.',
-    mysteryAsk: 'How does it end up in the deep?',
+    // 2026-12-02 (owner): say what the jelly can feel and do, not where it ends up; the
+    // watching answers that
+    mystery: "The jelly's network of nerves can let it feel how much light is around it, and pulse its bell in response.",
+    mysteryAsk: 'How does the jelly respond to different levels of light?',
     toWatch: 'go and watch'
   },
 

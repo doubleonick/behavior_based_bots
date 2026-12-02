@@ -364,6 +364,14 @@ Entry, with a parting footnote (an aquarium's jellies; a woodlouse under a log, 
 words) and the badge, which opens the checklist (`checklist.js`). The woodlouse is no longer
 watched in waypoint 1 (owner: it made it heavy). The gold checklist bookmark is not built.
 
+**The question gives the factors, not the answer (owner, 2026-12-02).** The arrival page
+first told where the jelly ends up (the dim water) and then asked how; the watching only
+explained an answer already given. Now it says what the creature can sense and do, and
+asks how it responds: "The jelly's network of nerves can let it feel how much light is
+around it, and pulse its bell in response. How does the jelly respond to different levels
+of light?" The rule for later waypoints: name what goes into the creature's choice (what
+it feels, what it can do), never the behaviour the explorer is sent to watch for.
+
 ### The agent checklist and badges (concept 2026-12-02; rungs tentative)
 
 A page in the notebook: Val's own checklist, filled in pencil as the expedition goes, so
