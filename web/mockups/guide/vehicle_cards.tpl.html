@@ -4,7 +4,7 @@
 {{STYLE}}
 <style>
 /* the cards: landscape, like flash cards (5:3), three fit top to bottom on a page.
-   Front: the word it looks like, and its path round a lamp. Back: what it does, and the
+   Front: the word it looks like, and its path round a source. Back: what it does, and the
    wiring. Click (or Enter) to flip. */
 .deck{display:flex;flex-direction:column;gap:14px;align-items:center;margin-top:4px}
 .card{width:330px;height:198px;perspective:900px;cursor:pointer;background:none;border:none;padding:0;font:inherit;color:inherit}
@@ -13,24 +13,28 @@
 .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;background:#fbf7ec;border:1.5px solid #6f6248;
   box-shadow:0 2px 0 rgba(51,37,26,.12),0 4px 10px rgba(51,37,26,.25);overflow:hidden;display:grid}
 .face.back{transform:rotateY(180deg)}
-/* the corner marks, as on playing cards: the waypoint, and the kind of behaviour */
-.corner{position:absolute;font:13px/1 var(--print-sc);letter-spacing:.06em;color:var(--kind);text-align:center}
-.corner b{display:block;font:700 15px/1 var(--hand);margin-top:2px}
-.corner.tl{left:9px;top:8px}.corner.br{right:9px;bottom:8px;transform:rotate(180deg)}
-.frame{position:absolute;inset:6px;border:1px solid var(--kind);border-radius:8px;opacity:.55;pointer-events:none}
+/* the corner pips, as on playing cards: the same source symbol on every card, so a corner
+   gives nothing away (no waypoint, no kind) */
+.corner{position:absolute;width:20px;height:20px;line-height:0}
+.face .corner svg{width:20px;height:20px}
+.corner.tl{left:10px;top:10px}.corner.br{right:10px;bottom:10px;transform:rotate(180deg)}
+.frame{position:absolute;inset:6px;border:1px solid #6f6248;border-radius:8px;opacity:.45;pointer-events:none}
 /* front */
 .front{grid-template-columns:1fr 132px;align-items:center;padding:14px 16px 14px 40px}
 .front .word{font:400 34px/1 var(--print);color:var(--ink)}
 .front .q{font:300 14px var(--hand);color:var(--pencil);margin-top:6px}
 .front svg{width:128px;height:128px}
 /* back */
-.back{grid-template-columns:118px 1fr;align-items:center;padding:12px 30px 12px 22px;background:#f4efe0}
-.back .does{font:400 18px/1.3 var(--hand);color:var(--ink)}
-.back .how{font:13px var(--print-sc);letter-spacing:.06em;color:var(--kind);margin-top:6px}
+.back{grid-template-columns:112px 1fr;align-items:center;padding:10px 24px 10px 18px;background:#f4efe0}
+.back .does{font:400 16.5px/1.25 var(--hand);color:var(--ink)}
+.back .how{font:13px var(--print-sc);letter-spacing:.06em;color:var(--pencil);margin-top:6px}
+/* found at: pencilled in once the card has been met, as a reminder at later waypoints */
+.back .found{font:300 13px var(--hand);color:var(--pencil);margin-top:5px}
+.back .found span{display:inline-block;min-width:70px;border-bottom:1px solid #b9ae9c;margin-left:4px}
 .back svg{width:112px;height:140px}
-.band{position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--kind);opacity:.75}
-.k-speed{--kind:#8a7a52}.k-avoid{--kind:#2f6a9e}.k-seek{--kind:#b23a1c}.k-explore{--kind:#4f7a3a}
 .cardhint{font:300 15px var(--hand);color:var(--pencil);text-align:center;margin:6px 0 0}
+.key{display:flex;gap:10px;align-items:center;width:330px;margin:14px auto 0;font:300 15px/1.35 var(--hand);color:var(--pencil)}
+.key svg{flex:none;width:44px;height:44px}
 .flipall{display:block;margin:8px auto 0;font:15px var(--read);color:#f3e6cf;background:rgba(0,0,0,.25);border:1px solid #c9a88a;border-radius:14px;padding:3px 14px;cursor:pointer}
 :focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 </style>
@@ -38,18 +42,25 @@
 <div class="mockhead"><b>Vehicle cards (mock-up)</b><span>Click a card to flip it: the word it looks like, then what it does.</span></div>
 <main id="view"></main>
 <button class="flipall" type="button" id="flipall">flip every card</button>
-<div class="note"><b>About this mock-up (2026-12-02).</b><ul>
-<li>Landscape, like flash cards (5:3), so three fit top to bottom on a notebook page; a page could hold four smaller. Rounded corners, an inner line and corner marks as on playing cards; the corner shows the waypoint and the kind of behaviour.</li>
-<li><b>Front:</b> the word it looks like (Braitenberg's psychological words), and its path round a lamp as you'd see it from above. The paths are simulated from each wiring (make_vehicle_cards.py), with a dot at every equal tick of time: dots far apart mean fast, close together slow; an arrow means it keeps going, a big dot means it stops (or hits the lamp). <b>Back:</b> what it actually does, in plain words, the wiring drawn small, and the kind's colour as a band: speed (kinesis), turn away, turn toward, explore. Flipping is "Look inside".</li>
-<li>The kinds' colours echo the web hierarchy builder's categories (seek, avoid, escape, cruise); the twelve hierarchy cards would use the same design with their own words.</li>
-<li>To decide: card size (three or four to a page); whether the front shows the path drawing or only the word (a word alone makes the child guess more); whether the corner mark is the waypoint or a kind symbol; how cards are dealt into the notebook (a pocket page per waypoint, or a hand at the back).</li>
+<div class="note"><b>About this mock-up (2026-12-02; revised the same day).</b><ul>
+<li>Landscape, like flash cards (5:3), so three fit top to bottom on a notebook page; a page could hold four smaller. Rounded corners, an inner line and a pip in two corners, as on playing cards.</li>
+<li><b>Nothing on a card gives it away.</b> Every card is the same ink, with the same pip; no waypoint mark and no colour by kind (owner: "W1" on one card and "W2", "W3" on the others gives the prediction away). The back has a pencilled <i>found at ____</i>, filled in once the card has been met, so at later waypoints it reminds the reader where a behaviour came from.</li>
+<li><b>A source, not a light.</b> Braitenberg's sun is meant as any stimulus. The cards say <i>source</i>, and draw it as a dot giving off rings in a fading field; the key says what a source can be. If a waypoint is about one sense, a small mark could sit beside the source (a sun, a colour dot, a note, a wall), rather than a deck for each sense.</li>
+<li><b>Front:</b> the word it looks like and its path round the source, from above. The paths are simulated from each wiring (make_vehicle_cards.py), with a dot at every equal tick of time: far apart is fast, close together slow; an arrow means it keeps going, a big dot that it stops. <b>Back:</b> what it does in plain words, the wiring drawn small. Flipping is "Look inside".</li>
+<li>To decide: card size; whether the front shows the path or only the word (a word alone makes the child guess more); how cards are dealt and when they are used in the loop.</li>
 </ul></div>
 </div>
 <script>
-// a lamp at (100, 30) and Val's path round it, in a 128-square; the paths are sketches
-const LAMP = `<circle cx="96" cy="32" r="9" fill="#f2c879" stroke="#33251a" stroke-width="1.6"/>` +
-  [0, 45, 90, 135, 180, 225, 270, 315].map(a => { const r = a * Math.PI / 180; return `<path d="M${96 + 12 * Math.cos(r)} ${32 + 12 * Math.sin(r)} L${96 + 17 * Math.cos(r)} ${32 + 17 * Math.sin(r)}" stroke="#33251a" stroke-width="1.4" stroke-linecap="round"/>`; }).join('');
-const glow = `<circle cx="96" cy="32" r="30" fill="#fff3c4" opacity=".7"/>`;
+// the source: anything Val's sensor picks up (light, a colour, a sound, a wall up close),
+// drawn as Braitenberg's sun is meant: generic. A dot giving off rings, in a pale field
+// that fades with distance. SOURCE(x, y, s) draws it anywhere, at any size.
+function SOURCE(x, y, s) {
+  const rings = [7, 11.5, 16].map((r, i) => `<circle cx="${x}" cy="${y}" r="${r * s}" fill="none" stroke="#33251a" stroke-width="${1.3 * Math.max(s, .6)}" opacity="${[0.85, 0.55, 0.3][i]}"/>`).join('');
+  return `<circle cx="${x}" cy="${y}" r="${3.6 * s}" fill="#33251a"/>${rings}`;
+}
+const LAMP = SOURCE(96, 32, 1);
+const glow = `<defs><radialGradient id="fieldg"><stop offset="0" stop-color="#f6e3b0" stop-opacity=".9"/><stop offset="1" stop-color="#f6e3b0" stop-opacity="0"/></radialGradient></defs><circle cx="96" cy="32" r="32" fill="url(#fieldg)"/>`;
+const PIP = `<svg viewBox="-10 -10 20 20" aria-hidden="true">${SOURCE(0, 0, 0.55)}</svg>`;
 // Val's path, simulated from the vehicle's wiring (make_vehicle_cards.py puts RUNS here):
 // a line, a dot at every equal tick of time (far apart = fast, close = slow), an open
 // circle where it starts, an arrow if it is still going, a dot where it stops
@@ -82,34 +93,37 @@ function wiring(kind) {
   return `<svg viewBox="0 0 112 140" aria-hidden="true">${body}${sensor(26)}${sensor(70)}${wheel(14)}${wheel(88)}${wires}${sign(plus ? '+' : '−', 56, 112, c)}</svg>`;
 }
 const CARDS = [
-  { wp: 1, kind: 'speed', word: 'Restless', q: 'in the light', path: path('1'),
-    does: 'More light, more pushes. It hurries where it is bright, and lingers where it is dim.', how: 'one sensor · + wire · one wheel', wire: 'one' },
-  { wp: 2, kind: 'avoid', word: 'Afraid', q: 'of the light', path: path('2a'),
-    does: 'Turns away from the light: the side nearer the lamp spins its own wheel faster.', how: 'two sensors · + wires · not crossed', wire: [false, true] },
-  { wp: 2, kind: 'seek', word: 'Aggressive', q: 'toward the light', path: path('2b'),
-    does: 'Turns toward the light, and goes faster the closer it gets.', how: 'two sensors · + wires · crossed', wire: [true, true] },
-  { wp: 3, kind: 'seek', word: 'In love', q: 'with the light', path: path('3a'),
-    does: 'Comes to the light, slower and slower, and stops facing it.', how: 'two sensors · − wires · not crossed', wire: [false, false] },
-  { wp: 3, kind: 'explore', word: 'Explorer', q: 'of the light', path: path('3b'),
-    does: 'Slows near the light, then turns away and moves on, looking for the next one.', how: 'two sensors · − wires · crossed', wire: [true, false] },
+  { wp: 1, kind: 'speed', word: 'Restless', q: 'near the source', path: path('1'),
+    does: 'The stronger the source, the faster it goes: it hurries near it, and dawdles far away.', how: 'one sensor · + wire · one wheel', wire: 'one' },
+  { wp: 2, kind: 'avoid', word: 'Afraid', q: 'of the source', path: path('2a'),
+    does: 'Turns away from the source: the sensor nearer it speeds up the wheel on its own side.', how: 'two sensors · + wires · not crossed', wire: [false, true] },
+  { wp: 2, kind: 'seek', word: 'Aggressive', q: 'toward the source', path: path('2b'),
+    does: 'Turns toward the source, faster the closer it gets, and runs into it.', how: 'two sensors · + wires · crossed', wire: [true, true] },
+  { wp: 3, kind: 'seek', word: 'In love', q: 'with the source', path: path('3a'),
+    does: 'Turns toward the source, slower and slower, and stops facing it.', how: 'two sensors · − wires · not crossed', wire: [false, false] },
+  { wp: 3, kind: 'explore', word: 'Explorer', q: 'of sources', path: path('3b'),
+    does: 'Slows near the source, then turns away and moves on to find another.', how: 'two sensors · − wires · crossed', wire: [true, false] },
 ];
+const KEY = `<svg viewBox="0 0 44 44" aria-hidden="true">${SOURCE(22, 22, 1.25)}</svg>`;
+const KEYTEXT = 'A <b>source</b>: anything Val’s sensors notice. Light, a colour, a sound, a wall up close.';
+function frontFace(c) {
+  return `<div class="face front"><div class="frame"></div><div class="corner tl">${PIP}</div><div class="corner br">${PIP}</div>
+    <div><div class="word">${c.word}</div><div class="q">${c.q}</div></div>${c.path}</div>`;
+}
+function backFace(c) {
+  return `<div class="face back"><div class="frame"></div>${wiring(c.wire)}
+    <div><div class="does">${c.does}</div><div class="how">${c.how}</div><div class="found">found at<span></span></div></div></div>`;
+}
 function card(c, i) {
-  return `<button type="button" class="card k-${c.kind}" data-i="${i}" aria-pressed="false" aria-label="${c.word}: click to see what it does">
-    <div class="in">
-      <div class="face front"><div class="frame"></div>
-        <div class="corner tl">W${c.wp}<b>${c.kind === 'seek' ? '→' : c.kind === 'avoid' ? '←' : c.kind === 'explore' ? '↷' : '≈'}</b></div>
-        <div class="corner br">W${c.wp}<b>${c.kind === 'seek' ? '→' : c.kind === 'avoid' ? '←' : c.kind === 'explore' ? '↷' : '≈'}</b></div>
-        <div><div class="word">${c.word}</div><div class="q">${c.q}</div></div>${c.path}</div>
-      <div class="face back"><div class="frame"></div>${wiring(c.wire)}
-        <div><div class="does">${c.does}</div><div class="how">${c.how}</div></div><div class="band"></div></div>
-    </div></button>`;
+  return `<button type="button" class="card" data-i="${i}" aria-pressed="false" aria-label="${c.word}: click to see what it does">
+    <div class="in">${frontFace(c)}${backFace(c)}</div></button>`;
 }
 document.getElementById('view').innerHTML = `<div class="spread"><section class="leaf l"><div class="pagebody">
     <p class="runhead">Your expedition · the cards</p>
     <div class="deck">${CARDS.slice(0, 3).map(card).join('')}</div></div><span class="pageno">41</span></section>
   <section class="leaf r"><div class="pagebody">
     <div class="deck" style="margin-top:22px">${CARDS.slice(3).map((c, i) => card(c, i + 3)).join('')}</div>
-    <p class="cardhint">More cards along the way.</p></div><span class="pageno">42</span></section></div>`;
+    <p class="cardhint">More cards along the way.</p><div class="key">${KEY}<div>${KEYTEXT}</div></div></div><span class="pageno">42</span></section></div>`;
 document.addEventListener('click', (e) => {
   const b = e.target.closest('.card'); if (b) { b.classList.toggle('flipped'); b.setAttribute('aria-pressed', b.classList.contains('flipped')); return; }
   if (e.target.id === 'flipall') { const all = [...document.querySelectorAll('.card')]; const to = !all.every(x => x.classList.contains('flipped')); all.forEach(x => { x.classList.toggle('flipped', to); x.setAttribute('aria-pressed', to); }); }

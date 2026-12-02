@@ -3,7 +3,7 @@ in the notebook frame (waypoint1.html's style)."""
 import os, json, math
 
 # ---- the paths on the fronts, simulated from each wiring (2026-12-02) ----
-# A two-wheeled vehicle in the card's 128 square, a lamp at (96, 32), light falling off
+# A two-wheeled vehicle in the card's 128 square, a source at (96, 32), light falling off
 # with distance. Two light sensors at the front (one, for Vehicle 1). The wiring sets the
 # wheel speeds, as in Braitenberg: + more light, faster; - more light, slower;
 # crossed or not. Not Val's real numbers: the shapes are the point.
@@ -61,7 +61,7 @@ print('ok', len(page))
 # the print sheet: each card's front and back side by side, to cut, fold and glue
 tpl = open(os.path.join(HERE, 'vehicle_cards.tpl.html')).read()
 face_css = tpl[tpl.index('.face{'):tpl.index('.cardhint')]
-card_js = tpl[tpl.index('// a lamp at'):tpl.index('function card(c, i)')]
+card_js = tpl[tpl.index('// the source: anything'):tpl.index('function card(c, i)')]
 sheet = open(os.path.join(HERE, 'vehicle_cards_print.tpl.html')).read().replace('{{FACECSS}}', face_css).replace('{{CARDJS}}', card_js.replace('{{RUNS}}', RUNS_JS))
 open(os.path.join(HERE, 'vehicle_cards_print.html'), 'w').write(sheet)
 print('ok print', len(sheet))

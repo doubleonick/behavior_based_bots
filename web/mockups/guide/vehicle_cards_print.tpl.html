@@ -22,6 +22,7 @@ h1{font:400 22px var(--print);margin:0 0 4px}
 .pair .face{position:relative;width:3.5in;height:2.1in;border-radius:0;box-shadow:none}
 .pair .fold{position:absolute;left:3.5in;top:-.16in;bottom:-.16in;border-left:1px dashed #8a8174}
 .pair .fold span{position:absolute;top:-.02in;left:4px;font-size:9px;color:#8a8174;white-space:nowrap}
+.how.key{display:flex;gap:8px;align-items:center;font:300 13px var(--hand)}.how.key svg{width:30px;height:30px;flex:none}
 .pair .tag{position:absolute;right:0;top:-.19in;font-size:9px;color:#8a8174}
 /* the faces, as in the mock-up, but flat */
 {{FACECSS}}
@@ -33,20 +34,10 @@ h1{font:400 22px var(--print);margin:0 0 4px}
 <div id="out"></div>
 <script>
 {{CARDJS}}
-function face(c, side) {
-  const mark = c.kind === 'seek' ? '→' : c.kind === 'avoid' ? '←' : c.kind === 'explore' ? '↷' : '≈';
-  if (side === 'front') {
-    return `<div class="face front k-${c.kind}"><div class="frame"></div>
-      <div class="corner tl">W${c.wp}<b>${mark}</b></div><div class="corner br">W${c.wp}<b>${mark}</b></div>
-      <div><div class="word">${c.word}</div><div class="q">${c.q}</div></div>${c.path}</div>`;
-  }
-  return `<div class="face back k-${c.kind}"><div class="frame"></div>${wiring(c.wire)}
-    <div><div class="does">${c.does}</div><div class="how">${c.how}</div></div><div class="band"></div></div>`;
-}
-const pair = (c) => `<div class="pair"><span class="tag">${c.word}</span>${face(c, 'front')}<div class="fold"><span>fold</span></div>${face(c, 'back')}</div>`;
+const pair = (c) => `<div class="pair"><span class="tag">${c.word}</span>${frontFace(c)}<div class="fold"><span>fold</span></div>${backFace(c)}</div>`;
 const HOW = `<h1>Vehicle cards, to print</h1><p class="how">Print at <b>100% / actual size</b> on card stock or plain paper (letter or A4). For each card:
   <b>cut</b> round the outside line, <b>fold</b> back along the dashed line so the two sides face out, and <b>glue or tape</b> them together.
-  Front: the word it looks like. Back: what it does. Each card is 3.5 × 2.1 in (89 × 53 mm).</p>`;
+  Front: the word it looks like. Back: what it does. Each card is 3.5 × 2.1 in (89 × 53 mm).</p><p class="how key">${KEY}<span>${KEYTEXT}</span></p>`;
 document.getElementById('out').innerHTML =
   `<div class="sheet">${HOW}${CARDS.slice(0, 3).map(pair).join('')}</div>` +
   `<div class="sheet">${CARDS.slice(3).map(pair).join('')}</div>`;

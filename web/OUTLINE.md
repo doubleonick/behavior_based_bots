@@ -446,6 +446,20 @@ objects), and a deck that could be printed later. Risks: the deck grows (keep ea
 waypoint to two or three cards); the fronts are meant to tempt the anthropomorphic
 reading, so the flip must always come (high confidence the flip is what makes it teach).
 
+**The cards' look (owner, 2026-12-02, after the mock-up `web/mockups/guide/vehicle_cards.html`).**
+- **Nothing on a card may give it away.** No waypoint mark and no colour by kind: "W1"
+  on one card and "W2", "W3" on the others gives a waypoint-1 prediction away. Every card
+  is the same ink with the same corner pip. Where a card was met is pencilled on its back
+  (*found at ____*) once it has been met, so later waypoints have the reminder.
+  *Superseded:* waypoint marks and kind colours in the corners (the first mock-up).
+- **A source, not a light.** Braitenberg's sun stands for any stimulus. The cards say
+  *source* and draw a generic one (a dot giving off rings, in a fading field), with a key:
+  anything Val's sensors notice (light, a colour, a sound, a wall up close). Rather than a
+  deck per sense, a waypoint about one sense could add a small mark beside the source
+  (proposal). The paths are simulated from each wiring, a dot per tick of time.
+- *When and how the cards are used in the loop:* the owner has ideas from playing
+  waypoint 1; to settle with the flow.
+
 **Val plays charades (owner, 2026-12-02): it becomes more helpful only if asked.** A hint
 ladder (puzzle-game style, medium-high confidence it suits the age):
 1. Watch: no help; fill the ethogram.

@@ -22,28 +22,31 @@ h1{font:400 22px var(--print);margin:0 0 4px}
 .pair .face{position:relative;width:3.5in;height:2.1in;border-radius:0;box-shadow:none}
 .pair .fold{position:absolute;left:3.5in;top:-.16in;bottom:-.16in;border-left:1px dashed #8a8174}
 .pair .fold span{position:absolute;top:-.02in;left:4px;font-size:9px;color:#8a8174;white-space:nowrap}
+.how.key{display:flex;gap:8px;align-items:center;font:300 13px var(--hand)}.how.key svg{width:30px;height:30px;flex:none}
 .pair .tag{position:absolute;right:0;top:-.19in;font-size:9px;color:#8a8174}
 /* the faces, as in the mock-up, but flat */
 .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:12px;background:#fbf7ec;border:1.5px solid #6f6248;
   box-shadow:0 2px 0 rgba(51,37,26,.12),0 4px 10px rgba(51,37,26,.25);overflow:hidden;display:grid}
 .face.back{transform:rotateY(180deg)}
-/* the corner marks, as on playing cards: the waypoint, and the kind of behaviour */
-.corner{position:absolute;font:13px/1 var(--print-sc);letter-spacing:.06em;color:var(--kind);text-align:center}
-.corner b{display:block;font:700 15px/1 var(--hand);margin-top:2px}
-.corner.tl{left:9px;top:8px}.corner.br{right:9px;bottom:8px;transform:rotate(180deg)}
-.frame{position:absolute;inset:6px;border:1px solid var(--kind);border-radius:8px;opacity:.55;pointer-events:none}
+/* the corner pips, as on playing cards: the same source symbol on every card, so a corner
+   gives nothing away (no waypoint, no kind) */
+.corner{position:absolute;width:20px;height:20px;line-height:0}
+.face .corner svg{width:20px;height:20px}
+.corner.tl{left:10px;top:10px}.corner.br{right:10px;bottom:10px;transform:rotate(180deg)}
+.frame{position:absolute;inset:6px;border:1px solid #6f6248;border-radius:8px;opacity:.45;pointer-events:none}
 /* front */
 .front{grid-template-columns:1fr 132px;align-items:center;padding:14px 16px 14px 40px}
 .front .word{font:400 34px/1 var(--print);color:var(--ink)}
 .front .q{font:300 14px var(--hand);color:var(--pencil);margin-top:6px}
 .front svg{width:128px;height:128px}
 /* back */
-.back{grid-template-columns:118px 1fr;align-items:center;padding:12px 30px 12px 22px;background:#f4efe0}
-.back .does{font:400 18px/1.3 var(--hand);color:var(--ink)}
-.back .how{font:13px var(--print-sc);letter-spacing:.06em;color:var(--kind);margin-top:6px}
+.back{grid-template-columns:112px 1fr;align-items:center;padding:10px 24px 10px 18px;background:#f4efe0}
+.back .does{font:400 16.5px/1.25 var(--hand);color:var(--ink)}
+.back .how{font:13px var(--print-sc);letter-spacing:.06em;color:var(--pencil);margin-top:6px}
+/* found at: pencilled in once the card has been met, as a reminder at later waypoints */
+.back .found{font:300 13px var(--hand);color:var(--pencil);margin-top:5px}
+.back .found span{display:inline-block;min-width:70px;border-bottom:1px solid #b9ae9c;margin-left:4px}
 .back svg{width:112px;height:140px}
-.band{position:absolute;left:0;right:0;bottom:0;height:7px;background:var(--kind);opacity:.75}
-.k-speed{--kind:#8a7a52}.k-avoid{--kind:#2f6a9e}.k-seek{--kind:#b23a1c}.k-explore{--kind:#4f7a3a}
 
 .face{backface-visibility:visible}
 .face.back{transform:none}
@@ -52,10 +55,16 @@ h1{font:400 22px var(--print);margin:0 0 4px}
 </style></head><body>
 <div id="out"></div>
 <script>
-// a lamp at (100, 30) and Val's path round it, in a 128-square; the paths are sketches
-const LAMP = `<circle cx="96" cy="32" r="9" fill="#f2c879" stroke="#33251a" stroke-width="1.6"/>` +
-  [0, 45, 90, 135, 180, 225, 270, 315].map(a => { const r = a * Math.PI / 180; return `<path d="M${96 + 12 * Math.cos(r)} ${32 + 12 * Math.sin(r)} L${96 + 17 * Math.cos(r)} ${32 + 17 * Math.sin(r)}" stroke="#33251a" stroke-width="1.4" stroke-linecap="round"/>`; }).join('');
-const glow = `<circle cx="96" cy="32" r="30" fill="#fff3c4" opacity=".7"/>`;
+// the source: anything Val's sensor picks up (light, a colour, a sound, a wall up close),
+// drawn as Braitenberg's sun is meant: generic. A dot giving off rings, in a pale field
+// that fades with distance. SOURCE(x, y, s) draws it anywhere, at any size.
+function SOURCE(x, y, s) {
+  const rings = [7, 11.5, 16].map((r, i) => `<circle cx="${x}" cy="${y}" r="${r * s}" fill="none" stroke="#33251a" stroke-width="${1.3 * Math.max(s, .6)}" opacity="${[0.85, 0.55, 0.3][i]}"/>`).join('');
+  return `<circle cx="${x}" cy="${y}" r="${3.6 * s}" fill="#33251a"/>${rings}`;
+}
+const LAMP = SOURCE(96, 32, 1);
+const glow = `<defs><radialGradient id="fieldg"><stop offset="0" stop-color="#f6e3b0" stop-opacity=".9"/><stop offset="1" stop-color="#f6e3b0" stop-opacity="0"/></radialGradient></defs><circle cx="96" cy="32" r="32" fill="url(#fieldg)"/>`;
+const PIP = `<svg viewBox="-10 -10 20 20" aria-hidden="true">${SOURCE(0, 0, 0.55)}</svg>`;
 // Val's path, simulated from the vehicle's wiring (make_vehicle_cards.py puts RUNS here):
 // a line, a dot at every equal tick of time (far apart = fast, close = slow), an open
 // circle where it starts, an arrow if it is still going, a dot where it stops
@@ -88,32 +97,32 @@ function wiring(kind) {
   return `<svg viewBox="0 0 112 140" aria-hidden="true">${body}${sensor(26)}${sensor(70)}${wheel(14)}${wheel(88)}${wires}${sign(plus ? '+' : '−', 56, 112, c)}</svg>`;
 }
 const CARDS = [
-  { wp: 1, kind: 'speed', word: 'Restless', q: 'in the light', path: path('1'),
-    does: 'More light, more pushes. It hurries where it is bright, and lingers where it is dim.', how: 'one sensor · + wire · one wheel', wire: 'one' },
-  { wp: 2, kind: 'avoid', word: 'Afraid', q: 'of the light', path: path('2a'),
-    does: 'Turns away from the light: the side nearer the lamp spins its own wheel faster.', how: 'two sensors · + wires · not crossed', wire: [false, true] },
-  { wp: 2, kind: 'seek', word: 'Aggressive', q: 'toward the light', path: path('2b'),
-    does: 'Turns toward the light, and goes faster the closer it gets.', how: 'two sensors · + wires · crossed', wire: [true, true] },
-  { wp: 3, kind: 'seek', word: 'In love', q: 'with the light', path: path('3a'),
-    does: 'Comes to the light, slower and slower, and stops facing it.', how: 'two sensors · − wires · not crossed', wire: [false, false] },
-  { wp: 3, kind: 'explore', word: 'Explorer', q: 'of the light', path: path('3b'),
-    does: 'Slows near the light, then turns away and moves on, looking for the next one.', how: 'two sensors · − wires · crossed', wire: [true, false] },
+  { wp: 1, kind: 'speed', word: 'Restless', q: 'near the source', path: path('1'),
+    does: 'The stronger the source, the faster it goes: it hurries near it, and dawdles far away.', how: 'one sensor · + wire · one wheel', wire: 'one' },
+  { wp: 2, kind: 'avoid', word: 'Afraid', q: 'of the source', path: path('2a'),
+    does: 'Turns away from the source: the sensor nearer it speeds up the wheel on its own side.', how: 'two sensors · + wires · not crossed', wire: [false, true] },
+  { wp: 2, kind: 'seek', word: 'Aggressive', q: 'toward the source', path: path('2b'),
+    does: 'Turns toward the source, faster the closer it gets, and runs into it.', how: 'two sensors · + wires · crossed', wire: [true, true] },
+  { wp: 3, kind: 'seek', word: 'In love', q: 'with the source', path: path('3a'),
+    does: 'Turns toward the source, slower and slower, and stops facing it.', how: 'two sensors · − wires · not crossed', wire: [false, false] },
+  { wp: 3, kind: 'explore', word: 'Explorer', q: 'of sources', path: path('3b'),
+    does: 'Slows near the source, then turns away and moves on to find another.', how: 'two sensors · − wires · crossed', wire: [true, false] },
 ];
-
-function face(c, side) {
-  const mark = c.kind === 'seek' ? '→' : c.kind === 'avoid' ? '←' : c.kind === 'explore' ? '↷' : '≈';
-  if (side === 'front') {
-    return `<div class="face front k-${c.kind}"><div class="frame"></div>
-      <div class="corner tl">W${c.wp}<b>${mark}</b></div><div class="corner br">W${c.wp}<b>${mark}</b></div>
-      <div><div class="word">${c.word}</div><div class="q">${c.q}</div></div>${c.path}</div>`;
-  }
-  return `<div class="face back k-${c.kind}"><div class="frame"></div>${wiring(c.wire)}
-    <div><div class="does">${c.does}</div><div class="how">${c.how}</div></div><div class="band"></div></div>`;
+const KEY = `<svg viewBox="0 0 44 44" aria-hidden="true">${SOURCE(22, 22, 1.25)}</svg>`;
+const KEYTEXT = 'A <b>source</b>: anything Val’s sensors notice. Light, a colour, a sound, a wall up close.';
+function frontFace(c) {
+  return `<div class="face front"><div class="frame"></div><div class="corner tl">${PIP}</div><div class="corner br">${PIP}</div>
+    <div><div class="word">${c.word}</div><div class="q">${c.q}</div></div>${c.path}</div>`;
 }
-const pair = (c) => `<div class="pair"><span class="tag">${c.word}</span>${face(c, 'front')}<div class="fold"><span>fold</span></div>${face(c, 'back')}</div>`;
+function backFace(c) {
+  return `<div class="face back"><div class="frame"></div>${wiring(c.wire)}
+    <div><div class="does">${c.does}</div><div class="how">${c.how}</div><div class="found">found at<span></span></div></div></div>`;
+}
+
+const pair = (c) => `<div class="pair"><span class="tag">${c.word}</span>${frontFace(c)}<div class="fold"><span>fold</span></div>${backFace(c)}</div>`;
 const HOW = `<h1>Vehicle cards, to print</h1><p class="how">Print at <b>100% / actual size</b> on card stock or plain paper (letter or A4). For each card:
   <b>cut</b> round the outside line, <b>fold</b> back along the dashed line so the two sides face out, and <b>glue or tape</b> them together.
-  Front: the word it looks like. Back: what it does. Each card is 3.5 × 2.1 in (89 × 53 mm).</p>`;
+  Front: the word it looks like. Back: what it does. Each card is 3.5 × 2.1 in (89 × 53 mm).</p><p class="how key">${KEY}<span>${KEYTEXT}</span></p>`;
 document.getElementById('out').innerHTML =
   `<div class="sheet">${HOW}${CARDS.slice(0, 3).map(pair).join('')}</div>` +
   `<div class="sheet">${CARDS.slice(3).map(pair).join('')}</div>`;
