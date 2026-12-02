@@ -11,6 +11,10 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-02** · `web/OUTLINE.md`, *The story: your expedition, Val your companion*: the
+  owner's flow, Val as companion (not guide), one notebook (the Handbook dropped), the agent
+  checklist with badges (rungs tentative), the Catch Unit for "grabs and carries", and the
+  ending in the owner's words, with Val's namesakes disagreeing (Braitenberg / Brooks).
 - **2026-12-02** · Correction: the woodlouse vanished from waypoint 1's windows (my edit of
   2026-12-01 put a comment before the `else` that drew it, in `web/guide/tray.js`); fixed, with a
   pale glow so dark creatures show on the dim floor. Every picture of Val in the guide is now the
@@ -678,7 +682,8 @@ A web interface that carries the instructions, with a game/story layer:
     the child.
 - **Tone settled (2026-11): expedition**, Indiana Jones map style, game feel carrying
   the narrative, the notebook as the player's part. Everything is child-directed;
-  helpers and advanced students get an appendix, *The Expedition Handbook*. Mock-ups:
+  helpers and advanced students get an appendix, *The Expedition Handbook* *(dropped
+  2026-12-02: one notebook; see `web/OUTLINE.md`, The story)*. Mock-ups:
   `Expedition.dc.html` (map, prologue, per-stop scenes, journal) and
   `Handbook.dc.html`.
 - **Filming V1 for the tracked cartoon (2026-11):** overhead phone, plain light floor,

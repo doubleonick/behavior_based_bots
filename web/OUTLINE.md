@@ -256,6 +256,114 @@ list is under *The opening sequence* in `FUTURE_WORK.md`.
 
 ---
 
+## The story: your expedition, Val your companion (owner, 2026-12-02)
+
+**Decided (owner, 2026-12-02); the checklist's rungs are tentative.**
+
+**The flow, in the owner's words (2026-12-02):**
+1. Earth's formation is interrupted with a CRASH. That event helps create the
+   conditions for life.
+2. Life goes from self-replicating molecules to cells distinct from their environment.
+   Something new has happened! Now we can ask a question: are these cells agents?
+3. Agents have unique relationships with their environments. They're not just passive
+   matter: they communicate, navigate and manipulate within their environments. What
+   lifeforms in Earth's history are agents? Val Brooks is a robot companion here to
+   help answer that question. Val is awake now, but like early cells, Val cannot yet do
+   what agents can do.
+4. Will Val become an agent? Let's learn about some of life's evolutionary journey.
+   Simple creatures will look complex. At every step we'll ask: is it an agent? Can Val
+   do that? Is Val an agent?
+
+Each waypoint then runs the same loop: here's a new creature; here's what it can teach
+us; can Val do that? Have we seen any agents yet? What creature do we meet next, and
+what new thing does it show us?
+
+**Roles.** The expedition is the reader's; the notebook is theirs. **Val is the reader's
+companion, not a guide:** a guide would already know the answers, and Val knows
+nothing; it does exactly what it is wired to do, which makes it the reader's way of
+testing their ideas about each creature. (Replaces earlier wording that made it Val's
+expedition, and the Meet Val pages' tour of Val's mechanics, to be trimmed.)
+
+**One notebook (owner, 2026-12-02).** No separate Handbook: two documents is confusing.
+What a grown-up needs stays inside the notebook (as a pocket or envelope of notes at the
+back, as real field notebooks have; to design). *Superseded:* *The Expedition Handbook*
+as an appendix (2026-11, see *Decided since this outline*).
+
+**The story's question and its evidence (comments, 2026-12-02).** Two questions compete
+in the flow: "which lifeforms are agents?" (sorting; no natural ending) and "will Val
+become an agent?" (about the companion the child built; it has an ending). The second is
+the story's question, the first its evidence: each creature is a clue to what an agent
+is, and each clue becomes a test for Val. Point 2 asks "are these cells agents?" before
+agency is defined in point 3: show what is new, define agent, then ask (the order of the
+gates alternate above). "The very first cells only kept themselves going" is the story's
+starting line, not settled science (bacteria swim toward food); an early waypoint or side
+trail can say so.
+
+### The agent checklist and badges (concept 2026-12-02; rungs tentative)
+
+A page in the notebook: Val's own checklist, filled in pencil as the expedition goes, so
+the answer can be seen approaching; the same checklist in each Creature Report, for the
+creature. Each rung is earned at a waypoint and has a badge (the sticker system). Three
+headings alone would be ticked too soon ("navigate" at waypoint 1), so each is broken
+into rungs, plus a strand for what happens inside.
+
+| strand | rungs, in order (tentative) | where Val might earn it (tentative) |
+|---|---|---|
+| **Navigate** | moves more or less with what it senses (kinesis) | 1, the jellies |
+| | turns toward or away (taxis) | 2, flatworm / hatchling |
+| | arrives and stays, or visits and leaves | 3, roundworm / hummingbird |
+| | balances many pulls at once | potential field (desert ants) |
+| | puts one goal ahead of another | subsumption (jawless fish) |
+| **Manipulate** | pushes things out of its way | a side trail |
+| | grabs and carries | an ant, with M5Stack's Catch Unit (a gripper on one more servo port; owner, 2026-12-02) |
+| | changes its world for later: leaves a trail | Val laying trails |
+| **Communicate** | shows what's going on inside (its face) | from Meet Val |
+| | follows another's signal (a trail, a song) | ant trail; crickets, with microphones |
+| | sends a signal that changes another's behaviour | two Vals, or Val and the child |
+| **Inside** | gets used to things (habituation) | sea hare |
+| | remembers | Vehicle 5 |
+| | learns | bee, Vehicle 7 |
+| | **needs something of its own** | left blank: the uncharted frontier |
+
+Ten or so waypoints can't hold every rung, so some badges may be side trails. The last
+rung stays empty on purpose: it is where the frontier begins.
+
+### The ending (owner's words, 2026-12-02)
+
+> We finished our checklist. Val can now behave like creatures we would feel pretty
+> confident calling agents. But, is this just cheap imitation? Would Val's namesake warn
+> us that our robot companion may appear to be an agent while being a simple, cleverly
+> designed machine with no real ability to [do things on the checklist]?
+>
+> Before we explore some uncharted territory, let's make one more notebook entry. Do you
+> think Val is an agent? What evidence tells you "yes", or "no"? How confident are you?
+> And, what might Val Brooks need to more convincingly be called an agent? Take a few
+> minutes to write when you're ready. Then let's take Val to the uncharted frontier!
+
+**Comments (2026-12-02).**
+- It passes the story test: the question posed at the start ("will Val become an
+  agent?") is answered (the checklist is full), and the reader is left with a judgement
+  to make rather than a missing ending. "How confident are you?" ends on grading one's
+  own certainty, a habit worth leaving with a child (high confidence that it works).
+- **Val's namesakes disagree, and that is the ending's engine.**
+  - **Braitenberg would warn us.** His "law of uphill analysis and downhill invention":
+    machines built from simple wiring look far more complex than they are, and we read
+    fear, love and aggression into them. It is what the reader has seen at every "Look
+    inside" (high confidence).
+  - **Brooks would likely push back.** His argument was that intelligence can arise from
+    simple layers acting in the world, without an inner model ("the world is its own best
+    model"); he might say what Val does *is* the real thing (medium-high confidence on
+    characterising him this way).
+  - **Di Paolo** (if he stays in the guide) asks about the why: does anything matter *to*
+    Val? Val has no needs of its own, which is the checklist's blank last rung (medium).
+  So the final entry has evidence on both sides and people the reader has met to argue
+  with; "Val's namesake" in the owner's text can become "Val's namesakes".
+- It pays off the prologue's "maybe learn something about **you**, too" if the last
+  entry turns the question on the reader as well (what makes *you* an agent?), a choice
+  for the owner.
+- The frontier is the guide's end, not the robot's: what comes next (Vehicles 8 to 14,
+  combined ideas, a need of Val's own) is uncharted on the map.
+
 ## Every chapter has the same shape
 
 | part | for | what it is |
@@ -720,7 +828,7 @@ The owner will redraw it with these notes.
   each chapter is a stop with a short story scene, and the guide opens with a
   prologue. The game feel carries the narrative; the notebook experiments are the
   player's part in the story (they fill "My expedition journal").
-- **Everything is written to the child.** Adult material moves to an appendix, *The
+- **Everything is written to the child.** *(Superseded 2026-12-02: one notebook, no Handbook; see *The story*.)* Adult material moves to an appendix, *The
   Expedition Handbook*, for helpers and for older or more advanced explorers, which
   the player can open any time. (So the "Grown-up notes" part of each chapter
   becomes that chapter's Handbook page.)
