@@ -11,6 +11,12 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-02** · Mock-up of Val's agent checklist (`web/mockups/guide/checklist.html`): strands
+  and rungs (tentative), a creature's badge and Val's pencilled tick per rung, the uncharted last
+  line. To decide: where it sits, whether creatures earn badges, whether the Creature Report shows
+  the same rows. The guide's map now carries the route on toward waypoint 2 with a teaser ("coming
+  soon") once waypoint 1's Creature Report is done. Waypoint 2 waits for the structure to settle
+  (owner).
 - **2026-12-02** · The guide follows *The story*: Meet Val is short (build Val's body, the base
   module; wake Val up; "Will Val become an agent?"), the button tour is gone (the setup cards
   carry the presses); waypoint 1 is the shared loop: arrive and the mystery, Watch (two jellies,

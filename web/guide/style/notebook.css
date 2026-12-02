@@ -424,6 +424,13 @@ textarea.notes{width:100%;min-height:96px;font:20px/1.5 var(--hand);color:var(--
 .trial .marks{color:var(--pen);letter-spacing:1px}
 .small-window .window{max-width:220px}
 
+.place .tag{background:none;border:none;box-shadow:none;padding:0;border-radius:0;cursor:inherit}   /* not the paper tag */
+.place .tag::before,.place.next .tag::before{content:none;position:static;width:auto;height:auto;margin:0;border:none;background:none}
+.place.next .name + .tag::before{content:"✕ ";font-weight:700}
+.place .tag.soon{font-style:italic;opacity:.75}
+.place.soon{cursor:default}
+.turn.soon{text-decoration:none;color:var(--pencil);cursor:default}
+
 @media (prefers-reduced-motion:reduce){.band,.ribbon,.pagemark{transition:none}.touch i{animation:none!important;opacity:1}.place.next::before{animation:none;opacity:1}}
 
 /* on a phone the map keeps a readable size and slides sideways (after the rule that

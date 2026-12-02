@@ -1,0 +1,78 @@
+<title>Val's agent checklist mock-up</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@300;400;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
+{{STYLE}}
+<style>
+/* the checklist: strands, rungs; a badge (who showed it) and a pencilled box (Val can) */
+.legend{display:flex;gap:22px;align-items:center;font:15px var(--hand);color:var(--pencil);margin:2px 0 10px}
+.legend .b{display:inline-block;width:22px;height:22px;border-radius:50%;border:1.5px dashed #b4a988;vertical-align:middle;margin-right:4px}
+.legend .v{font:700 20px var(--hand);color:var(--ink);margin-right:4px}
+.strand{font:15px var(--print-sc);letter-spacing:.14em;color:var(--rule);margin:12px 0 2px;border-bottom:1.5px solid var(--rule)}
+.rung{display:grid;grid-template-columns:44px 1fr 30px;gap:8px;align-items:center;padding:3px 0;border-bottom:1px dashed #d3c8ab}
+.badge{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.badge.empty{border:1.5px dashed #c4b99d}
+.badge.next{border:2px dashed var(--pen)}
+.badge img{width:40px;height:40px;filter:drop-shadow(1.5px 0 0 #fbf8f0) drop-shadow(-1.5px 0 0 #fbf8f0) drop-shadow(0 1.5px 0 #fbf8f0) drop-shadow(0 -1.5px 0 #fbf8f0) drop-shadow(0 1px 1.5px rgba(0,0,0,.4))}
+.badge.valb{position:relative}
+.badge.valb img.v{position:absolute;left:13px;top:5px;width:14px;height:30px;filter:none}
+.badge .q{font:700 18px var(--hand);color:#c4b99d}
+.rung .t{font:400 18px/1.2 var(--hand);color:var(--ink)}
+.rung .w{display:block;font:300 14px var(--hand);color:var(--pencil)}
+.rung.locked .t{color:#a89b80}
+.rung.next .t{color:var(--pen)}
+.box{width:26px;height:26px;border:1.6px solid var(--pencil);border-radius:3px;display:flex;align-items:center;justify-content:center;font:700 24px/1 var(--hand);color:var(--pencil);transform:rotate(-2deg)}
+.last{margin:16px 0 0;border:2px dashed var(--rule);border-radius:8px;padding:10px 12px;background:rgba(255,253,246,.4)}
+.last .t{font:400 20px var(--hand)}
+.last .w{font:15px var(--print-sc);letter-spacing:.14em;color:var(--rule)}
+.stagebar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:14px auto 0;max-width:1040px}
+.stagebar button{font:15px var(--read);color:#f3e6cf;background:rgba(0,0,0,.25);border:1px solid #c9a88a;border-radius:14px;padding:3px 12px;cursor:pointer}
+.stagebar button[aria-pressed="true"]{background:#f3e6cf;color:#3a2f24}
+.count{font:400 19px var(--hand);color:var(--pen);margin:6px 0 0}
+</style>
+<div class="wrap">
+<div class="mockhead"><b>Val's agent checklist (mock-up)</b><span>The rungs are tentative. Tabs below the notebook show it at different points of the expedition.</span></div>
+<main id="view"></main>
+<div class="stagebar" id="stages"></div>
+<div class="note"><b>About this mock-up (2026-12-02).</b><ul>
+<li>A spread near the front of the notebook (after Meet Val), turned back to at the end of every waypoint. Four strands, each broken into rungs (tentative), so "navigate" isn't ticked at waypoint 1 and done.</li>
+<li>Each rung has two marks. <b>The badge</b>: the sticker of the creature that showed it, earned when that waypoint's Creature Report is done (the sticker system). <b>The pencilled box</b>: ticked when Val did it too, in the trials. A creature can earn a rung's badge before Val earns the tick; that gap is the next waypoint's question.</li>
+<li>A dashed blue circle marks the rung the next waypoint is about; faint rungs are still ahead. Badges without a drawing yet show "?".</li>
+<li>The last line, <i>needs something of its own</i>, stays empty on purpose: the uncharted frontier, and the ending's question (see <code>web/OUTLINE.md</code>, <i>The story</i>).</li>
+<li>To decide: where the page sits (after Meet Val, or inside the front cover); whether creatures earn badges or only Val earns ticks; whether the Creature Report shows the same rows.</li>
+</ul></div>
+</div>
+<script>
+const D = {{DATA}};
+let stage = 1;
+function badge(name, earned, next) {
+  if (earned && name === 'val-badge') { return `<div class="badge valb"><img src="${D.art['val-badge']}" alt=""><img class="v" src="${D.art.valtop}" alt="Val sticker"></div>`; }
+  if (earned) { return `<div class="badge">${name ? `<img src="${D.art[name]}" alt="${name} sticker">` : `<span class="q">?</span>`}</div>`; }
+  return `<div class="badge ${next ? 'next' : 'empty'}"></div>`;
+}
+function strandHTML([title, rungs]) {
+  return `<div class="strand">${title}</div>` + rungs.map(([t, b, at, where]) => {
+    const earned = at <= stage, next = at === stage + 1;
+    return `<div class="rung ${earned ? '' : next ? 'next' : 'locked'}">${badge(b, earned, next)}
+      <div class="t">${t}<span class="w">${where}</span></div><div class="box">${earned ? '✓' : ''}</div></div>`;
+  }).join('');
+}
+function show() {
+  const all = D.rungs.flatMap((s) => s[1]), done = all.filter((r) => r[2] <= stage).length;
+  document.getElementById('view').innerHTML = `<div class="spread"><section class="leaf l"><div class="pagebody">
+      <p class="runhead">Your expedition · the checklist</p>
+      <h2>Is Val an agent?</h2><span class="uline"></span>
+      <div class="legend"><span><span class="b"></span>seen in a creature</span><span><span class="v">☐</span>Val can do it too</span></div>
+      ${strandHTML(D.rungs[0])}${strandHTML(D.rungs[1])}</div>
+      <span class="pageno">7</span></section>
+    <section class="leaf r"><div class="pagebody">
+      ${strandHTML(D.rungs[2])}${strandHTML(D.rungs[3])}
+      <div class="last"><div class="w">${D.last[1]}</div><div class="rung locked" style="border:none"><div class="badge empty"></div><div class="t">${D.last[0]}</div><div class="box"></div></div></div>
+      <p class="count">${done} of ${all.length + 1} so far</p></div>
+      <span class="pageno">8</span></section></div>`;
+  document.getElementById('stages').innerHTML = D.stages.map((s, i) => `<button type="button" data-s="${i === 4 ? 99 : i}" aria-pressed="${(i === 4 ? 99 : i) === stage}">after ${s}</button>`).join('');
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (b) { stage = +b.dataset.s; show(); } });
+function fit() { document.documentElement.style.setProperty('--fit', Math.min(1, (document.documentElement.clientWidth - 24) / 1040).toFixed(4)); }
+fit(); window.addEventListener('resize', fit);
+show();
+</script>

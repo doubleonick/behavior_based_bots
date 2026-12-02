@@ -187,6 +187,10 @@
   function renderMap() {
     const M = G.map;
     const metVal = !!saved.metVal;
+    // waypoint 1 is done once its Creature Report's questions are answered (2026-12-02):
+    // then the route goes on toward waypoint 2, with a teaser, before waypoint 2 exists
+    const rep = saved.report || {};
+    const w1done = !!(G.stop1 && G.stop1.report && G.stop1.report.questions.every((q) => rep[q.id]));
     const stopAt = {};
     M.stops.forEach((s) => { stopAt[s.place] = s; });
     const places = M.places.map((p) => {
@@ -197,9 +201,12 @@
         go = ' data-go="meet-val"';
         tag = metVal ? '' : `<span class="tag">${esc(M.startHere)}</span>`;
       } else if (stop && stop.n === 1 && metVal) {
-        cls += ' next open';
         go = ' data-go="stop1"';
-        tag = `<span class="tag">${esc(M.nextStop)}</span>`;
+        cls += w1done ? ' open' : ' next open';
+        tag = w1done ? '' : `<span class="tag">${esc(M.nextStop)}</span>`;
+      } else if (stop && stop.n === 2 && w1done) {
+        cls += ' next soon';
+        tag = `<span class="tag">${esc(M.teaser2)}</span><span class="tag soon">${esc(M.soon)}</span>`;
       }
       const label = go ? 'button' : 'div';
       if (!go && stop) { go = ` title="${esc(M.notYet)}"`; }   // a waypoint not reached yet
@@ -207,9 +214,10 @@
         ${p.creatures.map(creatureHTML).join('')}<span class="name">${esc(p.name)}</span>${tag}</${label}>`;
     }).join('');
     // the route is drawn only as far as the explorer has gone
-    const legs = M.stops.filter((s) => s.route && metVal && s.n === 1)
+    const legs = M.stops.filter((s) => s.route && ((metVal && s.n === 1) || (w1done && s.n === 2)))
       .map((s) => `<path d="M${s.route.map((pt) => pt.join(' ')).join(' L')}"/>`).join('');
-    const onward = metVal ? `<button class="turn" type="button" data-go="stop1">${esc(M.mapNext)} →</button>`
+    const onward = w1done ? `<span class="turn soon">${esc(M.mapSoon)}</span>`
+                 : metVal ? `<button class="turn" type="button" data-go="stop1">${esc(M.mapNext)} →</button>`
                           : `<button class="turn" type="button" data-go="meet-val">${esc(M.mapStart)} →</button>`;
     $('map').innerHTML = `<p class="slide">${esc(M.slide)}</p>
       <div class="mapscroll"><div class="mapspread" style="aspect-ratio:${mapW()}/${mapH()}">
