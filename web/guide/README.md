@@ -13,7 +13,7 @@ apart, so any one can change without touching the others.
 | content | `content/opening.js`, `content/stop1.js`, `content/stop2.js` | every word, the places on the map, which creatures go where, the stops and the route. `[Square brackets]` mark placeholders. |
 | art | `art/notebook/` | the notebook look's drawings, one file each: the Ci and its tile, the wordmark's gear and bulb, creatures (ink), stickers, icons, the cover picture, the map. `make_art.py` writes them. |
 | art | `art/val/` | Val's avatar (from `cad/render/`), shared by every look |
-| layout | `index.html`, `app.js`, `waypoint.js`, `stop1.js`, `stop2.js`, `tray.js` | empty frames, and the code that fills them from the content and art (`app.js` the opening; `waypoint.js` the pages every waypoint's loop shares; `stop1.js` and `stop2.js` waypoints 1 and 2; `tray.js` the round observation windows and habitats). No words, no colours. |
+| layout | `index.html`, `app.js`, `waypoint.js`, `stop1.js`, `stop2.js`, `tray.js`, `face.js` | empty frames, and the code that fills them from the content and art (`app.js` the opening; `waypoint.js` the pages every waypoint's loop shares; `stop1.js` and `stop2.js` waypoints 1 and 2; `tray.js` the round observation windows and habitats; `face.js` Val's face on the page, the firmware's hello and resting face). No words, no colours. |
 
 ## Pages
 
@@ -65,9 +65,11 @@ reading order (`app.js`), so added spreads renumber what follows. The drawings c
 `art/notebook/build/v1/`); the setup photos from `web/reference/setup_v1/` (into
 `art/notebook/setup/v1/`). A new build reuses the modules and gives its own drawings.
 
-**Since 2026-12-02 (*The story* in `web/OUTLINE.md`):** `#prologue3` → `#meet-val` →
-`#build-v0-1` (Val's body) → `#wake` → `#map` → `#stop1` (arrive) → `#watch` → `#describe` →
-`#canval` → `#build-v1-1`…`-5` → `#try` → `#look` → `#report` → `#map`. The button tour is gone.
+**Since 2026-12-02 (*The story* in `web/OUTLINE.md`):** `#prologue3` → `#meet-val` (Meet
+Val and Wake Val up: predict, switch Val on, its face says hello; `face.js`) → `#map` →
+`#stop1` (arrive) → `#watch` → `#describe` → `#canval` → `#build-v1-1`…`-6` (the whole
+module, body first) → `#try` → `#look` → `#report` → `#map`. The button tour is gone; so is
+waypoint 0's build (old addresses `#wake` and `#build-v0-…` open `#meet-val`).
 
 ## Checking it
 

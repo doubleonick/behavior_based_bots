@@ -112,30 +112,35 @@ window.GUIDE = {
   },
 
   // Waypoint 0 (owner, 2026-12-02): meeting a companion, not a tour of its mechanics.
-  // Build Val's body (the base module, content/builds.js), wake Val up, then the map.
+  // No build here (owner, 2026-12-02: the builds repeated each other and stalled the
+  // opening): the child predicts, then switches Val on on the page and its face says
+  // hello, as the real Val does (face.js). Vehicle 1's build, at waypoint 1, builds the body.
   meetVal: {
     heading: 'Meet Val',
     sub: 'Waypoint 0: your companion',
     story: '[The story for this waypoint: in the workshop, the robot you will take on the expedition. The owner writes it.]',
     lines: [
       'Val Brooks is a robot. It will come with you on the whole expedition.',
-      "Val starts with almost nothing, like the first cells: no senses, no way to move. At every waypoint, you'll give it something new, and test whether it can do what the creatures do."
+      'Val starts with almost nothing, like the first cells: no senses, no way to move. Just a little brain, a battery, and a face.'
     ],
     bodyArt: 'build/v1/s4.webp',
-    bodyAlt: "Val's body: the frame, the Atom Motion with its battery, and the Atom Matrix on the back end",
-    toBuildLine: "First, put Val's body together: a brain, a face and a battery.",
-    toBuild: "build Val's body",
-    build: 'v0',
+    bodyAlt: "Val's body: the frame, the Atom Motion with its battery, and the Atom Matrix, its face, at the back",
+    predict: 'What do you think Val will do when it is switched on?',
     valArt: 'build/v1/top.webp',   // Val as built (Vehicle 1), from above, in the build's ink and wash (2026-12-02)
     valAlt: 'Val seen from above: a black frame with a blue battery, a face screen at the back, and a light sensor at the front'
   },
 
+  // Val's face on the page (face.js): the words it mouths, one per word of the firmware's
+  // sayHello() (firmware/shared/Face.cpp), shown in a speech bubble as it talks
   wake: {
-    heading: 'Wake Val up',
-    switchOn: "Turn Val over. The switch is at the back, under Val's face. Switch it on, and watch the face.",
-    predict: 'What do you think Val will do?',
-    photo: 'setup/v1/01_face_greeting.webp',
-    photoAlt: "Val's face: two blue eyes and an amber mouth",
+    runhead: 'Waypoint 0 · Wake Val up',
+    switchOn: 'switch Val on',
+    isOn: 'Val is on',
+    again: 'say it again',
+    words: ['Hello,', 'my', 'name', 'is,', 'Val!'],
+    faceOff: "Val's face: 25 lights, dark",
+    faceTalking: 'Val\'s face, talking: "Hello, my name is, Val!"',
+    faceResting: "Val's face: two blue eyes and an amber mouth",
     promise: [
       'Val is awake! It has a face, and it can show you what it is doing.',
       "But it can't feel anything yet, and it can't move. Like the first cells, it can't do what agents do. Not yet."

@@ -9,7 +9,7 @@
 </head>
 <body>
 <!-- The pages are empty frames; app.js fills them from content/ and art/.
-     One view at a time; the view is kept in the address (#cover, #inside, #prologue1 to 3, #map, #meet-val, #button, then waypoint 1's #stop1, #watch, #describe, #canval, the build, #try, #whatif, #look, #report; waypoint 2's #stop2, #w2a-..., #stop2b, #w2b-..., #report2; and #checklist). -->
+     One view at a time; the view is kept in the address (#cover, #inside, #prologue1 to 3, #map, #meet-val (Meet Val and Wake Val up), then waypoint 1's #stop1, #watch, #describe, #canval, the build, #try, #whatif, #look, #report; waypoint 2's #stop2, #w2a-..., #stop2b, #w2b-..., #report2; and #checklist). -->
 <main>
   <section class="view" id="cover" aria-label="The notebook's cover"></section>
   <section class="view" id="inside" aria-label="Inside the cover" hidden></section>
@@ -18,7 +18,6 @@
   <section class="view" id="prologue3" aria-label="Prologue: the explorer" hidden></section>
   <section class="view" id="map" aria-label="The map" hidden></section>
   <section class="view" id="meet-val" aria-label="Meet Val" hidden></section>
-  <section class="view" id="wake" aria-label="Wake Val up" hidden></section>
   <section class="view" id="stop1" aria-label="Waypoint 1, Vehicle 1" hidden></section>
   <section class="view" id="watch" aria-label="Waypoint 1: Watch" hidden></section>
   <section class="view" id="describe" aria-label="Waypoint 1: What is it doing?" hidden></section>
@@ -51,6 +50,7 @@
 <script src="content/cards.js"></script>
 <script src="content/checklist.js"></script>
 <script src="tray.js"></script>
+<script src="face.js"></script>
 <script src="prologue.js"></script>
 <script src="builds.js"></script>
 <script src="cards.js"></script>

@@ -1,4 +1,4 @@
-// Walks the guide from the cover, through the prologue, Meet Val and the button, to the map, then through waypoints 1 and 2, by clicks only.
+// Walks the guide from the cover, through the prologue and Meet Val (Val wakes up), to the map, then through waypoints 1 and 2, by clicks only.
 // Run: node tests/web/clickthrough.js [width]   (Playwright with Chromium; default 1100, try 390 too)
 // Walk the guide by clicking only, as a reader would; fail if any step can't be clicked.
 const { chromium } = require('playwright');
@@ -16,9 +16,9 @@ const { chromium } = require('playwright');
     ['prologue1', '#prologue1 [data-go="prologue2"]'],
     ['prologue2', '#prologue2 [data-go="prologue3"]'],
     ['prologue3', '#prologue3 [data-go="meet-val"]'],
-    ['meet-val', '#meet-val .leaf.right .turn'],
-    ['build-v0-1', '#build-v0-1 .leaf.right .turn'],
-    ['wake', '#toMap'],
+    // switch Val on: its face says hello (3.45 s), then the promise appears
+    ['meet-val', '#switchOn'],
+    ['meet-val', '#toMap'],
   ];
   for (const [view, sel] of steps) {
     const shown = await p.evaluate(v => !document.getElementById(v).hidden, view);
@@ -29,7 +29,15 @@ const { chromium } = require('playwright');
       errs.push('could not click ' + sel + ' on ' + view);
       break;
     }
-    await p.waitForTimeout(800);
+    await p.waitForTimeout(sel === '#switchOn' ? 4200 : 800);
+    if (sel === '#switchOn') {
+      // Val's face is lit (eyes and mouth), and the promise has appeared
+      const face = await p.evaluate(() => ({
+        lit: [...document.querySelectorAll('#valface i')].filter((i) => i.style.background).length,
+        awake: document.getElementById('awake').classList.contains('on')
+      }));
+      if (face.lit < 5 || !face.awake) { errs.push('Val did not wake up: ' + JSON.stringify(face)); }
+    }
   }
   const route = await p.evaluate(() => document.querySelectorAll('#map svg.route path').length);
   // then on through waypoint 1, by clicks: its opening, Watch, rank the cards, Can Val do that?, the build, Try it, What if?, Look inside, the Field Entry, the checklist
@@ -41,7 +49,7 @@ const { chromium } = require('playwright');
     ['describe', '[data-rank="submit"]'], ['describe', '[data-rank="go"]'], ['describe', '#describe .leaf.right .turn'],
     ['canval', '[data-key="canValGuess"]'], ['canval', '[data-key="canValWire"]'], ['canval', '#canval .leaf.right .turn'],
     // the build's spreads (content/builds.js), each turned by its corner link
-    ...[1, 2, 3, 4, 5].map((k) => ['build-v1-' + k, '#build-v1-' + k + ' .leaf.right .turn']),
+    ...[1, 2, 3, 4, 5, 6].map((k) => ['build-v1-' + k, '#build-v1-' + k + ' .leaf.right .turn']),
     ['try', '[data-pred="in the dark"]'], ['try', '#try .leaf.right .turn'],
     // What if? predict the − wire, skip the runs, see the follow-up
     ['whatif', '[data-trial="t2"][data-pred="in the light"]'], ['whatif', '#seeF'], ['whatif', '#whatif .leaf.right .turn'],
@@ -73,7 +81,7 @@ const { chromium } = require('playwright');
   const stop2 = [
     ['map', '#map .place.next'], ['stop2', '#stop2 .leaf.right .turn'],
     ...half('a'),
-    ...[1, 2, 3, 4, 5].map((k) => ['build-v2-' + k, '#build-v2-' + k + ' .leaf.right .turn']),
+    ...[1, 2, 3].map((k) => ['build-v2-' + k, '#build-v2-' + k + ' .leaf.right .turn']),
     ['w2a-try', '#w2a-try [data-trial="a1"][data-pred="turned away"]'], ['w2a-try', '#w2a-try .leaf.right .turn'],
     ['w2a-look', '#w2a-look .bcard'], ['w2a-look', '#w2a-look [data-key="w2aFinal"]'], ['w2a-look', '#w2a-look .leaf.right .turn'],
     ['stop2b', '#stop2b .leaf.right .turn'],

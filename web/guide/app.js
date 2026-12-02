@@ -2,7 +2,7 @@
    art/<style>/ and the look in style/<style>.css. Holds no words of its own (they are
    all in the content) and no colours (they are all in the style).
 
-   One view at a time, named in the address: #cover, #inside, #map, #meet-val, #wake, ...
+   One view at a time, named in the address: #cover, #inside, #map, #meet-val, ...
    The explorer's name, cover colour and progress are remembered in this browser only
    (saving that travels between machines is planned: see web/OUTLINE.md, Progress). */
 (function () {
@@ -10,10 +10,11 @@
   const G = window.GUIDE;
   const STYLE = 'notebook';
   // the opening's views, then any pages other files add (stop1.js and stop2.js add their waypoints')
-  // waypoint 0's build (Val's body), between Meet Val and Wake Val up: its spreads are
-  // registered before the list of views is made
-  if (window.GuideBuild && G.meetVal.build) { window.GuideBuild.register(G.meetVal.build, 'meet-val', 'wake', 'Waypoint 0'); }
-  const VIEWS = ['cover', 'inside', 'map', 'meet-val', 'wake'].concat(Object.keys(window.GUIDE_PAGES || {}));
+  // (waypoint 0 has no build since 2026-12-02: Meet Val and Wake Val up are one spread)
+  const VIEWS = ['cover', 'inside', 'map', 'meet-val'].concat(Object.keys(window.GUIDE_PAGES || {}));
+  // pages that were folded into others: an old address or bookmark opens where they went
+  const MOVED = { wake: 'meet-val', 'build-v0-1': 'meet-val', 'build-v0-2': 'meet-val' };
+  const where = (id) => MOVED[id] || id;
   const MAP_W = 1040, MAP_H = 840;
 
   // ---------- small helpers ----------
@@ -231,16 +232,18 @@
         <div class="maptitle">${esc(M.title)}</div>
         <div class="uncharted">${esc(M.uncharted)}</div>
         ${places}
-        <button class="turn back" type="button" data-go="wake">← ${esc(G.nav.back)}</button>
+        <button class="turn back" type="button" data-go="meet-val">← ${esc(G.nav.back)}</button>
         ${onward}
       </div></div>`;
   }
 
   // ---------- Meet Val (waypoint 0): a short meeting, not a tour (owner, 2026-12-02) ----------
-  // Meet Val -> build Val's body (the base module) -> wake Val up -> the map
-  const V0 = () => (window.GuideBuild && G.meetVal.build) ? window.GuideBuild.views(G.meetVal.build) : [];
+  // Meet Val and wake Val up, one spread (owner, 2026-12-02: no build at waypoint 0).
+  // Predict, then switch Val on: its face says hello on the page (face.js), as the real
+  // Val does, and the promise and the question appear. Then the map.
   function renderMeetVal() {
-    const V = G.meetVal;
+    const V = G.meetVal, W = G.wake;
+    const woke = !!saved.woke;
     $('meet-val').innerHTML = `<div class="spread">
       <div class="leaf left">
         <h2 class="head"><span>${esc(V.heading)}</span><span class="date">${esc(today())}</span></h2>
@@ -248,46 +251,56 @@
         <p class="sub">${esc(V.sub)}</p>
         <div class="placeholder">${esc(V.story)}</div>
         ${V.lines.map((l) => `<p class="write">${esc(l)}</p>`).join('')}
+        <img class="pro-art valbody" src="${art(V.bodyArt)}" alt="${esc(V.bodyAlt)}">
+        <label class="fill">${esc(V.predict)} <input id="predict" type="text" maxlength="60" value="${esc(saved.predict || '')}"></label>
         <button class="turn back" type="button" data-go="prologue3">← ${esc(G.nav.back)}</button>
         <span class="pageno"></span>
       </div>
       <div class="leaf right">
-        <img class="pro-art" src="${art(V.bodyArt)}" alt="${esc(V.bodyAlt)}" style="max-width:300px">
-        <p class="write">${esc(V.toBuildLine)}</p>
-        <button class="turn" type="button" data-go="${V0()[0] || 'wake'}">${esc(V.toBuild)} →</button>
-        <span class="pageno"></span>
-      </div>
-    </div>`;
-  }
-
-  function renderWake() {
-    const W = G.wake;
-    $('wake').innerHTML = `<div class="spread">
-      <div class="leaf left">
-        <h2 class="head"><span>${esc(W.heading)}</span></h2>
-        <span class="uline" aria-hidden="true"></span>
-        <p class="write">${esc(W.switchOn)}</p>
-        <label class="fill">${esc(W.predict)} <input id="predict" type="text" maxlength="60" value="${esc(saved.predict || '')}"></label>
-        <div class="cards one"><img class="taped" src="${art(W.photo)}" alt="${esc(W.photoAlt)}"></div>
-        <button class="turn back" type="button" data-go="${V0()[V0().length - 1] || 'meet-val'}">← ${esc(G.nav.back)}</button>
-        <span class="pageno"></span>
-      </div>
-      <div class="leaf right">
-        ${W.promise.map((l) => `<p class="write">${esc(l)}</p>`).join('')}
-        <p class="write big pen">${esc(W.question)}</p>
+        <p class="runhead">${esc(W.runhead)}</p>
+        <div class="valstage">
+          <div class="atom" id="valface" role="img" aria-label="${esc(woke ? W.faceResting : W.faceOff)}"></div>
+          <div class="saybubble" id="saybubble" aria-live="polite"></div>
+        </div>
+        <div class="tagrow">
+          <button class="tag" type="button" id="switchOn"${woke ? ' disabled' : ''}>${esc(woke ? W.isOn : W.switchOn)}</button>
+          <button class="tag" type="button" id="sayAgain"${woke ? '' : ' disabled'}>${esc(W.again)}</button>
+        </div>
+        <div class="awake${woke ? ' on' : ''}" id="awake">
+          ${W.promise.map((l) => `<p class="write">${esc(l)}</p>`).join('')}
+          <p class="write big pen">${esc(W.question)}</p>
+        </div>
         <button class="turn" type="button" id="toMap">${esc(W.toMap)} →</button>
         <span class="pageno"></span>
       </div>
     </div>`;
+    const face = window.GuideFace ? window.GuideFace.mount($('valface'), {
+      bubble: $('saybubble'), words: W.words,
+      onTalk: () => { $('valface').setAttribute('aria-label', W.faceTalking); },
+      onRest: () => {
+        $('valface').setAttribute('aria-label', W.faceResting);
+        $('awake').classList.add('on');
+        $('sayAgain').disabled = false;
+        save({ woke: true });
+      }
+    }) : null;
+    if (face && woke) { face.rest(); }
+    $('switchOn').onclick = (e) => {
+      e.currentTarget.disabled = true;
+      e.currentTarget.textContent = W.isOn;
+      if (face) { face.hello(); }
+    };
+    $('sayAgain').onclick = () => { if (face) { face.hello(); } };
     $('predict').oninput = (e) => save({ predict: e.target.value });
     $('toMap').onclick = () => { save({ metVal: true }); location.hash = '#map'; };
   }
 
   // ---------- one view at a time ----------
-  const RENDER = Object.assign({ cover: renderCover, inside: renderInside, map: renderMap, 'meet-val': renderMeetVal, wake: renderWake },
+  const RENDER = Object.assign({ cover: renderCover, inside: renderInside, map: renderMap, 'meet-val': renderMeetVal },
                                window.GUIDE_PAGES || {});
   function show() {
-    const id = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'cover';
+    const asked = where(location.hash.slice(1));
+    const id = VIEWS.includes(asked) ? asked : 'cover';
     // a page that fails to draw still turns, and says what went wrong, so it can be
     // reported (2026-12-02: a link that did nothing on one device, not seen here)
     try {
@@ -327,9 +340,8 @@
   // anywhere (a build's pages) renumbers everything after it ----------
   function readingOrder() {
     // each waypoint's spreads, in order, as stop1.js and stop2.js give them (waypoint.js)
-    const v0 = (window.GuideBuild && G.meetVal.build) ? window.GuideBuild.views(G.meetVal.build) : [];
     const ways = window.GuideWaypoint ? window.GuideWaypoint.order.flat() : [];
-    return ['prologue1', 'prologue2', 'prologue3', 'meet-val'].concat(v0, ['wake'], ways);
+    return ['prologue1', 'prologue2', 'prologue3', 'meet-val'].concat(ways);
   }
   function numberPages(id) {
     const i = readingOrder().indexOf(id);
@@ -346,7 +358,7 @@
   // here (tap it to take it out: it goes back to the inside cover).
   const HOME = 'inside';
   function bookmark() {
-    const b = saved.bookmark;
+    const b = where(saved.bookmark);
     return VIEWS.includes(b) && b !== 'cover' ? b : HOME;
   }
   function ribbonOn(id) {

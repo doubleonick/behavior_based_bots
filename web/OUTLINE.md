@@ -386,6 +386,19 @@ runs twice, then one Field Entry:
 not designed yet]; then setup ×2 (each module: its servo's side, a + wire, dark and bright).
 For 2b the DLights stay in Port B, so the two DLight cables are swapped across (each to
 the other module's Port B), then both are set up again.
+**Less repeating (owner, 2026-12-02, second pass):** the right side is "build a second
+Vehicle 1, with one change: its servo on the right": only that step is drawn, then the
+pair. Waypoint 2's build is three spreads (was five). No links back to other builds:
+they led out of the waypoint.
+
+**Waypoint 0 has no build (owner, 2026-12-02).** The builds repeated each other, and
+building Val's body before it could do anything stalled the opening. Meet Val and Wake
+Val up are now one spread: predict, then switch Val on on the page, and its face says
+"Hello, my name is, Val" with the words in a speech bubble (the real mouth shapes and
+timing of the firmware's `sayHello()`, `web/guide/face.js`), then the promise and "Will
+Val become an agent?". Vehicle 1's build at waypoint 1 builds the whole module, body
+first (steps 1–9, six spreads), and ends "Switch Val on. Does it say hello, the way it did
+when you met it?" Mock-up: `web/mockups/guide/waypoint0_hello.html`.
 Not asked, so chosen as defaults for the owner to change: the hands of cards; the
 habitats; the build as placeholder pages (not yet rendered from the CAD); the trial
 outcomes. The waypoint 1 and 2 pages are now made by one file (`web/guide/waypoint.js`).
@@ -899,7 +912,8 @@ Hardware needed changes along the way, so each chapter lists it.
 
 - **Life:** before there was anything that sensed, there was only chemistry.
 - **Val:** Val wakes up. It has a face and nothing else: it can't feel or move yet.
-- **Build/try:** power on, hear "Hello, my name is, Val", learn the button
+- **Build/try:** (in the guide since 2026-12-02: no build; Val says hello on the page,
+  and the real Val says it at the end of Vehicle 1's build) power on, see "Hello, my name is, Val", learn the button
   (short = change, long = confirm, hold 2 s = setup). Look at every face.
 - **Grown-up notes:** flashing the firmware (once, by an adult), charging, what
   the face's expressions mean, safety around servos and small parts.

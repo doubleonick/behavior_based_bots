@@ -16,7 +16,7 @@
        { title: 'Build Val', small: 'Vehicle 1' }, { art, w }, { placeholder: '...' }
    - BUILDS: a build is its drawings folder, a title, a list of modules and (optionally)
      a page of every part laid out. The pages pair into spreads in order; a builds can
-     follow another (waypoint 0 builds the body, waypoint 1 adds to it).
+     follow another (waypoint 2 builds on waypoint 1's).
 
    The drawings are made by cad/render/render_build_<build>.sh and packaged by
    cad/render/package_build.py; the setup photos come from web/reference/setup_<build>/.
@@ -67,8 +67,10 @@ window.GUIDE.build = {
       [{ turn: true }, { step: 's8', parts: [['@frontsub', 1], ['@castersub', 1]], w: 340 }]
     ],
     // the sensor's cable to Port B
+    // then switch Val on: it says hello, as it did on the page at Meet Val (2026-12-02)
     'cable-port-b': [
-      [{ step: 's9', parts: [], chip: 'DLight → Port B', w: 340 }]
+      [{ step: 's9', parts: [], chip: 'DLight → Port B', w: 340 },
+       { label: 'Switch Val on. Does it say hello, the way it did when you met it?' }]
     ],
     // the setup cards for a Vehicle: Val's real screens, and the press that answers each
     'setup-vehicle': [
@@ -86,22 +88,18 @@ window.GUIDE.build = {
     // add the right side; finally join the two and illustrate setup x2". The right module
     // is Vehicle 1 mirrored underneath (cad/render/render_build_v2.sh); the parts and the
     // sub-assemblies are Vehicle 1's. The join is a [placeholder] until it is designed.
-    'v2-left': [
-      [{ label: 'Val gets a left side and a right side.' },
-       { ref: { art: 'v2/top', w: 130, text: 'The left side is Vehicle 1, just as you built it at waypoint 1: its servo on the left.', go: 'build-v1-1', link: "see waypoint 1's build" } }]
+    // (owner, 2026-12-02, second pass: less repeating) the right side is "a second Vehicle 1,
+    // with its servo on the right": only that step is drawn
+    'v2-two': [
+      [{ label: 'Val gets a left side and a right side: two Vehicle 1s, mirror images of each other.' },
+       { ref: { art: 'v2/top', w: 130, text: 'The left side is the Vehicle 1 you built at waypoint 1, its servo on the left.' } }]
     ],
-    'v2-right': [
-      [{ label: 'The right side: a second Val, the mirror image of the first.' },
-       { ref: { art: 'v2/s4', w: 200, text: 'First its body, as at waypoint 0.', go: 'build-v0-1', link: "see waypoint 0's build" } }],
-      [{ turn: true }, { step: 'r5', parts: [['servo', 1]], w: 215, chip: 'S1 · on the right' }, { step: 'r6', parts: [['pulley', 1], ['tyre', 1]], w: 215 }],
-      [{ label: 'Make the counterweight, the front and the caster as at waypoint 1.' },
-       { step: 'r7', parts: [['@m12sub', 1], ['greybeam', 1], ['pin', 2]], w: 300 }],
-      [{ turn: true }, { step: 'r8', parts: [['@frontsub', 1], ['@castersub', 1]], w: 250 },
-       { step: 'r9', parts: [], chip: 'DLight → Port B', w: 240 }]
-    ],
+    // the right side, then the join (a [placeholder] until it is designed)
     'v2-join': [
-      [{ step: 'pair', parts: [], w: 380 },
-       { placeholder: '[Join the two: left on the left, right on the right. How they join is still to be drawn.]' }]
+      [{ label: 'The right side: build a second Vehicle 1, with one change: its servo on the right.' },
+       { turn: true }, { step: 'r5', parts: [['servo', 1]], w: 140, chip: 'S1 · on the right' },
+       { step: 'pair', parts: [], w: 230 },
+       { placeholder: '[Join the two, left beside right: still to be drawn.]' }]
     ],
     // each module is set up on its own: its servo's side, its + wire, dark and bright
     'setup-v2': [
@@ -132,13 +130,11 @@ window.GUIDE.build = {
   },
 
   builds: {
-    // Vehicle 1: one module, one wheel, the DLight looking up (waypoint 1)
-    // Waypoint 0: Val's body (the brain, the face, the battery); Val wakes up but can't move
-    v0: { art: 'v1', title: "Val's body", modules: ['base'] },
-    // Vehicle 1: one wheel, the DLight looking up (waypoint 1), on the body from waypoint 0
-    v1: { art: 'v1', title: 'Vehicle 1', modules: ['drive-left', 'counterweight', 'front-dlight-caster', 'cable-port-b', 'setup-vehicle'] },
+    // Vehicle 1: one module, one wheel, the DLight looking up (waypoint 1); the whole module,
+    // body too, since waypoint 0 lost its build (owner, 2026-12-02)
+    v1: { art: 'v1', title: 'Vehicle 1', modules: ['base', 'drive-left', 'counterweight', 'front-dlight-caster', 'cable-port-b', 'setup-vehicle'] },
     // Vehicles 2a and 2b (waypoint 2): the left side, the right side, the join, setup x2
-    v2: { art: 'v2', title: 'Vehicles 2a and 2b', modules: ['v2-left', 'v2-right', 'v2-join', 'setup-v2'] },
+    v2: { art: 'v2', title: 'Vehicles 2a and 2b', modules: ['v2-two', 'v2-join', 'setup-v2'] },
     // Vehicle 2b: the DLight cables crossed, then setup x2 again
     v2b: { art: 'v2', title: 'Vehicle 2b: crossed', modules: ['v2b-cross'] }
   }
