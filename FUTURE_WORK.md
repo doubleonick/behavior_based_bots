@@ -11,6 +11,11 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-02** · Correction: the woodlouse vanished from waypoint 1's windows (my edit of
+  2026-12-01 put a comment before the `else` that drew it, in `web/guide/tray.js`); fixed, with a
+  pale glow so dark creatures show on the dim floor. Every picture of Val in the guide is now the
+  Vehicle 1 build in ink and wash (from above on the map, Meet Val, the cover lists; the
+  three-quarter view in the prologue).
 - **2026-12-01** · Waypoint 1's observation windows draw Val as the Vehicle 1 build from above
   (`web/guide/art/notebook/build/v1/top.webp`, from the build's CAD); elsewhere Val is unchanged.
 - **2026-12-01** · Vehicle 1's build is in the guide (waypoint 1, between its opening and

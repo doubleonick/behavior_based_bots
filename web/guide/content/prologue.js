@@ -34,7 +34,7 @@ window.GUIDE.prologue = {
       left: [
         { p: 'It took life a very long time to learn to feel the world around it, to move through it, and to choose where to go.' },
         { p: 'How did it happen? To find out, we need a very special explorer.' },
-        { art: 'val/val-top.svg', alt: 'Val Brooks seen from above: a robot with a battery, a face screen, and wheels', small: true },
+        { art: 'build/v1/s9.webp', alt: 'Val Brooks: a small robot with a battery, a face screen, a light sensor at the front and a wheel underneath', small: true },
         { p: 'This is **Val Brooks**, named after two scientists who built machines to understand living things.' }
       ],
       right: [

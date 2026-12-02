@@ -121,8 +121,17 @@
       // the creature
       g.save(); g.translate(this.x, this.y); g.rotate(this.h + Math.PI / 2); g.imageSmoothingEnabled = true;   // the drawings are ink and wash now, not pixel art
       const im = this.who === 'val' ? this.img.val : this.img.louse;
+      // a pale glow round the creature, so a dark drawing shows on the dim floor (2026-12-02:
+      // the woodlouse, brown on slate, could not be seen)
+      g.shadowColor = 'rgba(255,250,235,.95)'; g.shadowBlur = 7;
       if (im && im.complete) {
-        if (this.who === 'val') { const w = 46 * (im.naturalWidth || 34) / (im.naturalHeight || 44); g.drawImage(im, -w / 2, -23, w, 46); }   // its own shape, 46 long else { g.drawImage(im, -14, -14, 28, 28); }
+        if (this.who === 'val') {
+          // Val in its own shape, 46 long
+          const w = 46 * (im.naturalWidth || 34) / (im.naturalHeight || 44);
+          g.drawImage(im, -w / 2, -23, w, 46);
+        } else {
+          g.drawImage(im, -17, -17, 34, 34);
+        }
       }
       g.restore();
       g.restore();

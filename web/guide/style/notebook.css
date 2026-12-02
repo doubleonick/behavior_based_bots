@@ -99,7 +99,7 @@ button{font:inherit}
   filter:drop-shadow(2.5px 0 0 #fbf8f0) drop-shadow(-2.5px 0 0 #fbf8f0) drop-shadow(0 2.5px 0 #fbf8f0) drop-shadow(0 -2.5px 0 #fbf8f0) drop-shadow(0 2px 2.5px rgba(0,0,0,.5))}
 .sticker img{display:block;width:100%;height:auto}
 .sticker.val{border-radius:50%;background:url(../art/notebook/stickers/val-badge.svg) center/100% no-repeat;aspect-ratio:1}
-.sticker.val img{width:38%;margin:6% auto 0;image-rendering:pixelated}
+.sticker.val img{width:30%;margin:6% auto 0}
 /* the title sticker: a cream banner with notched ends */
 .title-sticker{position:absolute;z-index:4;text-align:center;background:var(--label);padding:5cqw 9cqw;
   clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);
@@ -140,7 +140,7 @@ button{font:inherit}
 .plate{position:absolute;z-index:2;left:10%;top:6%;width:74%;bottom:10%;background:var(--label);padding:1.6cqw;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.6)}
 .plate .pic{position:relative;height:100%;overflow:hidden;outline:1px solid #c9a14e;outline-offset:-1.6cqw}
 .plate .pic>img:first-child{width:100%;height:100%;object-fit:cover;display:block}
-.plate .val{position:absolute;left:38%;bottom:4%;width:20%;image-rendering:pixelated}
+.plate .val{position:absolute;left:42%;bottom:4%;width:12%}
 .plate .words{position:absolute;left:0;right:0;top:6%;text-align:center}
 .plate .kicker{font:3.6cqw var(--print-sc);letter-spacing:.2em;color:#f2dfb5}
 .plate .t1,.plate .t2{display:block;font:900 10cqw/1.05 var(--title);color:var(--gold);-webkit-text-stroke:.5px #3a1f0a;text-shadow:0 2px 3px rgba(0,0,0,.6)}
@@ -201,7 +201,7 @@ button{font:inherit}
 .promises{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .promises li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:center;font:17px/1.35 var(--print)}
 .promises img{width:34px;height:34px;object-fit:contain;justify-self:center}
-.promises img.val{image-rendering:pixelated;height:38px}
+.promises img.val{height:38px}
 .owner .row{display:flex;align-items:baseline;gap:8px;font:13px var(--print-sc);letter-spacing:.12em;color:var(--label-rule);margin-top:14px}
 .owner .row span{flex:1;border-bottom:1px solid #8d7f62;min-height:1.4em;font:20px var(--hand);letter-spacing:0;color:var(--pen);text-align:center}
 .owner input{display:block;width:100%;margin-top:6px;font:28px var(--hand);color:var(--pen);text-align:center;background:transparent;border:none;border-bottom:1.5px solid #8d7f62;padding:2px 4px}
@@ -271,7 +271,6 @@ button{font:inherit}
 .place{position:absolute;transform:translate(-50%,0);font:italic 1.75cqw/1.1 var(--print);color:var(--ink);white-space:nowrap;
   background:none;border:none;padding:.2cqw .6cqw;cursor:default;text-align:center}
 .place .creature{position:absolute;pointer-events:none}
-.place .creature.val{image-rendering:pixelated}
 .place.open{cursor:pointer}
 .place.open .name{text-decoration:underline;text-decoration-color:var(--route);text-underline-offset:.3em}
 .place .tag{display:block;font:normal 1.5cqw var(--hand);color:var(--route)}

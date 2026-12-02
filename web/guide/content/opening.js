@@ -115,7 +115,7 @@ window.GUIDE = {
       sockets: ["sockets for Val's senses", '(later)'],
       wheel: ['the wheel', '']
     },
-    valArt: 'val/val-top.svg',
+    valArt: 'build/v1/top.webp',   // Val as built (Vehicle 1), from above, in the build's ink and wash (2026-12-02)
     valAlt: 'Val seen from above: a black frame with a blue battery, a face screen at the back, and wheels at the sides',
     next: "Next: learn Val's one button.",
     toButton: "learn Val's button",
