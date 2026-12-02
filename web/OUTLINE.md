@@ -337,6 +337,16 @@ into rungs, plus a strand for what happens inside.
 Ten or so waypoints can't hold every rung, so some badges may be side trails. The last
 rung stays empty on purpose: it is where the frontier begins.
 
+**Badge → checklist, and a gold bookmark (owner, 2026-12-02; proposal, not built).**
+Finishing the Creature Report gives the badge; clicking the badge opens the checklist,
+updated. The checklist gets a bookmark of its own: **a gold ribbon**, beside the reader's
+movable one, that jumps to it from anywhere. Gold marks it as the page tracking the story's
+progress toward the foreshadowed ending. (It joins the ribbon bookmark of 2026-11; the two
+must look different at a glance, and the gold one never moves.)
+
+**Cards in the loop (owner, 2026-12-02: decided).** Describe is choosing a card's front;
+Look inside is flipping it.
+
 ### Proposal: an ethology variant of the loop (2026-12-02; not decided)
 
 For the hierarchy (subsumption) waypoint, and in small doses before it (owner's idea,
