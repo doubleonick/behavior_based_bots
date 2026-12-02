@@ -401,6 +401,26 @@ is seen on the floor to a card; the mystery itself is always the real Val.
   ordered hierarchy, move and reorder). The owner means PAW's **web hierarchy builder**, a
   lab tool for a real-life ethology exercise (not in the checkout seen 2026-12-02). Borrow
   the mechanics; nothing copied.
+- **What PAW's web hierarchy builder does** (Vassar-IRRL/RE_Hierarchy_Builder, `index.html`,
+  read 2026-12-02; nothing copied):
+  - Two lists, a behaviour pool and the hierarchy (numbered, top first). Click to select;
+    arrow buttons move a behaviour between the lists or up and down. No drag: a double-click
+    shortcut was removed because the lists are rebuilt on every change, so the element a
+    second click lands on had been replaced (a lesson for dragging cards: don't rebuild the
+    hand or the stack while a card is being moved).
+  - Keyboard: → / ← move between the lists, Alt+↑ / ↓ reorder, scoped to the lists. The
+    guide's ← / → already turn pages, so card keys must be scoped to the card area too.
+  - Each behaviour has a category colour (escape, avoid, seek, cruise): a natural edge
+    colour for the cards' mundane side.
+  - Feedback as you build, in plain words: no cruise ("with every guard failing, the robot
+    stops and stays stopped"); cruise not last ("a cruise behaviour always fires, so the N
+    behaviours below it can never run"); more than the robot accepts. Good teaching lines
+    for the card stack.
+  - Nothing on the page suggests what a hierarchy should contain; the tooltips describe the
+    action and no more. The robot validates the names and rejects a hierarchy whole, and
+    reports which rung fired (the HUD): the same job as Val's "show me what you're doing".
+  - The guide differs on purpose: cards are dragged like playing cards (owner), on a
+    notebook page, with names a child reads.
 - **Physical or NFC cards: a later option.** Printed cards could double as the way to load
   a wiring onto Val (the NFC idea in `FUTURE_WORK.md`): stack the cards and tap the stack
   onto Val; a mystery is a sealed "specimen card" a grown-up taps. It needs an NFC reader on
