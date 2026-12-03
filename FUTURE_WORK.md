@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-03** · Card names from the owner: Patient (tick) and Picky (toad) kept; Unimpressed is now Cautious (habituation), Torn is Equally attracted (potential field, whose base cards are Attracted and Repulsed), Hopeful is Persistent. Subsumption keeps the S, for "subsumes or suppresses", on arrows running top to bottom. Habituation shows repeated meetings with the same source. See *Behaviour cards beyond Braitenberg*.
 - **2026-12-03** · Decided (owner): every behaviour card's front shows the behaviour and its back the mechanism; fronts are hand-drawn cartoons; words carry intention (Braitenberg's thesis), not necessarily emotion. Waypoint 5 (Vehicle 4) gets the tick (5b, threshold) and the toad (5a, favourite size). The sea hare stays at waypoint 4 (habituation). A first sketch of the new cards is `web/mockups/guide/behaviour_cards_v2.html`, for the owner to answer. See *Behaviour cards beyond Braitenberg*.
 - **2026-12-03** · Correction: switching Val on showed nothing on the owner's device (it worked in Chromium, here and in the artifact viewer). `face.js` now runs on timers instead of animation frames, draws the first mouth shape on the press, and reads its colours when Val is switched on, with the firmware's colours as a fallback. Not confirmed on the owner's device yet.
 - **2026-12-03** · Waypoints 3 to 8 in their basic form (owner: "the basic form of the waypoints out to the ethology waypoint"): 3a roundworm (two ToF, same-side −, In love), 3b hummingbird (DLights, crossed −, Explorer), 3c earthworm (light − and damp +, shorter), 4 sea hare (habituation), 5 Vehicle 4 (creature not chosen: placeholder), 6 desert ant (potential field), 7 roundworm again (memory), 8 jawless fish in the ethology variant (count acts and see the time budget, then guess a hidden Val's layers). Each has a badge, a Field Entry and a place on the map; the checklist's rungs now name waypoints 3, 4, 6, 7, 8. Placeholders: still drawings in the watch windows, a build page per part, the story, place names, waypoint 5's creature, card names and their drawn (not simulated) paths. See *Waypoints 3 to 8, basic form*.
@@ -1168,4 +1169,21 @@ a cell feeding itself), and for waypoint 8 no new kind of card: earlier cards st
 the top one winning, its back the layers with suppression marks. The nine placeholder
 cards now in the guide (Calm, Choosy, Decisive, Torn, Moody, Startled, Shy, Hungry,
 Bored) are to be replaced once these are settled.
+
+**Owner's revisions (2026-12-03, same day):**
+- Patient and Picky make sense; kept.
+- Unimpressed was confusing: now **Cautious** (habituation). Its front shows the same
+  source met again and again: a wide berth the first time, narrower each time after.
+  On Val the source is put back in its way each time (otherwise Val drives on), and Val
+  comes increasingly in line with it. For the sea hare: pulling its gill in less and
+  less. Its back: one wire, bold green at the sensor, fading and thinning to the wheel
+  (owner's idea; the owner was not thrilled with three wires side by side).
+- Torn is now **Equally attracted**: the potential field's base names are Push and
+  Pull, or **Attracted** and **Repulsed**, and the phrasing stays close to the control
+  metaphor.
+- Hopeful is now **Persistent** (a neutral-to-optimistic Stubborn).
+- Subsumption: arrows from top to bottom (the usual drawing), with the S kept as
+  "S for subsumes, or suppresses", not "switches off".
+- Open: whether Attracted and Repulsed are cards of their own at waypoint 6; whether
+  the fish gets cards of its own.
 

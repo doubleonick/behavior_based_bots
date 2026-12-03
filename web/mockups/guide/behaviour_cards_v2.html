@@ -63,17 +63,17 @@ ol.qs li{margin-bottom:6px}
   <div class="row">
     <div class="stack" id="stack"></div>
     <div class="face back" id="stackback"></div>
-    <div class="note"><span class="who">jawless fish · subsumption</span><br>No new kind of card. The child plays cards already met as a stack: the top card wins whenever it fires, the next runs when it doesn't. Its back shows the layers, each able to switch off the ones below. The words on these three are examples.</div>
+    <div class="note"><span class="who">jawless fish · subsumption</span><br>No new kind of card. The child plays cards already met as a stack: the top card wins whenever it fires, the next runs when it doesn't. Its back shows the layers, with arrows from top to bottom: S for subsumes, or suppresses. The words on these three are examples.</div>
   </div>
 
   <h2>To decide together</h2>
   <ol class="qs">
-    <li>Do the words carry intention without being moods? (Patient, Picky, Unimpressed, Torn, Hopeful.)</li>
-    <li>Is the back's drawing of each mechanism clear enough for an 8-year-old with an adult: the step, the bump, the thinning wire, the arrows, the loop?</li>
-    <li>Habituation's front shows three meetings side by side. Better that, or one path that swerves less each time it passes the source?</li>
+    <li>Cautious, Equally attracted, Persistent (2026-12-03, owner's names): do the fronts and backs now match them?</li>
+    <li>Habituation's back: one wire, bold green at the sensor, fading and thinning to the wheel (owner's idea). Clear enough?</li>
+    <li>Potential field: should Attracted and Repulsed be cards of their own at waypoint 6, met before Equally attracted?</li>
     <li>For waypoint 8: is a stack of earlier cards right, or should the fish have cards of its own (flee, feed, cruise)?</li>
   </ol>
-  <p class="ph">Sketch only: nothing here is in the guide yet. Card names, creatures' pairings and drawings are proposals for discussion (2026-12-03).</p>
+  <p class="ph">Sketch only: nothing here is in the guide yet. Card names, creatures' pairings and drawings are proposals for discussion (2026-12-03; revised the same day with the owner's names).</p>
 </div>
 
 <script>
@@ -106,16 +106,16 @@ const FRONTS = {
   patient: () => glow(SX, SY) + source(SX, SY) + `<g stroke="${INK}" fill="none" stroke-width="1.2"><circle cx="22" cy="108" r="7"/><path d="M22 103 V108 L26 110"/></g>` + pencil(34, 122, 'waits…') + path(line(6, [24, 96], [90, 38]), true),
   // drawn in from far, then circles at the distance it likes best
   picky: () => glow(SX, SY) + source(SX, SY) + path([...line(8, [10, 118], [62, 58]), ...arc(22, SX, SY, 30, 2.4, 2.4 - 2 * Math.PI * .92).slice(1)], false, 1),
-  // three meetings with the same source: it shies away less each time
-  unimpressed: () => [0, 1, 2].map((k) => {
-    const x = 22 + 42 * k, a = [26, 12, 2][k];
-    const pts = [[x, 118], [x + a * .35, 92], [x + a, 70], [x + a * .4, 44], [x, 26]];
-    return source(x, 62, .55) + path(pts, false) + pencil(x, 12, ['1st', '2nd', '3rd'][k], 'middle');
+  // the same source, met again and again (put back in Val's way each time): a wide
+  // berth the first time, narrower the next, then it drives almost straight past
+  cautious: () => glow(80, 58, 26) + source(80, 58, .9) + [44, 26, 9].map((a, k) => {
+    const x = 66 + 10 * k, pts = [[x, 124], [x - a * .3, 104], [x - a, 78], [x - a * 1.05, 58], [x - a, 38], [x - a * .35, 14], [x, 2]];
+    return path(pts, false) + pencil(x - a - 3, 34, ['1', '2', '3'][k], 'end');
   }).join(''),
-  // pulled by two sources at once: it goes between them, where the pulls add up
-  torn: () => glow(26, 30, 26) + source(26, 30, .8) + glow(102, 30, 26) + source(102, 30, .8) + path([[60, 122], [62, 104], [66, 86], [63, 68], [64, 52]], false),
+  // pulled by two sources equally: it goes between them, where the pulls add up
+  equal: () => glow(26, 30, 26) + source(26, 30, .8) + glow(102, 30, 26) + source(102, 30, .8) + path([[60, 122], [62, 104], [66, 86], [63, 68], [64, 52]], false),
   // after the source is gone (dashed), it stays, turning often; then it roams off
-  hopeful: () => source(SX, SY, 1, true) + path([[88, 46], [100, 40], [104, 28], [92, 22], [84, 34], [96, 46], [106, 36], [98, 24], [86, 30], [90, 42], [80, 62], [62, 86], [44, 108], [26, 126]], false) + pencil(64, 22, 'gone', 'end')
+  persistent: () => source(SX, SY, 1, true) + path([[88, 46], [100, 40], [104, 28], [92, 22], [84, 34], [96, 46], [106, 36], [98, 24], [86, 30], [90, 42], [80, 62], [62, 86], [44, 108], [26, 126]], false) + pencil(64, 22, 'gone', 'end')
 };
 
 // ---------- the backs: the mechanism ----------
@@ -129,26 +129,26 @@ const wireIn = `<path d="M60 34 V46" stroke="${PLUS}" stroke-width="3"/>`, wireO
 const BACKS = {
   patient: () => body + sensor(52) + wheel(55) + wireIn + cellGraph('M41 79 H62 V54 H80') + wireOut + pencil(60, 148, 'nothing, then all', 'middle'),
   picky: () => body + sensor(52) + wheel(55) + wireIn + cellGraph('M41 79 C52 79 54 54 60 54 C66 54 68 79 80 79') + wireOut + pencil(60, 148, 'most at one level', 'middle'),
-  unimpressed: () => body + sensor(52) + wheel(55) + [5, 3, 1.4].map((w, k) => `<path d="M${44 + 16 * k} 36 C${44 + 16 * k} 60 ${60} 70 ${60} 100" fill="none" stroke="${PLUS}" stroke-width="${w}" opacity="${[1, .8, .6][k]}"/>`).join('') + pencil(60, 148, 'thinner each time', 'middle'),
-  torn: () => body + sensor(24) + sensor(80) + wheel(12) + wheel(98) +
+  cautious: () => body + sensor(52) + wheel(55) + `<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${PLUS}"/><stop offset="1" stop-color="${PLUS}" stop-opacity=".35"/></linearGradient></defs><path d="M54 34 L66 34 L61.2 100 L58.8 100 Z" fill="url(#fade)"/>` + pencil(60, 148, 'weaker each time', 'middle'),
+  equal: () => body + sensor(24) + sensor(80) + wheel(12) + wheel(98) +
     `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="${PEN}"/></marker></defs>` +
     `<g stroke="${PEN}" stroke-width="2.2" marker-end="url(#ah)"><path d="M60 92 L38 58"/><path d="M60 92 L82 58"/></g><path d="M60 92 V52" stroke="${INK}" stroke-width="3" marker-end="url(#ah)"/>` + pencil(60, 148, 'arrows add', 'middle'),
-  hopeful: () => body + sensor(52) + wheel(55) + wireIn + `<circle cx="60" cy="66" r="15" fill="#fff" stroke="${INK}" stroke-width="1.6"/><path d="M74 72 C92 80 92 52 74 60" fill="none" stroke="${PLUS}" stroke-width="2.4"/><path d="M72 58 l5 -2 l-1 5" fill="none" stroke="${PLUS}" stroke-width="2"/>` + `<path d="M60 81 V100" stroke="${PLUS}" stroke-width="3"/>` + pencil(60, 148, 'feeds itself', 'middle')
+  persistent: () => body + sensor(52) + wheel(55) + wireIn + `<circle cx="60" cy="66" r="15" fill="#fff" stroke="${INK}" stroke-width="1.6"/><path d="M74 72 C92 80 92 52 74 60" fill="none" stroke="${PLUS}" stroke-width="2.4"/><path d="M72 58 l5 -2 l-1 5" fill="none" stroke="${PLUS}" stroke-width="2"/>` + `<path d="M60 81 V100" stroke="${PLUS}" stroke-width="3"/>` + pencil(60, 148, 'feeds itself', 'middle')
 };
 
 const CARDS = [
   { id: 'patient', word: 'Patient', q: 'for the source', does: 'Does nothing at all while the source is weak. Once it is strong enough, goes for it at once.', how: 'a nerve cell with a threshold', who: 'tick · waypoint 5b (Vehicle 4b)', alt: 'Lying in wait · Ready', why: 'The tick waits on a twig until the smell of sweat is strong enough, then drops.' },
   { id: 'picky', word: 'Picky', q: 'about the source', does: 'Likes one level best: drawn in from far, pushed off when too close, so it circles.', how: 'a nerve cell with a favourite level', who: 'toad · waypoint 5a (Vehicle 4a)', alt: 'Choosy · Particular', why: 'The toad snaps at a worm of the right size; too small it ignores, too big it avoids.' },
-  { id: 'unimpressed', word: 'Unimpressed', q: 'by the source', does: 'Shies away the first time; less the next; soon it hardly notices.', how: 'a wire that tires with use', who: 'sea hare · waypoint 4', alt: 'Used to it · Bored of it', why: 'Touch it again and again, and the sea hare stops pulling its gill in.' },
-  { id: 'torn', word: 'Torn', q: 'between sources', does: 'Feels every pull at once, and goes where they add up.', how: 'arrows that add', who: 'desert ant · waypoint 6', alt: 'Undecided · Compromising', why: 'The ant weighs the sun, landmarks and smells, and walks between them.' },
-  { id: 'hopeful', word: 'Hopeful', q: 'after the source', does: 'Stays where the source was for a while after it has gone, then gives up and roams.', how: 'a nerve cell that feeds itself', who: 'roundworm · waypoint 7 (Vehicle 5)', alt: 'Remembers · Stubborn', why: 'Off its food, the worm keeps searching close by before it roams.' }
+  { id: 'cautious', word: 'Cautious', q: 'of a new source', does: 'Gives a new source a wide berth. Each time it meets it again, less so, until it drives almost straight past.', how: 'a wire that weakens with use', who: 'sea hare · waypoint 4 (habituation)', alt: '', why: 'Touch it again and again, and the sea hare pulls its gill in less each time. Val: put the source back in its way, and its swerve narrows.' },
+  { id: 'equal', word: 'Equally attracted', q: 'to two sources', does: 'Pulled by both sources at once, as hard by each: it goes where the pulls add up, between them.', how: 'pulls that add', who: 'desert ant · waypoint 6 (potential field)', alt: '', why: 'The field\'s base cards are Attracted (a pull) and Repulsed (a push); this one is two pulls at once. The ant weighs the sun, landmarks and smells, and walks between them.' },
+  { id: 'persistent', word: 'Persistent', q: 'after the source', does: 'Keeps at it where the source was for a while after it has gone, then roams.', how: 'a nerve cell that feeds itself', who: 'roundworm · waypoint 7 (Vehicle 5)', alt: '', why: 'Off its food, the worm keeps searching close by before it roams.' }
 ];
 const front = (c) => `<div class="face front"><div class="frame"></div><div class="corner tl">${pip()}</div><div class="corner br">${pip()}</div>
   <div><div class="word">${c.word}</div><div class="q">${c.q}</div></div><svg class="path" viewBox="0 0 128 128" aria-label="${c.word}: its path">${FRONTS[c.id]()}</svg></div>`;
 const back = (c) => `<div class="face back"><div class="frame"></div><svg class="inside" viewBox="0 0 120 150" aria-label="${c.word}: the mechanism">${BACKS[c.id]()}</svg>
   <div><div class="does">${c.does}</div><div class="how">${c.how}</div></div></div>`;
 document.getElementById('rows').innerHTML = CARDS.map((c) => `<div class="row">${front(c)}${back(c)}
-  <div class="note"><span class="who">${c.who}</span><br>${c.why}<br><span class="alt">or: ${c.alt}</span></div></div>`).join('');
+  <div class="note"><span class="who">${c.who}</span><br>${c.why}${c.alt ? `<br><span class="alt">or: ${c.alt}</span>` : ''}</div></div>`).join('');
 
 // ---------- waypoint 8: a stack of cards already met ----------
 const mini = (word, q, svg, cls) => `<div class="face front ${cls}"><div class="frame"></div><div class="corner tl">${pip()}</div><div class="corner br">${pip()}</div><div><div class="word">${word}</div><div class="q">${q}</div></div><svg class="path" viewBox="0 0 128 128">${svg}</svg></div>`;
@@ -157,7 +157,7 @@ document.getElementById('stack').innerHTML = '<span class="toplabel">top: wins</
   mini('Afraid', 'of the source', glow(SX, SY) + source(SX, SY) + path([[12, 120], [40, 92], [62, 70], [70, 54], [64, 34], [48, 14]], false), 's1');
 document.getElementById('stackback').innerHTML = `<div class="frame"></div><svg class="inside" viewBox="0 0 120 150" aria-label="layers">
   ${['Afraid', 'Picky', 'Restless'].map((w, k) => `<rect x="14" y="${18 + 38 * k}" width="92" height="28" rx="5" fill="#fff" stroke="${INK}" stroke-width="1.4"/><text x="60" y="${37 + 38 * k}" font-family="IM Fell English, serif" font-size="15" fill="${INK}" text-anchor="middle">${w}</text>`).join('')}
-  ${[0, 1].map((k) => `<circle cx="104" cy="${50 + 38 * k}" r="7" fill="#fbf7ec" stroke="${MINUS}" stroke-width="1.6"/><text x="104" y="${54 + 38 * k}" font-family="Kalam" font-size="11" font-weight="700" fill="${MINUS}" text-anchor="middle">S</text>`).join('')}</svg>
-  <div><div class="does">Each layer is a card met before. When a higher one fires, it switches off the ones below (S).</div><div class="how">layers · subsumption</div></div>`;
+  ${[0, 1].map((k) => `<path d="M60 ${46 + 38 * k} V${54 + 38 * k}" stroke="${MINUS}" stroke-width="2"/><path d="M56 ${52 + 38 * k} L60 ${57 + 38 * k} L64 ${52 + 38 * k}" fill="none" stroke="${MINUS}" stroke-width="2"/><circle cx="76" cy="${51 + 38 * k}" r="6.5" fill="#fbf7ec" stroke="${MINUS}" stroke-width="1.5"/><text x="76" y="${55 + 38 * k}" font-family="Kalam" font-size="10.5" font-weight="700" fill="${MINUS}" text-anchor="middle">S</text>`).join('')}</svg>
+  <div><div class="does">Each layer is a card met before. When a higher one fires, it subsumes (suppresses) the ones below: S.</div><div class="how">layers · subsumption</div></div>`;
 }
 </script>
