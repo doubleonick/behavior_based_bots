@@ -1,0 +1,163 @@
+<title>New behaviour cards</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@300;400;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
+<style>
+/* VOICE everyday: a card sheet for the owner to judge, in the notebook's own look
+   IDEA a page of the explorer's notebook with the new cards laid out, front beside back
+   PICTURE the cards themselves, drawn as in the guide (vehicle_cards.html)
+   COLOUR desk wood, cream dot-grid paper, sepia ink, blue pen for notes, green + / red -
+   TYPE IM Fell English (cards), Kalam (handwriting)
+   LAYOUT one sheet: each row is front, back, and a pencilled note; stacks at phone width
+   One visual world (the notebook): one palette, light only, as every guide mock-up. */
+:root{color-scheme:light;--wood:#5a3a26;--paper:#f2ead6;--dot:#a9b3c0;--ink:#33251a;--pencil:#5d5148;--pen:#1f5fa8;--rule:#6f6248;--plus:#1F8A4C;--minus:#C2364A;--glow:#f6e3b0;
+  --read:"Atkinson Hyperlegible",Verdana,sans-serif;--hand:"Kalam","Comic Sans MS",cursive;--print:"IM Fell English",Georgia,serif;--print-sc:"IM Fell English SC",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--wood) linear-gradient(90deg,rgba(0,0,0,.12),transparent 30%,rgba(0,0,0,.08) 70%,transparent);color:var(--ink);font:17px/1.5 var(--read);overflow-x:clip;padding-block:20px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.sheet{max-width:1100px;margin:0 auto;background-color:var(--paper);background-image:radial-gradient(circle,var(--dot) 1.05px,transparent 1.5px);background-size:18px 18px;border-radius:12px;padding:28px clamp(16px,3vw,40px) 30px;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+h1{font:400 clamp(30px,4vw,40px)/1.1 var(--hand);margin:0}
+.uline{display:block;height:10px;margin:2px 0 10px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 12' preserveAspectRatio='none'><path d='M2 6 C90 9 170 3 250 7 S350 8 398 5' fill='none' stroke='%2333251a' stroke-width='2.2' stroke-linecap='round'/></svg>") 0 0/100% 100% no-repeat}
+.lead{font:400 19px/1.45 var(--hand);margin:0 0 6px;max-width:62em}
+.lead b{color:var(--pen);font-weight:400}
+.ph{border:1.5px dashed #b4a988;background:rgba(255,255,255,.45);padding:8px 12px;font:14.5px/1.45 var(--read);color:#5b4a33;margin:10px 0 4px;border-radius:4px}
+.row{display:grid;grid-template-columns:330px 330px minmax(0,1fr);gap:14px 18px;align-items:center;padding:18px 0;border-bottom:1px dashed #cdbf9f}
+.row:last-of-type{border-bottom:none}
+.colhead{display:grid;grid-template-columns:330px 330px minmax(0,1fr);gap:18px;font:13px var(--print-sc);letter-spacing:.12em;color:var(--pencil);margin-top:16px}
+/* the cards, as in vehicle_cards.html: landscape 5:3 */
+.face{position:relative;width:330px;height:198px;border-radius:12px;background:#fbf7ec;border:1.5px solid var(--rule);box-shadow:0 2px 0 rgba(51,37,26,.12),0 4px 10px rgba(51,37,26,.25);display:grid;overflow:hidden}
+.frame{position:absolute;inset:6px;border:1px solid var(--rule);border-radius:8px;opacity:.45;pointer-events:none}
+.corner{position:absolute;width:20px;height:20px;line-height:0}.corner svg{width:20px;height:20px}
+.corner.tl{left:10px;top:10px}.corner.br{right:10px;bottom:10px;transform:rotate(180deg)}
+.front{grid-template-columns:1fr 132px;align-items:center;padding:14px 16px 14px 40px}
+.front .word{font:400 32px/1 var(--print)}
+.front .q{font:300 14px var(--hand);color:var(--pencil);margin-top:6px}
+.front svg.path{width:128px;height:128px}
+.back{grid-template-columns:120px 1fr;align-items:center;padding:10px 22px 10px 14px;background:#f4efe0}
+.back svg.inside{width:120px;height:150px}
+.back .does{font:400 16px/1.25 var(--hand)}
+.back .how{font:13px var(--print-sc);letter-spacing:.06em;color:var(--pencil);margin-top:6px}
+.note{font:400 16.5px/1.4 var(--hand);color:var(--pencil)}
+.note .who{font:400 20px var(--hand);color:var(--ink)}
+.note .alt{color:var(--pen)}
+.stack{position:relative;width:330px;height:278px}
+.stack .face{position:absolute;left:0}
+/* the lower layers peek out above the top card: their words sit at the top edge */
+.stack .s3{top:0;z-index:1}.stack .s2{top:40px;z-index:2}.stack .s1{top:80px;z-index:3}
+.stack .peek{align-items:start;padding-top:9px}.stack .peek .word{font-size:24px}.stack .peek .q{display:none}
+.toplabel{position:absolute;right:-8px;top:68px;z-index:4;font:400 16px var(--hand);color:var(--pen);background:var(--paper);padding:0 6px;border-radius:4px}
+h2{font:400 26px/1.2 var(--hand);margin:24px 0 4px}
+ol.qs{font:400 18px/1.5 var(--hand);margin:6px 0 0;padding-left:24px}
+ol.qs li{margin-bottom:6px}
+@media(max-width:1040px){.row,.colhead{grid-template-columns:330px minmax(0,1fr)}.row .note{grid-column:1/-1}.colhead span:nth-child(3){display:none}}
+@media(max-width:720px){.row{grid-template-columns:minmax(0,1fr);justify-items:center}.colhead{display:none}.face,.stack{zoom:.92}.row .note{justify-self:stretch}}
+@media(max-width:380px){.face,.stack{zoom:.84}}
+</style>
+
+<div class="sheet">
+  <h1>New behaviour cards: a first sketch</h1>
+  <span class="uline" aria-hidden="true"></span>
+  <p class="lead">The rule for every card: <b>the front shows the behaviour, the back shows the mechanism.</b> Fronts are hand-drawn cartoons of the path round a source, as simple as the Braitenberg cards. Words say what the creature seems to <b>intend</b>; the back shows how little is needed to look that way.</p>
+  <div class="colhead"><span>front: the behaviour</span><span>back: the mechanism</span><span>who, where, other words</span></div>
+  <div id="rows"></div>
+
+  <h2>Waypoint 8: the cards stack</h2>
+  <div class="row">
+    <div class="stack" id="stack"></div>
+    <div class="face back" id="stackback"></div>
+    <div class="note"><span class="who">jawless fish · subsumption</span><br>No new kind of card. The child plays cards already met as a stack: the top card wins whenever it fires, the next runs when it doesn't. Its back shows the layers, each able to switch off the ones below. The words on these three are examples.</div>
+  </div>
+
+  <h2>To decide together</h2>
+  <ol class="qs">
+    <li>Do the words carry intention without being moods? (Patient, Picky, Unimpressed, Torn, Hopeful.)</li>
+    <li>Is the back's drawing of each mechanism clear enough for an 8-year-old with an adult: the step, the bump, the thinning wire, the arrows, the loop?</li>
+    <li>Habituation's front shows three meetings side by side. Better that, or one path that swerves less each time it passes the source?</li>
+    <li>For waypoint 8: is a stack of earlier cards right, or should the fish have cards of its own (flee, feed, cruise)?</li>
+  </ol>
+  <p class="ph">Sketch only: nothing here is in the guide yet. Card names, creatures' pairings and drawings are proposals for discussion (2026-12-03).</p>
+</div>
+
+<script>
+{
+const INK = '#33251a', PLUS = '#1F8A4C', MINUS = '#C2364A', PEN = '#1f5fa8', SX = 96, SY = 32;
+let uid = 0;
+// a source: a dot giving off rings (the same symbol on every card)
+const source = (x, y, s = 1, faded) => {
+  const rings = [7, 11.5, 16].map((r, i) => `<circle cx="${x}" cy="${y}" r="${r * s}" fill="none" stroke="${INK}" stroke-width="${1.3 * Math.max(s, .6)}" opacity="${[.85, .55, .3][i]}" ${faded ? 'stroke-dasharray="2 2.5"' : ''}/>`).join('');
+  return `<circle cx="${x}" cy="${y}" r="${3.6 * s}" fill="${faded ? 'none' : INK}" stroke="${INK}" stroke-width="1.2" ${faded ? 'stroke-dasharray="1.5 1.5"' : ''}/>${rings}`;
+};
+const glow = (x, y, r = 32) => { const id = 'g' + (uid += 1); return `<defs><radialGradient id="${id}"><stop offset="0" stop-color="#f6e3b0" stop-opacity=".9"/><stop offset="1" stop-color="#f6e3b0" stop-opacity="0"/></radialGradient></defs><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id})"/>`; };
+const pip = () => `<svg viewBox="-10 -10 20 20" aria-hidden="true">${source(0, 0, .55)}</svg>`;
+// a path: points at equal ticks of time (far apart: fast); open circle at the start; an arrow or a big dot at the end
+function path(pts, stops, every = 1) {
+  const d = 'M' + pts.map((p) => p.join(' ')).join(' L');
+  const dots = pts.filter((_, i) => i > 0 && i < pts.length - 1 && i % every === 0).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.1" fill="${INK}"/>`).join('');
+  const [x0, y0] = pts[0], [x1, y1] = pts[pts.length - 1], [xa, ya] = pts[pts.length - 2];
+  const ang = Math.atan2(y1 - ya, x1 - xa) * 180 / Math.PI;
+  const end = stops ? `<circle cx="${x1}" cy="${y1}" r="3.6" fill="${INK}"/>` : `<path d="M0 0 L-8 -4.5 L-6 0 L-8 4.5 Z" fill="${INK}" transform="translate(${x1} ${y1}) rotate(${ang.toFixed(1)})"/>`;
+  return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>${dots}<circle cx="${x0}" cy="${y0}" r="3" fill="#fbf7ec" stroke="${INK}" stroke-width="1.4"/>${end}`;
+};
+const line = (n, [a, b], [c, d]) => Array.from({ length: n }, (_, i) => [+(a + (c - a) * i / (n - 1)).toFixed(1), +(b + (d - b) * i / (n - 1)).toFixed(1)]);
+const arc = (n, cx, cy, r, t0, t1) => Array.from({ length: n }, (_, i) => { const t = t0 + (t1 - t0) * i / (n - 1); return [+(cx + r * Math.cos(t)).toFixed(1), +(cy + r * Math.sin(t)).toFixed(1)]; });
+const pencil = (x, y, t, anchor = 'start') => `<text x="${x}" y="${y}" font-family="Kalam, cursive" font-size="11" fill="#5d5148" text-anchor="${anchor}">${t}</text>`;
+
+// ---------- the fronts: the behaviour ----------
+const FRONTS = {
+  // waits, still, until the source is strong enough, then goes all at once
+  patient: () => glow(SX, SY) + source(SX, SY) + `<g stroke="${INK}" fill="none" stroke-width="1.2"><circle cx="22" cy="108" r="7"/><path d="M22 103 V108 L26 110"/></g>` + pencil(34, 122, 'waits…') + path(line(6, [24, 96], [90, 38]), true),
+  // drawn in from far, then circles at the distance it likes best
+  picky: () => glow(SX, SY) + source(SX, SY) + path([...line(8, [10, 118], [62, 58]), ...arc(22, SX, SY, 30, 2.4, 2.4 - 2 * Math.PI * .92).slice(1)], false, 1),
+  // three meetings with the same source: it shies away less each time
+  unimpressed: () => [0, 1, 2].map((k) => {
+    const x = 22 + 42 * k, a = [26, 12, 2][k];
+    const pts = [[x, 118], [x + a * .35, 92], [x + a, 70], [x + a * .4, 44], [x, 26]];
+    return source(x, 62, .55) + path(pts, false) + pencil(x, 12, ['1st', '2nd', '3rd'][k], 'middle');
+  }).join(''),
+  // pulled by two sources at once: it goes between them, where the pulls add up
+  torn: () => glow(26, 30, 26) + source(26, 30, .8) + glow(102, 30, 26) + source(102, 30, .8) + path([[60, 122], [62, 104], [66, 86], [63, 68], [64, 52]], false),
+  // after the source is gone (dashed), it stays, turning often; then it roams off
+  hopeful: () => source(SX, SY, 1, true) + path([[88, 46], [100, 40], [104, 28], [92, 22], [84, 34], [96, 46], [106, 36], [98, 24], [86, 30], [90, 42], [80, 62], [62, 86], [44, 108], [26, 126]], false) + pencil(64, 22, 'gone', 'end')
+};
+
+// ---------- the backs: the mechanism ----------
+const body = `<rect x="18" y="30" width="84" height="108" rx="9" fill="#fbf7ec" stroke="${INK}" stroke-width="1.8"/>`;
+const sensor = (x) => `<rect x="${x}" y="22" width="16" height="12" rx="2" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;
+const wheel = (x) => `<rect x="${x}" y="100" width="10" height="30" rx="3" fill="${INK}"/>`;
+const sign = (x, y, plus) => `<text x="${x}" y="${y}" font-family="Kalam, cursive" font-size="18" font-weight="700" fill="${plus ? PLUS : MINUS}" text-anchor="middle">${plus ? '+' : '−'}</text>`;
+// a nerve cell drawn as its own little graph: in along the bottom, out up the side
+const cellGraph = (curve) => `<rect x="34" y="46" width="52" height="40" rx="5" fill="#fff" stroke="${INK}" stroke-width="1.4"/><path d="M40 80 H80 M40 80 V52" stroke="${INK}" stroke-width=".9" opacity=".6"/><path d="${curve}" fill="none" stroke="${PEN}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+const wireIn = `<path d="M60 34 V46" stroke="${PLUS}" stroke-width="3"/>`, wireOut = `<path d="M60 86 V100" stroke="${PLUS}" stroke-width="3"/>`;
+const BACKS = {
+  patient: () => body + sensor(52) + wheel(55) + wireIn + cellGraph('M41 79 H62 V54 H80') + wireOut + pencil(60, 148, 'nothing, then all', 'middle'),
+  picky: () => body + sensor(52) + wheel(55) + wireIn + cellGraph('M41 79 C52 79 54 54 60 54 C66 54 68 79 80 79') + wireOut + pencil(60, 148, 'most at one level', 'middle'),
+  unimpressed: () => body + sensor(52) + wheel(55) + [5, 3, 1.4].map((w, k) => `<path d="M${44 + 16 * k} 36 C${44 + 16 * k} 60 ${60} 70 ${60} 100" fill="none" stroke="${PLUS}" stroke-width="${w}" opacity="${[1, .8, .6][k]}"/>`).join('') + pencil(60, 148, 'thinner each time', 'middle'),
+  torn: () => body + sensor(24) + sensor(80) + wheel(12) + wheel(98) +
+    `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="${PEN}"/></marker></defs>` +
+    `<g stroke="${PEN}" stroke-width="2.2" marker-end="url(#ah)"><path d="M60 92 L38 58"/><path d="M60 92 L82 58"/></g><path d="M60 92 V52" stroke="${INK}" stroke-width="3" marker-end="url(#ah)"/>` + pencil(60, 148, 'arrows add', 'middle'),
+  hopeful: () => body + sensor(52) + wheel(55) + wireIn + `<circle cx="60" cy="66" r="15" fill="#fff" stroke="${INK}" stroke-width="1.6"/><path d="M74 72 C92 80 92 52 74 60" fill="none" stroke="${PLUS}" stroke-width="2.4"/><path d="M72 58 l5 -2 l-1 5" fill="none" stroke="${PLUS}" stroke-width="2"/>` + `<path d="M60 81 V100" stroke="${PLUS}" stroke-width="3"/>` + pencil(60, 148, 'feeds itself', 'middle')
+};
+
+const CARDS = [
+  { id: 'patient', word: 'Patient', q: 'for the source', does: 'Does nothing at all while the source is weak. Once it is strong enough, goes for it at once.', how: 'a nerve cell with a threshold', who: 'tick · waypoint 5b (Vehicle 4b)', alt: 'Lying in wait · Ready', why: 'The tick waits on a twig until the smell of sweat is strong enough, then drops.' },
+  { id: 'picky', word: 'Picky', q: 'about the source', does: 'Likes one level best: drawn in from far, pushed off when too close, so it circles.', how: 'a nerve cell with a favourite level', who: 'toad · waypoint 5a (Vehicle 4a)', alt: 'Choosy · Particular', why: 'The toad snaps at a worm of the right size; too small it ignores, too big it avoids.' },
+  { id: 'unimpressed', word: 'Unimpressed', q: 'by the source', does: 'Shies away the first time; less the next; soon it hardly notices.', how: 'a wire that tires with use', who: 'sea hare · waypoint 4', alt: 'Used to it · Bored of it', why: 'Touch it again and again, and the sea hare stops pulling its gill in.' },
+  { id: 'torn', word: 'Torn', q: 'between sources', does: 'Feels every pull at once, and goes where they add up.', how: 'arrows that add', who: 'desert ant · waypoint 6', alt: 'Undecided · Compromising', why: 'The ant weighs the sun, landmarks and smells, and walks between them.' },
+  { id: 'hopeful', word: 'Hopeful', q: 'after the source', does: 'Stays where the source was for a while after it has gone, then gives up and roams.', how: 'a nerve cell that feeds itself', who: 'roundworm · waypoint 7 (Vehicle 5)', alt: 'Remembers · Stubborn', why: 'Off its food, the worm keeps searching close by before it roams.' }
+];
+const front = (c) => `<div class="face front"><div class="frame"></div><div class="corner tl">${pip()}</div><div class="corner br">${pip()}</div>
+  <div><div class="word">${c.word}</div><div class="q">${c.q}</div></div><svg class="path" viewBox="0 0 128 128" aria-label="${c.word}: its path">${FRONTS[c.id]()}</svg></div>`;
+const back = (c) => `<div class="face back"><div class="frame"></div><svg class="inside" viewBox="0 0 120 150" aria-label="${c.word}: the mechanism">${BACKS[c.id]()}</svg>
+  <div><div class="does">${c.does}</div><div class="how">${c.how}</div></div></div>`;
+document.getElementById('rows').innerHTML = CARDS.map((c) => `<div class="row">${front(c)}${back(c)}
+  <div class="note"><span class="who">${c.who}</span><br>${c.why}<br><span class="alt">or: ${c.alt}</span></div></div>`).join('');
+
+// ---------- waypoint 8: a stack of cards already met ----------
+const mini = (word, q, svg, cls) => `<div class="face front ${cls}"><div class="frame"></div><div class="corner tl">${pip()}</div><div class="corner br">${pip()}</div><div><div class="word">${word}</div><div class="q">${q}</div></div><svg class="path" viewBox="0 0 128 128">${svg}</svg></div>`;
+document.getElementById('stack').innerHTML = '<span class="toplabel">top: wins</span>' +
+  mini('Restless', 'near the source', '', 's3 peek') + mini('Picky', 'about the source', '', 's2 peek') +
+  mini('Afraid', 'of the source', glow(SX, SY) + source(SX, SY) + path([[12, 120], [40, 92], [62, 70], [70, 54], [64, 34], [48, 14]], false), 's1');
+document.getElementById('stackback').innerHTML = `<div class="frame"></div><svg class="inside" viewBox="0 0 120 150" aria-label="layers">
+  ${['Afraid', 'Picky', 'Restless'].map((w, k) => `<rect x="14" y="${18 + 38 * k}" width="92" height="28" rx="5" fill="#fff" stroke="${INK}" stroke-width="1.4"/><text x="60" y="${37 + 38 * k}" font-family="IM Fell English, serif" font-size="15" fill="${INK}" text-anchor="middle">${w}</text>`).join('')}
+  ${[0, 1].map((k) => `<circle cx="104" cy="${50 + 38 * k}" r="7" fill="#fbf7ec" stroke="${MINUS}" stroke-width="1.6"/><text x="104" y="${54 + 38 * k}" font-family="Kalam" font-size="11" font-weight="700" fill="${MINUS}" text-anchor="middle">S</text>`).join('')}</svg>
+  <div><div class="does">Each layer is a card met before. When a higher one fires, it switches off the ones below (S).</div><div class="how">layers · subsumption</div></div>`;
+}
+</script>

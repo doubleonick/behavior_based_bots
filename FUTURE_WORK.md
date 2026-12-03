@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-03** · Decided (owner): every behaviour card's front shows the behaviour and its back the mechanism; fronts are hand-drawn cartoons; words carry intention (Braitenberg's thesis), not necessarily emotion. Waypoint 5 (Vehicle 4) gets the tick (5b, threshold) and the toad (5a, favourite size). The sea hare stays at waypoint 4 (habituation). A first sketch of the new cards is `web/mockups/guide/behaviour_cards_v2.html`, for the owner to answer. See *Behaviour cards beyond Braitenberg*.
 - **2026-12-03** · Correction: switching Val on showed nothing on the owner's device (it worked in Chromium, here and in the artifact viewer). `face.js` now runs on timers instead of animation frames, draws the first mouth shape on the press, and reads its colours when Val is switched on, with the firmware's colours as a fallback. Not confirmed on the owner's device yet.
 - **2026-12-03** · Waypoints 3 to 8 in their basic form (owner: "the basic form of the waypoints out to the ethology waypoint"): 3a roundworm (two ToF, same-side −, In love), 3b hummingbird (DLights, crossed −, Explorer), 3c earthworm (light − and damp +, shorter), 4 sea hare (habituation), 5 Vehicle 4 (creature not chosen: placeholder), 6 desert ant (potential field), 7 roundworm again (memory), 8 jawless fish in the ethology variant (count acts and see the time budget, then guess a hidden Val's layers). Each has a badge, a Field Entry and a place on the map; the checklist's rungs now name waypoints 3, 4, 6, 7, 8. Placeholders: still drawings in the watch windows, a build page per part, the story, place names, waypoint 5's creature, card names and their drawn (not simulated) paths. See *Waypoints 3 to 8, basic form*.
 - **2026-12-03** · Meet Val introduces the Atom (owner: "Atom" was new when the Waypoint 2 setup said "once on each Atom"): Val's brain is a small square computer called an Atom, its top is the face and the button, and it sits on the Motion, which holds the battery and turns the wheels. To fit, the prediction moved to the right-hand page, just above the switch.
@@ -1138,4 +1139,33 @@ week's usage ran out. Built in `web/guide/content/waypoints.js` (words) and
 - **Corrected:** the map's waypoint-3 teaser ("Something out there can stay…") is gone:
   every waypoint now unlocks by one rule (reached once the one before is done; open once
   its pages exist; "coming soon" otherwise).
+
+## Behaviour cards beyond Braitenberg (2026-12-03)
+
+The owner asked what had been recommended for Vehicle 4. Nothing had: the outline's
+creature table lists waypoint 5 as "none", and the only earlier suggestion was one
+table cell ("moth-like threshold flyers? open; perhaps a predator that ignores small
+prey"). The owner's source collection has no source on Vehicle 4. Candidates offered,
+from general knowledge: the tick (von Uexküll: waits, then drops at a threshold of
+butyric acid; high confidence), the moth's two-threshold escape from bats (Roeder;
+high), the toad's prey size preference (Ewert: snaps at the right size, ignores smaller,
+avoids larger; medium-high), the roundworm's thermotaxis (moves to its grown-at
+temperature and tracks along it; high, but the roundworm is already used twice), a
+lizard's basking (medium-high).
+
+**Decided (owner, 2026-12-03):**
+- Waypoint 5 is two parts: 5b the tick (Vehicle 4b, threshold) and 5a the toad
+  (Vehicle 4a, favourite size). Not yet put in the guide.
+- One card mechanic for the whole journey: "The front shows the behavior. The back
+  shows the mechanism." Fronts are hand-drawn cartoons of behaviour (as the Braitenberg
+  cards were simplified from wiggly simulated paths). Words carry intentionality, which
+  strengthens Braitenberg's thesis, not necessarily emotion.
+
+**Proposed, waiting for the owner** (`web/mockups/guide/behaviour_cards_v2.html`):
+Patient (tick; back: a step graph), Picky (toad; a bump graph), Unimpressed (sea hare;
+the same wire thinner each time), Torn (desert ant; arrows adding), Hopeful (roundworm;
+a cell feeding itself), and for waypoint 8 no new kind of card: earlier cards stacked,
+the top one winning, its back the layers with suppression marks. The nine placeholder
+cards now in the guide (Calm, Choosy, Decisive, Torn, Moody, Startled, Shy, Hungry,
+Bored) are to be replaced once these are settled.
 
