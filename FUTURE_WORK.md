@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-03** · Owner: the revised cards look good (the owner will test the mechanism drawings with others); waypoint 8 plays earlier cards as a stack, so the new schema is the only new thing there; Attracted and Repulsed come before Equally attracted (where: open). See *Behaviour cards beyond Braitenberg*.
 - **2026-12-03** · Card names from the owner: Patient (tick) and Picky (toad) kept; Unimpressed is now Cautious (habituation), Torn is Equally attracted (potential field, whose base cards are Attracted and Repulsed), Hopeful is Persistent. Subsumption keeps the S, for "subsumes or suppresses", on arrows running top to bottom. Habituation shows repeated meetings with the same source. See *Behaviour cards beyond Braitenberg*.
 - **2026-12-03** · Decided (owner): every behaviour card's front shows the behaviour and its back the mechanism; fronts are hand-drawn cartoons; words carry intention (Braitenberg's thesis), not necessarily emotion. Waypoint 5 (Vehicle 4) gets the tick (5b, threshold) and the toad (5a, favourite size). The sea hare stays at waypoint 4 (habituation). A first sketch of the new cards is `web/mockups/guide/behaviour_cards_v2.html`, for the owner to answer. See *Behaviour cards beyond Braitenberg*.
 - **2026-12-03** · Correction: switching Val on showed nothing on the owner's device (it worked in Chromium, here and in the artifact viewer). `face.js` now runs on timers instead of animation frames, draws the first mouth shape on the press, and reads its colours when Val is switched on, with the firmware's colours as a fallback. Not confirmed on the owner's device yet.
@@ -1184,6 +1185,9 @@ Bored) are to be replaced once these are settled.
 - Hopeful is now **Persistent** (a neutral-to-optimistic Stubborn).
 - Subsumption: arrows from top to bottom (the usual drawing), with the S kept as
   "S for subsumes, or suppresses", not "switches off".
-- Open: whether Attracted and Repulsed are cards of their own at waypoint 6; whether
-  the fish gets cards of its own.
+- Decided (owner, 2026-12-03): the revised cards look good; the mechanism drawings will
+  be tested with other people. Waypoint 8 uses earlier cards in a stack: "You're
+  introducing a new schema; not having to worry about new behaviors too makes it easier
+  and makes it clear what the focus is." Attracted and Repulsed are introduced before
+  Equally attracted; whether in waypoint 6's own parts or earlier is open.
 
