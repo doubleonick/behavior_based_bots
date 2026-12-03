@@ -210,14 +210,14 @@ window.GUIDE.waypoints = [
         question: 'When something touches it, the sea hare’s nerves pull its gill in. The touch comes again, and again, and again.',
         ask: 'What happens the tenth time?'
       },
-      watch: { text: 'A rock pool. Every few seconds a drip from the rock above lands on the sea hare. Watch its gill each time.', window: 'the sea hare' },
+      watch: { text: 'A rock pool. Every few seconds a drip from the rock above lands on the sea hare. Watch its gill each time: does it pull in as far?', window: 'the sea hare' },
       describe: {
-        hand: ['calm', 'afraid', 'restless', 'lazy'], best: 'calm',
-        nudge: { calm: 'You may be onto something. Watch again: is the tenth drip the same as the first?', afraid: 'Afraid turns away every time. Does the sea hare pull in just as much each time?', restless: 'Restless hurries when the source is strong. Does the sea hare move faster?', lazy: 'Lazy slows near the source. Is that what changes?', none: 'Nothing is in Well suited yet. Watch again: is any card close?' },
-        nudgeOrder: ['calm', 'afraid', 'restless', 'lazy'],
-        because: { calm: 'it pulls in less each time, until it hardly notices', afraid: 'it pulls away from the drip', restless: 'it moves when the drip lands', lazy: 'it slows down', none: 'none of the cards seemed quite right' },
+        hand: ['cautious', 'afraid', 'restless', 'lazy'], best: 'cautious',
+        nudge: { cautious: 'You may be onto something. Watch again: is the tenth drip the same as the first?', afraid: 'Afraid turns away every time. Does the sea hare pull in just as much each time?', restless: 'Restless hurries when the source is strong. Does the sea hare move faster?', lazy: 'Lazy slows near the source. Is that what changes?', none: 'Nothing is in Well suited yet. Watch again: is any card close?' },
+        nudgeOrder: ['cautious', 'afraid', 'restless', 'lazy'],
+        because: { cautious: 'it pulls in less each time, until it hardly notices', afraid: 'it pulls away from the drip', restless: 'it moves when the drip lands', lazy: 'it slows down', none: 'none of the cards seemed quite right' },
         said: 'Here is what scientists who study sea hares say:',
-        answer: 'Calm fits best: it pulls in less each time, and after many drips hardly at all. That is getting used to something. Afraid fits somewhat, at first. Restless and Lazy don’t fit: they are about how strong the source is, not how often it comes.'
+        answer: 'Cautious fits best: at first it pulls right in, then less each time, and after many drips hardly at all. That is getting used to something. Afraid fits somewhat, at first. Restless and Lazy don’t fit: they are about how strong the source is, not how often it comes.'
       },
       canVal: {
         text: 'Every wire so far did the same thing every time. This one would get weaker each time it is used.',
@@ -227,12 +227,12 @@ window.GUIDE.waypoints = [
         then: '[A wire that tires is not in Val’s firmware yet.]', toBuild: 'build Val'
       },
       trials: {
-        text: 'Wave a hand in front of Val ten times. Predict first, then mark what Val did the tenth time.',
-        where: ['turned away as much', 'turned away less', 'didn’t react'],
-        list: [{ id: 'd1', what: 'ten waves', why: 'a wire that tires' }]
+        text: 'Put a box in Val’s way. Val swerves wide and drives on, so pick the box up and put it in Val’s way again, and again. Predict first, then mark what Val did the fifth time.',
+        where: ['swerved as wide', 'swerved less: nearly in line with the box', 'didn’t swerve'],
+        list: [{ id: 'd1', what: 'the same box, five times', why: 'a wire that tires' }]
       },
       inside: {
-        cards: ['calm', 'afraid'],
+        cards: ['cautious', 'afraid'],
         ask: 'So: can Val do what the sea hare does?',
         reveal: ['A wire that weakens each time it carries a signal, and slowly recovers when left alone.', 'In the sea hare, the nerve cell runs short of the chemical it passes on: nothing inside decides to ignore the drip.'],
         moral: 'Getting used to something can be as simple as a tired wire.',
@@ -250,107 +250,192 @@ window.GUIDE.waypoints = [
     }
   },
 
-  // ================= Waypoint 5: Vehicle 4 (a nerve cell on the wire) =================
+  // ================= Waypoint 5: Vehicle 4, a nerve cell on the wire (the toad, the tick) =================
+  // 2026-12-03 (owner): two parts, 5a the toad (Picky: a favourite level, Vehicle 4a) and
+  // 5b the tick (Patient: a threshold, Vehicle 4b).
   {
     n: 5, place: '[The Ridge]', runhead: 'Waypoint 5',
     parts: [{
-      k: 'a', who: null, still: null, val: null, build: 'v5',
+      k: 'a', who: null, still: 'creatures/toad.svg', val: null, build: 'v5',
       intro: {
-        heading: '[The Ridge]', sub: 'Waypoint 5 · [creature to choose]',
-        story: '[The story for this waypoint, and its creature: not chosen yet (owner).]',
-        facts: ['[Facts about the creature.]', 'Up to now, more in has meant more out (or less), smoothly. A nerve cell can do something else: nothing until enough, then all at once; or most at one level, less above and below.'],
-        sketch: { art: 'stickers/question.svg', alt: 'A question mark: the creature is not chosen yet', cls: 'creaturesketch',
-          labels: [['a', ['[the creature]', '']], ['b', ['', '']], ['c', ['', '']]] },
-        question: '[The creature’s senses and how they reach its muscles.]',
-        ask: '[How does it respond?]'
+        heading: '[The Ridge]', sub: 'Waypoint 5 · 5a · the toad',
+        story: '[The story for this waypoint: up on the ridge, among stones and long grass. The owner writes it.]',
+        facts: ['A toad sits still and waits for food to come past.', 'It snaps at small moving things the size of a worm or a beetle. Something much bigger, it backs away from. Something much smaller, it ignores.', 'Up to now, more in has meant more out, smoothly. The toad likes one size best.'],
+        sketch: { art: 'creatures/toad.svg', alt: 'A toad from above: a wide warty body, big eyes, bent back legs', cls: 'creaturesketch',
+          labels: [['a', ['big eyes that see movement', '']], ['b', ['a sticky tongue', '']], ['c', ['strong back legs', '']]] },
+        question: 'Things move past the toad: a tiny fly, a worm, a beetle, a big boot. Its eyes see all of them.',
+        ask: 'Which does it go for?'
       },
-      watch: { text: '[What to watch.]', window: '[the creature]' },
+      watch: { text: 'Stones and grass from above. Things of different sizes move past the toad. Watch which it turns to, and which it backs off from.', window: 'the toad' },
       describe: {
-        hand: ['choosy', 'decisive', 'love', 'aggressive'], best: 'choosy',
-        nudge: { choosy: 'You may be onto something. Watch again: does it keep one distance?', decisive: 'Decisive does nothing, then everything. Is that what you saw?', love: 'In love stops facing the source. Does it stop?', aggressive: 'Aggressive runs into it. Does it?', none: 'Nothing is in Well suited yet. Watch again.' },
-        nudgeOrder: ['choosy', 'decisive', 'love', 'aggressive'],
-        because: { choosy: 'it circles at a favourite distance', decisive: 'it ignored the source until it was close, then turned hard', love: 'it slowed near the source', aggressive: 'it went for the source', none: 'none of the cards seemed quite right' },
-        said: '[Here is what scientists who study ___ say:]',
-        answer: '[The answer, once the creature is chosen.]'
+        hand: ['picky', 'aggressive', 'afraid', 'love'], best: 'picky',
+        nudge: { picky: 'You may be onto something. Watch again: does it go for the biggest thing?', aggressive: 'Aggressive goes for anything, the stronger the harder. Does the toad go for the boot?', afraid: 'Afraid turns away from everything. Does the toad turn from the worm?', love: 'In love stops facing the source. Does the toad stop by the worm, or snap at it?', none: 'Nothing is in Well suited yet. Watch again: is any card close?' },
+        nudgeOrder: ['picky', 'aggressive', 'afraid', 'love'],
+        because: { picky: 'it goes for middle-sized things and backs off from big ones', aggressive: 'it snaps at things', afraid: 'it backs away from big things', love: 'it faces the worm', none: 'none of the cards seemed quite right' },
+        said: 'Here is what scientists who study toads say:',
+        answer: 'Picky fits best: the toad likes one size best. Too small, it ignores; worm-sized, it turns and snaps; too big, it backs away. Aggressive and Afraid each fit part of it: Aggressive for the worm, Afraid for the boot. Picky is both, at different levels.'
       },
       canVal: {
-        text: 'A nerve cell on Val’s wire: a threshold (nothing until enough), or a favourite level (most at one level).',
-        ask: '[Could Val do what the creature does?]',
-        wireAsk: 'Which nerve cell?',
-        wires: ['a threshold', 'a favourite level', 'I’m not sure'],
-        then: 'Set the nerve cell on Val’s setup screens.', toBuild: 'set Val up'
+        text: 'A nerve cell on Val’s wire that likes one level best: the most out at that level, less above and below.',
+        ask: 'Could Val be picky, like the toad?',
+        wireAsk: 'Val’s eye sees a lamp. What should the nerve cell do?',
+        wires: ['most at a middle brightness', 'more for brighter', 'I’m not sure'],
+        then: 'Set the nerve cell on Val’s setup screens: a favourite level.', toBuild: 'set Val up'
       },
       trials: {
-        text: 'A lamp on the floor. Predict first, then run Val three times and mark what it did.',
-        where: ['circled it', 'turned only when close', 'something else'],
-        list: [{ id: 'e1', what: 'a favourite level', why: '4a' }, { id: 'e2', what: 'a threshold', why: '4b' }]
+        text: 'A lamp on the floor, Val a little way off. Predict first, then run Val three times and mark what it did.',
+        where: ['circled the lamp', 'ran into the lamp', 'drove away'],
+        list: [{ id: 'e1', what: 'a favourite level', why: 'Vehicle 4a' }]
       },
       inside: {
-        cards: ['choosy', 'decisive'],
-        ask: '[So: can Val do what the creature does?]',
-        reveal: ['A favourite level: the push is biggest at one level, so Val is drawn in from far and pushed off when too close, and circles.', 'A threshold: nothing until the reading passes a level, then all at once.'],
+        cards: ['picky', 'aggressive'],
+        ask: 'So: can Val do what the toad does?',
+        reveal: ['A favourite level: the nerve cell gives most at one brightness. Far off, Val is drawn in; too close, pushed off; so it circles.', 'In the toad, nerve cells behind the eyes answer most to things of one size moving one way.'],
         moral: 'One nerve cell on a wire, and Val seems to have tastes.',
-        jargon: 'Braitenberg’s Vehicle 4: non-linear wires.',
-        grownUp: '[For the grown-up: Val_Vehicle’s Neuron (branch expanded_vehicles); first runs on the robot recognisable, not measured.]'
+        jargon: 'Braitenberg’s Vehicle 4a: a wire that isn’t a straight line.',
+        grownUp: '[For the grown-up: Ewert’s studies of prey and predator recognition in toads (worm vs anti-worm stimuli; tuning to size) are well documented (high confidence on the behaviour; the single-cell story is simplified). Val_Vehicle’s Neuron has a favourite-level setting; the orbit on the robot is recognisable, not measured (medium-low confidence).]'
+      }
+    }, {
+      k: 'b', who: null, still: 'creatures/tick.svg', val: null, build: null,
+      intro: {
+        heading: '[The Ridge]', sub: 'Waypoint 5 · 5b · the tick',
+        story: '[A tick on a grass stem by the path. The owner writes it.]',
+        facts: ['A tick climbs a grass stem and waits, sometimes for months.', 'It has no eyes. It smells for one thing: the sweat of an animal.', 'When the smell is strong enough, it lets go and drops.'],
+        sketch: { art: 'creatures/tick.svg', alt: 'A tick from above: a round flat body, a small head, eight legs', cls: 'creaturesketch',
+          labels: [['a', ['eight legs', '']], ['b', ['a nose on its front legs', '']], ['c', ['a body that swells', '']]] },
+        question: 'An animal walks up the path toward the tick’s stem. Its smell gets a little stronger with every step.',
+        ask: 'When does the tick let go?'
+      },
+      watch: { text: 'A grass stem from the side, a deer walking toward it. Watch the tick as the deer comes closer.', window: 'the tick' },
+      describe: {
+        hand: ['patient', 'restless', 'lazy', 'aggressive'], best: 'patient',
+        nudge: { patient: 'You may be onto something. Watch again: does the tick move a little as the deer starts coming?', restless: 'Restless speeds up a little as the source gets stronger. Does the tick move a little at a time?', lazy: 'Lazy slows down near the source. Was the tick moving before?', aggressive: 'Aggressive goes for the source the moment it notices it. Did the tick go at once?', none: 'Nothing is in Well suited yet. Watch again: is any card close?' },
+        nudgeOrder: ['patient', 'aggressive', 'restless', 'lazy'],
+        because: { patient: 'it does nothing at all, then drops all at once', restless: 'it moves when the smell gets strong', lazy: 'it stays still', aggressive: 'it goes for the deer', none: 'none of the cards seemed quite right' },
+        said: 'Here is what scientists who study ticks say:',
+        answer: 'Patient fits best: nothing at all while the smell is weak, then all at once when it is strong enough. Aggressive fits somewhat, at the end. Restless and Lazy change smoothly, a little at a time: the tick doesn’t.'
+      },
+      canVal: {
+        text: 'A nerve cell on Val’s wire with a threshold: nothing out until the reading passes a level, then all at once.',
+        ask: 'Could Val be patient, like the tick?',
+        wireAsk: 'Where should the threshold be?',
+        wires: ['high: only a strong light', 'low: any light at all', 'I’m not sure'],
+        then: 'Set the nerve cell on Val’s setup screens: a threshold.', toBuild: 'set Val up'
+      },
+      trials: {
+        text: 'Val sits still in the dim. Bring a lamp slowly closer. Predict first: when will Val move? Then try it three times and mark it.',
+        where: ['nothing, then all at once', 'a little at a time', 'didn’t move'],
+        list: [{ id: 'e2', what: 'a threshold', why: 'Vehicle 4b' }]
+      },
+      inside: {
+        cards: ['patient', 'restless'],
+        ask: 'So: can Val do what the tick does?',
+        reveal: ['A threshold: below it the nerve cell gives nothing, so Val waits. Above it, everything at once.', 'The tick’s nerve cells for that smell work the same way: a little smell does nothing; enough, and it drops.'],
+        moral: 'A threshold turns a little more into all or nothing.',
+        jargon: 'Braitenberg’s Vehicle 4b: a wire with a threshold.',
+        grownUp: '[For the grown-up: von Uexküll’s tick (1934), dropping at the smell of butyric acid, is the classic example of an Umwelt (well known; the single-cue story is simplified: warmth and carbon dioxide matter too). Val_Vehicle’s Neuron has a threshold setting; unmeasured on the robot.]'
       }
     }],
     report: {
       sub: 'Waypoint 5 · [The Ridge]',
-      questions: [{ id: 'creature', q: '[Is the creature an agent?]' }, { id: 'canval', q: 'Can Val do what it does?' }, { id: 'val', q: 'Is Val an agent?' }],
-      rung: 'New on the checklist: [waits until something is strong enough]',
-      badges: [{ id: 'question', sticker: '[The creature’s badge]' }],
-      footnote: '[Draft footnote, once the creature is chosen.]', footnoteArt: 'stickers/question.svg', footnoteAlt: 'A question mark'
+      questions: [{ id: 'toad', q: 'Is the toad an agent?' }, { id: 'tick', q: 'Is the tick an agent?' }, { id: 'val', q: 'Is Val an agent?' }],
+      rung: 'New on the checklist: likes one thing best, or waits until it is strong enough',
+      badges: [{ id: 'toad', sticker: 'Your toad badge: open the checklist' }, { id: 'tick', sticker: 'Your tick badge: open the checklist' }],
+      footnote: '[Draft:] Roll a small ball past a cat, then a big one. Which does it chase? When do you finally get up for dinner: the first call, or the loud one?',
+      footnoteArt: 'creatures/toad.svg', footnoteAlt: 'A toad'
     }
   },
 
-  // ================= Waypoint 6: the potential field (desert ants) =================
+  // ================= Waypoint 6: the potential field (the desert ant) =================
+  // 2026-12-03 (owner): one creature, two basic responses (6a Attracted and Repulsed),
+  // then one more complex (6b Equally attracted).
   {
     n: 6, place: '[The Dry Plain]', runhead: 'Waypoint 6',
     parts: [{
       k: 'a', who: null, still: 'creatures/ant.svg', val: null, build: 'v6',
       intro: {
-        heading: '[The Dry Plain]', sub: 'Waypoint 6 · the desert ant',
+        heading: '[The Dry Plain]', sub: 'Waypoint 6 · 6a · the desert ant',
         story: '[The story for this waypoint: out onto the hot dry plain. The owner writes it.]',
-        facts: ['A desert ant forages alone on hot sand, far from its nest.', 'It uses the sun, the landmarks it remembers, and smells, all at once.', 'When they disagree, it goes somewhere in between.'],
+        facts: ['A desert ant forages alone on hot sand, far from its nest.', 'It knows which way home is, by the sun.', 'A rock in the way doesn’t stop it.'],
         sketch: { art: 'creatures/ant.svg', alt: 'An ant: head, middle, a big back end, six legs', cls: 'creaturesketch',
           labels: [['a', ['eyes that read the sky', '']], ['b', ['six legs', '']], ['c', ['a nest far away', '']]] },
-        question: 'The ant feels several pulls at once: the way home by the sun, a landmark it knows, a smell. Each pulls a little.',
-        ask: 'Which way does the ant go?'
+        question: 'Home pulls the ant one way. A rock sits right in its path.',
+        ask: 'What does the ant do at the rock?'
       },
-      watch: { text: 'Sand from above, the nest at the top, a rock and a smell on the way. Watch the ant head home.', window: 'the desert ant' },
+      watch: { text: 'Sand from above, the nest at the top, a rock on the way. Watch the ant head home.', window: 'the desert ant' },
       describe: {
-        hand: ['torn', 'aggressive', 'afraid', 'love'], best: 'torn',
-        nudge: { torn: 'You may be onto something. Watch again: does it go straight for any one thing?', aggressive: 'Aggressive heads straight for one source. Does the ant?', afraid: 'Afraid turns away. Is the ant turning away from something?', love: 'In love stops at the source. Does the ant stop?', none: 'Nothing is in Well suited yet. Watch again.' },
-        nudgeOrder: ['torn', 'aggressive', 'afraid', 'love'],
-        because: { torn: 'it goes where the pulls add up, between them', aggressive: 'it heads for the nest', afraid: 'it goes round the rock', love: 'it slows near the nest', none: 'none of the cards seemed quite right' },
+        hand: ['attracted', 'repulsed', 'aggressive', 'afraid'], best: 'attracted',
+        nudge: { attracted: 'You may be onto something. Is that all? Watch what it does at the rock.', repulsed: 'You may be onto something. Is that all? Watch where it goes after the rock.', aggressive: 'Aggressive heads for the source. Close: but does the ant’s eye steer it, or the way home?', afraid: 'Afraid turns away from the source. Close: but does it go round the rock, or away from it?', none: 'Nothing is in Well suited yet. Watch again.' },
+        nudgeOrder: ['attracted', 'repulsed', 'aggressive', 'afraid'],
+        because: { attracted: 'it heads for the nest', repulsed: 'it keeps off the rock', aggressive: 'it heads for the nest', afraid: 'it goes round the rock', none: 'none of the cards seemed quite right' },
         said: 'Here is what scientists who study desert ants say:',
-        answer: 'Torn fits best: each cue pulls a little and the ant goes where they add up. The others each follow one source alone.'
+        answer: 'Attracted and Repulsed both fit: home pulls the ant, the rock pushes it, and it goes round. Aggressive and Afraid look the same from outside. Look inside to see what is different.'
       },
       canVal: {
-        text: 'One Val with two wheels, up to three sensors. Each sensor pushes or pulls in the direction it points, and the arrows add.',
-        ask: 'Could Val find its way between pulls, like the ant?',
-        wireAsk: 'A lamp to reach and a wall to keep off. How should each sensor act?',
-        wires: ['the lamp pulls, the wall pushes', 'both pull', 'I’m not sure'],
+        text: 'One Val with two wheels, up to three sensors. Each sensor pulls Val toward what it senses, or pushes Val away, in the direction it points.',
+        ask: 'Could Val head for something and keep off another, like the ant?',
+        wireAsk: 'A lamp to reach and a box in the way. How should each sensor act?',
+        wires: ['the lamp pulls, the box pushes', 'both pull', 'I’m not sure'],
         then: 'Build the two-wheeled Val.', toBuild: 'build Val'
       },
       trials: {
         text: 'A lamp beyond a box. Draw the arrows first: where will Val go? Then run Val three times and mark it.',
         where: ['round the box to the lamp', 'into the box', 'stopped'],
-        list: [{ id: 'f1', what: 'lamp pulls, box pushes', why: 'the arrows add' }]
+        list: [{ id: 'f1', what: 'lamp pulls, box pushes', why: 'a pull and a push' }]
       },
       inside: {
-        cards: ['torn', 'aggressive'],
+        cards: ['attracted', 'aggressive'],
         ask: 'So: can Val do what the ant does?',
-        reveal: ['Each sensor adds an arrow: toward the lamp, away from the box. Val drives along their sum.', 'The ant’s cues add up too, each weighed by how sure it is.'],
+        reveal: ['Attracted and Aggressive both head for the lamp. Aggressive does it with crossed wires to the wheels. Attracted does it with an arrow: the lamp pulls Val toward it, wherever Val is facing.', 'Repulsed is the same arrow, turned round: the box pushes Val away.'],
+        moral: 'The same behaviour can come from different insides.',
+        jargon: 'A field of arrows, one at every spot, is a potential field.',
+        grownUp: '[For the grown-up: desert ants (Cataglyphis) steer home by path integration and around obstacles (Wehner; well sourced). Val_Field’s push and pull per sensor exists; this setup is unverified on the robot.]'
+      }
+    }, {
+      k: 'b', who: null, still: 'creatures/ant.svg', val: null, build: null,
+      intro: {
+        heading: '[The Dry Plain]', sub: 'Waypoint 6 · 6b · the ant, between two pulls',
+        story: '[The ant again, near home. The owner writes it.]',
+        facts: ['Near the nest the ant also remembers landmarks: a bush, a stone.', 'Sometimes the sun says home is one way, and the landmarks say another.', 'The ant doesn’t pick one.'],
+        sketch: { art: 'creatures/ant.svg', alt: 'An ant: head, middle, a big back end, six legs', cls: 'creaturesketch',
+          labels: [['a', ['the sun: home is this way', '']], ['b', ['a landmark: no, this way', '']], ['c', ['', '']]] },
+        question: 'Two pulls at once, each as strong as the other, pointing different ways.',
+        ask: 'Which way does the ant go?'
+      },
+      watch: { text: 'The plain from above, the sun’s way home and the landmarks’ way home a little apart. Watch which way the ant goes.', window: 'the desert ant' },
+      describe: {
+        hand: ['equal', 'attracted', 'aggressive', 'explorer'], best: 'equal',
+        nudge: { equal: 'You may be onto something. Watch again: does it go straight for either one?', attracted: 'Attracted is pulled by one source. Is there only one?', aggressive: 'Aggressive heads straight for one source. Which one would it pick?', explorer: 'Explorer visits a source and moves on to the next. Does the ant visit each in turn?', none: 'Nothing is in Well suited yet. Watch again.' },
+        nudgeOrder: ['equal', 'attracted', 'aggressive', 'explorer'],
+        because: { equal: 'it goes between the two, where the pulls add up', attracted: 'it is pulled toward home', aggressive: 'it heads for home', explorer: 'it moves between them', none: 'none of the cards seemed quite right' },
+        said: 'Here is what scientists who study desert ants say:',
+        answer: 'Equally attracted fits best: both pull at once, and the ant goes where the pulls add up, in between. Attracted fits somewhat: it is two of those. Aggressive and Explorer follow one source at a time.'
+      },
+      canVal: {
+        text: 'Two sensors, two lamps: each lamp pulls, as hard as the other. The arrows add.',
+        ask: 'Could Val be pulled two ways at once, like the ant?',
+        wireAsk: 'Two lamps, one pulling left-ahead and one right-ahead. Where will Val go?',
+        wires: ['between them', 'to the nearer one', 'I’m not sure'],
+        then: 'Same Val, a second lamp.', toBuild: 'set Val up'
+      },
+      trials: {
+        text: 'Two lamps the same distance away, a little apart. Draw the arrows and their sum first. Then run Val three times and mark it.',
+        where: ['between them', 'to one lamp', 'turned round and round'],
+        list: [{ id: 'f2', what: 'two lamps pulling', why: 'pulls that add' }]
+      },
+      inside: {
+        cards: ['equal', 'attracted'],
+        ask: 'So: can Val do what the ant does?',
+        reveal: ['Each lamp adds an arrow. Val drives along their sum: between them, closer to the stronger.', 'The ant’s cues add up too, each weighed by how sure it is.'],
         moral: 'Many small pulls, one path.',
-        jargon: 'A field of arrows is a potential field; adding them is a vector sum.',
-        grownUp: '[For the grown-up: Wehner’s desert ants (Cataglyphis) combine path integration and landmark cues as a weighted sum (well sourced). Val_Field exists; this setup is unverified on the robot.]'
+        jargon: 'Adding the arrows is a vector sum.',
+        grownUp: '[For the grown-up: Cataglyphis combines path integration and landmark guidance as a weighted average (Wehner; Wystrach et al.; well sourced). Two equal attractors can trap a potential-field robot between them (a local minimum); worth a later page. Val_Field with two pulling sensors is unverified on the robot.]'
       }
     }],
     report: {
       sub: 'Waypoint 6 · [The Dry Plain]',
       questions: [{ id: 'ant', q: 'Is the ant an agent?' }, { id: 'canval', q: 'Can Val do what it does?' }, { id: 'val', q: 'Is Val an agent?' }],
-      rung: 'New on the checklist: balances many pulls at once',
+      rung: 'New on the checklist: is pulled and pushed, and balances the pulls',
       badges: [{ id: 'ant', sticker: 'Your ant badge: open the checklist' }],
       footnote: '[Draft:] Watch ants on a path: put a leaf in their way. Do they go round it, or over?', footnoteArt: 'creatures/ant.svg', footnoteAlt: 'An ant'
     }
@@ -372,12 +457,12 @@ window.GUIDE.waypoints = [
       },
       watch: { text: 'Leaf litter from above, a patch of food that runs out. Watch the roundworm before and after.', window: 'the roundworm' },
       describe: {
-        hand: ['moody', 'love', 'restless', 'explorer'], best: 'moody',
-        nudge: { moody: 'You may be onto something. Watch again: does it change the moment the food runs out?', love: 'In love stays at the source. What happens when the food is gone?', restless: 'Restless only depends on the source now. Does the worm?', explorer: 'Explorer leaves each source. Does the worm leave straight away?', none: 'Nothing is in Well suited yet. Watch again.' },
-        nudgeOrder: ['moody', 'love', 'explorer', 'restless'],
-        because: { moody: 'it keeps dwelling for a while, then switches to roaming', love: 'it stays on the food', explorer: 'it leaves the patch', restless: 'it moves more when there is less food', none: 'none of the cards seemed quite right' },
+        hand: ['persistent', 'love', 'restless', 'explorer'], best: 'persistent',
+        nudge: { persistent: 'You may be onto something. Watch again: does it change the moment the food runs out?', love: 'In love stays at the source. What happens when the food is gone?', restless: 'Restless only depends on the source now. Does the worm?', explorer: 'Explorer leaves each source. Does the worm leave straight away?', none: 'Nothing is in Well suited yet. Watch again.' },
+        nudgeOrder: ['persistent', 'love', 'explorer', 'restless'],
+        because: { persistent: 'it keeps dwelling for a while, then switches to roaming', love: 'it stays on the food', explorer: 'it leaves the patch', restless: 'it moves more when there is less food', none: 'none of the cards seemed quite right' },
         said: 'Here is what scientists who study roundworms say:',
-        answer: 'Moody fits best: it is in one of two states, and stays in it for a while; what it does depends on what happened before, not just now. The others only depend on now.'
+        answer: 'Persistent fits best: it keeps dwelling for a while after the food has gone, then roams; what it does depends on what happened before, not just now. The others only depend on now.'
       },
       canVal: {
         text: 'A nerve cell that listens to itself: once on, it keeps itself on, until another wire switches it off.',
@@ -392,7 +477,7 @@ window.GUIDE.waypoints = [
         list: [{ id: 'g1', what: 'a flash of light', why: 'a nerve cell that holds' }]
       },
       inside: {
-        cards: ['moody', 'restless'],
+        cards: ['persistent', 'love'],
         ask: 'So: can Val do what the roundworm does?',
         reveal: ['The nerve cell’s output feeds back into itself, so once it is on it stays on: Val remembers the flash.', 'The worm’s dwelling and roaming are states that last, set by nerve cells and chemicals inside it.'],
         moral: 'A loop in the wiring is a memory.',
@@ -431,16 +516,16 @@ window.GUIDE.waypoints = [
         before: ['a shadow above', 'it touched something', 'nothing', 'I didn’t see']
       },
       layers: {
-        text: 'This Val has a hidden wiring of behaviour cards, in layers: a card wins over every card below it whenever it fires. Watch Val, then put the cards into layers, one to a layer.',
+        text: 'This Val is wired from cards you already know, in layers: a card subsumes or suppresses (S) the cards below it when it fires. Watch Val, then put one card in each layer.',
         how: 'Drag a card to a layer, or tap a card and then a layer.',
         rows: [{ id: 'well', name: 'Top: wins whenever it fires' }, { id: 'some', name: 'Second' }, { id: 'third', name: 'Third' }, { id: 'not', name: 'Bottom: when nothing else fires' }],
-        hand: ['startled', 'shy', 'hungry', 'bored'], best: 'startled',
+        hand: ['afraid', 'repulsed', 'aggressive', 'explorer'], best: 'afraid',
         handLabel: 'cards not used',
-        nudge: { startled: 'You may be onto something. Bump Val while it heads for the lamp: what wins?', shy: 'Put a box in Val’s way while it heads for the lamp: what wins?', hungry: 'Cover the lamp: does Val still head somewhere?', bored: 'Bored only runs when nothing else fires. What did Val do with nothing around?', none: 'Nothing is in the top layer yet.' },
-        nudgeOrder: ['startled', 'shy', 'hungry', 'bored'],
-        because: { startled: 'a bump beat everything else', shy: 'it kept off the box, even near the lamp', hungry: 'it went for the lamp', bored: 'it cruised when nothing was around', none: 'none of the cards seemed quite right' },
+        nudge: { afraid: 'You may be onto something. Bump Val while it heads for the lamp: what wins?', repulsed: 'Put a box in Val’s way while it heads for the lamp: what wins?', aggressive: 'Cover the lamp: does Val still head somewhere?', explorer: 'Explorer only runs when nothing else fires. What did Val do with nothing around?', none: 'Nothing is in the top layer yet.' },
+        nudgeOrder: ['afraid', 'repulsed', 'aggressive', 'explorer'],
+        because: { afraid: 'a bump beat everything else', repulsed: 'it kept off the box, even near the lamp', aggressive: 'it went for the lamp', explorer: 'it roamed when nothing was around', none: 'none of the cards seemed quite right' },
         said: '[The grown-up reveals the wiring:]',
-        answer: '[The hidden wiring is chosen by a grown-up on Val (firmware: hidden presets, not built).] In this example: Startled on top, then Shy, then Hungry, with Bored at the bottom.'
+        answer: '[The hidden wiring is chosen by a grown-up on Val (firmware: hidden presets, not built).] In this example: Afraid (of a bump) on top, then Repulsed (by the box), then Aggressive (for the lamp), with Explorer at the bottom.'
       },
       canVal: {},
       trials: {
@@ -449,13 +534,13 @@ window.GUIDE.waypoints = [
         list: [{ id: 'h1', what: 'your layers vs the hidden ones', why: 'same floor, same lamp, same box' }]
       },
       inside: {
-        cards: ['startled', 'shy', 'hungry'],
+        cards: ['afraid', 'repulsed', 'aggressive'],
         ask: 'So: can Val do what the fish does?',
         earlier: 'Your top card:',
-        reveal: ['Each card is one simple behaviour. The layers decide which one drives when two fire at once: the top one wins, and the others wait.', 'The fish’s escape is wired to beat its feeding, so a shadow overhead always wins over food.'],
+        reveal: ['Each card is one you have met before. Nothing new is in the cards: what is new is the layers, which decide which one drives when two fire at once. The top one subsumes or suppresses the rest.', 'The fish’s escape is wired to beat its feeding, so a shadow overhead always wins over food.'],
         moral: 'Simple layers, one on top of another, look like choices.',
         jargon: 'This is subsumption: a higher layer suppresses the ones below.',
-        grownUp: '[For the grown-up: Brooks’s subsumption architecture (1986); Tinbergen’s hierarchy of instincts (1951) is a close cousin (medium confidence on calling it an ancestor). Val_Brooks has the behaviours and arbitration; hidden presets, hints and face symbols are not built. PAW-Robotics’ Robot Ethology inspired the mechanic; nothing copied.]'
+        grownUp: '[For the grown-up: Brooks’s subsumption architecture (1986); Tinbergen’s hierarchy of instincts (1951) is a close cousin (medium confidence on calling it an ancestor). Val_Brooks has the behaviours (escape on a bump, avoid, approach the light, wander or cruise) and arbitration; hidden presets, hints and face symbols are not built. PAW-Robotics’ Robot Ethology inspired the mechanic; nothing copied.]'
       }
     }],
     report: {

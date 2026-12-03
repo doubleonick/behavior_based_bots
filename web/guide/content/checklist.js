@@ -17,7 +17,7 @@ window.GUIDE.checklist = {
       ['moves more or less with what it senses', 'jelly', 1, 'waypoint 1 · jelly'],
       ['turns toward or away', ['flatworm', 'turtle-hatchling'], 2, 'waypoint 2 · flatworm, hatchling'],
       ['arrives and stays, or visits and leaves', ['roundworm', 'hummingbird', 'earthworm'], 3, 'waypoint 3 · roundworm, hummingbird, earthworm'],
-      ['balances many pulls at once', 'ant', 6, 'waypoint 6 · desert ant'],
+      ['is pulled and pushed, and balances the pulls', 'ant', 6, 'waypoint 6 · desert ant'],
       ['puts one goal ahead of another', 'lamprey', 8, 'waypoint 8 · jawless fish']]],
     ['Manipulate', [
       ['pushes things out of its way', null, 9, 'a side trail'],
@@ -29,6 +29,7 @@ window.GUIDE.checklist = {
       ["sends a signal that changes another's behaviour", 'frog', 9, 'two Vals']]],
     ['Inside', [
       ['gets used to things', 'seahare', 4, 'waypoint 4 · sea hare'],
+      ['likes one thing best, or waits until it is strong enough', ['toad', 'tick'], 5, 'waypoint 5 · toad, tick'],
       ['remembers', 'roundworm', 7, 'waypoint 7 · roundworm, again'],
       ['learns', 'bee', 9, 'bee']]]
   ],

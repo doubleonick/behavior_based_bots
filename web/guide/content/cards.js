@@ -24,25 +24,21 @@ window.GUIDE.cards = {
       does: 'Turns toward the source, slower and slower, and stops facing it.', how: '− inhibitory · same side (ipsilateral)' },
     explorer: { word: 'Explorer', q: 'of sources', run: '3b', wire: 'cross-',
       does: 'Slows near the source, then turns away and moves on to find another.', how: '− inhibitory · crossed (contralateral)' },
-    // waypoints 4 to 8 (2026-12-03, basic form): the names are placeholders (owner); the
-    // fronts are drawn, not simulated (cards.js), and the backs' insides drawn later
-    calm: { word: 'Calm', q: 'about the source', run: 'calm', wire: 'tires',
-      does: 'Turns away from the source at first, less each time it comes, until it hardly notices.', how: 'a wire that tires' },
-    choosy: { word: 'Choosy', q: 'about the source', run: 'choosy', wire: 'level',
+    // beyond Braitenberg (owner, 2026-12-03): the front shows the behaviour, the back the
+    // mechanism; words carry intention. Waypoint 8 adds no cards: it stacks these.
+    patient: { word: 'Patient', q: 'for the source', run: 'patient', wire: 'threshold',
+      does: 'Does nothing at all while the source is weak. Once it is strong enough, goes for it at once.', how: 'a nerve cell with a threshold' },
+    picky: { word: 'Picky', q: 'about the source', run: 'picky', wire: 'level',
       does: 'Likes one level best: drawn in from far, pushed off when too close, so it circles.', how: 'a nerve cell with a favourite level' },
-    decisive: { word: 'Decisive', q: 'about the source', run: 'decisive', wire: 'threshold',
-      does: 'Ignores the source until it is strong enough, then turns all at once.', how: 'a nerve cell with a threshold' },
-    torn: { word: 'Torn', q: 'between sources', run: 'torn', wire: 'field',
-      does: 'Feels several pulls at once, and goes where they add up.', how: 'arrows that add' },
-    moody: { word: 'Moody', q: 'after the source', run: 'moody', wire: 'memory',
-      does: 'Stays on near the source after it is gone, then roams: what it does depends on before.', how: 'a nerve cell that keeps itself on' },
-    startled: { word: 'Startled', q: 'by a bump', run: 'startled', wire: 'layer',
-      does: 'Whatever else is going on, a bump sends it backing away.', how: 'a layer: backs off from a bump' },
-    shy: { word: 'Shy', q: 'of things close by', run: 'shy', wire: 'layer',
-      does: 'Keeps off anything too close, and slides round it.', how: 'a layer: keeps its distance' },
-    hungry: { word: 'Hungry', q: 'for the source', run: 'hungry', wire: 'layer',
-      does: 'Heads straight for the source.', how: 'a layer: heads for the source' },
-    bored: { word: 'Bored', q: 'with nothing around', run: 'bored', wire: 'layer',
-      does: 'Cruises about when nothing else is going on.', how: 'a layer: cruises' }
+    cautious: { word: 'Cautious', q: 'of a new source', run: 'cautious', wire: 'tires',
+      does: 'Gives a new source a wide berth. Each time it meets it again, less so, until it goes almost straight past.', how: 'a wire that weakens with use' },
+    attracted: { word: 'Attracted', q: 'to the source', run: 'attracted', wire: 'pull',
+      does: 'Pulled toward the source, the way a field of arrows points to it.', how: 'a pull toward the source' },
+    repulsed: { word: 'Repulsed', q: 'by the source', run: 'repulsed', wire: 'push',
+      does: 'Pushed away from the source, the way a field of arrows points from it.', how: 'a push away from the source' },
+    equal: { word: 'Equally attracted', q: 'to two sources', run: 'equal', wire: 'field',
+      does: 'Pulled by both sources at once, as hard by each: goes where the pulls add up, between them.', how: 'pulls that add' },
+    persistent: { word: 'Persistent', q: 'after the source', run: 'persistent', wire: 'memory',
+      does: 'Keeps at it where the source was for a while after it has gone, then roams.', how: 'a nerve cell that feeds itself' }
   }
 };

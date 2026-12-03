@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-03** · In the guide: the seven new cards (Patient, Picky, Cautious, Attracted, Repulsed, Equally attracted, Persistent) replace the nine placeholders, each with a hand-drawn front and a mechanism back. Waypoint 5 is 5a the toad (Picky) and 5b the tick (Patient); waypoint 6 is 6a the ant round a rock (Attracted and Repulsed; Look inside sets Attracted beside Aggressive: the same behaviour, a different inside) and 6b the ant between two pulls (Equally attracted, two lamps); waypoint 4's Try puts the same box back in Val's way five times; waypoint 8's layers are Afraid, Repulsed, Aggressive, Explorer. Toad and tick on the map and the checklist. See *Behaviour cards beyond Braitenberg*.
 - **2026-12-03** · Owner: the revised cards look good (the owner will test the mechanism drawings with others); waypoint 8 plays earlier cards as a stack, so the new schema is the only new thing there; Attracted and Repulsed come before Equally attracted (where: open). See *Behaviour cards beyond Braitenberg*.
 - **2026-12-03** · Card names from the owner: Patient (tick) and Picky (toad) kept; Unimpressed is now Cautious (habituation), Torn is Equally attracted (potential field, whose base cards are Attracted and Repulsed), Hopeful is Persistent. Subsumption keeps the S, for "subsumes or suppresses", on arrows running top to bottom. Habituation shows repeated meetings with the same source. See *Behaviour cards beyond Braitenberg*.
 - **2026-12-03** · Decided (owner): every behaviour card's front shows the behaviour and its back the mechanism; fronts are hand-drawn cartoons; words carry intention (Braitenberg's thesis), not necessarily emotion. Waypoint 5 (Vehicle 4) gets the tick (5b, threshold) and the toad (5a, favourite size). The sea hare stays at waypoint 4 (habituation). A first sketch of the new cards is `web/mockups/guide/behaviour_cards_v2.html`, for the owner to answer. See *Behaviour cards beyond Braitenberg*.
@@ -1190,4 +1191,22 @@ Bored) are to be replaced once these are settled.
   introducing a new schema; not having to worry about new behaviors too makes it easier
   and makes it clear what the focus is." Attracted and Repulsed are introduced before
   Equally attracted; whether in waypoint 6's own parts or earlier is open.
+- Decided (owner, 2026-12-03): waypoint 6 is split, "one creature, 2 basic responses,
+  followed by 1 more complex response", and the other waypoints as proposed.
+
+**In the guide (2026-12-03):** the nine placeholder cards are gone; `content/cards.js` has
+the seven new ones, `cards.js` draws their fronts (`FRONTS`, hand-drawn, not simulated)
+and backs (`MECH`). Waypoint 5: 5a toad (Picky; Val circles a lamp with a favourite
+level), 5b tick (Patient; a lamp brought slowly closer, Val still until the threshold).
+Waypoint 6: 6a the ant home round a rock (Attracted and Repulsed both well suited; Look
+inside flips Attracted beside Aggressive, "the same behaviour can come from different
+insides"), 6b the ant between the sun's way home and the landmarks' (Equally attracted;
+two lamps). Waypoint 4: Cautious; its trial puts the same box back in Val's way five
+times. Waypoint 7: Persistent. Waypoint 8: the layers hand is Afraid, Repulsed,
+Aggressive, Explorer (close to Val_Brooks' escape, avoid, approach, wander). New art:
+`creatures/toad.svg`, `tick.svg` and their stickers; a checklist rung for waypoint 5.
+Still placeholders: stories, place names, footnotes, watch windows (stills), builds.
+Unverified on Val: the habituating wire does not exist in the firmware yet; the 4a orbit
+(medium-low confidence); two equal lamps may trap Val between them (a potential field's
+local minimum; noted in 6b's grown-up box).
 

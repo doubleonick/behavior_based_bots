@@ -191,6 +191,20 @@ def sketch(c):
       <g transform="translate(14 0) scale(.72)">{hatchling(c)}</g>'''
 
 CREATURES['turtle-hatchling'] = hatchling
+# waypoint 5's creatures (2026-12-03, owner: tick and toad for Vehicle 4), from above.
+# The tick: a round flat body, a small head with its mouthparts, eight legs. The toad: a
+# broad warty body, eyes on top with the bumps behind them, legs folded under.
+CREATURES['tick'] = lambda c: f'''<g stroke="{c}" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M30 30 L16 22 L10 26 M28 40 L12 38 L6 44 M30 50 L14 56 L10 64 M34 58 L22 70 L20 80 M70 30 L84 22 L90 26 M72 40 L88 38 L94 44 M70 50 L86 56 L90 64 M66 58 L78 70 L80 80" fill="none" stroke-width="3"/>
+      <ellipse cx="50" cy="52" rx="22" ry="27" fill="{c}" fill-opacity=".3" stroke-width="3"/>
+      <ellipse cx="50" cy="40" rx="13" ry="12" fill="{c}" fill-opacity=".45" stroke-width="2"/>
+      <path d="M44 24 L46 14 M56 24 L54 14 M50 26 L50 12" stroke-width="2.6"/></g>'''
+CREATURES['toad'] = lambda c: f'''<g stroke="{c}" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M30 60 L14 70 L10 82 L22 80 M70 60 L86 70 L90 82 L78 80 M32 40 L16 34 L12 26 M68 40 L84 34 L88 26" fill="none" stroke-width="3.2"/>
+      <path d="M50 18 C66 18 76 30 76 48 C76 68 66 82 50 82 C34 82 24 68 24 48 C24 30 34 18 50 18Z" fill="{c}" fill-opacity=".28" stroke-width="3"/>
+      <circle cx="39" cy="27" r="5.5" fill="{c}"/><circle cx="61" cy="27" r="5.5" fill="{c}"/>
+      <ellipse cx="34" cy="38" rx="4" ry="6" fill="none" stroke-width="2"/><ellipse cx="66" cy="38" rx="4" ry="6" fill="none" stroke-width="2"/>
+      <g fill="{c}" stroke="none"><circle cx="44" cy="50" r="2.2"/><circle cx="56" cy="48" r="2.2"/><circle cx="50" cy="60" r="2.4"/><circle cx="40" cy="66" r="2"/><circle cx="60" cy="64" r="2.2"/><circle cx="50" cy="72" r="1.8"/><circle cx="36" cy="54" r="1.8"/><circle cx="64" cy="55" r="1.8"/></g></g>'''
 # waypoint 8's early jawless fish, drawn as its living cousin the lamprey (2026-12-03): a
 # long body, a round sucker mouth with no jaws, an eye, seven gill holes in a row, two
 # low fins along the back running into the tail
@@ -212,6 +226,7 @@ STICKERS = {  # name: (shape, badge colour, creature colour)
     'seahare': ('circle', '#3f6f9a', '#eaf3fb'), 'frog': ('round', '#4d7d4a', '#eef5e6'),
     'turtle-hatchling': ('circle', '#2c7a83', '#eaf6f2'),
     'lamprey': ('circle', '#4a6b78', '#eef4f2'),
+    'tick': ('round', '#8a4b3a', '#f6e6da'), 'toad': ('circle', '#6b7a3a', '#f2f2df'),
 }
 for name, (shape, bg, fg) in STICKERS.items():
     badge = '<circle cx="50" cy="50" r="50" fill="%s"/>' % bg if shape == 'circle' else '<rect width="100" height="100" rx="20" fill="%s"/>' % bg

@@ -723,8 +723,8 @@ As far as the current proposals go; firmness as in the section below.
 | 2 | Vehicles 2a / 2b | two joined modules, uncrossed / crossed + wires: turns away or towards | **2a: flatworm** (planarian, an invertebrate: turns away from light); **2b: sea turtle hatchling** (a vertebrate: crawls towards the bright horizon); also ants on a scent trail, crickets to song if Val gets microphones | **decided 2026-11-29** (2a, 2b); others recorded ideas |
 | 3 | Vehicles 3a / 3b / 3c | − wires: slows near and stays (love) or turns away (explorer); 3c mixes senses | **3a: roundworm** (*C. elegans*, a bilateral invertebrate: moves up the smell of its food, slows and stays; Val on **two ToF**, approaching a box and stopping at the distance the child set); **3b: hummingbird** (a vertebrate: visits a flower, lingers, moves on; Val on **two DLights**, several lamps as flowers); **3c: earthworm** (avoids light, seeks damp; Val on a **DLight and a Color Unit pointing down** each side, cyan or blue tape as damp ground) | **decided 2026-11-29** |
 | 4 | Habituation | a wire whose response fades with repetition (to design) | sea hare (*Aplysia*) | placeholder |
-| 5 | Vehicle 4 | a nerve cell on the wire: threshold (4b), favourite level (4a) | none yet | open |
-| 6 | Potential field | two wheels, pushes and pulls summed; perhaps a literal hill via the IMU | desert ants (Wehner: a weighted sum of cues) | proposed, best sourced |
+| 5 | Vehicle 4 | a nerve cell on the wire: threshold (4b), favourite level (4a) | 5a toad (favourite size; Picky), 5b tick (threshold; Patient) | decided 2026-12-03 |
+| 6 | Potential field | two wheels, pushes and pulls summed; perhaps a literal hill via the IMU | desert ants (Wehner: a weighted sum of cues); 6a round a rock (Attracted, Repulsed), 6b between two cues (Equally attracted) | decided 2026-12-03 |
 | 7 | Vehicle 5 (memory) | a nerve cell that holds its state; another wire switches it off | roundworm: lasting dwell / roam states | recorded idea |
 | 8 | Subsumption | behaviours in layers (`Val_Brooks`) | an early jawless fish (Long's fish robot) | proposed |
 | 9 | Vehicle 7 (association) | learns to link two sensors | **bee**, learning which flowers pay | **decided 2026-11-29**; no source yet in the owner's collection |
@@ -881,7 +881,7 @@ come first (owner, 2026-11-12).
 | 2–3 | crickets turning to song (Webb's robot crickets), if Val gets microphones | proposed (2026-11-23) | |
 | 3 Vehicles 3a/3b/3c | basking turtle or lizard ("love"), bee ("explorer") | proposed, then effectively superseded by the radial/bilateral rework | |
 | 4 Habituation | sea hare (*Aplysia*) | placeholder (map only) | sources: habituation is ancient, even in single cells |
-| 5 Vehicle 4 | none | | |
+| 5 Vehicle 4 | 5a toad (Ewert: prey by size), 5b tick (von Uexküll: drops at a smell) | decided 2026-12-03 | |
 | 6 Potential field | desert ants (Wehner): a weighted sum of cues, no central decider | proposed as the best sourced match (2026-11-10) | replaced salmon (a metaphor only); ideas: a literal hill via the IMU, a wolf's long-range scent |
 | 7 Vehicle 5 (memory) | roundworm: lasting dwell / roam states, ended by a change in what it senses | recorded idea (memory's off switch) | rat in a maze, in caves: superseded when memory moved earlier |
 | 8 Subsumption | an early jawless fish (Long's fish robot, source 15: forage underneath, escape on top) | proposed (2026-11-10) | mountain goat earlier (unsourced); Gaveau's two reaching pathways for the Wonder; no Brooks source in the collection |

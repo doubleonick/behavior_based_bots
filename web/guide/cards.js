@@ -47,42 +47,73 @@
     return pts.filter((_, i) => i % 3 === 0).map(([a, b]) => [+a.toFixed(1), +b.toFixed(1)]);
   }
   const STARTS = { '1': [4, 110, -0.70], '1-': [4, 116, -0.80], '2a': [10, 120, -0.84], '2b': [8, 118, -0.5], '3a': [8, 120, -0.45], '3b': [8, 118, -0.74] };
-  const STOPS = { '2b': 1, '3a': 1, '1-': 1, decisive: 1, hungry: 1 };
-
-  // the cards from waypoint 4 on (2026-12-03, basic form): their paths are DRAWN to show
-  // the behaviour, not simulated from a wiring as the Braitenberg cards' are. Each gives
-  // points at equal ticks of time (far apart: fast), in the same 128 square.
-  const along = (n, f) => Array.from({ length: n }, (_, i) => f(i / (n - 1)));
-  const line = (n, [x0, y0], [x1, y1], ease) => along(n, (t) => { const u = ease ? ease(t) : t; return [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u]; });
-  const DRAWN = {
-    // swerves away from the source less and less, until it goes straight past it
-    calm: () => along(84, (t) => { const x = 8 + 104 * t, y = 120 - 92 * t, a = 22 * Math.exp(-3 * t) * Math.sin(t * Math.PI * 5);
-      return [x + a * 0.7, y + a * 0.7]; }),
-    // drawn in from far, held at one distance: it circles
-    choosy: () => along(90, (t) => { const r = 26 + 90 * Math.exp(-6 * t), th = 2.4 - 7.5 * t; return [LX + r * Math.cos(th), LY + r * Math.sin(th)]; }),
-    // goes by, ignoring the source, until it is close enough; then turns all at once
-    decisive: () => line(34, [8, 120], [64, 52]).concat(line(9, [68, 47], [93, 35]).slice(1)),
-    // weaves as pulls from several sides add up
-    torn: () => along(70, (t) => [10 + 100 * t + 10 * Math.sin(t * 9), 122 - 108 * t + 8 * Math.sin(t * 6.5 + 1)]),
-    // stays near the source a while, turning often; then roams off in a long run
-    moody: () => along(46, (t) => [LX - 8 + 9 * Math.sin(17 * t) + 4 * Math.sin(31 * t), LY + 10 + 9 * Math.cos(13 * t)])
-      .concat(line(14, [LX - 8, LY + 19], [18, 122]).slice(1)),
-    // heading for the source, and a bump sends it backing away fast
-    startled: () => line(30, [12, 122], [70, 56]).concat(line(9, [70, 56], [124, 92]).slice(1)),
-    // comes close, then keeps its distance, sliding round
-    shy: () => line(24, [10, 120], [70, 58]).concat(along(26, (t) => { const th = 2.3 + 1.9 * t; return [LX + 36 * Math.cos(th), LY + 36 * Math.sin(th)]; }).slice(1)),
-    // straight for the source, slowing as it gets there
-    hungry: () => line(32, [10, 120], [90, 38], (t) => 1 - (1 - t) ** 2),
-    // cruises about, paying the source no attention
-    bored: () => along(70, (t) => [6 + 116 * t, 108 - 30 * t + 16 * Math.sin(t * 8)])
-  };
+  const STOPS = { '2b': 1, '3a': 1, '1-': 1 };
   const RUNS = {};
-  function run(k) {
-    if (!RUNS[k]) {
-      RUNS[k] = DRAWN[k] ? DRAWN[k]().map(([a, b]) => [+a.toFixed(1), +b.toFixed(1)]) : simulate(k, ...STARTS[k]);
-    }
-    return RUNS[k];
+  function run(k) { if (!RUNS[k]) { RUNS[k] = simulate(k, ...STARTS[k]); } return RUNS[k]; }
+
+  // ---------- the cards beyond Braitenberg (owner, 2026-12-03) ----------
+  // "The front shows the behavior. The back shows the mechanism." Their fronts are
+  // hand-drawn cartoons of the behaviour (as the Braitenberg cards were simplified to),
+  // not simulated; their backs draw the mechanism. Mock-up and decisions:
+  // web/mockups/guide/behaviour_cards_v2.html, FUTURE_WORK.md *Behaviour cards beyond Braitenberg*.
+  const PLUS = '#1F8A4C', PEN = '#1f5fa8';
+  let gid = 0;
+  const src = (x, y, s, faded) => {
+    s = s || 1;
+    const dash = faded ? ' stroke-dasharray="2 2.5"' : '';
+    const rings = [7, 11.5, 16].map((r, i) => `<circle cx="${x}" cy="${y}" r="${r * s}" fill="none" stroke="${INK}" stroke-width="${1.3 * Math.max(s, 0.6)}" opacity="${[0.85, 0.55, 0.3][i]}"${dash}/>`).join('');
+    return `<circle cx="${x}" cy="${y}" r="${3.6 * s}" fill="${faded ? 'none' : INK}" stroke="${INK}" stroke-width="1.2"${faded ? ' stroke-dasharray="1.5 1.5"' : ''}/>${rings}`;
+  };
+  const glow = (x, y, r) => { const id = 'cg' + (gid += 1); return `<defs><radialGradient id="${id}"><stop offset="0" stop-color="#f6e3b0" stop-opacity=".9"/><stop offset="1" stop-color="#f6e3b0" stop-opacity="0"/></radialGradient></defs><circle cx="${x}" cy="${y}" r="${r || 32}" fill="url(#${id})"/>`; };
+  // a path: points at equal ticks of time; an open circle at the start; an arrow, or a dot where it stops
+  function drawn(pts, stops) {
+    const d = 'M' + pts.map((q) => q.join(' ')).join(' L');
+    const dots = pts.slice(1, -1).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.1" fill="${INK}"/>`).join('');
+    const [x0, y0] = pts[0], [x1, y1] = pts[pts.length - 1], [xa, ya] = pts[pts.length - 2];
+    const ang = Math.atan2(y1 - ya, x1 - xa) * 180 / Math.PI;
+    const end = stops ? `<circle cx="${x1}" cy="${y1}" r="3.6" fill="${INK}"/>` : `<path d="M0 0 L-8 -4.5 L-6 0 L-8 4.5 Z" fill="${INK}" transform="translate(${x1} ${y1}) rotate(${ang.toFixed(1)})"/>`;
+    return `<path d="${d}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>${dots}<circle cx="${x0}" cy="${y0}" r="3" fill="#fbf7ec" stroke="${INK}" stroke-width="1.4"/>${end}`;
   }
+  const seg = (n, [a, b], [c, d]) => Array.from({ length: n }, (_, i) => [+(a + (c - a) * i / (n - 1)).toFixed(1), +(b + (d - b) * i / (n - 1)).toFixed(1)]);
+  const arc = (n, cx, cy, r, t0, t1) => Array.from({ length: n }, (_, i) => { const t = t0 + (t1 - t0) * i / (n - 1); return [+(cx + r * Math.cos(t)).toFixed(1), +(cy + r * Math.sin(t)).toFixed(1)]; });
+  const note = (x, y, t, anchor) => `<text x="${x}" y="${y}" font-family="Kalam, cursive" font-size="11" fill="#5d5148" text-anchor="${anchor || 'start'}">${t}</text>`;
+  // the fronts: the behaviour, in the 128 square
+  const FRONTS = {
+    // waits, still, until the source is strong enough; then goes for it at once
+    patient: () => glow(LX, LY) + src(LX, LY) + `<g stroke="${INK}" fill="none" stroke-width="1.2"><circle cx="22" cy="108" r="7"/><path d="M22 103 V108 L26 110"/></g>` + note(34, 122, 'waits…') + drawn(seg(6, [24, 96], [90, 38]), true),
+    // drawn in from far, then circles at the distance it likes best
+    picky: () => glow(LX, LY) + src(LX, LY) + drawn([...seg(8, [10, 118], [62, 58]), ...arc(22, LX, LY, 30, 2.4, 2.4 - 2 * Math.PI * 0.92).slice(1)]),
+    // the same source, put back in its way again and again: a wide berth, then narrower
+    cautious: () => glow(80, 58, 26) + src(80, 58, 0.9) + [44, 26, 9].map((a, k) => {
+      const x = 66 + 10 * k;
+      return drawn([[x, 124], [x - a * 0.3, 104], [x - a, 78], [x - a * 1.05, 58], [x - a, 38], [x - a * 0.35, 14], [x, 2]]) + note(x - a - 3, 34, String(k + 1), 'end');
+    }).join(''),
+    // pulled toward the source, straight there, and stays
+    attracted: () => glow(LX, LY) + src(LX, LY) + drawn([[12, 120], [26, 104], [40, 88], [54, 72], [66, 58], [76, 47], [84, 40], [89, 36]], true),
+    // pushed away from the source: bends round it and keeps going
+    repulsed: () => glow(64, 56, 26) + src(64, 56, 0.9) + drawn([[18, 124], [24, 106], [30, 90], [34, 76], [32, 62], [26, 48], [24, 34], [28, 20], [36, 6]]),
+    // pulled by two sources equally: it goes between them
+    equal: () => glow(26, 30, 26) + src(26, 30, 0.8) + glow(102, 30, 26) + src(102, 30, 0.8) + drawn([[60, 122], [62, 104], [66, 86], [63, 68], [64, 52]]),
+    // after the source has gone (dashed), it keeps at it where it was; then it roams
+    persistent: () => src(LX, LY, 1, true) + drawn([[88, 46], [100, 40], [104, 28], [92, 22], [84, 34], [96, 46], [106, 36], [98, 24], [86, 30], [90, 42], [80, 62], [62, 86], [44, 108], [26, 126]]) + note(64, 22, 'gone', 'end')
+  };
+  // the backs: the mechanism, in a 120 x 150 box
+  const mBody = `<rect x="18" y="30" width="84" height="108" rx="9" fill="#fbf7ec" stroke="${INK}" stroke-width="1.8"/>`;
+  const mSensor = (x) => `<rect x="${x}" y="22" width="16" height="12" rx="2" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;
+  const mWheel = (x) => `<rect x="${x}" y="100" width="10" height="30" rx="3" fill="${INK}"/>`;
+  const one = mBody + mSensor(52) + mWheel(55);
+  const wireIn = `<path d="M60 34 V46" stroke="${PLUS}" stroke-width="3"/>`, wireOut = `<path d="M60 86 V100" stroke="${PLUS}" stroke-width="3"/>`;
+  const cell = (curve) => `<rect x="34" y="46" width="52" height="40" rx="5" fill="#fff" stroke="${INK}" stroke-width="1.4"/><path d="M40 80 H80 M40 80 V52" stroke="${INK}" stroke-width=".9" opacity=".6"/><path d="${curve}" fill="none" stroke="${PEN}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const head = (id) => `<defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="${PEN}"/></marker></defs>`;
+  const MECH = {
+    threshold: () => one + wireIn + cell('M41 79 H62 V54 H80') + wireOut + note(60, 148, 'nothing, then all', 'middle'),
+    level: () => one + wireIn + cell('M41 79 C52 79 54 54 60 54 C66 54 68 79 80 79') + wireOut + note(60, 148, 'most at one level', 'middle'),
+    tires: () => { const id = 'cf' + (gid += 1); return one + `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${PLUS}"/><stop offset="1" stop-color="${PLUS}" stop-opacity=".35"/></linearGradient></defs><path d="M54 34 L66 34 L61.2 100 L58.8 100 Z" fill="url(#${id})"/>` + note(60, 148, 'weaker each time', 'middle'); },
+    pull: () => { const id = 'ca' + (gid += 1); return mBody + mSensor(24) + mSensor(80) + mWheel(12) + mWheel(98) + head(id) + src(98, 6, 0.4) + `<path d="M60 92 L84 26" stroke="${PEN}" stroke-width="3" marker-end="url(#${id})"/>` + note(60, 148, 'a pull toward it', 'middle'); },
+    push: () => { const id = 'ca' + (gid += 1); return mBody + mSensor(24) + mSensor(80) + mWheel(12) + mWheel(98) + head(id) + src(98, 6, 0.4) + `<path d="M84 40 L56 104" stroke="${PEN}" stroke-width="3" marker-end="url(#${id})"/>` + note(60, 148, 'a push away from it', 'middle'); },
+    field: () => { const id = 'ca' + (gid += 1); return mBody + mSensor(24) + mSensor(80) + mWheel(12) + mWheel(98) + head(id) + `<g stroke="${PEN}" stroke-width="2.2" marker-end="url(#${id})"><path d="M60 92 L38 58"/><path d="M60 92 L82 58"/></g><path d="M60 92 V52" stroke="${INK}" stroke-width="3" marker-end="url(#${id})"/>` + note(60, 148, 'pulls add', 'middle'); },
+    memory: () => one + wireIn + `<circle cx="60" cy="66" r="15" fill="#fff" stroke="${INK}" stroke-width="1.6"/><path d="M74 72 C92 80 92 52 74 60" fill="none" stroke="${PLUS}" stroke-width="2.4"/><path d="M72 58 l5 -2 l-1 5" fill="none" stroke="${PLUS}" stroke-width="2"/><path d="M60 81 V100" stroke="${PLUS}" stroke-width="3"/>` + note(60, 148, 'feeds itself', 'middle')
+  };
 
   // ---------- the drawings ----------
   // the source: a dot giving off rings (generic: light, a colour, a sound, a wall)
@@ -92,6 +123,7 @@
   }
   let uid = 0;
   function pathSVG(k) {
+    if (FRONTS[k]) { return `<svg viewBox="0 0 128 128" aria-hidden="true">${FRONTS[k]()}</svg>`; }
     const p = run(k), n = p.length, id = 'fg' + (uid += 1);
     const d = 'M' + p.map(([x, y]) => `${x} ${y}`).join(' L');
     const ticks = p.filter((_, i) => i % 7 === 0 && i > 0).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.1" fill="${INK}"/>`).join('');
@@ -109,10 +141,8 @@
     const body = `<rect x="22" y="26" width="68" height="96" rx="8" fill="#fbf7ec" stroke="${INK}" stroke-width="1.8"/>`;
     const sensor = (x) => `<rect x="${x}" y="18" width="16" height="12" rx="2" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;
     const wheel = (x) => `<rect x="${x}" y="82" width="10" height="30" rx="3" fill="${INK}"/>`;
-    // a card whose inside is not a plain wire (a nerve cell, layers): drawn later
-    if (!/^(one|same|cross)[+-]$/.test(w)) {
-      return `<svg viewBox="0 0 112 140" aria-hidden="true">${body}${sensor(26)}${sensor(70)}${wheel(14)}${wheel(88)}<rect x="36" y="48" width="40" height="34" rx="6" fill="none" stroke="${INK}" stroke-width="1.6" stroke-dasharray="4 3"/><text x="56" y="72" font-family="Kalam, cursive" font-size="20" fill="${INK}" text-anchor="middle">?</text></svg>`;
-    }
+    // a card beyond Braitenberg: its mechanism
+    if (MECH[w]) { return `<svg viewBox="0 0 120 150" aria-hidden="true">${MECH[w]()}</svg>`; }
     const plus = w.endsWith('+'), c = plus ? '#1F8A4C' : '#C2364A';
     const sign = (x, y) => `<text x="${x}" y="${y}" font-family="Kalam, cursive" font-size="20" font-weight="700" fill="${c}" text-anchor="middle">${plus ? '+' : '−'}</text>`;
     if (w.startsWith('one')) {

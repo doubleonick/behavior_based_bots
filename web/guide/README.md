@@ -75,7 +75,7 @@ waypoint 0's build (old addresses `#wake` and `#build-v0-…` open `#meet-val`).
 `stops.js`, which makes their sections): `#stop3` → `#w3a-watch` … `#w3a-look` → `#stop3b` …
 → `#stop3c` … → `#report3`, and on to `#report8`. Waypoint 8 is the ethology variant
 (`#w8a-ethogram`, `#w8a-layers`). Placeholders: still drawings in the watch windows, one
-build spread per part, waypoint 5's creature. See `FUTURE_WORK.md`, *Waypoints 3 to 8,
+build spread per part. Waypoint 5 is the toad and the tick, waypoint 6 two parts with the desert ant (2026-12-03). See `FUTURE_WORK.md`, *Waypoints 3 to 8,
 basic form*.
 
 ## Checking it
