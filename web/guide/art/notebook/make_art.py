@@ -122,6 +122,76 @@ CREATURES = {
       <circle cx="40" cy="26" r="6" fill="{c}"/><circle cx="60" cy="26" r="6" fill="{c}"/>
       <path d="M30 46 L16 40 L10 46 M70 46 L84 40 L90 46 M32 72 L14 80 L18 92 M68 72 L86 80 L82 92" fill="none" stroke-width="3"/></g>''',
 }
+# the sea turtle hatchling (redrawn 2026-12-03, owner: "the sea turtles need development"):
+# long front flippers, one reaching and one swept back as it crawls; a shell with its
+# scutes (five down the middle, four each side, a scalloped rim); eyes on the sides of the
+# head. Its sketch adds the nest with broken shells and its flipper tracks in the sand.
+def shell_pts(cx=50, cy=52, k=1.0, n=48):
+    pts = []
+    for i in range(n):
+        t = 2 * math.pi * i / n          # 0 = front (up)
+        c, s = math.cos(t), math.sin(t)
+        ry = 22 if c > 0 else 25
+        narrow = 1 - 0.2 * max(0, -c) ** 1.5
+        x = cx + k * 19.5 * s * narrow
+        y = cy - k * ry * (c if c > 0 else -abs(c) ** 0.85)
+        pts.append((x, y))
+    return pts
+def smooth(pts):
+    # closed Catmull-Rom to cubic Beziers
+    n = len(pts); d = f'M{pts[0][0]:.2f} {pts[0][1]:.2f}'
+    for i in range(n):
+        p0, p1, p2, p3 = pts[i - 1], pts[i], pts[(i + 1) % n], pts[(i + 2) % n]
+        c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
+        c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+        d += f' C{c1[0]:.2f} {c1[1]:.2f} {c2[0]:.2f} {c2[1]:.2f} {p2[0]:.2f} {p2[1]:.2f}'
+    return d + 'Z'
+def hatchling(c):
+    outer = shell_pts(); inner = shell_pts(k=0.84)
+    ticks = ' '.join(f'M{inner[i][0]:.2f} {inner[i][1]:.2f} L{outer[i][0]:.2f} {outer[i][1]:.2f}' for i in range(0, 48, 3))
+    # the scutes: five down the middle, four each side
+    ys = [34, 42.5, 51, 59.5, 67, 72.5]
+    vert = []
+    for a, b in zip(ys, ys[1:]):
+        w = 6.2 if b < 70 else 4.5
+        vert.append(f'M{50-w:.1f} {a+1.2:.1f} L50 {a-0.8:.1f} L{50+w:.1f} {a+1.2:.1f} L{50+w:.1f} {b-0.4:.1f}')
+        vert.append(f'M{50-w:.1f} {a+1.2:.1f} L{50-w:.1f} {b-0.4:.1f}')
+    def inner_x(y, side):
+        best = min((p for p in inner if (p[0] - 50) * side > 0), key=lambda p: abs(p[1] - y))
+        return best[0]
+    cost = ' '.join(f'M{50+side*6.2:.1f} {y:.1f} L{inner_x(y + 2, side):.1f} {y+2:.1f}' for y in (42.5, 51, 59.5) for side in (-1, 1))
+    return f'''<g stroke="{c}" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M34 34 C27 27 17 20.5 9.5 18.5 C6.5 17.8 5.8 20.6 8 22.2 C15 27 24 33.5 32.5 40.5Z" fill="{c}" fill-opacity=".3" stroke-width="2.4"/>
+      <path d="M66 34 C74 39 84 47 91 56.5 C92.6 59.2 90.2 61 88 59.5 C81 53.5 73 47.5 67 42.5Z" fill="{c}" fill-opacity=".3" stroke-width="2.4"/>
+      <path d="M38.5 66 C33 69.5 28.5 74.5 27 79.5 C28.6 81.6 31.6 80.4 33.6 78 C36.4 74.6 39.6 71.6 42 70Z M61.5 66 C67 69.5 71.5 74.5 73 79.5 C71.4 81.6 68.4 80.4 66.4 78 C63.6 74.6 60.4 71.6 58 70Z" fill="{c}" fill-opacity=".3" stroke-width="2.2"/>
+      <path d="M50 76 L50 81.5" stroke-width="2.4"/>
+      <path d="M13 21 l-2.4 2.2 M88.6 56.8 l-.8 3" fill="none" stroke-width="1.4"/>
+      <path d="M26 28.5 l-2 3 M19 24.5 l-1.8 2.6 M76 42 l-2.4 2.4 M83 48.5 l-2.2 2.4" fill="none" stroke-width="1.2" opacity=".7"/>
+      <path d="{smooth(outer)}" fill="{c}" fill-opacity=".25" stroke-width="2.8"/>
+      <path d="{smooth(inner)}" fill="none" stroke-width="1.3"/>
+      <path d="{ticks} {' '.join(vert)} {cost}" fill="none" stroke-width="1.3"/>
+      <path d="M50 7.5 C54.4 8 57.8 12 58.5 17 C59.2 22.4 55.4 27.4 50 27.4 C44.6 27.4 40.8 22.4 41.5 17 C42.2 12 45.6 8 50 7.5Z" fill="{c}" fill-opacity=".3" stroke-width="2.4"/>
+      <path d="M46.6 13 Q50 11.4 53.4 13 L52.6 19.6 Q50 21 47.4 19.6Z M47.4 19.6 L45.4 24.2 M52.6 19.6 L54.6 24.2" fill="none" stroke-width="1.2"/>
+      <ellipse cx="43.5" cy="16.6" rx="1.7" ry="2.5" fill="{c}"/><ellipse cx="56.5" cy="16.6" rx="1.7" ry="2.5" fill="{c}"/></g>'''
+def sketch(c):
+    # the hatchling just out of its nest: the nest and its broken shells, its tracks in the sand
+    import random
+    rnd = random.Random(7)
+    dots = ''.join(f'<circle cx="{50 + rnd.uniform(-36, 36):.1f}" cy="{rnd.uniform(62, 99):.1f}" r=".7"/>' for _ in range(46))
+    marks = ''
+    for i, y in enumerate([61, 66, 71, 76, 81]):
+        dx = 0.8 * math.sin(i)
+        marks += f'M{44+dx:.1f} {y} l-5 2.6 M{56+dx:.1f} {y+2.5} l5 2.6 '
+    return f'''<g fill="{c}" opacity=".55">{dots}</g>
+      <g stroke="{c}" stroke-linecap="round" fill="none">
+      <ellipse cx="50" cy="92" rx="17" ry="6.5" fill="{c}" fill-opacity=".18" stroke-width="2"/>
+      <path d="M40 90.5 q3 -2.6 6 0 M51 94 q2.6 -2.4 5.2 0 M57 89.6 q2 -1.8 4 0" stroke-width="1.4"/>
+      <path d="{marks}" stroke-width="1.8" opacity=".8"/>
+      <path d="M50 60 L50 85" stroke-width="1" stroke-dasharray="2 2.4" opacity=".6"/></g>
+      <g transform="translate(14 0) scale(.72)">{hatchling(c)}</g>'''
+
+CREATURES['turtle-hatchling'] = hatchling
+write('creatures/turtle-hatchling-nest.svg', sketch(INK), 100, 100)
 for name, draw in CREATURES.items():
     write(f'creatures/{name}.svg', draw(INK), 100, 100)
 
@@ -131,6 +201,7 @@ STICKERS = {  # name: (shape, badge colour, creature colour)
     'woodlouse': ('round', '#6f8a4e', '#f1ead6'), 'moth': ('circle', '#6a4c93', '#f6ecd5'),
     'bee': ('circle', '#f2cf4a', '#2b1d0d'), 'flatworm': ('round', '#8a5a44', '#f6e7d2'),
     'seahare': ('circle', '#3f6f9a', '#eaf3fb'), 'frog': ('round', '#4d7d4a', '#eef5e6'),
+    'turtle-hatchling': ('circle', '#2c7a83', '#eaf6f2'),
 }
 for name, (shape, bg, fg) in STICKERS.items():
     badge = '<circle cx="50" cy="50" r="50" fill="%s"/>' % bg if shape == 'circle' else '<rect width="100" height="100" rx="20" fill="%s"/>' % bg

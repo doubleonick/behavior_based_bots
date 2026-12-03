@@ -141,12 +141,14 @@ window.GUIDE.stop2 = {
       sub: 'Waypoint 2 · 2b · the sea turtle hatchling',
       story: '[The story goes on: night falls on the beach, and something is digging its way out of the sand. The owner writes it.]',
       facts: [
-        'Sea turtles lay their eggs in nests dug in the sand, above the waves.',
-        'The hatchlings dig their way out together, usually at night.',
-        'A hatchling has two eyes, one on each side of its head, and four flippers to crawl with.'
+        'A mother sea turtle digs a nest in the sand, above the waves, lays her eggs in it, and swims away.',
+        'About two months later the hatchlings dig their way out together, usually at night. Each one would fit in your hand.',
+        'Nobody shows them the way to the sea. A hatchling has two eyes, one on each side of its head, and long front flippers to crawl with.'
       ],
-      sketch: { art: 'creatures/turtle-hatchling.svg', alt: 'A sea turtle hatchling from above: a shell, a head with two eyes, four flippers', cls: 'creaturesketch',
-        labels: [['a', ['two eyes', '(one each side)']], ['b', ['flippers on each side', '']], ['c', ['a nest in the sand', '']]] },
+      // redrawn 2026-12-03 (art/notebook/make_art.py): the hatchling crawling up from its
+      // nest, its broken shells and its flipper tracks in the sand
+      sketch: { art: 'creatures/turtle-hatchling-nest.svg', alt: 'A sea turtle hatchling from above, crawling away from its nest: a shell with plates, eyes on the sides of its head, long front flippers, and its flipper tracks in the sand behind it', cls: 'creaturesketch',
+        labels: [['a', ['two eyes', '(one each side)']], ['b', ['long front flippers', '']], ['c', ['its nest, and its tracks', '']]] },
       kicker: 'The question',
       question: 'Each eye sees how bright it is on its own side, and the hatchling’s nerves pass that on to its flippers. At night, the sky over the sea is a little brighter than the dunes.',
       ask: 'How does the hatchling respond to the light?',
@@ -215,7 +217,9 @@ window.GUIDE.stop2 = {
       text: 'The cables are crossed now: each sensor drives the wheel on the other side. Put the lamp ahead of Val, a little to one side. Predict first, then run Val three times and mark what it did.',
       list: [
         { id: 'b1', what: 'lamp ahead, to the left', why: 'crossed, + wires' },
-        { id: 'b2', what: 'lamp ahead, to the right', why: 'crossed, + wires' }
+        { id: 'b2', what: 'lamp ahead, to the right', why: 'crossed, + wires' },
+        // (2026-12-03) the hatchlings' real danger: a light behind the beach
+        { id: 'b3', what: 'lamp behind Val', why: 'like a street light behind the dunes' }
       ],
       where: ['turned toward', 'turned away', 'straight on'],
       runLabel: 'add a run where Val',
@@ -236,8 +240,9 @@ window.GUIDE.stop2 = {
       answers: ['yes', 'no', 'not sure'],
       earlier: 'Before swapping the wires, you said:',
       reveal: [
-        'Crossed, the sensor nearer the lamp speeds up the wheel on the far side, so Val swings toward the lamp, faster as it gets closer, and runs into it.',
-        'The hatchling does the same with the brighter sky over the sea, and that takes it to the water. Nothing inside is angry or brave.'
+        'Crossed, the sensor nearer the lamp speeds up the far wheel, so Val swings toward the lamp, faster as it gets closer, and runs into it.',
+        'The hatchling does the same with the brighter sky over the sea. Nothing inside is angry or brave.',
+        'With the lamp behind it, Val turns round to it. A street light behind the dunes does that to real hatchlings, so turtle beaches are kept dark.'
       ],
       moral: 'Same parts, same + wires: crossing two wires turns Afraid into Aggressive.',
       jargon: 'A crossed wire is contralateral. Turning toward light is positive phototaxis.',

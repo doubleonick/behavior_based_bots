@@ -103,7 +103,12 @@
       }
       this.h = this.who === 'val' ? (moves > 0 ? Math.PI : 0) + (rnd() - 0.5) * 1.0
         : this.who === 'val2' ? Math.PI + (rnd() < 0.5 ? -1 : 1) * (0.35 + 0.35 * rnd())   // the lamp ahead, a little to one side
-        : this.who === 'jelly' ? -Math.PI / 2 : rnd() * Math.PI * 2;
+        : this.who === 'jelly' ? -Math.PI / 2
+        // a hatchling comes out facing roughly down the beach, up to 75° off either way, so
+        // the turn toward the sea shows; facing any way, 4 in 10 first crawled into the
+        // dunes, which reads as lost (2026-12-03)
+        : this.who === 'hatchling' ? Math.PI / 2 + (rnd() - 0.5) * 2.6
+        : rnd() * Math.PI * 2;
       this.v = 0; this.phase = 0.999; this.beat = -1; this.still = 0; this.stuck = false;
     }
 
@@ -248,7 +253,7 @@
           // drawn head up, as the tray turns it
           g.drawImage(im, -18, -18, 36, 36);
         } else if (this.who === 'hatchling') {
-          g.drawImage(im, -15, -15, 30, 30);
+          g.drawImage(im, -17, -17, 34, 34);
         } else if (this.who === 'jelly') {
           // the bell squeezes on each beat
           const sq = this.beat >= 0 ? Math.sin(Math.PI * this.beat / 0.35) : 0;
@@ -318,8 +323,14 @@
     g.lineTo(SIZE, 0); g.lineTo(0, 0); g.fill();
     g.strokeStyle = '#5b6b4a'; g.lineWidth = 2; g.lineCap = 'round';
     for (let x = 30; x < SIZE; x += 38) { g.beginPath(); g.moveTo(x, 60); g.lineTo(x - 5, 44); g.moveTo(x, 60); g.lineTo(x + 4, 42); g.stroke(); }
-    // the nest: a little hollow in the sand
-    g.strokeStyle = 'rgba(20,20,30,.6)'; g.beginPath(); g.ellipse(C, NEST_Y, 26, 10, 0, 0, Math.PI * 2); g.stroke();
+    // the sand's grain: pale specks, the same every time
+    g.fillStyle = 'rgba(230,226,240,.16)';
+    for (let i = 0; i < 260; i++) { const x = (i * 97.3) % SIZE, y = 70 + ((i * 61.7) % (SURF_Y - 70)); g.fillRect(x, y, 1.6, 1.6); }
+    // the nest: a little hollow in the sand, with broken egg shells (2026-12-03)
+    g.fillStyle = 'rgba(20,20,30,.25)'; g.beginPath(); g.ellipse(C, NEST_Y, 26, 10, 0, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = 'rgba(20,20,30,.6)'; g.lineWidth = 2; g.beginPath(); g.ellipse(C, NEST_Y, 26, 10, 0, 0, Math.PI * 2); g.stroke();
+    g.strokeStyle = 'rgba(245,242,232,.85)'; g.lineWidth = 1.8;
+    [[-12, 1, 0.3], [4, -2, -0.4], [14, 3, 0.2], [-2, 4, 2.9]].forEach(([dx, dy, a]) => { g.beginPath(); g.arc(C + dx, NEST_Y + dy, 4, a, a + 2.4); g.stroke(); });
     const sea = g.createLinearGradient(0, SURF_Y, 0, SIZE);
     sea.addColorStop(0, '#b9cbd8'); sea.addColorStop(1, '#e6edf0');
     g.fillStyle = sea; g.beginPath(); g.moveTo(0, SURF_Y);
@@ -327,6 +338,12 @@
     g.lineTo(SIZE, SIZE); g.lineTo(0, SIZE); g.fill();
     g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 1.6;
     for (let k = 1; k < 3; k++) { g.beginPath(); for (let x = 0; x <= SIZE; x += 6) { const y = SURF_Y + k * 16 + 3 * Math.sin(x / 15 + k); if (x) { g.lineTo(x, y); } else { g.moveTo(x, y); } } g.stroke(); }
+    // the moon's path on the water: short bright dashes, widening toward the horizon
+    g.strokeStyle = 'rgba(255,252,236,.9)'; g.lineWidth = 2; g.lineCap = 'round';
+    for (let k = 0; k < 7; k++) {
+      const y = SURF_Y + 10 + k * 7, w = 6 + k * 3, x = C + 30 + ((k * 37) % 13) - 6;
+      g.beginPath(); g.moveTo(x - w, y); g.lineTo(x + w, y); g.stroke();
+    }
   };
   Tray.prototype.drawLamp = function (g) {
     // the floor, dim, with the lamp's pool of light at the left edge

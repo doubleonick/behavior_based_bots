@@ -39,6 +39,11 @@
   W.tray = function (id, who, settings) {
     const t = new window.Tray(K().$(id), who, W.images());
     if (settings) { Object.assign(t, settings); t.reset(); t.draw(); }
+    // a drawing still loading: draw the window again when it arrives, so the creature
+    // shows before Play (2026-12-03: the hatchling's window looked empty)
+    Object.values(W.images()).forEach((im) => {
+      if (!im.complete) { im.addEventListener('load', () => { if (!t.playing) { t.draw(); } }, { once: true }); }
+    });
     return t;
   };
   // a Play / Pause tag for the windows on the page

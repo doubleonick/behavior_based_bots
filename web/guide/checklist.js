@@ -17,7 +17,7 @@
     }
     // a rung two creatures showed (waypoint 2: the flatworm and the hatchling): both badges
     if (earned && Array.isArray(name)) {
-      return `<div class="badge pair">${name.map((n) => `<img src="${K().art('stickers/' + n + '.svg')}" alt="${e(n)} sticker">`).join('')}</div>`;
+      return `<div class="badge duo">${name.map((n) => `<img src="${K().art('stickers/' + n + '.svg')}" alt="${e(n)} sticker">`).join('')}</div>`;
     }
     if (earned) { return `<div class="badge">${name ? `<img src="${K().art('stickers/' + name + '.svg')}" alt="${e(name)} sticker">` : '<span class="q">?</span>'}</div>`; }
     return `<div class="badge ${next ? 'next' : 'empty'}"></div>`;

@@ -535,8 +535,8 @@ button.sticker-spot{background:none;cursor:pointer}
 .checklist .badge.empty{border:1.5px dashed #c4b99d}
 .checklist .badge.next{border:2px dashed var(--pen)}
 .checklist .badge img{width:38px;height:38px;filter:drop-shadow(1.5px 0 0 #fbf8f0) drop-shadow(-1.5px 0 0 #fbf8f0) drop-shadow(0 1.5px 0 #fbf8f0) drop-shadow(0 -1.5px 0 #fbf8f0) drop-shadow(0 1px 1.5px rgba(0,0,0,.4))}
-.checklist .badge.pair img{width:28px;height:28px}
-.checklist .badge.pair img + img{margin-left:-12px}
+.checklist .badge.duo img{width:28px;height:28px}
+.checklist .badge.duo img + img{margin-left:-12px}
 .checklist .badge.valb{position:relative}
 .checklist .badge.valb img.v{position:absolute;left:12px;top:4px;width:14px;height:30px;filter:none}
 .checklist .badge .q{font:700 18px var(--hand);color:#c4b99d}
