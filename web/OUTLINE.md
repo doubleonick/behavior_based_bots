@@ -841,7 +841,7 @@ flower-finding on to the bee.
 - **3c:** each side a DLight and a Color Unit pointing down, both on one module, in two
   ports (Val_Vehicle looks for every sensor in every port and wires several to its one
   wheel). To check: both are found together, the Color Unit sees cyan or blue tape from
-  Val's height, and the mix of − light and + damp gives an earthworm-like run (medium
+  Val's height, and the mix of + light and − damp (corrected 2026-12-03; it read − light and + damp) gives an earthworm-like run (medium
   confidence; this is the least tested setup).
 
 ### Creatures: where the decisions stand (2026-11-23)

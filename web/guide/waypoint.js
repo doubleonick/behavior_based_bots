@@ -24,7 +24,10 @@
         val: window.GUIDE.stop1.valArt || window.GUIDE.meetVal.valArt,
         louse: 'creatures/woodlouse.svg', jelly: 'creatures/jelly.svg',
         flatworm: 'creatures/flatworm.svg', hatchling: 'creatures/turtle-hatchling.svg',
-        val2: 'build/v2/top2.webp'   // the two modules from above, front up (render_build_v2.sh)
+        val2: 'build/v2/top2.webp',  // the two modules from above, front up (render_build_v2.sh)
+        // waypoints 3 to 8's windows (scenes.js)
+        hummingbird: 'creatures/hummingbird.svg', seahare: 'creatures/seahare.svg', toad: 'creatures/toad.svg',
+        tick: 'creatures/tick.svg', ant: 'creatures/ant.svg', lamprey: 'creatures/lamprey.svg'
       };
       Object.keys(src).forEach((k) => { images[k] = new Image(); images[k].src = K().art(src[k]); });
     }
@@ -37,7 +40,9 @@
   window.addEventListener('hashchange', W.stopTrays);
   // a window: a creature (who) in its habitat, with any settings (wire, wiring)
   W.tray = function (id, who, settings) {
-    const t = new window.Tray(K().$(id), who, W.images());
+    // waypoints 1 and 2's trays (tray.js), or a later waypoint's scene (scenes.js)
+    const Win = window.Scene && window.Scene.has(who) ? window.Scene : window.Tray;
+    const t = new Win(K().$(id), who, W.images());
     if (settings) { Object.assign(t, settings); t.reset(); t.draw(); }
     // a drawing still loading: draw the window again when it arrives, so the creature
     // shows before Play (2026-12-03: the hatchling's window looked empty)

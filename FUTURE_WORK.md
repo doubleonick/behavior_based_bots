@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-03** · Every Watch and Try page of waypoints 3 to 8 now has a moving window (`web/guide/scenes.js`) instead of a still drawing: the creature in its habitat, and a simulated Val for each trial. Waypoint 8's Watch and count switches between the fish and the hidden Val. Correction: the earthworm's Val is light + and damp − (it was written the wrong way round). See *Waypoints 3 to 8, basic form*.
 - **2026-12-03** · In the guide: the seven new cards (Patient, Picky, Cautious, Attracted, Repulsed, Equally attracted, Persistent) replace the nine placeholders, each with a hand-drawn front and a mechanism back. Waypoint 5 is 5a the toad (Picky) and 5b the tick (Patient); waypoint 6 is 6a the ant round a rock (Attracted and Repulsed; Look inside sets Attracted beside Aggressive: the same behaviour, a different inside) and 6b the ant between two pulls (Equally attracted, two lamps); waypoint 4's Try puts the same box back in Val's way five times; waypoint 8's layers are Afraid, Repulsed, Aggressive, Explorer. Toad and tick on the map and the checklist. See *Behaviour cards beyond Braitenberg*.
 - **2026-12-03** · Owner: the revised cards look good (the owner will test the mechanism drawings with others); waypoint 8 plays earlier cards as a stack, so the new schema is the only new thing there; Attracted and Repulsed come before Equally attracted (where: open). See *Behaviour cards beyond Braitenberg*.
 - **2026-12-03** · Card names from the owner: Patient (tick) and Picky (toad) kept; Unimpressed is now Cautious (habituation), Torn is Equally attracted (potential field, whose base cards are Attracted and Repulsed), Hopeful is Persistent. Subsumption keeps the S, for "subsumes or suppresses", on arrows running top to bottom. Habituation shows repeated meetings with the same source. See *Behaviour cards beyond Braitenberg*.
@@ -1142,6 +1143,41 @@ week's usage ran out. Built in `web/guide/content/waypoints.js` (words) and
 - **Corrected:** the map's waypoint-3 teaser ("Something out there can stay…") is gone:
   every waypoint now unlocks by one rule (reached once the one before is done; open once
   its pages exist; "coming soon" otherwise).
+
+**Moving windows (2026-12-03, owner: "implement as much as possible with the existing
+waypoints"):** `web/guide/scenes.js` gives every Watch and Try page of waypoints 3 to 8 a
+moving window, as `tray.js` does for 1 and 2 (W.tray picks a Tray or a Scene by name;
+content names them with a part's `who` and `valScene`). Each rule was tuned by running it
+headless (numbers from those runs, not from the robot):
+- creatures: the roundworm reaches its food and stays (all its time near the food after
+  8 s); the hummingbird flies flower to flower; the earthworm turns from the light and
+  slows on the damp (about 40% of a 30 s run on the damp, counting the trip there); the
+  sea hare's gill pulls in less each drip (1.00, 0.71, 0.51 ... 0.10 by the tenth),
+  shown as pencil marks; the toad snaps at the worm and the beetle, ignores the fly, backs
+  off from the boot; the tick does nothing as a deer stops short (smell 0.3) and drops when
+  one comes close (0.6, its threshold, shown on a gauge); the ant goes round the rock
+  with its pull, push and their sum drawn; in 6b it ends between the sun's and the
+  landmarks' way home; the roundworm at waypoint 7 dwells, keeps dwelling six seconds
+  after the food is gone, then roams; the jawless fish swims, turns, feeds, and darts
+  once when a heron's shadow passes.
+- Val (two modules, rules after `Connection.h` and `Neuron.h`): 3c stops on the blue tape
+  about half the time; 4's swerve is drawn as a pencil mark each run, smaller each time
+  (its wire's strength x0.55 per use); 5a circles the lamp (crossed, against-the-wire
+  neuron at level 0.4; settles at about 95 px after a few loops; only with a sideways
+  approach: head-on it comes in and leaves, which may well happen on the robot too);
+  5b sits until the lamp's dashed ring reaches it, then goes for the lamp; 6a goes round
+  the box to the lamp; 6b stops between the two lamps; 7 drives on after a one-second
+  flash (a neuron with selfWeight 1.2 holds itself on, as `Neuron.h` says); 8's hidden
+  Val has bump over box over lamp over wander.
+- Still placeholders: the builds (need drawings from the CAD), stories, place names,
+  footnotes. The habituating wire is still not in the firmware.
+
+**Correction (2026-12-03):** the earthworm's Val was written as "light −, damp +". Each
+module drives its own wheel (same side), so a − light wire would turn Val toward the lamp
+and slow it there, and a + damp wire would speed it off the tape: the opposite of an
+earthworm. It is light + (Afraid of the light) and damp − (slow, so it stays, on the
+damp), matching the Look inside cards (Afraid, In love). Fixed in the guide and
+`web/OUTLINE.md`.
 
 ## Behaviour cards beyond Braitenberg (2026-12-03)
 

@@ -72,7 +72,11 @@
         const step = to.split('-').pop();
         return step === 'build' ? `${S.nextTo} ${part.canVal.toBuild}` : `${S.nextTo} ${heading(step)}`;
       };
-      const sim = part.val ? (id) => W().tray(id, 'val2', { wiring: part.val.wiring, wire: part.val.wire }) : null;
+      // the Try window: the two-module Val in a tray (part.val), or a scene (part.valScene)
+      const sim = part.val ? (id) => W().tray(id, 'val2', { wiring: part.val.wiring, wire: part.val.wire })
+        : part.valScene ? (id) => W().tray(id, part.valScene) : null;
+      // the Watch window: the creature's scene (part.who), or its still drawing
+      const watchSim = part.who && window.Scene && window.Scene.has(part.who) ? (id) => W().tray(id, part.who) : null;
 
       section(open(part), `Waypoint ${n}${wp.parts.length > 1 ? part.k : ''}: ${title(part)}`);
       list.slice(1).forEach((id) => section(id, `Waypoint ${n}${part.k}: ${id.split('-').pop()}`));
@@ -85,7 +89,7 @@
       // 1 · Watch (a still drawing until the moving window is made)
       if (flow.includes('watch')) {
         const id = v(part, 'watch');
-        P[id] = () => W().watchPage({ view: id, bar: bar('watch'), back: prev(id), next: after(id), still: part.still,
+        P[id] = () => W().watchPage({ view: id, bar: bar('watch'), back: prev(id), next: after(id), still: part.still, sim: watchSim,
           T: Object.assign({ heading: heading('watch'), note: S.watchNote, stillNote: S.stillNote, play: S.play, pause: S.pause, next: nextLabel(id) }, part.watch) });
       }
       // 2 · What is it doing? rank the cards
@@ -108,7 +112,7 @@
       // Watch and count (the ethology variant): an ethogram and its time budget
       if (flow.includes('ethogram')) {
         const id = v(part, 'ethogram');
-        P[id] = () => ethogramPage(id, part, `w${n}${part.k}Etho`, bar('ethogram'), heading('ethogram'), prev(id), after(id), nextLabel(id));
+        P[id] = () => ethogramPage(id, part, `w${n}${part.k}Etho`, bar('ethogram'), heading('ethogram'), prev(id), after(id), nextLabel(id), watchSim, sim);
       }
       // What's inside this Val? the cards in layers (the rank page, its rows the layers)
       if (flow.includes('layers')) {
@@ -160,7 +164,9 @@
   // ---------- Watch and count: an ethogram (tally each act), and its time budget ----------
   // kept under `store` as { fish: { act: n }, val: { act: n }, most, before }
   const MAX = 12;
-  function ethogramPage(id, part, store, bar, heading, back, next, label) {
+  // the ethogram's window lives on while the page redraws for each tally mark
+  let etho = { view: null, tray: null, col: 'fish', canvas: null };
+  function ethogramPage(id, part, store, bar, heading, back, next, label, fishSim, valSim) {
     const e = K().esc, S = SH(), T = part.ethogram, E = S.ethogram;
     const r = Object.assign({ fish: {}, val: {} }, K().saved()[store] || {});
     const keep = (x) => { const c = {}; c[store] = x; K().save(c); K().redraw(id); };
@@ -179,7 +185,10 @@
         ${bar}
         ${W().head(heading)}
         <p class="write">${e(T.text)}</p>
-        <div class="habitat">${W().stillHTML(part.still, T.window, S.stillNote)}</div>
+        ${fishSim ? `<p class="center whichwin">${who.map(([col, name], i) => `<button class="tag${i === 0 ? ' on' : ''}" type="button" data-win="${col}" aria-pressed="${i === 0}">${e(name)}</button>`).join(' ')}
+          <button class="tag" type="button" id="${id}-win-play" aria-pressed="false">${e(S.play)}</button></p>
+        <div class="habitat">${W().windowHTML(id + '-win', T.window)}</div>`
+          : `<div class="habitat">${W().stillHTML(part.still, T.window, S.stillNote)}</div>`}
         ${W().back(back)}
         <span class="pageno"></span>
       </div>
@@ -196,6 +205,33 @@
         <span class="pageno"></span>
       </div>
     </div>`;
+    // the window: the fish, or the hidden Val (one at a time, in the same window)
+    if (fishSim) {
+      const show = (col) => {
+        const w = id + '-win';
+        K().$(w).setAttribute('aria-label', col === 'fish' ? T.window : (T.valColumn || 'Val'));
+        K().$(w).parentNode.querySelector('figcaption').textContent = col === 'fish' ? T.window : (T.valColumn || 'Val');
+        const t = (col === 'fish' || !valSim ? fishSim : valSim)(w);
+        W().setTrays([t]);
+        etho = { view: id, tray: t, col, canvas: K().$(w) };
+        const btn = K().$(w + '-play'); btn.textContent = S.play; btn.setAttribute('aria-pressed', 'false');
+        K().$(id).querySelectorAll('[data-win]').forEach((b) => { const on = b.dataset.win === col; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      };
+      if (etho.view === id && etho.canvas) {
+        // a redraw (a tally mark): put the running window back, as it was
+        K().$(id + '-win').replaceWith(etho.canvas);
+        K().$(id).querySelectorAll('[data-win]').forEach((b) => { const on = b.dataset.win === etho.col; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+        K().$(id + '-win').parentNode.querySelector('figcaption').textContent = etho.col === 'fish' ? T.window : (T.valColumn || 'Val');
+        const was = etho.tray.playing;
+        W().setTrays([etho.tray]);   // (this pauses it: start it again if it was playing)
+        if (was) { etho.tray.play(); }
+        const btn = K().$(id + '-win-play'); btn.textContent = etho.tray.playing ? S.pause : S.play; btn.setAttribute('aria-pressed', etho.tray.playing);
+      } else {
+        show('fish');
+      }
+      W().playTag(id + '-win-play', S);
+      K().$(id).querySelectorAll('[data-win]').forEach((b) => { b.onclick = () => show(b.dataset.win); });
+    }
     K().$(id).querySelectorAll('[data-act]').forEach((b) => {
       b.onclick = () => {
         const col = r[b.dataset.col], act = b.dataset.act;

@@ -147,7 +147,7 @@ window.GUIDE.waypoints = [
         }
       },
       {
-        k: 'c', who: null, still: 'creatures/earthworm.svg', val: null, flow: ['watch', 'canval', 'try', 'look'],
+        k: 'c', who: 'earthworm', valScene: 'val-damp', still: 'creatures/earthworm.svg', val: null, flow: ['watch', 'canval', 'try', 'look'],
         runhead: 'Waypoint 3 · 3c', build: 'v3c',
         intro: {
           heading: 'Under the grass', sub: 'Waypoint 3 · 3c · the earthworm',
@@ -167,13 +167,14 @@ window.GUIDE.waypoints = [
           text: 'Two senses at once: a DLight looking up and a Color Unit looking down at the floor on each side. Blue tape is damp ground.',
           ask: 'Could Val find the dark, damp place, like the earthworm?',
           wireAsk: 'What should each sense do?',
-          wires: ['light −, damp +', 'light +, damp −', 'I’m not sure'],
+          wires: ['light +, damp −', 'light −, damp +', 'I’m not sure'],
           then: 'Add a Color Unit on each side, looking down.', toBuild: 'build it'
         },
         trials: {
           text: 'A lamp on one side, blue tape in the shade on the other. Predict first, then run Val three times and mark where it ended up.',
           where: ['on the blue, in the shade', 'in the light', 'somewhere else'],
-          list: [{ id: 'c4', what: 'light −, damp +', why: 'two senses, each side' }]
+          list: [{ id: 'c4', what: 'light +, damp −', why: 'two senses, each side' }],
+        valWindow: 'Val, light + and damp − (simulated)'
         },
         inside: {
           cards: ['afraid', 'love'],
@@ -200,7 +201,7 @@ window.GUIDE.waypoints = [
   {
     n: 4, place: '[The Tide Pools]', runhead: 'Waypoint 4',
     parts: [{
-      k: 'a', who: null, still: 'creatures/seahare.svg', val: null, build: 'v4',
+      k: 'a', who: 'seahare', valScene: 'val-habit', still: 'creatures/seahare.svg', val: null, build: 'v4',
       intro: {
         heading: '[The Tide Pools]', sub: 'Waypoint 4 · the sea hare',
         story: '[The story for this waypoint: back down to the shore, rock pools at low tide. The owner writes it.]',
@@ -229,7 +230,8 @@ window.GUIDE.waypoints = [
       trials: {
         text: 'Put a box in Val’s way. Val swerves wide and drives on, so pick the box up and put it in Val’s way again, and again. Predict first, then mark what Val did the fifth time.',
         where: ['swerved as wide', 'swerved less: nearly in line with the box', 'didn’t swerve'],
-        list: [{ id: 'd1', what: 'the same box, five times', why: 'a wire that tires' }]
+        list: [{ id: 'd1', what: 'the same box, five times', why: 'a wire that tires' }],
+        valWindow: 'Val, a wire that tires (simulated): each pencil mark is one swerve'
       },
       inside: {
         cards: ['cautious', 'afraid'],
@@ -256,7 +258,7 @@ window.GUIDE.waypoints = [
   {
     n: 5, place: '[The Ridge]', runhead: 'Waypoint 5',
     parts: [{
-      k: 'a', who: null, still: 'creatures/toad.svg', val: null, build: 'v5',
+      k: 'a', who: 'toad', valScene: 'val-orbit', still: 'creatures/toad.svg', val: null, build: 'v5',
       intro: {
         heading: '[The Ridge]', sub: 'Waypoint 5 · 5a · the toad',
         story: '[The story for this waypoint: up on the ridge, among stones and long grass. The owner writes it.]',
@@ -285,7 +287,8 @@ window.GUIDE.waypoints = [
       trials: {
         text: 'A lamp on the floor, Val a little way off. Predict first, then run Val three times and mark what it did.',
         where: ['circled the lamp', 'ran into the lamp', 'drove away'],
-        list: [{ id: 'e1', what: 'a favourite level', why: 'Vehicle 4a' }]
+        list: [{ id: 'e1', what: 'a favourite level', why: 'Vehicle 4a' }],
+        valWindow: 'Val, crossed, a favourite level (simulated)'
       },
       inside: {
         cards: ['picky', 'aggressive'],
@@ -296,7 +299,7 @@ window.GUIDE.waypoints = [
         grownUp: '[For the grown-up: Ewert’s studies of prey and predator recognition in toads (worm vs anti-worm stimuli; tuning to size) are well documented (high confidence on the behaviour; the single-cell story is simplified). Val_Vehicle’s Neuron has a favourite-level setting; the orbit on the robot is recognisable, not measured (medium-low confidence).]'
       }
     }, {
-      k: 'b', who: null, still: 'creatures/tick.svg', val: null, build: null,
+      k: 'b', who: 'tick', valScene: 'val-thresh', still: 'creatures/tick.svg', val: null, build: null,
       intro: {
         heading: '[The Ridge]', sub: 'Waypoint 5 · 5b · the tick',
         story: '[A tick on a grass stem by the path. The owner writes it.]',
@@ -325,7 +328,8 @@ window.GUIDE.waypoints = [
       trials: {
         text: 'Val sits still in the dim. Bring a lamp slowly closer. Predict first: when will Val move? Then try it three times and mark it.',
         where: ['nothing, then all at once', 'a little at a time', 'didn’t move'],
-        list: [{ id: 'e2', what: 'a threshold', why: 'Vehicle 4b' }]
+        list: [{ id: 'e2', what: 'a threshold', why: 'Vehicle 4b' }],
+        valWindow: 'Val, crossed, a threshold (simulated): the dashed ring is where the light is strong enough'
       },
       inside: {
         cards: ['patient', 'restless'],
@@ -352,7 +356,7 @@ window.GUIDE.waypoints = [
   {
     n: 6, place: '[The Dry Plain]', runhead: 'Waypoint 6',
     parts: [{
-      k: 'a', who: null, still: 'creatures/ant.svg', val: null, build: 'v6',
+      k: 'a', who: 'ant', valScene: 'val-field', still: 'creatures/ant.svg', val: null, build: 'v6',
       intro: {
         heading: '[The Dry Plain]', sub: 'Waypoint 6 · 6a · the desert ant',
         story: '[The story for this waypoint: out onto the hot dry plain. The owner writes it.]',
@@ -381,7 +385,8 @@ window.GUIDE.waypoints = [
       trials: {
         text: 'A lamp beyond a box. Draw the arrows first: where will Val go? Then run Val three times and mark it.',
         where: ['round the box to the lamp', 'into the box', 'stopped'],
-        list: [{ id: 'f1', what: 'lamp pulls, box pushes', why: 'a pull and a push' }]
+        list: [{ id: 'f1', what: 'lamp pulls, box pushes', why: 'a pull and a push' }],
+        valWindow: 'Val, the lamp pulls, the box pushes (simulated)'
       },
       inside: {
         cards: ['attracted', 'aggressive'],
@@ -392,7 +397,7 @@ window.GUIDE.waypoints = [
         grownUp: '[For the grown-up: desert ants (Cataglyphis) steer home by path integration and around obstacles (Wehner; well sourced). Val_Field’s push and pull per sensor exists; this setup is unverified on the robot.]'
       }
     }, {
-      k: 'b', who: null, still: 'creatures/ant.svg', val: null, build: null,
+      k: 'b', who: 'ant2', valScene: 'val-two', still: 'creatures/ant.svg', val: null, build: null,
       intro: {
         heading: '[The Dry Plain]', sub: 'Waypoint 6 · 6b · the ant, between two pulls',
         story: '[The ant again, near home. The owner writes it.]',
@@ -421,7 +426,8 @@ window.GUIDE.waypoints = [
       trials: {
         text: 'Two lamps the same distance away, a little apart. Draw the arrows and their sum first. Then run Val three times and mark it.',
         where: ['between them', 'to one lamp', 'turned round and round'],
-        list: [{ id: 'f2', what: 'two lamps pulling', why: 'pulls that add' }]
+        list: [{ id: 'f2', what: 'two lamps pulling', why: 'pulls that add' }],
+        valWindow: 'Val, two lamps pulling (simulated)'
       },
       inside: {
         cards: ['equal', 'attracted'],
@@ -445,7 +451,7 @@ window.GUIDE.waypoints = [
   {
     n: 7, place: '[The Forest Floor]', runhead: 'Waypoint 7',
     parts: [{
-      k: 'a', who: null, still: 'creatures/roundworm.svg', val: null, build: 'v7',
+      k: 'a', who: 'roundworm2', valScene: 'val-memory', still: 'creatures/roundworm.svg', val: null, build: 'v7',
       intro: {
         heading: '[The Forest Floor]', sub: 'Waypoint 7 · the roundworm, again',
         story: '[The story for this waypoint: into the forest, under the leaves. The owner writes it.]',
@@ -474,7 +480,8 @@ window.GUIDE.waypoints = [
       trials: {
         text: 'Shine the lamp on Val for a moment, then take it away. Predict first, then run Val three times and mark what it did.',
         where: ['kept going as if lit', 'stopped at once', 'something else'],
-        list: [{ id: 'g1', what: 'a flash of light', why: 'a nerve cell that holds' }]
+        list: [{ id: 'g1', what: 'a flash of light', why: 'a nerve cell that holds' }],
+        valWindow: 'Val, a nerve cell that feeds itself (simulated)'
       },
       inside: {
         cards: ['persistent', 'love'],
@@ -498,7 +505,7 @@ window.GUIDE.waypoints = [
   {
     n: 8, place: '[The River Mouth]', runhead: 'Waypoint 8', ethology: true,
     parts: [{
-      k: 'a', who: null, still: 'creatures/lamprey.svg', val: null, build: 'v8', flow: ['ethogram', 'layers', 'try', 'look'],
+      k: 'a', who: 'lamprey', valScene: 'val-layers', still: 'creatures/lamprey.svg', val: null, build: 'v8', flow: ['ethogram', 'layers', 'try', 'look'],
       intro: {
         heading: '[The River Mouth]', sub: 'Waypoint 8 · an early jawless fish',
         story: '[The story for this waypoint: where the river meets the sea, the oldest fish. The owner writes it.]',
@@ -531,7 +538,8 @@ window.GUIDE.waypoints = [
       trials: {
         text: 'Rebuild your guess on a second Val (or the same one, after), and run both side by side. Predict first: will they match?',
         where: ['matched', 'mostly matched', 'didn’t match'],
-        list: [{ id: 'h1', what: 'your layers vs the hidden ones', why: 'same floor, same lamp, same box' }]
+        list: [{ id: 'h1', what: 'your layers vs the hidden ones', why: 'same floor, same lamp, same box' }],
+        valWindow: 'the hidden Val (simulated)'
       },
       inside: {
         cards: ['afraid', 'repulsed', 'aggressive'],

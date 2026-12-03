@@ -13,7 +13,7 @@ apart, so any one can change without touching the others.
 | content | `content/opening.js`, `content/stop1.js`, `content/stop2.js` | every word, the places on the map, which creatures go where, the stops and the route. `[Square brackets]` mark placeholders. |
 | art | `art/notebook/` | the notebook look's drawings, one file each: the Ci and its tile, the wordmark's gear and bulb, creatures (ink), stickers, icons, the cover picture, the map. `make_art.py` writes them. |
 | art | `art/val/` | Val's avatar (from `cad/render/`), shared by every look |
-| layout | `index.html`, `app.js`, `waypoint.js`, `stop1.js`, `stop2.js`, `tray.js`, `face.js` | empty frames, and the code that fills them from the content and art (`app.js` the opening; `waypoint.js` the pages every waypoint's loop shares; `stop1.js` and `stop2.js` waypoints 1 and 2; `tray.js` the round observation windows and habitats; `face.js` Val's face on the page, the firmware's hello and resting face). No words, no colours. |
+| layout | `index.html`, `app.js`, `waypoint.js`, `stop1.js`, `stop2.js`, `tray.js`, `scenes.js`, `face.js` | empty frames, and the code that fills them from the content and art (`app.js` the opening; `waypoint.js` the pages every waypoint's loop shares; `stop1.js` and `stop2.js` waypoints 1 and 2; `tray.js` the round observation windows and habitats; `scenes.js` the same for waypoints 3 to 8, creatures and a simulated Val (since 2026-12-03); `face.js` Val's face on the page, the firmware's hello and resting face). No words, no colours. |
 
 ## Pages
 
