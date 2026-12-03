@@ -364,8 +364,10 @@
       <div class="leaf right">
         ${T.questions.map((q) => `<p class="write qline"><b>${e(q.q)}</b></p>${W.ticks('rq_' + q.id, T.answers, rep[q.id])}`).join('')}
         <p class="pencilnote">${e(T.rung)}</p>
-        ${done ? `<button type="button" class="sticker-spot on" data-go="checklist" title="${e(T.stickerTap)}"><img src="${K().art('stickers/' + T.badge + '.svg')}" alt="${e(T.sticker)}"></button><p class="pencilnote center">${e(T.stickerTap)}</p>`
-          : `<div class="sticker-spot">${e(T.stickerWait)}</div>`}
+        <div class="stickers">${T.badges.map((b) => (done
+          ? `<button type="button" class="sticker-spot on" data-go="checklist" title="${e(T.stickerTap)}"><img src="${K().art('stickers/' + b.id + '.svg')}" alt="${e(b.sticker)}"></button>`
+          : '<div class="sticker-spot" aria-hidden="true"></div>')).join('')}</div>
+        <p class="pencilnote center">${e(done ? T.stickerTap : T.stickerWait)}</p>
         <div class="footnote"><img src="${K().art(T.footnoteArt)}" alt="${e(T.footnoteAlt)}"><p>${e(T.footnote)}</p></div>
         ${next(o.next, T.toMap)}
         <span class="pageno"></span>

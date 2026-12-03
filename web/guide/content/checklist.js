@@ -1,7 +1,7 @@
 /* Val's agent checklist (owner, 2026-12-02; the rungs are tentative): the page tracking the
    story's progress toward its ending. Reached by clicking a waypoint's badge on its Field
    Entry. Mock-up: web/mockups/guide/checklist.html. Each rung: what it is, the sticker of
-   the creature that showed it (null: no drawing yet), the waypoint that earns it (0: Meet
+   the creature that showed it, or a list of two (null: no drawing yet), the waypoint that earns it (0: Meet
    Val; 9: later), and where. */
 window.GUIDE = window.GUIDE || {};
 window.GUIDE.checklist = {
@@ -15,7 +15,7 @@ window.GUIDE.checklist = {
   strands: [
     ['Navigate', [
       ['moves more or less with what it senses', 'jelly', 1, 'waypoint 1 · jelly'],
-      ['turns toward or away', 'flatworm', 2, 'waypoint 2 · flatworm'],
+      ['turns toward or away', ['flatworm', 'turtle-hatchling'], 2, 'waypoint 2 · flatworm, hatchling'],
       ['arrives and stays, or visits and leaves', 'hummingbird', 3, 'waypoint 3 · hummingbird'],
       ['balances many pulls at once', 'ant', 9, 'desert ants'],
       ['puts one goal ahead of another', null, 9, 'jawless fish']]],

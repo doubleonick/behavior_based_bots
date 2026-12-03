@@ -173,14 +173,14 @@ window.GUIDE.stop1 = {
     answers: ['yes', 'no', 'not sure'],
     why: 'Why do you think so?',
     rung: 'New on the checklist: moves more or less with what it senses',
-    sticker: 'Your Jelly Shallows badge: open the checklist',
     stickerWait: 'Your badge goes here when the entry is done',
     stickerTap: 'tap the badge to see the checklist',
     // a parting footnote, with a still picture (owner, 2026-12-02)
     footnote: "The next time you're at an aquarium, see what you notice about the behaviour of jellies. If a damp log on a wooded trail is closer to home, look under the log and see if you can find a woodlouse. Watch what happens once it's out in the sunlight: can you see how it is a modern cousin to the jellies?",
     footnoteAlt: 'A woodlouse',
     footnoteArt: 'creatures/woodlouse.svg',
-    badge: 'jelly',
+    // a badge for each main creature (owner, 2026-12-02)
+    badges: [{ id: 'jelly', sticker: 'Your jelly badge: open the checklist' }],
     toMap: 'back to the map'
   }
 

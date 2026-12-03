@@ -521,6 +521,10 @@ textarea.notes{width:100%;min-height:96px;font:20px/1.5 var(--hand);color:var(--
 .footnote img{width:44px}
 .footnote p{margin:0}
 button.sticker-spot{background:none;cursor:pointer}
+/* a badge for each main creature, side by side (2026-12-02) */
+.stickers{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.stickers .sticker-spot{width:88px;height:88px;margin:4px 0}
+.stickers + .pencilnote{margin:2px 0 6px}
 /* the checklist */
 .cl-legend{display:flex;gap:22px;align-items:center;font:15px var(--hand);color:var(--pencil);margin:2px 0 6px}
 .cl-legend .b{display:inline-block;width:22px;height:22px;border-radius:50%;border:1.5px dashed #b4a988;vertical-align:middle;margin-right:4px}
@@ -531,6 +535,8 @@ button.sticker-spot{background:none;cursor:pointer}
 .checklist .badge.empty{border:1.5px dashed #c4b99d}
 .checklist .badge.next{border:2px dashed var(--pen)}
 .checklist .badge img{width:38px;height:38px;filter:drop-shadow(1.5px 0 0 #fbf8f0) drop-shadow(-1.5px 0 0 #fbf8f0) drop-shadow(0 1.5px 0 #fbf8f0) drop-shadow(0 -1.5px 0 #fbf8f0) drop-shadow(0 1px 1.5px rgba(0,0,0,.4))}
+.checklist .badge.pair img{width:28px;height:28px}
+.checklist .badge.pair img + img{margin-left:-12px}
 .checklist .badge.valb{position:relative}
 .checklist .badge.valb img.v{position:absolute;left:12px;top:4px;width:14px;height:30px;filter:none}
 .checklist .badge .q{font:700 18px var(--hand);color:#c4b99d}

@@ -260,10 +260,13 @@ window.GUIDE.stop2 = {
     answers: ['yes', 'no', 'not sure'],
     why: 'Why do you think so?',
     rung: 'New on the checklist: turns toward or away',
-    badge: 'flatworm',
-    sticker: 'Your [Hatchling Beach] badge: open the checklist',
-    stickerWait: 'Your badge goes here when the entry is done',
-    stickerTap: 'tap the badge to see the checklist',
+    // a badge for each main creature (owner, 2026-12-02)
+    badges: [
+      { id: 'flatworm', sticker: 'Your flatworm badge: open the checklist' },
+      { id: 'turtle-hatchling', sticker: 'Your sea turtle hatchling badge: open the checklist' }
+    ],
+    stickerWait: 'Your badges go here when the entry is done',
+    stickerTap: 'tap a badge to see the checklist',
     // [a draft for the owner to rewrite, as the woodlouse footnote was]
     footnote: '[Draft:] If you live near a beach where sea turtles nest, find out how people keep it dark on hatching nights. If a stream is closer to home, turn over a stone in the shallows: the little dark smudges that glide away from the light may be flatworms.',
     footnoteAlt: 'A sea turtle hatchling',
