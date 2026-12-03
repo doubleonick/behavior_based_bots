@@ -170,7 +170,10 @@
       const eL = this.light(this.x + ahead * fx + aside * lx, this.y + ahead * fy + aside * ly);
       const eR = this.light(this.x + ahead * fx - aside * lx, this.y + ahead * fy - aside * ly);
       const cross = this.wiring === 'cross';
-      const pushL = p.b + p.k * (cross ? eR : eL), pushR = p.b + p.k * (cross ? eL : eR);
+      // + wires: more light, more push. − wires (waypoint 3, 2026-12-03): more light, less
+      // push, down to none, so Val slows and stops near the lamp
+      const push = (eye) => (this.wire > 0 ? p.b + p.k * eye : Math.max(0, 0.7 - 1.0 * eye));
+      const pushL = push(cross ? eR : eL), pushR = push(cross ? eL : eR);
       if (this.stuck) {
         // Val at the rim or the lamp: after a moment a hand sets it down again
         this.still += dt; if (this.still > 1.2) { this.setDown(); }
@@ -179,6 +182,12 @@
       // the left side pushing harder turns it to the right (clockwise, y down)
       this.h += (pushL - pushR) * p.spd / p.axle * dt + gauss() * p.wobble * Math.sqrt(dt);
       this.v = p.spd * (pushL + pushR) / 2;
+      // stopped by its − wires: after a while a hand sets it down again
+      if (this.wire < 0 && this.v < 3) {
+        this.still += dt;
+        if (this.still > 2.5) { this.setDown(); }
+        return;
+      }
       const nx = this.x + fx * this.v * dt, ny = this.y + fy * this.v * dt;
       if (this.who === 'hatchling' && ny > SURF_Y) { this.setDown(); return; }    // into the surf: the next one
       if (this.who === 'val2' && Math.hypot(nx - LAMP[0], ny - LAMP[1]) < 18) { this.stuck = true; return; }

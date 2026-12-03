@@ -2,7 +2,7 @@
    story's progress toward its ending. Reached by clicking a waypoint's badge on its Field
    Entry. Mock-up: web/mockups/guide/checklist.html. Each rung: what it is, the sticker of
    the creature that showed it, or a list of two (null: no drawing yet), the waypoint that earns it (0: Meet
-   Val; 9: later), and where. */
+   Val; 9: later; waypoint 5's rung waits on its creature), and where. */
 window.GUIDE = window.GUIDE || {};
 window.GUIDE.checklist = {
   runhead: 'Your expedition · the checklist',
@@ -16,9 +16,9 @@ window.GUIDE.checklist = {
     ['Navigate', [
       ['moves more or less with what it senses', 'jelly', 1, 'waypoint 1 · jelly'],
       ['turns toward or away', ['flatworm', 'turtle-hatchling'], 2, 'waypoint 2 · flatworm, hatchling'],
-      ['arrives and stays, or visits and leaves', 'hummingbird', 3, 'waypoint 3 · hummingbird'],
-      ['balances many pulls at once', 'ant', 9, 'desert ants'],
-      ['puts one goal ahead of another', null, 9, 'jawless fish']]],
+      ['arrives and stays, or visits and leaves', ['roundworm', 'hummingbird', 'earthworm'], 3, 'waypoint 3 · roundworm, hummingbird, earthworm'],
+      ['balances many pulls at once', 'ant', 6, 'waypoint 6 · desert ant'],
+      ['puts one goal ahead of another', 'lamprey', 8, 'waypoint 8 · jawless fish']]],
     ['Manipulate', [
       ['pushes things out of its way', null, 9, 'a side trail'],
       ['grabs and carries', 'ant', 9, 'ants (with a claw)'],
@@ -28,8 +28,8 @@ window.GUIDE.checklist = {
       ["follows another's signal", 'moth', 9, 'a trail, a song'],
       ["sends a signal that changes another's behaviour", 'frog', 9, 'two Vals']]],
     ['Inside', [
-      ['gets used to things', 'seahare', 9, 'sea hare'],
-      ['remembers', null, 9, 'roundworm, again'],
+      ['gets used to things', 'seahare', 4, 'waypoint 4 · sea hare'],
+      ['remembers', 'roundworm', 7, 'waypoint 7 · roundworm, again'],
       ['learns', 'bee', 9, 'bee']]]
   ],
   last: ['needs something of its own', 'uncharted']

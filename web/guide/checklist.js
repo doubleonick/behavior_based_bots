@@ -7,8 +7,8 @@
   const P = (window.GUIDE_PAGES = window.GUIDE_PAGES || {});
   const T = () => window.GUIDE.checklist;
   const K = () => window.GuideKit;
-  // how far the expedition has come (waypoint.js): 0 after Meet Val, 1 once waypoint 1's
-  // Field Entry is done, 2 once waypoint 2's is
+  // how far the expedition has come (waypoint.js): 0 after Meet Val, then the last
+  // waypoint whose Field Entry is done
   const stage = () => window.GuideWaypoint.stage();
   function badge(name, earned, next) {
     const e = K().esc;
@@ -17,7 +17,7 @@
     }
     // a rung two creatures showed (waypoint 2: the flatworm and the hatchling): both badges
     if (earned && Array.isArray(name)) {
-      return `<div class="badge duo">${name.map((n) => `<img src="${K().art('stickers/' + n + '.svg')}" alt="${e(n)} sticker">`).join('')}</div>`;
+      return `<div class="badge duo${name.length > 2 ? ' trio' : ''}">${name.map((n) => `<img src="${K().art('stickers/' + n + '.svg')}" alt="${e(n)} sticker">`).join('')}</div>`;
     }
     if (earned) { return `<div class="badge">${name ? `<img src="${K().art('stickers/' + name + '.svg')}" alt="${e(name)} sticker">` : '<span class="q">?</span>'}</div>`; }
     return `<div class="badge ${next ? 'next' : 'empty'}"></div>`;
@@ -39,7 +39,7 @@
         <h2 class="head"><span>${e(C.heading)}</span></h2><span class="uline" aria-hidden="true"></span>
         <div class="cl-legend"><span><span class="b"></span>${e(C.seen)}</span><span><span class="v">☐</span>${e(C.valCan)}</span></div>
         ${strand(C.strands[0], st)}${strand(C.strands[1], st)}
-        <button class="turn back" type="button" data-go="${st >= 2 ? 'report2' : 'report'}">← ${e(C.back)}</button>
+        <button class="turn back" type="button" data-go="${st >= 2 ? 'report' + st : 'report'}">← ${e(C.back)}</button>
         <span class="pageno"></span>
       </div>
       <div class="leaf right">

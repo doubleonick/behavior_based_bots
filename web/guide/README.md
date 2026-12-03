@@ -71,13 +71,20 @@ Val and Wake Val up: predict, switch Val on, its face says hello; `face.js`) →
 module, body first) → `#try` → `#look` → `#report` → `#map`. The button tour is gone; so is
 waypoint 0's build (old addresses `#wake` and `#build-v0-…` open `#meet-val`).
 
+**Since 2026-12-03 (basic form):** waypoints 3 to 8 (`content/waypoints.js`, laid out by
+`stops.js`, which makes their sections): `#stop3` → `#w3a-watch` … `#w3a-look` → `#stop3b` …
+→ `#stop3c` … → `#report3`, and on to `#report8`. Waypoint 8 is the ethology variant
+(`#w8a-ethogram`, `#w8a-layers`). Placeholders: still drawings in the watch windows, one
+build spread per part, waypoint 5's creature. See `FUTURE_WORK.md`, *Waypoints 3 to 8,
+basic form*.
+
 ## Checking it
 
 `node tests/web/clickthrough.js` (and `... 390` for a phone) clicks from the cover to
-the map and back, then through waypoint 1 and its build, as a reader would, and fails if any step can't be clicked.
+the map and back, then through waypoints 1 to 8 and their builds, as a reader would, and fails if any step can't be clicked. It lists pages whose words scroll inside the page.
 
 ## Not yet
 
-Saving that travels between machines; the sticker collecting; the Handbook; stop 2
-onward; Vehicle 1's setup cards inside the guide; Val's real runs in the windows; the
+Saving that travels between machines; the sticker collecting; the Handbook; the moving
+windows and builds from waypoint 3 on; Vehicle 1's setup cards inside the guide; Val's real runs in the windows; the
 story text (all placeholders).

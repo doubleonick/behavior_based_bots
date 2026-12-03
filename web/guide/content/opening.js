@@ -83,7 +83,20 @@ window.GUIDE = {
       { id: 'hatchling-beach', name: '[Hatchling Beach]', x: 215, y: 175,
         creatures: [['flatworm', -34, -50, 30, 90], ['turtle-hatchling', 22, -56, 34]] },
       { id: 'lake-meadow', name: '[The Lake Meadow]', x: 540, y: 525,
-        creatures: [['roundworm', -46, -44, 34], ['hummingbird', 4, -62, 38], ['earthworm', 44, -40, 36]] }
+        creatures: [['roundworm', -46, -44, 34], ['hummingbird', 4, -62, 38], ['earthworm', 44, -40, 36]] },
+      // Waypoints 4 to 8 (placed 2026-12-03, basic form; names and spots are placeholders
+      // until the owner's redraw): rock pools on the lower shore, the ridge, a dry plain,
+      // the forest under the mountains, and where the river meets the sea
+      { id: 'tide-pools', name: '[The Tide Pools]', x: 205, y: 575,
+        creatures: [['seahare', 0, -48, 38]] },
+      { id: 'ridge', name: '[The Ridge]', x: 330, y: 150,
+        creatures: [] },
+      { id: 'dry-plain', name: '[The Dry Plain]', x: 790, y: 520,
+        creatures: [['ant', -22, -46, 28], ['ant', 18, -40, 22, 40]] },
+      { id: 'forest-floor', name: '[The Forest Floor]', x: 655, y: 300,
+        creatures: [['roundworm', 0, -40, 32]] },
+      { id: 'river-mouth', name: '[The River Mouth]', x: 255, y: 405,
+        creatures: [['lamprey', 0, -40, 44]] }
     ],
     // where each stop happens, and the route to it (drawn only once it is unlocked)
     stops: [
@@ -93,7 +106,17 @@ window.GUIDE = {
       { id: 'v2', n: 2, name: 'Vehicles 2a and 2b', place: 'hatchling-beach',
         route: [[120, 280], [150, 250], [180, 215], [205, 190]] },
       { id: 'v3', n: 3, name: 'Vehicles 3a, 3b and 3c', place: 'lake-meadow',
-        route: [[225, 190], [265, 260], [300, 340], [320, 420], [380, 460], [450, 480], [520, 505]] }
+        route: [[225, 190], [265, 260], [300, 340], [320, 420], [380, 460], [450, 480], [520, 505]] },
+      { id: 'v4', n: 4, name: 'Habituation', place: 'tide-pools',
+        route: [[520, 505], [450, 525], [380, 555], [300, 580], [225, 580]] },
+      { id: 'v5', n: 5, name: 'Vehicle 4', place: 'ridge',
+        route: [[225, 570], [255, 500], [250, 430], [235, 350], [265, 265], [305, 200], [330, 165]] },
+      { id: 'v6', n: 6, name: 'A potential field', place: 'dry-plain',
+        route: [[345, 165], [450, 220], [560, 300], [640, 440], [730, 500], [775, 515]] },
+      { id: 'v7', n: 7, name: 'Vehicle 5', place: 'forest-floor',
+        route: [[775, 505], [760, 420], [705, 345], [665, 310]] },
+      { id: 'v8', n: 8, name: 'Subsumption', place: 'river-mouth',
+        route: [[645, 310], [600, 345], [570, 430], [480, 428], [400, 422], [275, 412]] }
     ],
     startHere: 'Start here',
     nextStop: 'Next: waypoint 1',
@@ -104,10 +127,12 @@ window.GUIDE = {
     // once waypoint 1's Field Entry is done: on to waypoint 2 (built 2026-12-02)
     nextStop2: 'Next: waypoint 2',
     mapNext2: 'go to waypoint 2, [Hatchling Beach]',
-    // once waypoint 2's Field Entry is done: the route goes on, with a teaser
-    teaser3: 'Something out there can stay…',
+    // from waypoint 3 on (2026-12-03): {n} is the waypoint, {place} its place
+    nextStopN: 'Next: waypoint {n}',
+    mapNextN: 'go to waypoint {n}, {place}',
     soon: 'coming soon',
-    mapSoon: 'waypoint 3 is next: coming soon',
+    mapSoonN: 'waypoint {n} is next: coming soon',
+    mapEnd: 'the end of the map, so far',
     notYet: 'Not yet: the route will reach here.'
   },
 

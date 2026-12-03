@@ -1,4 +1,4 @@
-// Walks the guide from the cover, through the prologue and Meet Val (Val wakes up), to the map, then through waypoints 1 and 2, by clicks only.
+// Walks the guide from the cover, through the prologue and Meet Val (Val wakes up), to the map, then through waypoints 1 to 8, by clicks only.
 // Run: node tests/web/clickthrough.js [width]   (Playwright with Chromium; default 1100, try 390 too)
 // Walk the guide by clicking only, as a reader would; fail if any step can't be clicked.
 const { chromium } = require('playwright');
@@ -106,6 +106,59 @@ const { chromium } = require('playwright');
     }
   }
   const route2 = await p.evaluate(() => document.querySelectorAll('#map svg.route path').length);
+  // then waypoints 3 to 8 (2026-12-03, basic form), from content/waypoints.js: each part's
+  // steps by clicks, then the Field Entry, its badge, the checklist, back to the map.
+  // Pages whose words overflow are listed (a warning, not a failure).
+  const WPS = await p.evaluate(() => window.GUIDE.waypoints.map((wp) => ({ n: wp.n, parts: wp.parts.map((pt) => ({ k: pt.k, flow: pt.flow || ['watch', 'describe', 'canval', 'try', 'look'], build: !!pt.build, trial: pt.trials.list[0].id })), qs: wp.report.questions.map((q) => q.id) })));
+  const overflow = [];
+  const later = [];
+  WPS.forEach((wp) => {
+    const n = wp.n;
+    later.push(['map', '#map .place.next']);
+    wp.parts.forEach((pt, i) => {
+      const open = i === 0 ? 'stop' + n : 'stop' + n + pt.k, v = (s) => `w${n}${pt.k}-${s}`;
+      later.push([open, `#${open} .leaf.right .turn`]);
+      pt.flow.forEach((st) => {
+        const id = v(st), turn = [id, `#${id} .leaf.right .turn`];
+        if (st === 'describe' || st === 'layers') {
+          later.push([id, `#${id} .mini`], [id, `#${id} [data-zone="well"] .slot`], [id, `#${id} [data-rank="submit"]`], [id, `#${id} [data-rank="go"]`],
+            [id, `#${id} [data-rank="submit"]`], [id, `#${id} [data-rank="go"]`], turn);
+        } else if (st === 'canval') {
+          later.push([id, `#${id} [data-key="w${n}${pt.k}Guess"]`], [id, `#${id} [data-key="w${n}${pt.k}Wire"]`], turn);
+          if (pt.build) { later.push([v('build'), `#${v('build')} .leaf.right .turn`]); }
+        } else if (st === 'ethogram') {
+          later.push([id, `#${id} [data-col="fish"]`], [id, `#${id} [data-key]`], turn);
+        } else if (st === 'try') {
+          later.push([id, `#${id} [data-trial="${pt.trial}"][data-pred]`], turn);
+        } else if (st === 'look') {
+          later.push([id, `#${id} .bcard`], [id, `#${id} [data-key="w${n}${pt.k}Final"]`], turn);
+        } else {
+          later.push(turn);
+        }
+      });
+    });
+    const r = 'report' + n;
+    wp.qs.forEach((q) => later.push([r, `#${r} [data-key="rq_${q}"]`]));
+    later.push([r, `#${r} .sticker-spot`], ['checklist', '#checklist .leaf.right .turn']);
+  });
+  if (!errs.length) {
+    for (const [view, sel] of later) {
+      const shown = await p.evaluate(v => !document.getElementById(v).hidden, view);
+      if (!shown) { errs.push('not on ' + view + ' (for ' + sel + ')'); break; }
+      const over = await p.evaluate(v => [...document.querySelectorAll('#' + v + ' .pagebody')].some((b) => b.scrollHeight > b.clientHeight + 2), view);
+      if (over && !overflow.includes(view)) { overflow.push(view); }
+      try {
+        await p.locator(sel).first().click({ timeout: 3000 });
+      } catch (e) {
+        errs.push('could not click ' + sel + ' on ' + view);
+        break;
+      }
+      await p.waitForTimeout(250);
+    }
+  }
+  const routeAll = await p.evaluate(() => document.querySelectorAll('#map svg.route path').length);
+  if (!errs.length && routeAll !== 2 + WPS.length) { errs.push('route legs after waypoint ' + (2 + WPS.length) + ': ' + routeAll); }
+  if (overflow.length) { console.log('overflowing (scrolls inside the page) at ' + width + 'px: ' + overflow.join(', ')); }
   const kept2 = await p.evaluate(() => { const v = JSON.parse(localStorage.getItem('val-guide') || '{}'); return !!(v.report2 && v.report2.val && v.trials.a1 && v.trials.b1 && v.w2aRank && v.w2aRank.tries === 2 && v.w2bRank.tries === 2); });
   if (!kept2) { errs.push('waypoint 2 answers were not kept'); }
   if (route2 !== 3) { errs.push('route legs after waypoint 2: ' + route2); }

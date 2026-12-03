@@ -191,7 +191,12 @@
     // a waypoint is done once its Field Entry's questions are answered (2026-12-02): then
     // the route goes on to the next, and past the last one built, a teaser (waypoint.js)
     const stage = window.GuideWaypoint ? window.GuideWaypoint.stage() : 0;
-    const w1done = stage >= 1, w2done = stage >= 2;
+    // waypoint n is reached once the one before it is done (waypoint 1: once Val is met),
+    // and can be entered once its pages exist; done once its Field Entry is answered
+    const reached = (n) => (n === 1 ? metVal : metVal && stage >= n - 1);
+    const built = (n) => !!(window.GUIDE_PAGES && window.GUIDE_PAGES['stop' + n]);
+    const fill = (t, n) => t.replace('{n}', n).replace('{place}', (M.places.find((p) => p.id === (M.stops.find((s) => s.n === n) || {}).place) || {}).name || '');
+    const nextLabel = (n) => (n === 1 ? M.nextStop : n === 2 ? M.nextStop2 : fill(M.nextStopN, n));
     const stopAt = {};
     M.stops.forEach((s) => { stopAt[s.place] = s; });
     const places = M.places.map((p) => {
@@ -201,17 +206,14 @@
         cls += metVal ? ' open' : ' open next';
         go = ' data-go="meet-val"';
         tag = metVal ? '' : `<span class="tag">${esc(M.startHere)}</span>`;
-      } else if (stop && stop.n === 1 && metVal) {
-        go = ' data-go="stop1"';
-        cls += w1done ? ' open' : ' next open';
-        tag = w1done ? '' : `<span class="tag">${esc(M.nextStop)}</span>`;
-      } else if (stop && stop.n === 2 && w1done) {
-        go = ' data-go="stop2"';
-        cls += w2done ? ' open' : ' next open';
-        tag = w2done ? '' : `<span class="tag">${esc(M.nextStop2)}</span>`;
-      } else if (stop && stop.n === 3 && w2done) {
+      } else if (stop && reached(stop.n) && built(stop.n)) {
+        const done = stage >= stop.n;
+        go = ` data-go="stop${stop.n}"`;
+        cls += done ? ' open' : ' next open';
+        tag = done ? '' : `<span class="tag">${esc(nextLabel(stop.n))}</span>`;
+      } else if (stop && reached(stop.n)) {
         cls += ' next soon';
-        tag = `<span class="tag">${esc(M.teaser3)}</span><span class="tag soon">${esc(M.soon)}</span>`;
+        tag = `<span class="tag soon">${esc(M.soon)}</span>`;
       }
       const label = go ? 'button' : 'div';
       if (!go && stop) { go = ` title="${esc(M.notYet)}"`; }   // a waypoint not reached yet
@@ -219,12 +221,15 @@
         ${p.creatures.map(creatureHTML).join('')}<span class="name">${esc(p.name)}</span>${tag}</${label}>`;
     }).join('');
     // the route is drawn only as far as the explorer has gone
-    const legs = M.stops.filter((s) => s.route && ((metVal && s.n === 1) || (w1done && s.n === 2) || (w2done && s.n === 3)))
+    const legs = M.stops.filter((s) => s.route && reached(s.n))
       .map((s) => `<path d="M${s.route.map((pt) => pt.join(' ')).join(' L')}"/>`).join('');
-    const onward = w2done ? `<span class="turn soon">${esc(M.mapSoon)}</span>`
-                 : w1done ? `<button class="turn" type="button" data-go="stop2">${esc(M.mapNext2)} →</button>`
-                 : metVal ? `<button class="turn" type="button" data-go="stop1">${esc(M.mapNext)} →</button>`
-                          : `<button class="turn" type="button" data-go="meet-val">${esc(M.mapStart)} →</button>`;
+    const last = Math.max(...M.stops.map((s) => s.n)), nxt = stage + 1;
+    const onward = !metVal ? `<button class="turn" type="button" data-go="meet-val">${esc(M.mapStart)} →</button>`
+                 : nxt === 1 ? `<button class="turn" type="button" data-go="stop1">${esc(M.mapNext)} →</button>`
+                 : nxt === 2 ? `<button class="turn" type="button" data-go="stop2">${esc(M.mapNext2)} →</button>`
+                 : nxt > last ? `<span class="turn soon">${esc(M.mapEnd)}</span>`
+                 : built(nxt) ? `<button class="turn" type="button" data-go="stop${nxt}">${esc(fill(M.mapNextN, nxt))} →</button>`
+                              : `<span class="turn soon">${esc(fill(M.mapSoonN, nxt))}</span>`;
     $('map').innerHTML = `<p class="slide">${esc(M.slide)}</p>
       <div class="mapscroll"><div class="mapspread" style="aspect-ratio:${mapW()}/${mapH()}">
         <img class="geo" src="${art(M.drawing ? M.drawing.art : 'map.svg')}" alt="${esc(M.drawing ? M.drawing.alt : '')}">

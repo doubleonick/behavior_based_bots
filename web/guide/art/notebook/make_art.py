@@ -191,6 +191,15 @@ def sketch(c):
       <g transform="translate(14 0) scale(.72)">{hatchling(c)}</g>'''
 
 CREATURES['turtle-hatchling'] = hatchling
+# waypoint 8's early jawless fish, drawn as its living cousin the lamprey (2026-12-03): a
+# long body, a round sucker mouth with no jaws, an eye, seven gill holes in a row, two
+# low fins along the back running into the tail
+CREATURES['lamprey'] = lambda c: f'''<g stroke="{c}" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 50 C12 43 20 40 30 41 C48 42 66 45 80 48 C86 49 92 51 95 53 C90 56 84 57 78 57 C64 58 46 59 30 59 C20 60 12 57 12 50Z" fill="{c}" fill-opacity=".25" stroke-width="2.8"/>
+      <circle cx="10.5" cy="50" r="5.5" fill="{c}" fill-opacity=".35" stroke-width="2.2"/>
+      <circle cx="22" cy="46.5" r="1.9" fill="{c}" stroke="none"/>
+      <g fill="{c}" stroke="none">{''.join(f'<circle cx="{29 + 3.3 * i:.1f}" cy="51.5" r="1.15"/>' for i in range(7))}</g>
+      <path d="M56 44.5 Q63 37 70 46 M74 47 Q82 40 90 50.5 M74 57 Q82 62 92 54" fill="none" stroke-width="2.2"/></g>'''
 write('creatures/turtle-hatchling-nest.svg', sketch(INK), 100, 100)
 for name, draw in CREATURES.items():
     write(f'creatures/{name}.svg', draw(INK), 100, 100)
@@ -202,11 +211,20 @@ STICKERS = {  # name: (shape, badge colour, creature colour)
     'bee': ('circle', '#f2cf4a', '#2b1d0d'), 'flatworm': ('round', '#8a5a44', '#f6e7d2'),
     'seahare': ('circle', '#3f6f9a', '#eaf3fb'), 'frog': ('round', '#4d7d4a', '#eef5e6'),
     'turtle-hatchling': ('circle', '#2c7a83', '#eaf6f2'),
+    'lamprey': ('circle', '#4a6b78', '#eef4f2'),
 }
 for name, (shape, bg, fg) in STICKERS.items():
     badge = '<circle cx="50" cy="50" r="50" fill="%s"/>' % bg if shape == 'circle' else '<rect width="100" height="100" rx="20" fill="%s"/>' % bg
     turn = ' transform="rotate(90 50 50)"' if name == 'woodlouse' else ''
     write(f'stickers/{name}.svg', badge + f'<g transform="translate(14 14) scale(.72)"><g{turn}>{CREATURES[name](fg)}</g></g>', 100, 100)
+# stickers for the roundworm and earthworm (2026-12-03), whose ink drawings were made before this
+# file drew them: taken from their SVGs, recoloured
+def from_file(name):
+    body = open(os.path.join(HERE, f'creatures/{name}.svg')).read()
+    body = body[body.index('>', body.index('<svg')) + 1:body.rindex('</svg>')]
+    return lambda c: body.replace(INK, c)
+for name, bg, fg in [('roundworm', '#8b6b4a', '#f6ead8'), ('earthworm', '#7a5a3c', '#f5e6d6')]:
+    write(f'stickers/{name}.svg', f'<circle cx="50" cy="50" r="50" fill="{bg}"/><g transform="translate(14 14) scale(.72)">{from_file(name)(fg)}</g>', 100, 100)
 write('stickers/val-badge.svg', '<circle cx="50" cy="50" r="50" fill="#E07A2E"/>', 100, 100)
 write('stickers/map-scrap.svg', '<rect width="120" height="76" rx="6" fill="#f0dfb4"/><path d="M12 56 C30 34 44 64 62 44 S92 30 106 40" fill="none" stroke="#9c3d1a" stroke-width="3" stroke-dasharray="4 6" stroke-linecap="round"/><path d="M98 18 l10 10 M108 18 l-10 10" stroke="#9c3d1a" stroke-width="3" stroke-linecap="round"/>', 120, 76)
 write('stickers/question.svg', '<circle cx="50" cy="50" r="50" fill="#efe6cf"/><path d="M36 38 C36 22 64 20 64 38 C64 50 50 50 50 62" fill="none" stroke="#9c3d1a" stroke-width="10" stroke-linecap="round"/><circle cx="50" cy="80" r="6.5" fill="#9c3d1a"/>', 100, 100)

@@ -72,6 +72,12 @@
   W.windowHTML = function (id, label) {
     return `<figure class="window"><canvas id="${id}" aria-label="${K().esc(label)}"></canvas><figcaption>${K().esc(label)}</figcaption></figure>`;
   };
+  // a window with a drawing in it, for a waypoint whose moving window is not made yet
+  // (2026-12-03: waypoints 3 to 8 in their basic form)
+  W.stillHTML = function (art, label, note) {
+    const e = K().esc;
+    return `<figure class="window still">${art ? `<img src="${K().art(art)}" alt="${e(label)}">` : ''}<figcaption>${e(label)}</figcaption></figure>${note ? `<p class="pencilnote center">${e(note)}</p>` : ''}`;
+  };
   // a row of answers to tick, kept in the notebook under `key`
   W.ticks = function (key, answers, now) {
     const e = K().esc;
@@ -129,14 +135,14 @@
         <span class="pageno"></span>
       </div>
       <div class="leaf right">
-        <div class="habitat">${W.windowHTML(id, T.window)}</div>
-        <p class="center"><button class="tag" type="button" id="${id}-play" aria-pressed="false">${e(T.play)}</button></p>
+        ${o.sim ? `<div class="habitat">${W.windowHTML(id, T.window)}</div>
+        <p class="center"><button class="tag" type="button" id="${id}-play" aria-pressed="false">${e(T.play)}</button></p>`
+          : `<div class="habitat">${W.stillHTML(o.still, T.window, T.stillNote)}</div>`}
         ${next(o.next, T.next)}
         <span class="pageno"></span>
       </div>
     </div>`;
-    W.setTrays([o.sim(id)]);
-    W.playTag(id + '-play', T);
+    if (o.sim) { W.setTrays([o.sim(id)]); W.playTag(id + '-play', T); } else { W.stopTrays(); }
   };
 
   // ---------- 2 · What is it doing? Rank the cards ----------
@@ -307,15 +313,15 @@
         <span class="pageno"></span>
       </div>
       <div class="leaf right">
-        <p class="pencilnote">${e(T.noVal)}</p>
+        ${o.sim ? `<p class="pencilnote">${e(T.noVal)}</p>
         <div class="small-window">${W.windowHTML(id, T.valWindow)}</div>
-        <p class="center"><button class="tag" type="button" id="${id}-play" aria-pressed="false">${e(T.play)}</button></p>
+        <p class="center"><button class="tag" type="button" id="${id}-play" aria-pressed="false">${e(T.play)}</button></p>`
+          : (T.noSim ? `<p class="pencilnote">${e(T.noSim)}</p>` : '')}
         ${next(o.next, T.next)}
         <span class="pageno"></span>
       </div>
     </div>`;
-    W.setTrays([o.sim(id)]);
-    W.playTag(id + '-play', T);
+    if (o.sim) { W.setTrays([o.sim(id)]); W.playTag(id + '-play', T); } else { W.stopTrays(); }
     W.onTrials(o.view);
   };
 
@@ -387,12 +393,15 @@
   };
 
   // ---------- how far the expedition has come ----------
-  // 0 after Meet Val; 1 once waypoint 1's Field Entry is answered; 2 once waypoint 2's is
+  // 0 after Meet Val; then the last waypoint whose Field Entry is answered, in order
+  // (waypoint 1's is kept as 'report', the others as 'report2', 'report3', ...)
   const answered = (content, store) => !!(content && content.report && content.report.questions.every((q) => (K().saved()[store] || {})[q.id]));
   W.stage = function () {
     const G = window.GUIDE;
-    if (!answered(G.stop1, 'report')) { return 0; }
-    return answered(G.stop2, 'report2') ? 2 : 1;
+    const entries = [[G.stop1, 'report'], [G.stop2, 'report2']].concat((G.waypoints || []).map((wp) => [wp, 'report' + wp.n]));
+    let n = 0;
+    while (n < entries.length && answered(entries[n][0], entries[n][1])) { n += 1; }
+    return n;
   };
 
   // the reading order of each waypoint's spreads (for page numbers): stop1.js and stop2.js

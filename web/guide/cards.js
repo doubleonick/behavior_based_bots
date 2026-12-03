@@ -47,9 +47,42 @@
     return pts.filter((_, i) => i % 3 === 0).map(([a, b]) => [+a.toFixed(1), +b.toFixed(1)]);
   }
   const STARTS = { '1': [4, 110, -0.70], '1-': [4, 116, -0.80], '2a': [10, 120, -0.84], '2b': [8, 118, -0.5], '3a': [8, 120, -0.45], '3b': [8, 118, -0.74] };
-  const STOPS = { '2b': 1, '3a': 1, '1-': 1 };
+  const STOPS = { '2b': 1, '3a': 1, '1-': 1, decisive: 1, hungry: 1 };
+
+  // the cards from waypoint 4 on (2026-12-03, basic form): their paths are DRAWN to show
+  // the behaviour, not simulated from a wiring as the Braitenberg cards' are. Each gives
+  // points at equal ticks of time (far apart: fast), in the same 128 square.
+  const along = (n, f) => Array.from({ length: n }, (_, i) => f(i / (n - 1)));
+  const line = (n, [x0, y0], [x1, y1], ease) => along(n, (t) => { const u = ease ? ease(t) : t; return [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u]; });
+  const DRAWN = {
+    // swerves away from the source less and less, until it goes straight past it
+    calm: () => along(84, (t) => { const x = 8 + 104 * t, y = 120 - 92 * t, a = 22 * Math.exp(-3 * t) * Math.sin(t * Math.PI * 5);
+      return [x + a * 0.7, y + a * 0.7]; }),
+    // drawn in from far, held at one distance: it circles
+    choosy: () => along(90, (t) => { const r = 26 + 90 * Math.exp(-6 * t), th = 2.4 - 7.5 * t; return [LX + r * Math.cos(th), LY + r * Math.sin(th)]; }),
+    // goes by, ignoring the source, until it is close enough; then turns all at once
+    decisive: () => line(34, [8, 120], [64, 52]).concat(line(9, [68, 47], [93, 35]).slice(1)),
+    // weaves as pulls from several sides add up
+    torn: () => along(70, (t) => [10 + 100 * t + 10 * Math.sin(t * 9), 122 - 108 * t + 8 * Math.sin(t * 6.5 + 1)]),
+    // stays near the source a while, turning often; then roams off in a long run
+    moody: () => along(46, (t) => [LX - 8 + 9 * Math.sin(17 * t) + 4 * Math.sin(31 * t), LY + 10 + 9 * Math.cos(13 * t)])
+      .concat(line(14, [LX - 8, LY + 19], [18, 122]).slice(1)),
+    // heading for the source, and a bump sends it backing away fast
+    startled: () => line(30, [12, 122], [70, 56]).concat(line(9, [70, 56], [124, 92]).slice(1)),
+    // comes close, then keeps its distance, sliding round
+    shy: () => line(24, [10, 120], [70, 58]).concat(along(26, (t) => { const th = 2.3 + 1.9 * t; return [LX + 36 * Math.cos(th), LY + 36 * Math.sin(th)]; }).slice(1)),
+    // straight for the source, slowing as it gets there
+    hungry: () => line(32, [10, 120], [90, 38], (t) => 1 - (1 - t) ** 2),
+    // cruises about, paying the source no attention
+    bored: () => along(70, (t) => [6 + 116 * t, 108 - 30 * t + 16 * Math.sin(t * 8)])
+  };
   const RUNS = {};
-  function run(k) { if (!RUNS[k]) { RUNS[k] = simulate(k, ...STARTS[k]); } return RUNS[k]; }
+  function run(k) {
+    if (!RUNS[k]) {
+      RUNS[k] = DRAWN[k] ? DRAWN[k]().map(([a, b]) => [+a.toFixed(1), +b.toFixed(1)]) : simulate(k, ...STARTS[k]);
+    }
+    return RUNS[k];
+  }
 
   // ---------- the drawings ----------
   // the source: a dot giving off rings (generic: light, a colour, a sound, a wall)
@@ -76,6 +109,10 @@
     const body = `<rect x="22" y="26" width="68" height="96" rx="8" fill="#fbf7ec" stroke="${INK}" stroke-width="1.8"/>`;
     const sensor = (x) => `<rect x="${x}" y="18" width="16" height="12" rx="2" fill="#fff" stroke="${INK}" stroke-width="1.6"/>`;
     const wheel = (x) => `<rect x="${x}" y="82" width="10" height="30" rx="3" fill="${INK}"/>`;
+    // a card whose inside is not a plain wire (a nerve cell, layers): drawn later
+    if (!/^(one|same|cross)[+-]$/.test(w)) {
+      return `<svg viewBox="0 0 112 140" aria-hidden="true">${body}${sensor(26)}${sensor(70)}${wheel(14)}${wheel(88)}<rect x="36" y="48" width="40" height="34" rx="6" fill="none" stroke="${INK}" stroke-width="1.6" stroke-dasharray="4 3"/><text x="56" y="72" font-family="Kalam, cursive" font-size="20" fill="${INK}" text-anchor="middle">?</text></svg>`;
+    }
     const plus = w.endsWith('+'), c = plus ? '#1F8A4C' : '#C2364A';
     const sign = (x, y) => `<text x="${x}" y="${y}" font-family="Kalam, cursive" font-size="20" font-weight="700" fill="${c}" text-anchor="middle">${plus ? '+' : '−'}</text>`;
     if (w.startsWith('one')) {

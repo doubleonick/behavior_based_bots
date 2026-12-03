@@ -392,6 +392,13 @@ pair. Waypoint 2's build is two spreads (was five): since 2026-12-03 the setup i
 once, marked "do this twice, once on each Atom", with the right module's servo side in one line. No links back to other builds:
 they led out of the waypoint.
 
+**Waypoints 3 to 8 in basic form (2026-12-03).** Every waypoint to the ethology one now
+exists in the guide in the waypoint structure, with placeholders where content is still
+to come (moving windows, builds, stories, waypoint 5's creature). Waypoint 3c leaves out
+"What is it doing?"; waypoint 8 replaces Watch and "What is it doing?" with Watch and
+count (the ethogram, and its time budget as a bar) and "What's inside this Val?" (the
+cards ranked into four layers). Details in `FUTURE_WORK.md`.
+
 **Waypoint 0 has no build (owner, 2026-12-02).** The builds repeated each other, and
 building Val's body before it could do anything stalled the opening. Meet Val and Wake
 Val up are now one spread: predict, then switch Val on on the page, and its face says

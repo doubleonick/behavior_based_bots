@@ -558,3 +558,26 @@ button.sticker-spot{background:none;cursor:pointer}
 .buildlabel{margin:6px 0 2px}
 .buildref{display:flex;flex-direction:column;align-items:center;gap:6px;margin:10px 0;text-align:center}
 .buildref img{max-width:100%}
+
+/* ---------- waypoints 3 to 8, basic form (2026-12-03) ---------- */
+/* a window with a still drawing, until its moving window is made */
+.window.still{border:1.2px dashed #b9a982;border-radius:6px;padding:10px 10px 4px;background:rgba(255,255,255,.35)}
+.window.still img{width:62%;height:auto;display:block;margin:6px auto}
+/* three badges on one rung (waypoint 3): smaller, overlapping */
+.checklist .badge.duo.trio img{width:22px;height:22px}
+.checklist .badge.duo.trio img + img{margin-left:-9px}
+/* the ethogram: a tally for each act, the creature and the hidden Val side by side */
+.ethogram{width:100%;border-collapse:collapse;font:400 15px var(--hand);color:var(--ink)}
+.ethogram th{font-weight:400;text-align:left;padding:2px 4px}
+.ethogram thead th{font:13px var(--print-sc);letter-spacing:.08em;color:var(--pencil);text-align:center}
+.ethogram td{padding:2px 4px;text-align:center;border-bottom:1px solid #e2d6b8}
+.ethogram .pick{font:400 15px var(--hand);background:none;border:1.2px solid #b9a982;border-radius:12px;padding:0 8px;cursor:pointer;color:var(--ink);min-width:64px}
+.ethogram .marks{color:var(--pen);letter-spacing:1px}
+/* the time budget: each act's share of the tallies, as one bar */
+.budget{display:flex;height:20px;border:1.2px solid var(--ink);border-radius:4px;overflow:hidden;font:11px var(--print-sc)}
+.budget span{display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--ink)}
+.budget.empty{border-style:dashed;border-color:#b9a982}
+/* three cards on Look inside (waypoint 8): side by side, smaller */
+.lookcards.three{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px}
+.lookcards.three .bcard{zoom:.5}
+.ethogram + .write{margin-top:14px}

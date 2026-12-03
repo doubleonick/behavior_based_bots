@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-03** · Waypoints 3 to 8 in their basic form (owner: "the basic form of the waypoints out to the ethology waypoint"): 3a roundworm (two ToF, same-side −, In love), 3b hummingbird (DLights, crossed −, Explorer), 3c earthworm (light − and damp +, shorter), 4 sea hare (habituation), 5 Vehicle 4 (creature not chosen: placeholder), 6 desert ant (potential field), 7 roundworm again (memory), 8 jawless fish in the ethology variant (count acts and see the time budget, then guess a hidden Val's layers). Each has a badge, a Field Entry and a place on the map; the checklist's rungs now name waypoints 3, 4, 6, 7, 8. Placeholders: still drawings in the watch windows, a build page per part, the story, place names, waypoint 5's creature, card names and their drawn (not simulated) paths. See *Waypoints 3 to 8, basic form*.
 - **2026-12-03** · Meet Val introduces the Atom (owner: "Atom" was new when the Waypoint 2 setup said "once on each Atom"): Val's brain is a small square computer called an Atom, its top is the face and the button, and it sits on the Motion, which holds the battery and turns the wheels. To fit, the prediction moved to the right-hand page, just above the switch.
 - **2026-12-03** · Waypoint 2's setup shown once, marked "do this twice, once on each Atom" (owner), with one line for the right module's servo side. Waypoint 2's build is now two spreads. **Dropped:** the second set of setup cards and the stand-in right-servo photo (`setup/v2/02_mount_servo_right_standin.webp`, no longer used).
 - **2026-12-03** · The sea turtle hatchling developed (owner: "mostly the drawing, but a little bit of everything"). Redrawn in `make_art.py` (long front flippers, one reaching and one swept back; a shell with its scutes; eyes on the sides of the head), with a new sketch of it crawling from its nest with broken shells and flipper tracks (`creatures/turtle-hatchling-nest.svg`) and a matching sticker. More facts (the mother leaves, two months, fits in a hand, nobody shows them the way). The beach window shows the hatchling before Play, sand grain, shells in the nest and the moon's path on the water. **Correction:** hatchlings used to emerge facing any way, and 4 in 10 first crawled into the dunes, which read as lost; now they come out facing roughly down the beach (±75°) and all 40 simulated reach the sea in 4–8 s. A third 2b trial, *lamp behind Val* (like a street light behind the dunes), and a line in Look inside on why turtle beaches are kept dark.
@@ -1103,3 +1104,37 @@ A web interface that carries the instructions, with a game/story layer:
 - 2026-10: setup now opens with 0.5 s of white static and tunes back into the face
   afterwards (`Static.h`, `Face::tuneIn`). Mock-ups were made on a design canvas
   before coding.
+
+## Waypoints 3 to 8, basic form (2026-12-03)
+
+The owner asked for the basic form of every waypoint up to the ethology one before the
+week's usage ran out. Built in `web/guide/content/waypoints.js` (words) and
+`web/guide/stops.js` (layout, one generic file instead of one per waypoint), using
+`waypoint.js`'s pages, so later waypoints only add content.
+
+- **What is real:** the steps, the ranking with its nudge and answer, the predictions,
+  the trials, the cards to flip, the Field Entries and badges, the map's places and
+  routes, the checklist rungs. Waypoint 3a and 3b's Try windows run the two-module Val
+  with − wires (`tray.js` gained a − wire for two eyes: more light, less push, and Val
+  stops near the lamp; the box in 3a is drawn as the lamp). Waypoint 8's ethogram tallies
+  acts for the fish and a hidden Val, and shows each column's time budget as a bar.
+- **Placeholders:** the watch windows show a still drawing ("the moving window comes
+  later"); each part's build is one spread naming what changes, with no steps; the stories
+  and place names are in [brackets]; waypoint 5 has no creature (a question-mark badge, no
+  checklist rung); the nine new cards (Calm, Choosy, Decisive, Torn, Moody, Startled, Shy,
+  Hungry, Bored) are placeholder names, their fronts' paths are drawn to show the
+  behaviour rather than simulated from a wiring, and their backs show a dashed "?" for
+  the inside; waypoint 8's hidden presets, hint ladder and face symbols are not in the
+  firmware; habituation (waypoint 4) and the off switch for memory (waypoint 7) are not
+  in Val's firmware.
+- **Unverified on Val:** that same-side − ToF wires make Val come to a box and stay
+  (medium confidence); that the Color Unit sees blue tape from Val's height (medium);
+  that pure crossed − visits a lamp and leaves rather than passing by (medium, from the
+  simulation only).
+- **Map spots** (placeholders until the redraw): Tide Pools on the lower shore, the Ridge,
+  the Dry Plain in the lower-right grassland, the Forest Floor under the mountains, the
+  River Mouth where the river meets the sea.
+- **Corrected:** the map's waypoint-3 teaser ("Something out there can stay…") is gone:
+  every waypoint now unlocks by one rule (reached once the one before is done; open once
+  its pages exist; "coming soon" otherwise).
+
