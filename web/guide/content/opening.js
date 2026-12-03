@@ -121,7 +121,9 @@ window.GUIDE = {
     story: '[The story for this waypoint: in the workshop, the robot you will take on the expedition. The owner writes it.]',
     lines: [
       'Val Brooks is a robot. It will come with you on the whole expedition.',
-      'Val starts with almost nothing, like the first cells: no senses, no way to move. Just a little brain, a battery, and a face.'
+      'Val starts with almost nothing, like the first cells: no senses, no way to move. Just a little brain, a battery, and a face.',
+      // (owner, 2026-12-03) "Atom" is used in the builds, so it is introduced here
+      "Val's brain is a small square computer called an Atom. Its top is Val's face, and pressing the face is Val's button. The Atom sits on a base called the Motion, which holds the battery and can turn Val's wheels."
     ],
     bodyArt: 'build/v1/s4.webp',
     bodyAlt: "Val's body: the frame, the Atom Motion with its battery, and the Atom Matrix, its face, at the back",

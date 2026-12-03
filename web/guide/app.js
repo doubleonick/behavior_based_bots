@@ -250,14 +250,15 @@
         <span class="uline" aria-hidden="true"></span>
         <p class="sub">${esc(V.sub)}</p>
         <div class="placeholder">${esc(V.story)}</div>
-        ${V.lines.map((l) => `<p class="write">${esc(l)}</p>`).join('')}
+        ${V.lines.slice(0, -1).map((l) => `<p class="write">${esc(l)}</p>`).join('')}
         <img class="pro-art valbody" src="${art(V.bodyArt)}" alt="${esc(V.bodyAlt)}">
-        <label class="fill">${esc(V.predict)} <input id="predict" type="text" maxlength="60" value="${esc(saved.predict || '')}"></label>
+        <p class="write">${esc(V.lines[V.lines.length - 1])}</p>
         <button class="turn back" type="button" data-go="prologue3">← ${esc(G.nav.back)}</button>
         <span class="pageno"></span>
       </div>
       <div class="leaf right">
         <p class="runhead">${esc(W.runhead)}</p>
+        <label class="fill">${esc(V.predict)} <input id="predict" type="text" maxlength="60" value="${esc(saved.predict || '')}"></label>
         <div class="valstage">
           <div class="atom" id="valface" role="img" aria-label="${esc(woke ? W.faceResting : W.faceOff)}"></div>
           <div class="saybubble" id="saybubble" aria-live="polite"></div>
