@@ -81,7 +81,7 @@ const { chromium } = require('playwright');
   const stop2 = [
     ['map', '#map .place.next'], ['stop2', '#stop2 .leaf.right .turn'],
     ...half('a'),
-    ...[1, 2, 3].map((k) => ['build-v2-' + k, '#build-v2-' + k + ' .leaf.right .turn']),
+    ...[1, 2].map((k) => ['build-v2-' + k, '#build-v2-' + k + ' .leaf.right .turn']),
     ['w2a-try', '#w2a-try [data-trial="a1"][data-pred="turned away"]'], ['w2a-try', '#w2a-try .leaf.right .turn'],
     ['w2a-look', '#w2a-look .bcard'], ['w2a-look', '#w2a-look [data-key="w2aFinal"]'], ['w2a-look', '#w2a-look .leaf.right .turn'],
     ['stop2b', '#stop2b .leaf.right .turn'],

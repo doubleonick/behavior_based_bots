@@ -388,7 +388,8 @@ For 2b the DLights stay in Port B, so the two DLight cables are swapped across (
 the other module's Port B), then both are set up again.
 **Less repeating (owner, 2026-12-02, second pass):** the right side is "build a second
 Vehicle 1, with one change: its servo on the right": only that step is drawn, then the
-pair. Waypoint 2's build is three spreads (was five). No links back to other builds:
+pair. Waypoint 2's build is two spreads (was five): since 2026-12-03 the setup is shown
+once, marked "do this twice, once on each Atom", with the right module's servo side in one line. No links back to other builds:
 they led out of the waypoint.
 
 **Waypoint 0 has no build (owner, 2026-12-02).** The builds repeated each other, and

@@ -101,23 +101,19 @@ window.GUIDE.build = {
        { step: 'pair', parts: [], w: 230 },
        { placeholder: '[Join the two, left beside right: still to be drawn.]' }]
     ],
-    // each module is set up on its own: its servo's side, its + wire, dark and bright
+    // each module is set up on its own Atom: the same sequence twice (owner, 2026-12-03:
+    // "just indicate the sequence will happen twice, once per Atom"); only the servo's side differs
     'setup-v2': [
-      [{ title: 'setup' }, { legend: true }, { label: 'The left module: servo on the left' },
+      [{ title: 'setup' }, { legend: true },
+       { label: 'Do this twice, once on each Atom: first the left module, then the right.' },
        { cards: [{ photo: 'v1/01_face_greeting', alt: "Val's face, talking" },
                  { photo: 'v1/02_mount_servo_left', alt: 'Which side is the servo on: the dot bottom-left', press: ['short', 'long'] },
-                 { photo: 'v1/03_wire_plus', alt: 'The wire: a green plus', press: ['short', 'long'] }] }],
-      [{ cards: [{ photo: 'v1/04_dark_point_moon', alt: 'Dark: the moon, with the meter', press: ['hand', 'long'] },
-                 { photo: 'v1/05_bright_point_sun', alt: 'Bright: the sun, with the meter', press: ['lamp', 'long'] },
-                 { photo: 'v1/06_check', alt: 'Done: a check mark' }], top: 30 }],
-      [{ label: 'The right module: servo on the right' },
-       { cards: [{ photo: 'v1/01_face_greeting', alt: "Val's face, talking" },
-                 { photo: 'v2/02_mount_servo_right_standin', alt: 'Which side is the servo on: the dot bottom-right (a stand-in: the left photo turned over)', press: ['short', 'long'] },
-                 { photo: 'v1/03_wire_plus', alt: 'The wire: a green plus', press: ['short', 'long'] }] }],
+                 { photo: 'v1/03_wire_plus', alt: 'The wire: a green plus', press: ['short', 'long'] }] },
+       { label: 'On the right module, choose the servo on the right.' }],
       [{ cards: [{ photo: 'v1/04_dark_point_moon', alt: 'Dark: the moon, with the meter', press: ['hand', 'long'] },
                  { photo: 'v1/05_bright_point_sun', alt: 'Bright: the sun, with the meter', press: ['lamp', 'long'] },
                  { photo: 'v1/06_check', alt: 'Done: a check mark' }], top: 30 },
-       { placeholder: "[Stand-in] the right module's servo-side screen is the left one's photo turned over, until it is photographed." }]
+       { label: 'Then the same again on the other Atom.' }]
     ],
     // 2b: the DLights stay in Port B (owner, 2026-12-02), so the wires are crossed by
     // swapping the two DLight cables across, each to the other module's Port B
