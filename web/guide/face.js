@@ -72,22 +72,29 @@
   }
 
   // '#0096ff' or 'rgb(0, 150, 255)' to [r, g, b]
-  function rgb(css) {
-    const s = css.trim();
+  function rgb(css, fallback) {
+    const s = (css || '').trim();
+    if (!s) { return fallback; }
     if (s[0] === '#') {
       const h = s.length === 4 ? s.slice(1).split('').map((d) => d + d).join('') : s.slice(1, 7);
       return [0, 2, 4].map((k) => parseInt(h.slice(k, k + 2), 16));
     }
     const m = s.match(/\d+(\.\d+)?/g);
-    return m ? m.slice(0, 3).map(Number) : [0, 0, 0];
+    return m ? m.slice(0, 3).map(Number) : fallback;
   }
 
   function mount(grid, opts) {
     const o = opts || {};
     const words = o.words || [];
-    const style = getComputedStyle(grid);
-    const COL = { eye: rgb(style.getPropertyValue('--val-eye')), mouth: rgb(style.getPropertyValue('--val-mouth')) };
-    const OFF = rgb(style.getPropertyValue('--val-led-off'));
+    // the colours are read when Val is switched on, not when the page is drawn: a page
+    // still hidden may not have its style yet (2026-12-03: the owner saw no face at all on
+    // their device); the firmware's colours if the style gives none
+    let COL = null, OFF = null;
+    function colours() {
+      const style = getComputedStyle(grid);
+      COL = { eye: rgb(style.getPropertyValue('--val-eye'), [0, 150, 255]), mouth: rgb(style.getPropertyValue('--val-mouth'), [255, 110, 0]) };
+      OFF = rgb(style.getPropertyValue('--val-led-off'), [58, 60, 64]);
+    }
     grid.innerHTML = '';
     const cells = [];
     for (let k = 0; k < 25; k++) { const i = document.createElement('i'); grid.appendChild(i); cells.push(i); }
@@ -96,6 +103,7 @@
 
     // a light on the page: off is the cover's grey; lit, its colour with a glow
     function show() {
+      if (!COL) { colours(); }
       g.px.forEach((p, k) => {
         if (p.i <= 0.02) { cells[k].style.background = ''; cells[k].style.boxShadow = ''; return; }
         const s = Math.min(1, p.i / BASE), c = COL[p.c];
@@ -105,10 +113,13 @@
       });
     }
 
-    let start = 0, raf = 0, rested = false;
-    function frame(now) {
+    // timers, not animation frames: some browsers hold animation frames back in a page shown
+    // inside another (as the guide is when published), and then nothing moved
+    let start = 0, timer = 0, rested = false;
+    const later = () => { timer = setTimeout(frame, 40); };
+    function frame() {
       if (!grid.isConnected) { return; }   // the page was turned and redrawn
-      const ms = now - start;
+      const ms = performance.now() - start;
       const n = Math.floor(ms / FRAME_MS);
       g.clear();
       if (n < HELLO.length) {
@@ -124,23 +135,24 @@
         if (o.bubble && rest > BUBBLE_AFTER_MS) { o.bubble.classList.remove('on'); }
       }
       show();
-      raf = requestAnimationFrame(frame);
+      later();
     }
     function hello() {
-      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      colours();
       start = performance.now();
       rested = false;
       if (o.onTalk) { o.onTalk(); }
-      raf = requestAnimationFrame(frame);
+      frame();   // the first shape at once, on the press
     }
     // the resting face straight away, without hello (a page shown again after hello)
     function rest() {
-      cancelAnimationFrame(raf);
+      clearTimeout(timer);
       start = performance.now() - HELLO.length * FRAME_MS - BUBBLE_AFTER_MS - 1;
       rested = true;
-      raf = requestAnimationFrame(frame);
+      frame();
     }
-    function stop() { cancelAnimationFrame(raf); }
+    function stop() { clearTimeout(timer); }
     show();
     return { hello, rest, stop };
   }
