@@ -83,10 +83,8 @@
     const pool = g.createRadialGradient(p[0], p[1], 4, p[0], p[1], reach || 170);
     pool.addColorStop(0, s.col.lit); pool.addColorStop(0.35, 'rgba(255,246,207,.55)'); pool.addColorStop(1, 'rgba(255,246,207,0)');
     g.fillStyle = pool; g.fillRect(0, 0, SIZE, SIZE);
-    g.fillStyle = s.col.rim; g.beginPath(); g.arc(p[0], p[1], 8, 0, TAU); g.fill();
-    g.strokeStyle = s.col.rim; g.lineWidth = 1.4;
-    [14, 21].forEach((r, i) => { g.globalAlpha = [0.6, 0.3][i]; g.beginPath(); g.arc(p[0], p[1], r, 0, TAU); g.stroke(); });
-    g.globalAlpha = 1;
+    // (no source symbol here: the cards keep it; in a habitat the light itself shows
+    // where the lamp is. Owner, 2026-12-05)
   }
   // a cardboard box from above
   function box(g, x, y, w, h, rim) {

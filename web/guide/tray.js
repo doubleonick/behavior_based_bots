@@ -360,10 +360,7 @@
     const pool = g.createRadialGradient(LAMP[0], LAMP[1], 4, LAMP[0], LAMP[1], 190);
     pool.addColorStop(0, this.col.lit); pool.addColorStop(0.35, 'rgba(255,246,207,.55)'); pool.addColorStop(1, 'rgba(255,246,207,0)');
     g.fillStyle = pool; g.fillRect(0, 0, SIZE, SIZE);
-    g.fillStyle = this.col.rim; g.beginPath(); g.arc(LAMP[0], LAMP[1], 9, 0, Math.PI * 2); g.fill();
-    g.strokeStyle = this.col.rim; g.lineWidth = 1.5;
-    [15, 23].forEach((r, i) => { g.globalAlpha = [0.6, 0.3][i]; g.beginPath(); g.arc(LAMP[0], LAMP[1], r, 0, Math.PI * 2); g.stroke(); });
-    g.globalAlpha = 1;
+    // (no source symbol: the cards keep it; here the pool of light shows the lamp. Owner, 2026-12-05)
   };
   window.Tray = Tray;
 })();
