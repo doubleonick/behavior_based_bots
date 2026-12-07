@@ -10,8 +10,9 @@
             and, if switched on below, in ports where no I2C sensor answers:
               M5 Reflective IR Unit or M5 Light Unit   Port A only (a level, on G32)
               M5 Key Unit              Port C (a button; its LED shows the wire's colour)
+              M5 Mini PDM Unit         the port MIC_PORT names (a microphone: how loud)
             These can't say what they are, so Val only uses them where PORT_A_UNIT /
-            ASSUME_KEY_ON_PORT_C say. Switch one "off" (x) in setup if it isn't there.
+            ASSUME_KEY_ON_PORT_C / MIC_PORT say. Switch one "off" (x) in setup if it isn't there.
             The usual layout: Color or ToF in Port B, IR or Light Unit in Port A,
             Key in Port C.
 
@@ -22,6 +23,7 @@
     ReflectiveIRSensor.h / .cpp            reflective IR (Port A, a level)
     LightUnitSensor.h / .cpp               Light Unit (Port A, a level)
     KeySensor.h / .cpp                     key (Port C)
+    MicSensor.h / .cpp                     microphone (the port MIC_PORT names)
     Spikes.h / Spikes.cpp                  the wiring's spikes, shown while driving
     Static.h                               white static (into setup, and tuning back in)
     MotionServo.h / MotionServo.cpp        the servo
@@ -89,6 +91,7 @@
 #include "LightUnitSensor.h"
 #include "DLightSensor.h"
 #include "KeySensor.h"
+#include "MicSensor.h"
 #include "Palette.h"
 #include "Connection.h"
 #include "SetupMode.h"
@@ -110,6 +113,13 @@ const uint8_t LED_BRIGHTNESS = 20;    // keep low: the matrix is very bright and
 #endif
 #ifndef ASSUME_KEY_ON_PORT_C
 #define ASSUME_KEY_ON_PORT_C 0        // 1 = an M5 Key Unit in Port C
+#endif
+// The Mini PDM Unit (a microphone): which port it is in, 'A', 'B' or 'C', or NO_MIC.
+// Val then checks it is really sending sound. How loud counts as the stimulus; the
+// servos' whine (high-pitched) is mostly filtered out: see MIC_LOWPASS_HZ in MicSensor.h.
+#define NO_MIC 0
+#ifndef MIC_PORT
+#define MIC_PORT NO_MIC
 #endif
 
 // The Color Unit's colours (used when its channel is magenta, yellow or cyan). Each
@@ -230,6 +240,8 @@ DLightSensor   dLight[PORT_COUNT]         = {DLightSensor(PORT_A), DLightSensor(
 ReflectiveIRSensor reflectiveIR(PORT_A);   // in Port A if PORT_A_UNIT says so
 LightUnitSensor lightUnit(PORT_A);         // in Port A if PORT_A_UNIT says so
 KeySensor key(PORT_C);                     // assumed in Port C when no I2C sensor answers
+MicSensor mic(MIC_PORT == 'B' ? PORT_B : (MIC_PORT == 'C' ? PORT_C : PORT_A));   // where MIC_PORT says
+const int MIC_INDEX = (MIC_PORT == 'A') ? 0 : ((MIC_PORT == 'B') ? 1 : ((MIC_PORT == 'C') ? 2 : -1));
 const int PORT_A_INDEX = 0;
 const int PORT_C_INDEX = 2;
 
@@ -359,6 +371,8 @@ bool detectPort(int i) {
     wires[i].sensor = &distanceSensor[i];
   } else if (dLight[i].begin()) {
     wires[i].sensor = &dLight[i];
+  } else if (i == MIC_INDEX && mic.begin()) {
+    wires[i].sensor = &mic;             // nothing answered: the microphone the settings name
   } else if (i == PORT_A_INDEX && PORT_A_UNIT == IR_UNIT && reflectiveIR.begin()) {
     wires[i].sensor = &reflectiveIR;    // nothing answered: the reflective IR the settings name
   } else if (i == PORT_A_INDEX && PORT_A_UNIT == LIGHT_UNIT && lightUnit.begin()) {
@@ -407,6 +421,8 @@ bool anyWireNeedsSetup() {
 
 // Is port i holding a unit Val only assumed (and might really be empty)?
 // A key that has been pressed has proved it is there.
+// (A microphone is never assumed: it proved it is there by sending sound, and if it
+// goes quiet in a way only an empty port can, it says it has stopped answering.)
 bool isAssumedUnit(int i) {
   if (wires[i].sensor == &reflectiveIR || wires[i].sensor == &lightUnit) {
     return true;
@@ -511,7 +527,7 @@ void startSetup(bool full) {
   if (full) {
     Serial.printf("Full setup: %d sensor(s)\n", count);
     if (count == 0) {
-      Serial.println("No sensor found. Is it plugged in? A Light Unit, Reflective IR or Key can't say what it is: switch it on with PORT_A_UNIT or ASSUME_KEY_ON_PORT_C at the top of this sketch (Light Unit and Reflective IR: Port A only).");
+      Serial.println("No sensor found. Is it plugged in? A Light Unit, Reflective IR, Key or microphone can't say what it is: switch it on with PORT_A_UNIT, ASSUME_KEY_ON_PORT_C or MIC_PORT at the top of this sketch (Light Unit and Reflective IR: Port A only).");
     }
   } else {
     Serial.printf("Setup for %d new sensor(s)\n", count);

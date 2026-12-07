@@ -7,7 +7,7 @@
 [  3.00s] | sum +0.00 -> servo 90 deg | Talking
 [  3.48s] Face: Neutral
 [  3.49s] Full setup: 0 sensor(s)
-[  3.49s] [  3.49s] No sensor found. Is it plugged in? A Light Unit, Reflective IR or Key can't say what it is: switch it on with PORT_A_UNIT or ASSUME_KEY_ON_PORT_C at the top of this sketch (Light Unit and Reflective IR: Port A only).
+[  3.49s] [  3.49s] No sensor found. Is it plugged in? A Light Unit, Reflective IR, Key or microphone can't say what it is: switch it on with PORT_A_UNIT, ASSUME_KEY_ON_PORT_C or MIC_PORT at the top of this sketch (Light Unit and Reflective IR: Port A only).
    >> t=3.49s setup STARTS
 [ 10.60s] Mount: left
    >> t=10.60s setup ends

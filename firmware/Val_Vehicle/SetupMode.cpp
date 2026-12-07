@@ -373,7 +373,7 @@ void SetupMode::draw() {
     }
   } else if (_phase == LOW_POINT || _phase == HIGH_POINT) {
     // Icons depend on the kind of sensor: moon/sun for light, small/big square for
-    // distance and reflective IR (both are "how close")
+    // distance and reflective IR (both are "how close"), low/tall bars for sound
     drawDots(t);
     Sensor* s = _wires[_wire]->sensor;
     bool low = (_phase == LOW_POINT);
@@ -382,6 +382,13 @@ void SetupMode::draw() {
         _canvas.putRows(Icons::FAR, '#', Palette::TEAL, pulse * 0.7f);
       } else {
         _canvas.putRows(Icons::NEAR, '#', Palette::TEAL, pulse);
+      }
+    } else if (s->typeCode() == 'M') {
+      // microphone: low bars for quiet, tall bars for loud (provisional pictures)
+      if (low) {
+        _canvas.putRows(Icons::QUIET, '#', Palette::PURPLE, pulse * 0.7f);
+      } else {
+        _canvas.putRows(Icons::LOUD, '#', Palette::PURPLE, pulse);
       }
     } else {
       if (low) {

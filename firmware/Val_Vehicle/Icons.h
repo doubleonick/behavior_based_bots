@@ -15,6 +15,8 @@ const char* const MOON[5]  = {".....", ".##..", "#....", "#....", ".##.."};   //
 const char* const SUN[5]   = {".....", "#..#.", ".##..", ".##..", "#..#."};   // light: lit
 const char* const FAR[5]   = {".....", ".....", ".##..", ".##..", "....."};   // small = far away
 const char* const NEAR[5]  = {".....", "####.", "#..#.", "#..#.", "####."};   // big = close
+const char* const QUIET[5] = {".....", ".....", ".....", ".....", "####."};   // sound: quiet (flat bars; provisional)
+const char* const LOUD[5]  = {".....", "#..#.", "#.##.", "####.", "####."};   // sound: loud (tall bars; provisional)
 const char* const CHECK[5] = {".....", "....#", "...#.", "#.#..", ".#..."};
 const char* const NO_SENSOR[5] = {"#####", "##.##", "#.#.#", "##.##", "#####"};   // setup found no sensor: an empty box, crossed
 const char* const LETTER_L[5] = {".....", "#....", "#....", "#....", "####."};   // Color Unit: feel light

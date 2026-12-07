@@ -89,6 +89,7 @@ sensor answering in the same port always wins):
 |---|---|---|---|---|
 | Val_Vehicle, Val_Field | Reflective IR or Light Unit | Port A only (a level on G32) | `PORT_A_UNIT IR_UNIT` / `LIGHT_UNIT` | off (`NO_UNIT`) |
 | Val_Vehicle, Val_Field | Key Unit | Port C | `ASSUME_KEY_ON_PORT_C 1` | off |
+| Val_Vehicle | Mini PDM Unit (microphone) | the port named | `MIC_PORT 'A'` / `'B'` / `'C'` | off (`NO_MIC`) |
 | Val_Brooks | Key Units (bumpers) | left Port A, right Port C | `BUMPERS 3` (1: one Key in C; 2: bump switches on C) | on (3) |
 | Val_Brooks | Reflective IR | Port B (on/off) | `ASSUME_IR_ON_PORT_B 1` | on |
 
@@ -166,6 +167,30 @@ follows them), and can drive a Key's LED once the Key has been pressed.
   answers there. While only assumed (and for a key, until it is first pressed), Val
   keeps looking for an I2C sensor in that port every 5 s and uses one if it appears.
 
+## The Mini PDM Unit (microphone; not yet tried on the robot, 2026-12-07)
+
+An SPM1423 PDM microphone. The Atom drives its clock and reads one bit per tick from
+it; the ESP32's I2S unit 0 turns that into 16-bit samples (the firmware uses 22050 a
+second, so a clock of about 1.4 MHz; the SPM1423 wants roughly 1.0 to 3.25 MHz).
+
+- **One per Atom.** Only I2S unit 0 can receive PDM. A two-module Val can have one
+  ear per module.
+- **Wires:** yellow = data, white = clock, from M5Stack's Core example (data G21,
+  clock G22) and this repo's tested rule that yellow lands on a port's first pin.
+  Port B is wired the other way round, so there data is G33. *(medium-high
+  confidence; `MIC_WIRES_SWAPPED 1` swaps them)*
+- **Channel:** `I2S_CHANNEL_FMT_ONLY_RIGHT`, as M5Stack's example. *(medium
+  confidence on this board package)*
+- **Is it there?** It can't say what it is. With the data pin pulled down, an empty
+  port gives the same sample every time; a microphone always wobbles a little, even
+  in a quiet room. `MicSensor::begin()` listens for about 0.1 s and says no if the
+  samples barely change; while running, half a second of perfectly still samples
+  counts as unplugged. *(medium confidence: if a real microphone is ever that still
+  in a very quiet room, this would need a lower bar)*
+- **The servos' noise:** `MIC_LOWPASS_HZ` (400 Hz to start, a guess) keeps only the
+  low part of the sound. `firmware/tools/Mic_Test` measures what the servos really
+  make at each speed, in five bands, so the cut-off can be chosen from data.
+
 ## Grove ports and what they can do
 
 All three ports supply **5 V** on the red wire. ESP32 pins are **3.3 V only**.
@@ -194,6 +219,7 @@ values.
 | Reflective IR | **level on G32, T**; on/off on G26, T | **on/off only on G33, T** | on/off only, E | no (not I2C) | no | Port A, a level (Brooks: Port B, on/off) |
 | Light Unit (U021) | **level on G32, T**; on/off on G26, T | **on/off only on G33, T** | on/off only, E | no (not I2C) | no | Port A, a level |
 | Key | **button G32, LED G26, T** | **button G23, LED G33, T** | **button G22, LED G19, T** | no (not I2C) | no | Port C (Brooks: A and C) |
+| Mini PDM (SPM1423 microphone) | data G26, clock G32, E | data G33, clock G23, E | data G19, clock G22, E | no (not I2C) | checks it is sending sound | Val_Vehicle, the port `MIC_PORT` names |
 
 Notes:
 - **Port B is wired the other way round:** a unit's first wire lands on G33, its second

@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-07** · The Mini PDM microphone (owner has the units): `MicSensor` in `shared/` and in Val_Vehicle (`MIC_PORT 'A'/'B'/'C'`; loudness below `MIC_LOWPASS_HZ`, 400 Hz to start), `examples/Ex8_Mini_PDM`, and `tools/Mic_Test` for measuring the servos' noise and trying filters and behaviours (bands, onsets, one pitch, a learned noise print per speed). Host test `vehicle_mic`. Not yet run on the robot; the quiet/loud setup pictures are provisional. See *Hearing: the Mini PDM microphone*.
 - **2026-12-05** · Owner: the generic source symbol (dot and rings) stays on the cards but is gone from the habitat windows (`tray.js`, `scenes.js`), where it was distracting and drawn over the real source; the pool of light now shows where a lamp is.
 - **2026-12-03** · Every Watch and Try page of waypoints 3 to 8 now has a moving window (`web/guide/scenes.js`) instead of a still drawing: the creature in its habitat, and a simulated Val for each trial. Waypoint 8's Watch and count switches between the fish and the hidden Val. Correction: the earthworm's Val is light + and damp − (it was written the wrong way round). See *Waypoints 3 to 8, basic form*.
 - **2026-12-03** · In the guide: the seven new cards (Patient, Picky, Cautious, Attracted, Repulsed, Equally attracted, Persistent) replace the nine placeholders, each with a hand-drawn front and a mechanism back. Waypoint 5 is 5a the toad (Picky) and 5b the tick (Patient); waypoint 6 is 6a the ant round a rock (Attracted and Repulsed; Look inside sets Attracted beside Aggressive: the same behaviour, a different inside) and 6b the ant between two pulls (Equally attracted, two lamps); waypoint 4's Try puts the same box back in Val's way five times; waypoint 8's layers are Afraid, Repulsed, Aggressive, Explorer. Toad and tick on the map and the checklist. See *Behaviour cards beyond Braitenberg*.
@@ -1077,7 +1078,56 @@ A web interface that carries the instructions, with a game/story layer:
 - **ANNs**: a later paradigm, after vehicles, fields and subsumption.
 - **Saving**: `SAVE_SETUP` (Preferences/NVS) exists but defaults to off.
 
-## Records
+### Hearing: the Mini PDM microphone (2026-12-07)
+
+Owner, 2026-12-07: "I have the mini PDM units ... explore filtering out the high
+frequencies of the servos and determining what nuances can be leveraged for
+behaviors."
+
+**Built (not yet run on the robot):**
+- `shared/MicSensor`: an SPM1423 on I2S unit 0 in PDM mode, 22050 samples a second.
+  Raw reading = (dB below the loudest + 90) x 10, so 0 is silence and 900 the loudest.
+  It goes up at once and comes down over a few readings. A steady-offset high-pass, then
+  a low-pass at `MIC_LOWPASS_HZ`. In Val_Vehicle with `MIC_PORT`; Val_Field and
+  Val_Brooks don't have it yet (to offer the owner; not done unasked).
+- Host test `vehicle_mic`: a 200 Hz hum and an equally loud 4000 Hz whine. The whine
+  reads about 42 dB quieter after the filter, which is the point of it. The test checks
+  the arithmetic only; the real servos' pitches are unknown.
+- `tools/Mic_Test`: measure first. Five bands (125, 300, 700, 1600, 4000 Hz) per wheel
+  speed, a sweep table on Serial (`s`), and a learned noise print per speed that the
+  bands view takes away.
+- Setup pictures QUIET (flat bars) and LOUD (tall bars), in purple: **provisional**,
+  for the owner to choose.
+
+**Open, for the owner's measurements:**
+- Where the servos' noise actually sits. A continuous servo's motor and gears may
+  well reach down into a few hundred Hz, so 400 Hz may be too high a cut-off (a guess;
+  Mic_Test answers it).
+- Whether the pins and `ONLY_RIGHT` are right (medium-high and medium confidence), and
+  whether the "is it there?" check ever rejects a real microphone in a very quiet room.
+
+**Nuances worth building behaviours on** (ideas, none built into Val's sketches yet):
+1. **Loudness below a cut-off:** what Val_Vehicle uses now. Hear-and-approach or hush
+   (a + or − wire), as with light.
+2. **Sudden sounds (onsets):** this moment much louder than the last second. Steady
+   servo noise is ignored by design, because the average gets used to it. A clap could
+   be a startle (a Vehicle 4 step neuron, or Brooks' escape layer), or a count of claps
+   could be a command.
+3. **One pitch:** a Goertzel detector at one frequency, as in Mic_Test's TONE view. A
+   buzzer or whistle as a "mate's call": Barbara Webb's robot crickets did phonotaxis
+   to a calling song with very simple wiring (high confidence on the history). One ear
+   per module makes left/right comparison possible: the Vehicle 2 pattern with sound.
+4. **The rhythm of a sound:** crickets prefer their own species' syllable rate. Val
+   could prefer pulses at one rate (onset intervals) over a steady tone.
+5. **Knowing its own noise (efference copy):** a cricket's brain tells its ears when it
+   is about to chirp, so it doesn't deafen itself (Poulet & Hedwig, 2006; high
+   confidence). Val knows its own servo command, so it can subtract the noise print for
+   that speed (Mic_Test's hold-2 s). This could make a waypoint about predicting
+   yourself.
+6. **Hearing itself as a sense of motion:** the reverse use. The servo noise level
+   tells Val whether its wheels are turning or stalled (pushing against a wall). Not
+   tried.
+
 
 - **Port layouts settled (2026-10):** Val_Vehicle: Color or ToF in B, IR or Light Unit
   in A (a level, `PORT_A_UNIT`), Key in C. Val_Field: the same, no Key (off by

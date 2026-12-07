@@ -29,7 +29,8 @@ convention yet.
 | `firmware/tools/Light_Test/` | just the Light Unit on Port A, B or C: both pins' readings (level or on/off) on the matrix and Serial. Uses no shared files |
 | `firmware/tools/Color_Test/` | just the Color Unit on one port: the whole matrix turns the colour it sees (press the screen over something white to white-balance), the readings on Serial. Uses no shared files |
 | `firmware/tools/IMU_Test/` | just the Atom Matrix's own motion sensor (BMI270, or MPU6886 on a v1.0): a bubble level on the matrix, tilt / slope / falling / jolt on Serial, a slow drive stepped by short presses (for slopes), and an optional "stop the wheels when not level" trial. Uses no shared files |
-| `firmware/examples/` | standalone beginner examples, one device each (servo, ToF, IR, Light Unit, Key, Color, DLight), with hook-up notes. Use no shared files |
+| `firmware/tools/Mic_Test/` | just the Mini PDM microphone, with the wheels running: five pitch bands on the matrix, loudness below a cut-off, sudden sounds, one pitch; learns the servos' noise at each speed and takes it away; a Serial sweep prints the servo noise table. Uses no shared files |
+| `firmware/examples/` | standalone beginner examples, one device each (servo, ToF, IR, Light Unit, Key, Color, DLight, Mini PDM microphone), with hook-up notes. Use no shared files |
 | `cad/` | OpenSCAD models: `vechicles_v2.scad` (the chassis for Vehicle, Field and Brooks, mirrored pair; needs `foundational_modules.scad` beside it); `vehicles_v3.scad` (Val Brooks Version 3, the owner's test platform, as the owner made it); `vehicles_v31.scad` (v3 with the M12 counterweight as its own part, pegged by 1x3 tabs onto a 1x9 row so it can be moved to trim the balance; `part` picks what to export; previews `vehicles_v31_*.png`); `render/val_v1_render.py` (Val's V1 avatar as 16-bit pixel art, rendered from the chassis CAD plus parts placed from photos; `val_v1_above_rear.png` is the avatar); `render/val_v1_build.scad` + `sketch_build.py` + `render_build_v1.sh` (Vehicle 1's build steps: the v31 frame plus stand-in parts, rendered step by step and sketched over in the notebook's ink and wash, into `render/build_v1/`; `package_build.py` copies them into the guide); `servo_wheel.scad` (the vechicles_v2 wheel with its tire, as a one-piece servo horn: M5 kit cross axle or SG90 horn pocket; optional TPU tire / rigid core split); `mg996_brick_mount.scad` (a clamp that pins an MG996 servo's broad side to a Technic beam, holes 6 apart, plus a Technic horn adapter; extrapolated from M5's brick-compatible servo kits) and its preview images |
 | `firmware/sync_shared.py` | copies `shared/` into the sketches |
 | `tests/host/` | runs the real sketches against fake hardware |
@@ -45,7 +46,8 @@ Shared classes: `Canvas` (the 5x5 picture every display draws on, and `FrameTime
 `MotionServo`, `PulseDrive` (a trial: the wiring sets how often the wheels push, not how fast; `PULSE_DRIVE`, off by default), `Port`, `I2CBus`, `Sensor` (parent; 0..1 stimulus from two calibration
 points), `ColorSensor` (light, or one colour: magenta / yellow / cyan, fuzzy by hue), `DistanceSensor`,
 `DLightSensor` (light in lux; found by itself in any port), `ReflectiveIRSensor` (a level on Port A; on/off on
-Port B), `LightUnitSensor` (a level, Port A), `KeySensor` (button + LED, any port),
+Port B), `LightUnitSensor` (a level, Port A), `KeySensor` (button + LED, any port), `MicSensor` (Mini PDM
+microphone: loudness below a cut-off; one per Atom; Val_Vehicle's `MIC_PORT`),
 `Button` (short / long / hold).
 
 Usual layouts: **Val_Vehicle** Color, DLight or ToF in B, IR or Light Unit in A, Key in C.
@@ -94,7 +96,7 @@ analog units only give a level on Port A.
 Units that can't identify themselves (the Reflective IR, the Light Unit, the Key) are
 the one exception: a sketch's settings say what is plugged in, and the sketch uses it
 there when no I2C sensor answers in that port (Val_Vehicle / Val_Field: `PORT_A_UNIT`
-= `NO_UNIT` / `IR_UNIT` / `LIGHT_UNIT`, `ASSUME_KEY_ON_PORT_C`; Val_Brooks: `BUMPERS`,
+= `NO_UNIT` / `IR_UNIT` / `LIGHT_UNIT`, `ASSUME_KEY_ON_PORT_C`; Val_Vehicle: `MIC_PORT`; Val_Brooks: `BUMPERS`,
 `ASSUME_IR_ON_PORT_B`). Change a setting, reflash. Setup lets the child switch one
 off, and an I2C sensor plugged in later takes over. How the sketches should recognise these units is
 still undecided. Real I2C sensors always get

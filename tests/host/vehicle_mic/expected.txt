@@ -1,0 +1,77 @@
+[  0.00s] Atom Motion found (SDA=G25, SCL=G21)
+[  0.00s] Microphone on Port A (data G26, clock G32), hearing below 400 Hz
+[  0.50s] Port A M   203 (0.00 x +1)  | sum +0.00 -> servo 90 deg | Talking
+[  1.00s] Port A M   203 (0.00 x +1)  | sum +0.00 -> servo 90 deg | Talking
+[  1.50s] Port A M   203 (0.00 x +1)  | sum +0.00 -> servo 90 deg | Talking
+[  2.00s] Port A M   203 (0.00 x +1)  | sum +0.00 -> servo 90 deg | Talking
+[  2.50s] Port A M   203 (0.00 x +1)  | sum +0.00 -> servo 90 deg | Talking
+[  3.00s] Port A M   203 (0.00 x +1)  | sum +0.00 -> servo 90 deg | Talking
+[  3.48s] Face: Neutral
+[  3.49s] Full setup: 1 sensor(s)
+   >> t=3.49s setup STARTS
+[ 13.10s] Mount: left
+[ 13.10s]   Port A: microphone, weight +1, low 203, high 607
+   >> t=13.10s setup ends
+[ 13.11s] Port A M   203 (0.00 x +1)  | sum +0.00 -> servo 90 deg | Happy
+[ 13.11s] Face: Happy
+[ 13.61s] Port A M   203 (0.00 x +1)  | sum +0.00 -> servo 90 deg | Happy
+[ 14.00s] [ 14.00s] Matrix: spikes
+[ 14.11s] Port A M   447 (0.60 x +1)  | sum +0.60 -> servo 56 deg | Spikes
+[ 14.61s] Port A M   447 (0.60 x +1)  | sum +0.60 -> servo 36 deg | Spikes
+[ 15.11s] Port A M   447 (0.60 x +1)  | sum +0.60 -> servo 36 deg | Spikes
+[ 15.61s] Port A M   447 (0.60 x +1)  | sum +0.60 -> servo 36 deg | Spikes
+[ 16.11s] Port A M   447 (0.60 x +1)  | sum +0.60 -> servo 36 deg | Spikes
+[ 16.61s] Port A M   447 (0.60 x +1)  | sum +0.60 -> servo 36 deg | Spikes
+[ 17.11s] Port A M   447 (0.60 x +1)  | sum +0.60 -> servo 36 deg | Spikes
+[ 17.61s] Port A M   447 (0.60 x +1)  | sum +0.60 -> servo 36 deg | Spikes
+[ 18.11s] Port A M   236 (0.08 x +1)  | sum +0.08 -> servo 57 deg | Spikes
+[ 18.61s] Port A M   189 (0.00 x +1)  | sum +0.00 -> servo 89 deg | Spikes
+[ 19.11s] Port A M   189 (0.00 x +1)  | sum +0.00 -> servo 90 deg | Spikes
+[ 19.61s] Port A M   189 (0.00 x +1)  | sum +0.00 -> servo 90 deg | Spikes
+[ 19.62s] [ 19.62s] Matrix: face
+[ 19.62s] Face: Scared
+[ 20.11s] Port A M   189 (0.00 x +1)  | sum +0.00 -> servo 90 deg | Scared
+[ 20.61s] Port A M   189 (0.00 x +1)  | sum +0.00 -> servo 90 deg | Scared
+[ 21.11s] Port A M   189 (0.00 x +1)  | sum +0.00 -> servo 90 deg | Scared
+[ 21.61s] Port A M   189 (0.00 x +1)  | sum +0.00 -> servo 90 deg | Scared
+[ 22.00s] [ 22.00s] Matrix: spikes
+[ 22.11s] Port A M   606 (1.00 x +1)  | sum +1.00 -> servo 34 deg | Spikes
+[ 22.61s] Port A M   606 (1.00 x +1)  | sum +1.00 -> servo 1 deg | Spikes
+[ 23.00s] Matrix: face (Angry, during the run)
+[ 23.00s] Face: Angry
+[ 23.11s] Port A M   607 (1.00 x +1)  | sum +1.00 -> servo 0 deg | Angry
+[ 23.61s] Port A M   607 (1.00 x +1)  | sum +1.00 -> servo 0 deg | Angry
+[ 24.11s] Port A M   607 (1.00 x +1)  | sum +1.00 -> servo 0 deg | Angry
+[ 24.61s] Port A M   607 (1.00 x +1)  | sum +1.00 -> servo 0 deg | Angry
+[ 25.11s] Port A M   607 (1.00 x +1)  | sum +1.00 -> servo 0 deg | Angry
+[ 25.61s] Port A M   607 (1.00 x +1)  | sum +1.00 -> servo 0 deg | Angry
+[ 26.00s] [ 26.00s] Matrix: spikes
+[ 26.11s] Port A M   126 (0.00 x +1)  | sum +0.00 -> servo 40 deg | Spikes
+[ 26.48s] microphone sensor on Port A stopped answering
+[ 26.61s] | sum +0.00 -> servo 89 deg | Spikes
+[ 27.11s] | sum +0.00 -> servo 90 deg | Spikes
+[ 27.57s] [ 27.57s] Matrix: face
+[ 27.57s] Face: Neutral
+[ 27.61s] | sum +0.00 -> servo 90 deg | Neutral
+[ 28.11s] No microphone heard on Port A (data G26, clock G32). Plugged in? Try MIC_WIRES_SWAPPED 1.
+[ 28.11s] | sum +0.00 -> servo 90 deg | Neutral
+[ 28.61s] | sum +0.00 -> servo 90 deg | Neutral
+[ 29.11s] | sum +0.00 -> servo 90 deg | Neutral
+[ 29.61s] | sum +0.00 -> servo 90 deg | Neutral
+[ 30.11s] | sum +0.00 -> servo 90 deg | Neutral
+[ 30.61s] | sum +0.00 -> servo 90 deg | Neutral
+[ 31.11s] | sum +0.00 -> servo 90 deg | Neutral
+[ 31.61s] | sum +0.00 -> servo 90 deg | Neutral
+[ 32.10s] | sum +0.00 -> servo 90 deg | Neutral
+[ 32.60s] | sum +0.00 -> servo 90 deg | Neutral
+[ 33.10s] Microphone on Port A (data G26, clock G32), hearing below 400 Hz
+[ 33.10s] Port A M     0 (0.00 x +1)  | sum +0.00 -> servo 90 deg | Neutral
+[ 33.11s] [ 33.11s] Matrix: spikes
+[ 33.60s] Port A M   607 (1.00 x +1)  | sum +1.00 -> servo 2 deg | Spikes
+[ 34.10s] Port A M   607 (1.00 x +1)  | sum +1.00 -> servo 0 deg | Spikes
+[ 34.11s] Matrix: face (Angry, during the run)
+[ 34.11s] Face: Angry
+[ 34.60s] Port A M   607 (1.00 x +1)  | sum +1.00 -> servo 0 deg | Angry
+[ 35.10s] Port A M   606 (1.00 x +1)  | sum +1.00 -> servo 0 deg | Angry
+[ 35.60s] Port A M   606 (1.00 x +1)  | sum +1.00 -> servo 0 deg | Angry
+LED frames shown: 908, checksum 5882ccd5

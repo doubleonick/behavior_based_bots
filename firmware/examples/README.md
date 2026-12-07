@@ -13,6 +13,7 @@ uses the Val sketches' shared files: copy one folder, open its `.ino`, upload.
 | `Ex5_Key` | Key Unit (button + LED) | FastLED |
 | `Ex6_Color` | Color Unit (R, G, B and clear light) | FastLED |
 | `Ex7_DLight` | DLight Unit (U136): brightness in lux | FastLED |
+| `Ex8_Mini_PDM` | Mini PDM Unit (a microphone): loudness in dB, with an optional low-pass filter | FastLED |
 
 Board: M5Stack board package, **M5Atom**. Serial Monitor at 115200.
 
@@ -26,6 +27,7 @@ wire lands on the first pin listed, its **white** wire on the second.
 | ToF, Color, DLight (I2C) | works | works | works (DLight: not tried) |
 | Reflective IR, Light Unit | **a level** (white on G32) | on/off only | on/off only (not tried) |
 | Key | works | works | works |
+| Mini PDM (microphone) | expected (data G26, clock G32) | expected (data G33, clock G23) | expected (data G19, clock G22) |
 
 - **I2C units** (ToF, Color, DLight) work in any port, and on a PaHub (set `HUB_CHANNEL`).
 - **Analog units** (Reflective IR, Light Unit) only give a **level** in Port A. Only
@@ -33,6 +35,9 @@ wire lands on the first pin listed, its **white** wire on the second.
   Ports B and C give their on/off output, which flips where the unit's knob is set.
 - **Port B is wired the other way round** from A and C (yellow on G33, white on G23).
 - **The Key** worked in all three ports on battery; on USB its presses were not seen.
+- **The Mini PDM microphone** isn't I2C or analog: the Atom clocks it and reads a stream
+  of bits (the ESP32's I2S unit). Any port should do, but only one per Atom. Not yet
+  tried on Val: if it hears nothing, swap the two pins.
 - **Servos** get their power from the Motion's battery: switch the Motion on.
 
 See `docs/hardware.md` for the details and what has been tested.
