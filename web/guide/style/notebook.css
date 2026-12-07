@@ -185,6 +185,8 @@ button{font:inherit}
 .left .pageno{left:26px}.right .pageno{right:44px}
 .turn{position:absolute;z-index:5;bottom:12px;right:72px;font:400 20px var(--hand);color:var(--pen);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px;text-align:right;max-width:70%}
 .turn.back{right:auto;left:56px;text-align:left}
+/* the section arrow (2026-12-07): above the page arrow, past a section already seen */
+.turn.skip{bottom:46px}
 /* the only ways on: the blue links in the page corners (owner, 2026-11-30). Opening the
    notebook is a link too, written under it on the desk. */
 .openlink{font:400 22px var(--hand);color:#f3e6cf;background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:4px}
@@ -275,6 +277,11 @@ button{font:inherit}
 .place{position:absolute;transform:translate(-50%,0);font:italic 1.75cqw/1.1 var(--print);color:var(--ink);white-space:nowrap;
   background:none;border:none;padding:.2cqw .6cqw;cursor:default;text-align:center}
 .place .creature{position:absolute;pointer-events:none}
+/* a visited place's pin (2026-12-07): red, its point on the place */
+.place .pin{position:absolute;left:50%;bottom:100%;width:2.2cqw;height:3.3cqw;transform:translate(-50%,0)}
+.place .pin path{fill:var(--route);stroke:var(--ink);stroke-width:1}
+.place .pin circle{fill:var(--paper)}
+.place.open.visited:hover .pin,.place.open.visited:focus-visible .pin{transform:translate(-50%,-8%)}
 .place.open{cursor:pointer}
 .place.open .name{text-decoration:underline;text-decoration-color:var(--route);text-underline-offset:.3em}
 .place .tag{display:block;font:normal 1.5cqw var(--hand);color:var(--route)}

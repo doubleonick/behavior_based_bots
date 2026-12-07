@@ -1091,6 +1091,31 @@ river from the mountains, through a lake, to the sea. Notes given on it:
 
 The owner will redraw it with these notes.
 
+**Decided (owner, 2026-12-07): the map serves the journey, not the other way round.**
+- The waypoints, creatures and content are not changed to suit the map. The journey is
+  the one that tells the best story; the geography is changed to fit it: habitat
+  *kinds* are moved, added or taken away so the path runs as linearly as possible
+  along the river.
+- Decluttered: a place shows only once it has been visited, as a red pin and its name
+  (no creatures), and the pin opens that waypoint. No pin where the explorer has not
+  been. Only the current leg of the route is drawn (to the furthest place reached); the
+  next place has no pin yet, only the breathing ring and "Next: waypoint n". Built in
+  `web/guide/app.js` (2026-12-07).
+- The journey between the current waypoint and the next may be animated: three ways in
+  `web/mockups/guide/map_journey.html` (the line draws itself; Val travels with the
+  line behind; Val travels and the child's tap drops the pin and writes the name), for
+  the owner to choose.
+
+**Two ways to turn pages (owner, 2026-12-07).** The page arrow (→) turns one page. The
+section arrow (⇥, "next section", above it) turns past the rest of the current section,
+such as a build already done. A section is one step of a waypoint; a step of several
+spreads is named `<step>-1`, `<step>-2`, ... (builds: `build-<name>-1`, ...), so any step
+that grows past one spread is skipped the same way. It shows only where the pages it
+passes over have all been seen (the first time through, every page is turned), and only
+where the page's own forward arrow shows (a page that holds back, such as a prediction,
+can't be skipped from). Built in `web/guide/app.js`; pages seen are remembered in the
+browser (`seen`).
+
 ---
 
 ## Decided since this outline (2026-11)

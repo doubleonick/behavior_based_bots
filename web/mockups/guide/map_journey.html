@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map journey</title>
+<!--
+  Mock-up (2026-12-07): how the map could show the journey from the last waypoint to the
+  next, for the owner to choose. Owner, 2026-12-07: pins only at waypoints already
+  visited (a pin opens its waypoint); no pin where you have not been; only the current
+  leg of the route is drawn; the journey between the current waypoint and the next could
+  be animated. Shown here: the leg from waypoint 2 ([Hatchling Beach]) to waypoint 3
+  ([The Lake Meadow]) on the stand-in map, with three ways to animate it.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Kalam&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2ead6;--ink:#33251a;--pencil:#5d5148;--pen:#1f5fa8;--route:#b23a1c;--desk:#5a3d29;
+  --hand:"Kalam","Comic Sans MS",cursive;--print:"IM Fell English",Georgia,serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--desk:#2b1d13}}
+:root[data-theme="dark"]{--desk:#2b1d13}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px var(--print);padding:16px}
+h1{font:italic 24px var(--print);color:#f3e6cf;margin:0 0 4px}
+p.lead{color:#e8d9bd;margin:0 0 12px;max-width:70ch;font:15px/1.45 Georgia,serif}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.opts button,.replay{font:17px var(--hand);background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);border-radius:4px 14px 14px 4px;padding:4px 14px;cursor:pointer}
+.opts button[aria-pressed="true"]{background:#f3c9a0}
+.replay{background:none;color:#f3e6cf;border-color:#f3e6cf}
+.note{color:#e8d9bd;font:15px/1.45 Georgia,serif;max-width:70ch;min-height:3em;margin:0 0 10px}
+.map{position:relative;max-width:1040px;aspect-ratio:917/632;container-type:inline-size;border-radius:8px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.map img{position:absolute;inset:0;width:100%;height:100%}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.leg{fill:none;stroke:var(--route);stroke-width:4;stroke-dasharray:3 9;stroke-linecap:round}
+.place{position:absolute;transform:translate(-50%,0);font:italic 1.75cqw/1.1 var(--print);white-space:nowrap;text-align:center;background:none;border:none;color:var(--ink);padding:.2cqw .6cqw}
+.place .pin{position:absolute;left:50%;bottom:100%;width:2.2cqw;height:3.3cqw;transform:translate(-50%,0)}
+.place .pin path{fill:var(--route);stroke:var(--ink);stroke-width:1}
+.place .pin circle{fill:var(--paper)}
+.place .name{text-decoration:underline;text-decoration-color:var(--route);text-underline-offset:.3em}
+.place .tag{display:block;font:1.5cqw var(--hand);color:var(--route)}
+.place.next{cursor:pointer}
+.place.next::before{content:"";position:absolute;left:50%;top:50%;width:13cqw;height:9cqw;transform:translate(-50%,-62%);
+  border:.35cqw dashed var(--route);border-radius:50%;animation:ring 2.4s ease-in-out infinite}
+@keyframes ring{0%,100%{opacity:.35;transform:translate(-50%,-62%) scale(.94)}50%{opacity:1;transform:translate(-50%,-62%) scale(1.04)}}
+.fadein{animation:fade .6s ease-out both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.drop .pin{animation:drop .5s cubic-bezier(.3,1.6,.6,1) both}
+@keyframes drop{from{transform:translate(-50%,-160%);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.write{display:inline-block;overflow:hidden;white-space:nowrap;animation:write 1.1s steps(22) both}
+@keyframes write{from{max-width:0}to{max-width:30cqw}}
+.val{position:absolute;width:3.6cqw;height:3.6cqw;margin:-1.8cqw 0 0 -1.8cqw;pointer-events:none;display:none}
+.val img{width:100%;height:100%;display:block}
+@media (prefers-reduced-motion: reduce){.place.next::before{animation:none;opacity:.8}}
+</style>
+</head>
+<body>
+<h1>The journey between waypoints</h1>
+<p class="lead">Waypoint 2 is done; the map opens. Pins mark only the places already visited. Pick a way to show the way on to waypoint 3, then press Replay.</p>
+<div class="opts" role="group" aria-label="Ways to animate">
+  <button type="button" data-opt="a" aria-pressed="true">A · the line draws itself</button>
+  <button type="button" data-opt="b" aria-pressed="false">B · Val travels, the line behind</button>
+  <button type="button" data-opt="c" aria-pressed="false">C · Val travels; tap to arrive</button>
+  <button type="button" class="replay" id="replay">↻ Replay</button>
+</div>
+<p class="note" id="note"></p>
+<div class="map" id="map">
+  <img src="../../guide/art/notebook/map-owner.jpg" alt="The owner's hand-drawn map: sea, shore, ridge, grassland, a river from the mountains through a lake to the sea">
+  <svg viewBox="0 0 917 632" aria-hidden="true">
+    <defs><mask id="drawn" maskUnits="userSpaceOnUse"><path id="maskpath" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask></defs>
+    <path class="leg" id="leg" mask="url(#drawn)"/>
+  </svg>
+  <div class="val" id="val"><img src="../../guide/art/val/val-top.svg" alt=""></div>
+  <div id="places"></div>
+</div>
+<script>
+// the stand-in map's places and the leg from waypoint 2 to 3 (from web/guide/content/opening.js)
+const W = 917, H = 632;
+const visited = [
+  { name: "Val's Workshop", x: 372, y: 478 },
+  { name: 'The Jelly Shallows', x: 95, y: 250 },
+  { name: '[Hatchling Beach]', x: 215, y: 175 }
+];
+const next = { name: '[The Lake Meadow]', x: 540, y: 525, tag: 'Next: waypoint 3' };
+const route = [[225, 190], [265, 260], [300, 340], [320, 420], [380, 460], [450, 480], [520, 505]];
+const NOTES = {
+  a: 'A: the red dashes draw themselves from the last pin to the next place, about 2.5 s, then the ring and "Next: waypoint 3" fade in. Quiet; the line does the telling.',
+  b: 'B: Val (seen from above) travels the leg and the dashes are left behind it, like a trail. The ring appears when Val gets there. Val stays on the map as "you are here".',
+  c: 'C: as B, but arriving is the child\'s: Val waits at the ring, and tapping it drops the pin and writes the place\'s name (in the guide the tap would then open the waypoint). The name is a discovery, not a spoiler.'
+};
+const pinSVG = '<svg class="pin" viewBox="0 0 20 30" aria-hidden="true"><path d="M10 29 C10 29 1 16 1 10 A9 9 0 0 1 19 10 C19 16 10 29 10 29 Z"/><circle cx="10" cy="10" r="3.4"/></svg>';
+const pct = (x, y) => `left:${(x * 100 / W).toFixed(2)}%;top:${(y * 100 / H).toFixed(2)}%`;
+const leg = document.getElementById('leg'), maskpath = document.getElementById('maskpath');
+const val = document.getElementById('val'), placesEl = document.getElementById('places');
+const d = 'M' + route.map((p) => p.join(' ')).join(' L');
+leg.setAttribute('d', d); maskpath.setAttribute('d', d);
+const len = maskpath.getTotalLength();
+maskpath.style.strokeDasharray = len;
+let opt = 'a', raf = 0, timer = 0;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function drawPlaces(nextHTML) {
+  placesEl.innerHTML = visited.map((p) => `<div class="place" style="${pct(p.x, p.y)}">${pinSVG}<span class="name">${p.name}</span></div>`).join('') + (nextHTML || '');
+}
+function ring() {
+  return `<button type="button" class="place next fadein" id="next" style="${pct(next.x, next.y)}"><span class="tag">${next.tag}</span></button>`;
+}
+function arrive() {
+  // option C: the tap drops the pin and writes the name
+  const el = document.getElementById('next');
+  el.outerHTML = `<div class="place drop" style="${pct(next.x, next.y)}">${pinSVG}<span class="name write">${next.name}</span></div>`;
+  val.style.display = 'none';
+}
+// ease in and out, so the start and the arrival are gentle
+const ease = (t) => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+function play() {
+  cancelAnimationFrame(raf); clearTimeout(timer);
+  document.getElementById('note').textContent = NOTES[opt];
+  drawPlaces('');
+  const travels = opt !== 'a';
+  const ms = travels ? 3200 : 2500;
+  val.style.display = travels ? 'block' : 'none';
+  const t0 = performance.now();
+  function frame(now) {
+    const t = reduce ? 1 : Math.min(1, (now - t0) / ms), s = ease(t) * len;
+    maskpath.style.strokeDashoffset = len - s;
+    if (travels) {
+      const p = maskpath.getPointAtLength(s), q = maskpath.getPointAtLength(Math.min(len, s + 2));
+      const ang = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+      val.style.left = (p.x * 100 / W) + '%'; val.style.top = (p.y * 100 / H) + '%';
+      val.style.transform = `rotate(${ang + 90}deg)`;      // the drawing faces up
+    }
+    if (t < 1) { raf = requestAnimationFrame(frame); return; }
+    timer = setTimeout(() => {
+      drawPlaces(ring());
+      if (opt === 'c') { document.getElementById('next').onclick = arrive; }
+      if (opt === 'b' || opt === 'c') { val.style.display = 'block'; }
+    }, 200);
+  }
+  raf = requestAnimationFrame(frame);
+}
+document.querySelectorAll('[data-opt]').forEach((b) => {
+  b.onclick = () => {
+    opt = b.dataset.opt;
+    document.querySelectorAll('[data-opt]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    play();
+  };
+});
+document.getElementById('replay').onclick = play;
+play();
+</script>
+</body>
+</html>

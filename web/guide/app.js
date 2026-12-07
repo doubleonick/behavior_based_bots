@@ -197,32 +197,36 @@
     const built = (n) => !!(window.GUIDE_PAGES && window.GUIDE_PAGES['stop' + n]);
     const fill = (t, n) => t.replace('{n}', n).replace('{place}', (M.places.find((p) => p.id === (M.stops.find((s) => s.n === n) || {}).place) || {}).name || '');
     const nextLabel = (n) => (n === 1 ? M.nextStop : n === 2 ? M.nextStop2 : fill(M.nextStopN, n));
-    const stopAt = {};
-    M.stops.forEach((s) => { stopAt[s.place] = s; });
-    const places = M.places.map((p) => {
-      const stop = stopAt[p.id];
-      let tag = '', cls = 'place', go = '';
-      if (stop && stop.id === 'meet-val') {
-        cls += metVal ? ' open' : ' open next';
-        go = ' data-go="meet-val"';
-        tag = metVal ? '' : `<span class="tag">${esc(M.startHere)}</span>`;
-      } else if (stop && reached(stop.n) && built(stop.n)) {
-        const done = stage >= stop.n;
-        go = ` data-go="stop${stop.n}"`;
-        cls += done ? ' open' : ' next open';
-        tag = done ? '' : `<span class="tag">${esc(nextLabel(stop.n))}</span>`;
-      } else if (stop && reached(stop.n)) {
-        cls += ' next soon';
-        tag = `<span class="tag soon">${esc(M.soon)}</span>`;
+    // Decluttered (owner, 2026-12-07): a place shows only once it has been visited, as a
+    // red pin and its name, and the pin opens it. The place to go next has no pin yet: just
+    // the breathing ring and "Next: waypoint n" where the route ends. Only the current leg
+    // of the route is drawn: the one to the furthest place reached.
+    const seen = saved.seen || {};
+    const visited = (s) => (s.id === 'meet-val' ? metVal || !!seen['meet-val'] : !!seen['stop' + s.n] || stage >= s.n);
+    const pin = '<svg class="pin" viewBox="0 0 20 30" aria-hidden="true"><path d="M10 29 C10 29 1 16 1 10 A9 9 0 0 1 19 10 C19 16 10 29 10 29 Z"/><circle cx="10" cy="10" r="3.4"/></svg>';
+    const places = M.stops.map((stop) => {
+      const p = M.places.find((q) => q.id === stop.place);
+      if (!p) { return ''; }
+      const been = visited(stop);
+      const isNext = stop.id === 'meet-val' ? !metVal : reached(stop.n) && stage < stop.n;
+      if (!been && !isNext) { return ''; }                  // not reached: nothing on the map
+      const open = stop.id === 'meet-val' || built(stop.n);
+      const go = open ? ` data-go="${stop.id === 'meet-val' ? 'meet-val' : 'stop' + stop.n}"` : ` title="${esc(M.notYet)}"`;
+      const label = open ? 'button' : 'div';
+      let cls = 'place' + (open ? ' open' : '') + (been ? ' visited' : '') + (isNext ? ' next' : '');
+      let tag = '';
+      if (isNext) {
+        if (stop.id === 'meet-val') { tag = `<span class="tag">${esc(M.startHere)}</span>`; }
+        else if (open) { tag = `<span class="tag">${esc(nextLabel(stop.n))}</span>`; }
+        else { cls += ' soon'; tag = `<span class="tag soon">${esc(M.soon)}</span>`; }
       }
-      const label = go ? 'button' : 'div';
-      if (!go && stop) { go = ` title="${esc(M.notYet)}"`; }   // a waypoint not reached yet
       return `<${label} class="${cls}"${go}${label === 'button' ? ' type="button"' : ''} style="left:${(p.x * 100 / mapW()).toFixed(2)}%;top:${(p.y * 100 / mapH()).toFixed(2)}%">
-        ${p.creatures.map(creatureHTML).join('')}<span class="name">${esc(p.name)}</span>${tag}</${label}>`;
+        ${been ? pin + `<span class="name">${esc(p.name)}</span>` : ''}${tag}</${label}>`;
     }).join('');
-    // the route is drawn only as far as the explorer has gone
-    const legs = M.stops.filter((s) => s.route && reached(s.n))
-      .map((s) => `<path d="M${s.route.map((pt) => pt.join(' ')).join(' L')}"/>`).join('');
+    // only the current leg: the one to the furthest place reached
+    const reachedStops = M.stops.filter((s) => s.route && reached(s.n));
+    const current = reachedStops[reachedStops.length - 1];
+    const legs = current ? `<path d="M${current.route.map((pt) => pt.join(' ')).join(' L')}"/>` : '';
     const last = Math.max(...M.stops.map((s) => s.n)), nxt = stage + 1;
     const onward = !metVal ? `<button class="turn" type="button" data-go="meet-val">${esc(M.mapStart)} →</button>`
                  : nxt === 1 ? `<button class="turn" type="button" data-go="stop1">${esc(M.mapNext)} →</button>`
@@ -317,6 +321,8 @@
     }
     paged(id);
     if (id !== 'cover') { ribbonOn(id); }
+    markSeen(id);
+    skipOn(id);
     VIEWS.forEach((v) => { $(v).hidden = v !== id; });
     window.scrollTo(0, 0);
   }
@@ -339,7 +345,43 @@
     const tops = [...$(id).querySelectorAll('.pagebody')].map((b) => b.scrollTop);
     RENDER[id]();
     paged(id);
+    skipOn(id);
     $(id).querySelectorAll('.pagebody').forEach((b, i) => { b.scrollTop = tops[i] || 0; });
+  }
+
+  // ---------- the pages seen, and skipping a section (owner, 2026-12-07) ----------
+  // Two ways forward: the page arrow turns one page; the section arrow (an arrow with a
+  // bar at its tip, ⇥) turns past the rest of a section that has already been seen, such
+  // as a build done once. A section is one step of a waypoint. Most steps are one spread;
+  // a step of several spreads names them <step>-1, <step>-2, ... (a build's are
+  // build-<name>-1, -2, ...), and any such run counts as one section, so a step that
+  // grows past one spread later is skipped the same way.
+  function markSeen(id) {
+    const seen = saved.seen || {};
+    if (!seen[id]) { seen[id] = 1; save({ seen }); }
+  }
+  const sectionOf = (id) => id.replace(/-\d+$/, '');
+  // where the section arrow goes from view id: the first page after its section, if every
+  // page passed over has been seen; else nowhere
+  function skipTarget(id) {
+    const order = readingOrder(), i = order.indexOf(id);
+    if (i < 0) { return null; }
+    const key = sectionOf(id), seen = saved.seen || {};
+    let j = i + 1;
+    while (j < order.length && sectionOf(order[j]) === key) {
+      if (!seen[order[j]]) { return null; }   // not seen yet: turn page by page the first time
+      j++;
+    }
+    if (j === i + 1 || j >= order.length) { return null; }   // nothing to skip: the page arrow does it
+    return order[j];
+  }
+  function skipOn(id) {
+    const view = $(id), next = view.querySelector('.turn:not(.back):not(.soon):not(.skip)');
+    const old = view.querySelector('.turn.skip');
+    if (old) { old.remove(); }
+    const to = skipTarget(id);
+    if (!next || !to) { return; }            // a page that holds its forward arrow back can't be skipped from
+    next.insertAdjacentHTML('beforebegin', `<button class="turn skip" type="button" data-go="${to}" title="${esc(G.nav.skipTitle)}">${esc(G.nav.skip)} ⇥</button>`);
   }
 
   // ---------- page numbers (2026-12-01): counted in reading order, so a spread added
@@ -405,7 +447,7 @@
     if (view.id === 'cover') {
       link = e.key === 'ArrowRight' ? $('open') : null;
     } else {
-      link = view.querySelector(e.key === 'ArrowRight' ? '.turn:not(.back)' : '.turn.back');
+      link = view.querySelector(e.key === 'ArrowRight' ? '.turn:not(.back):not(.skip)' : '.turn.back');
     }
     if (link) { e.preventDefault(); link.click(); }
   });

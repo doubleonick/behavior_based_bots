@@ -176,7 +176,7 @@ window.GUIDE = {
     toMap: 'turn the page for the map'
   },
 
-  nav: { back: 'back', turn: 'turn the page', page: 'page', broken: 'Something went wrong drawing this page. Please tell us what it says:' },
+  nav: { back: 'back', turn: 'turn the page', page: 'page', skip: 'next section', skipTitle: 'Skip the pages of this section you have already seen', broken: 'Something went wrong drawing this page. Please tell us what it says:' },
   // the ribbon bookmark (2026-12-01): one ribbon, as in a real notebook. It starts at the
   // inside cover; tap the ribbon at the top of a page to move it there (as in Kindle),
   // tap it again to take it out (it goes back to the inside cover); tap the ribbon on
