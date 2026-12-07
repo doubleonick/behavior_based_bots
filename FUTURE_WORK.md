@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-07** · Decided (owner): a tadro, if it comes in, is later, optional or a side quest, not waypoint 1; Vehicle 1 (one wheel, one sensor, one brain) leading to two of each stays. See *A tadro at waypoint 1?*.
 - **2026-12-07** · Ideas recorded, nothing built: (1) the owner's older idea of a **tadro**, the V1 module as a tadpole robot (one positional servo flapping a tail at a fixed rhythm, the stimulus setting the angle it flaps around), and how it could change waypoint 1 and the map; (2) **IMU and microphone together** to notice collisions and stalled wheels. Also restored the *Records* heading, which the previous commit dropped by mistake. See *A tadro at waypoint 1?* and *IMU and microphone together*.
 - **2026-12-07** · The Mini PDM microphone (owner has the units): `MicSensor` in `shared/` and in Val_Vehicle (`MIC_PORT 'A'/'B'/'C'`; loudness below `MIC_LOWPASS_HZ`, 400 Hz to start), `examples/Ex8_Mini_PDM`, and `tools/Mic_Test` for measuring the servos' noise and trying filters and behaviours (bands, onsets, one pitch, a learned noise print per speed). Host test `vehicle_mic`. Not yet run on the robot; the quiet/loud setup pictures are provisional. See *Hearing: the Mini PDM microphone*.
 - **2026-12-05** · Owner: the generic source symbol (dot and rings) stays on the cards but is gone from the habitat windows (`tray.js`, `scenes.js`), where it was distracting and drawn over the real source; the pool of light now shows where a lamp is.
@@ -1152,6 +1153,10 @@ alone can't tell a bump from a clap. Both are on the Atom, so together they need
   Val_Brooks.
 
 **A tadro at waypoint 1? (owner's older idea, recorded 2026-12-07, nothing built).**
+**Decided (owner, 2026-12-07): not waypoint 1.** If a tadro comes in, it is later, or
+optional, or a side quest, so there is no hardware jump at the start: one wheel, one
+sensor and one brain become two of each, which is the natural flow. Vehicle 1 and the
+step to waypoint 2 stay as they are.
 The V1 module rebuilt as a tadpole robot: one positional servo flaps a tail at a fixed
 size and rate, and the stimulus sets the angle the tail flaps around, so a stronger
 stimulus turns it harder. The idea comes from John Long's Tadros (Vassar; *Darwin's
