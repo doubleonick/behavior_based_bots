@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-07** · Ideas recorded, nothing built: (1) the owner's older idea of a **tadro**, the V1 module as a tadpole robot (one positional servo flapping a tail at a fixed rhythm, the stimulus setting the angle it flaps around), and how it could change waypoint 1 and the map; (2) **IMU and microphone together** to notice collisions and stalled wheels. Also restored the *Records* heading, which the previous commit dropped by mistake. See *A tadro at waypoint 1?* and *IMU and microphone together*.
 - **2026-12-07** · The Mini PDM microphone (owner has the units): `MicSensor` in `shared/` and in Val_Vehicle (`MIC_PORT 'A'/'B'/'C'`; loudness below `MIC_LOWPASS_HZ`, 400 Hz to start), `examples/Ex8_Mini_PDM`, and `tools/Mic_Test` for measuring the servos' noise and trying filters and behaviours (bands, onsets, one pitch, a learned noise print per speed). Host test `vehicle_mic`. Not yet run on the robot; the quiet/loud setup pictures are provisional. See *Hearing: the Mini PDM microphone*.
 - **2026-12-05** · Owner: the generic source symbol (dot and rings) stays on the cards but is gone from the habitat windows (`tray.js`, `scenes.js`), where it was distracting and drawn over the real source; the pool of light now shows where a lamp is.
 - **2026-12-03** · Every Watch and Try page of waypoints 3 to 8 now has a moving window (`web/guide/scenes.js`) instead of a still drawing: the creature in its habitat, and a simulated Val for each trial. Waypoint 8's Watch and count switches between the fish and the hidden Val. Correction: the earthworm's Val is light + and damp − (it was written the wrong way round). See *Waypoints 3 to 8, basic form*.
@@ -1128,6 +1129,60 @@ behaviors."
    tells Val whether its wheels are turning or stalled (pushing against a wall). Not
    tried.
 
+**IMU and microphone together: collisions and stalls (idea, owner, 2026-12-07).**
+Neither sense alone is enough so far. The IMU called a JOLT only at top speed (0.6 g
+is too high for slow bumps; see *A safety reflex from the IMU*), and the microphone
+alone can't tell a bump from a clap. Both are on the Atom, so together they need no port:
+- **Collision:** an IMU jolt and a sudden sound (an onset, wide in pitch) within a few
+  tens of milliseconds of each other. Each rules out the other's false alarms. A clap
+  shakes nothing. The wheels starting shake Val, but Val knows it told them to (the same
+  "efference copy" as the noise print). The microphone also times things more
+  sharply: the IMU is read perhaps a hundred times a second, the microphone 22050
+  times. A microphone pressed against the frame may hear bumps through the chassis
+  better than through the air (medium confidence).
+- **Stall:** the wheels are told to turn, but the IMU feels no rolling: no forward
+  pull at the start, none of the small shakes of driving. The servos also sound
+  different from their learned noise print at that speed, because a motor under load
+  usually slows and its sound changes (medium-low confidence that this comes through a
+  continuous servo's gears clearly). This is the frontier noted for the IMU: "I am
+  driving but not moving".
+- **To measure first,** each with its own tool: Mic_Test's sweep with the wheels free,
+  then with them held still by hand at each speed; IMU_Test's jolt at each speed. Only
+  then a combined tool, and after that a sense on a wire or a bottom layer for
+  Val_Brooks.
+
+**A tadro at waypoint 1? (owner's older idea, recorded 2026-12-07, nothing built).**
+The V1 module rebuilt as a tadpole robot: one positional servo flaps a tail at a fixed
+size and rate, and the stimulus sets the angle the tail flaps around, so a stronger
+stimulus turns it harder. The idea comes from John Long's Tadros (Vassar; *Darwin's
+Devices*, 2012), which copied the swimming tadpole larva of a sea squirt (medium-high
+confidence on the lineage; check his papers for the exact rule). The trade-offs, as
+given to the owner:
+- **For:**
+  - a jelly-like analog, which the robots lacked: a fixed rhythm with a bias, like a
+    bell's pulse, before any neurons;
+  - it puts Val in the water at the sea end of the map;
+  - the sea squirt larva is a chordate, a cousin on the backbone branch of the cover's
+    tree;
+  - one sensor really can steer this way, turning while moving, harder or softer with
+    the stimulus (klinotaxis), which is honest biology.
+- **Against:**
+  - water near a LiPo battery: it needs a sealed floating hull, adult supervision, and
+    a tub or pool at home;
+  - a positional servo, not the servo the wheel modules use;
+  - the V1 module stops being the first half of the two-wheel Val, so waypoint 2
+    starts with a rebuild;
+  - Vehicle 1's lesson ("one sensor, one motor: faster or slower, no steering yet") is
+    contradicted, so the step to two sensors at waypoint 2 needs a new reason (two
+    sides steer directly, without circling).
+- **Where it could go:**
+  - as waypoint 1 itself: the map's shape holds, and Val comes ashore at waypoint 2;
+  - as an optional side trip in the shallows, with Vehicle 1 unchanged;
+  - later, upstream, as the lamprey of waypoint 8. Lampreys swim by a tail rhythm made
+    by a small nerve circuit, and swim upstream to spawn (high confidence). But that
+    waypoint is about layers, with two modules.
+
+## Records
 
 - **Port layouts settled (2026-10):** Val_Vehicle: Color or ToF in B, IR or Light Unit
   in A (a level, `PORT_A_UNIT`), Key in C. Val_Field: the same, no Key (off by
