@@ -1103,12 +1103,34 @@ The owner will redraw it with these notes.
   `web/guide/app.js` (2026-12-07).
 - The journey between the current waypoint and the next may be animated: three ways in
   `web/mockups/guide/map_journey.html` (the line draws itself; Val travels with the
-  line behind; Val travels and the child's tap drops the pin and writes the name), for
-  the owner to choose.
+  line behind; Val travels and the child's tap drops the pin and writes the name).
+  **Chosen (owner, 2026-12-07): C.** "It feels like Val is standing in for you, and going
+  on the journey, and I like the element of discovery." Built in `app.js`: Val travels
+  each new leg once, drawing the dashes behind it, and waits at the ring; the tap (or
+  the corner link, which no longer names the place) drops the pin, writes the name and
+  opens the waypoint.
+- **Val on the map is drawn in the form it had at the end of the last waypoint
+  finished** (owner, 2026-12-07: "another way to show progress. You see Val progress to
+  new forms along the way"): the face before any build, Vehicle 1 after waypoint 1, the
+  two modules after waypoint 2 (`map.valForms` in `content/opening.js`; later forms
+  come with their builds).
+- **No Workshop on the map (owner, 2026-12-07):** "Val is with you. You have the
+  notebook you are filling in as you work with Val. The workshop is wherever you are."
+  Removed; waypoint 1's leg still starts where it stood, by the river mouth, where the
+  journey upstream begins. (This replaces "Val's Workshop at the river mouth" in the
+  notes above.)
+- **A second ribbon (owner, 2026-12-07):** the map is the notebook's table of contents,
+  so it must always be one tap away. A green ribbon on every page marks the map; on the
+  map it lies down the page and goes back to the page you came from. The red ribbon
+  stays the movable bookmark.
 
 **Two ways to turn pages (owner, 2026-12-07).** The page arrow (→) turns one page. The
-section arrow (⇥, "next section", above it) turns past the rest of the current section,
-such as a build already done. A section is one step of a waypoint; a step of several
+section arrow (⇥, "next section", above it) skips a chunk already seen: the rest of the
+current section, or, from a section's last page, the whole next section when it is more
+than one spread. Narration counts as a chunk (owner, 2026-12-07: "I've seen the setup
+story for the waypoint a bunch: skip. I've seen the prologue a dozen times: skip"):
+from the inside cover or any prologue page it goes to Meet Val. A waypoint's setup story
+is on its one arrival spread, so the page arrow already passes it. A section is one step of a waypoint; a step of several
 spreads is named `<step>-1`, `<step>-2`, ... (builds: `build-<name>-1`, ...), so any step
 that grows past one spread is skipped the same way. It shows only where the pages it
 passes over have all been seen (the first time through, every page is turned), and only

@@ -74,8 +74,9 @@ window.GUIDE = {
     places: [
       { id: 'jelly-shallows', name: 'The Jelly Shallows', x: 95, y: 250,
         creatures: [['jelly', -30, -60, 40], ['jelly', 22, -48, 28]] },
-      { id: 'workshop', name: "Val's Workshop", x: 372, y: 478,
-        creatures: [['val', 0, -52, 40]] },
+      // Val's Workshop was here until 2026-12-07 (owner: "Val is with you ... The workshop
+      // is wherever you are"). Waypoint 1's leg still starts where it stood, by the river
+      // mouth: where the journey upstream begins.
       // Waypoints 2 and 3 (settled 2026-11-29; names are placeholders until the owner's
       // redraw names them). 2: a flatworm (no backbone) and a sea turtle hatchling
       // (backbone) on the upper shore. 3: a roundworm, a hummingbird and an earthworm in
@@ -100,7 +101,7 @@ window.GUIDE = {
     ],
     // where each stop happens, and the route to it (drawn only once it is unlocked)
     stops: [
-      { id: 'meet-val', n: 0, name: 'Meet Val', place: 'workshop' },
+      { id: 'meet-val', n: 0, name: 'Meet Val', place: null },
       { id: 'v1', n: 1, name: 'Vehicle 1', place: 'jelly-shallows',
         route: [[350, 440], [300, 432], [250, 390], [205, 340], [160, 300], [120, 280]] },
       { id: 'v2', n: 2, name: 'Vehicles 2a and 2b', place: 'hatchling-beach',
@@ -118,18 +119,25 @@ window.GUIDE = {
       { id: 'v8', n: 8, name: 'Subsumption', place: 'river-mouth',
         route: [[645, 310], [600, 345], [570, 430], [480, 428], [400, 422], [275, 412]] }
     ],
-    startHere: 'Start here',
+    // Val on the map (2026-12-07): the form Val had at the end of the last waypoint
+    // finished (after: that waypoint's number; 0 = once Val is met, before any build).
+    // turns: the drawing faces up the page and turns to follow the route.
+    valForms: [
+      { after: 0, art: 'val/val-face.svg', alt: "Val's face", turns: false },
+      { after: 1, art: 'build/v1/top.webp', alt: 'Val as Vehicle 1, from above', turns: true },
+      { after: 2, art: 'build/v2/top2.webp', alt: "Val's two modules side by side, from above", turns: true }
+    ],
     nextStop: 'Next: waypoint 1',
     // the map's corner link: before Val is met, then after (2026-11-30: the next place
     // to tap was unclear)
-    mapStart: "start at Val's Workshop",
-    mapNext: 'go to waypoint 1, the Jelly Shallows',
+    mapStart: 'meet Val first',
     // once waypoint 1's Field Entry is done: on to waypoint 2 (built 2026-12-02)
     nextStop2: 'Next: waypoint 2',
-    mapNext2: 'go to waypoint 2, [Hatchling Beach]',
     // from waypoint 3 on (2026-12-03): {n} is the waypoint, {place} its place
     nextStopN: 'Next: waypoint {n}',
     mapNextN: 'go to waypoint {n}, {place}',
+    // before its pin is dropped the place's name is not given away (2026-12-07)
+    mapGoN: 'go to waypoint {n}',
     soon: 'coming soon',
     mapSoonN: 'waypoint {n} is next: coming soon',
     mapEnd: 'the end of the map, so far',
@@ -182,5 +190,7 @@ window.GUIDE = {
   // tap it again to take it out (it goes back to the inside cover); tap the ribbon on
   // the closed notebook to open it where the ribbon is.
   bookmark: { open: 'Open the notebook at the bookmark', place: 'Put the bookmark on this page',
-              here: 'The bookmark is on this page: tap to take it out', home: 'The bookmark starts here' }
+              here: 'The bookmark is on this page: tap to take it out', home: 'The bookmark starts here',
+              // the second ribbon, which always marks the map (2026-12-07)
+              map: 'Open the map', mapBack: 'Back to your page' }
 };

@@ -178,13 +178,6 @@
   const mapW = () => (G.map.drawing ? G.map.drawing.w : MAP_W);
   const mapH = () => (G.map.drawing ? G.map.drawing.h : MAP_H);
   const u = (n) => (n * 100 / mapW()).toFixed(3) + 'cqw';   // map units -> share of the map's width
-  function creatureHTML([name, dx, dy, size, turn]) {
-    const pos = `left:calc(50% + ${u(dx - size / 2)});top:${u(dy - size / 2)};width:${u(size)};`;
-    if (name === 'val') {
-      return `<img class="creature" src="${art(G.meetVal.valArt)}" alt="" style="${pos}">`;
-    }
-    return `<img class="creature" src="${art('creatures/' + name + '.svg')}" alt="" style="${pos}${turn ? `transform:rotate(${turn}deg)` : ''}">`;
-  }
   function renderMap() {
     const M = G.map;
     const metVal = !!saved.metVal;
@@ -198,53 +191,117 @@
     const fill = (t, n) => t.replace('{n}', n).replace('{place}', (M.places.find((p) => p.id === (M.stops.find((s) => s.n === n) || {}).place) || {}).name || '');
     const nextLabel = (n) => (n === 1 ? M.nextStop : n === 2 ? M.nextStop2 : fill(M.nextStopN, n));
     // Decluttered (owner, 2026-12-07): a place shows only once it has been visited, as a
-    // red pin and its name, and the pin opens it. The place to go next has no pin yet: just
-    // the breathing ring and "Next: waypoint n" where the route ends. Only the current leg
-    // of the route is drawn: the one to the furthest place reached.
+    // red pin and its name, and the pin opens it. Only the current leg of the route is
+    // drawn: the one to the furthest place reached. No Workshop on the map (owner,
+    // 2026-12-07: Val is with you; the workshop is wherever you are).
+    // The journey (owner's choice, option C of web/mockups/guide/map_journey.html): Val,
+    // standing in for the explorer, travels the new leg the first time the map shows it,
+    // drawing the route behind it, and waits at the breathing ring. Tapping the ring (or
+    // the corner link) drops the pin and writes the place's name, then opens the waypoint:
+    // the name is a discovery. Val is drawn in the form it had at the end of the last
+    // waypoint finished, so the map shows Val growing.
     const seen = saved.seen || {};
-    const visited = (s) => (s.id === 'meet-val' ? metVal || !!seen['meet-val'] : !!seen['stop' + s.n] || stage >= s.n);
+    const visited = (s) => !!seen['stop' + s.n] || stage >= s.n;
+    const placeOf = (s) => M.places.find((q) => q.id === s.place);
+    const pos = (x, y) => `left:${(x * 100 / mapW()).toFixed(2)}%;top:${(y * 100 / mapH()).toFixed(2)}%`;
     const pin = '<svg class="pin" viewBox="0 0 20 30" aria-hidden="true"><path d="M10 29 C10 29 1 16 1 10 A9 9 0 0 1 19 10 C19 16 10 29 10 29 Z"/><circle cx="10" cy="10" r="3.4"/></svg>';
-    const places = M.stops.map((stop) => {
-      const p = M.places.find((q) => q.id === stop.place);
-      if (!p) { return ''; }
-      const been = visited(stop);
-      const isNext = stop.id === 'meet-val' ? !metVal : reached(stop.n) && stage < stop.n;
-      if (!been && !isNext) { return ''; }                  // not reached: nothing on the map
-      const open = stop.id === 'meet-val' || built(stop.n);
-      const go = open ? ` data-go="${stop.id === 'meet-val' ? 'meet-val' : 'stop' + stop.n}"` : ` title="${esc(M.notYet)}"`;
+    const wps = M.stops.filter((s) => s.n > 0 && placeOf(s));
+    const reachedStops = wps.filter((s) => s.route && reached(s.n));
+    const cur = reachedStops[reachedStops.length - 1];         // the furthest place reached
+    const arriving = !!cur && !visited(cur);                    // its pin not dropped yet
+    const places = wps.filter(visited).map((s) => {
+      const p = placeOf(s), open = built(s.n);
       const label = open ? 'button' : 'div';
-      let cls = 'place' + (open ? ' open' : '') + (been ? ' visited' : '') + (isNext ? ' next' : '');
-      let tag = '';
-      if (isNext) {
-        if (stop.id === 'meet-val') { tag = `<span class="tag">${esc(M.startHere)}</span>`; }
-        else if (open) { tag = `<span class="tag">${esc(nextLabel(stop.n))}</span>`; }
-        else { cls += ' soon'; tag = `<span class="tag soon">${esc(M.soon)}</span>`; }
-      }
-      return `<${label} class="${cls}"${go}${label === 'button' ? ' type="button"' : ''} style="left:${(p.x * 100 / mapW()).toFixed(2)}%;top:${(p.y * 100 / mapH()).toFixed(2)}%">
-        ${been ? pin + `<span class="name">${esc(p.name)}</span>` : ''}${tag}</${label}>`;
+      return `<${label} class="place visited${open ? ' open' : ''}"${open ? ` data-go="stop${s.n}" type="button"` : ''} style="${pos(p.x, p.y)}">${pin}<span class="name">${esc(p.name)}</span>${s === cur && stage < s.n ? `<span class="tag">${esc(nextLabel(s.n))}</span>` : ''}</${label}>`;
     }).join('');
-    // only the current leg: the one to the furthest place reached
-    const reachedStops = M.stops.filter((s) => s.route && reached(s.n));
-    const current = reachedStops[reachedStops.length - 1];
-    const legs = current ? `<path d="M${current.route.map((pt) => pt.join(' ')).join(' L')}"/>` : '';
+    let ring = '';
+    if (arriving) {
+      const p = placeOf(cur);
+      ring = built(cur.n) ? `<button class="place next" type="button" id="mapNext" style="${pos(p.x, p.y)}"><span class="tag">${esc(nextLabel(cur.n))}</span></button>`
+                          : `<div class="place next soon" style="${pos(p.x, p.y)}" title="${esc(M.notYet)}"><span class="tag soon">${esc(M.soon)}</span></div>`;
+    }
+    const legPath = cur ? 'M' + cur.route.map((pt) => pt.join(' ')).join(' L') : '';
+    // Val's form: the latest one at or before the last waypoint finished
+    const form = (M.valForms || []).filter((f) => f.after <= stage).pop();
+    const valImg = form && metVal ? `<img class="mapval${form.turns ? '' : ' still'}" id="mapVal" src="${art(form.art)}" alt="${esc(form.alt || '')}">` : '';
     const last = Math.max(...M.stops.map((s) => s.n)), nxt = stage + 1;
+    const nextName = (n) => (visited(M.stops.find((s) => s.n === n)) ? fill(M.mapNextN, n) : M.mapGoN.replace('{n}', n));
     const onward = !metVal ? `<button class="turn" type="button" data-go="meet-val">${esc(M.mapStart)} →</button>`
-                 : nxt === 1 ? `<button class="turn" type="button" data-go="stop1">${esc(M.mapNext)} →</button>`
-                 : nxt === 2 ? `<button class="turn" type="button" data-go="stop2">${esc(M.mapNext2)} →</button>`
                  : nxt > last ? `<span class="turn soon">${esc(M.mapEnd)}</span>`
-                 : built(nxt) ? `<button class="turn" type="button" data-go="stop${nxt}">${esc(fill(M.mapNextN, nxt))} →</button>`
+                 : built(nxt) ? `<button class="turn" type="button" id="mapOnward" data-stop="${nxt}">${esc(nextName(nxt))} →</button>`
                               : `<span class="turn soon">${esc(fill(M.mapSoonN, nxt))}</span>`;
     $('map').innerHTML = `<p class="slide">${esc(M.slide)}</p>
       <div class="mapscroll"><div class="mapspread" style="aspect-ratio:${mapW()}/${mapH()}">
         <img class="geo" src="${art(M.drawing ? M.drawing.art : 'map.svg')}" alt="${esc(M.drawing ? M.drawing.alt : '')}">
-        <svg class="route" viewBox="0 0 ${mapW()} ${mapH()}" aria-hidden="true">${legs}</svg>
+        <svg class="route" viewBox="0 0 ${mapW()} ${mapH()}" aria-hidden="true">
+          <defs><mask id="legDrawn" maskUnits="userSpaceOnUse"><path id="legMask" d="${legPath}" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/></mask></defs>
+          ${cur ? `<path d="${legPath}" mask="url(#legDrawn)"/>` : ''}</svg>
         <div class="maptitle">${esc(M.title)}</div>
         <div class="uncharted">${esc(M.uncharted)}</div>
-        ${places}
+        ${places}${ring}${valImg}
         <button class="turn back" type="button" data-go="meet-val">← ${esc(G.nav.back)}</button>
         ${onward}
       </div></div>`;
+    journey(cur, arriving, placeOf, visited);
   }
+
+  // Val on the map: travelling the new leg once, then waiting at its end; at the last
+  // place visited otherwise. Tapping the ring drops the pin and opens the waypoint.
+  let journeyFrame = 0, journeyTimer = 0;
+  function journey(cur, arriving, placeOf, visited) {
+    cancelAnimationFrame(journeyFrame); clearTimeout(journeyTimer);
+    const val = $('mapVal'), mask = $('legMask'), ring = $('mapNext');
+    const W = mapW(), H = mapH();
+    const put = (x, y, heading) => {
+      if (!val) { return; }
+      val.style.left = (x * 100 / W) + '%'; val.style.top = (y * 100 / H) + '%';
+      val.style.transform = `translate(-50%,-50%)${val.classList.contains('still') ? '' : ` rotate(${heading + 90}deg)`}`;
+    };
+    const ringOn = (on) => { if (ring) { ring.style.visibility = on ? 'visible' : 'hidden'; } };
+    const arrive = (n) => {
+      if (!ring) { location.hash = '#stop' + n; return; }
+      const s = G.map.stops.find((t) => t.n === n), p = placeOf(s);
+      ring.outerHTML = `<div class="place visited drop" style="left:${(p.x * 100 / W).toFixed(2)}%;top:${(p.y * 100 / H).toFixed(2)}%"><svg class="pin" viewBox="0 0 20 30" aria-hidden="true"><path d="M10 29 C10 29 1 16 1 10 A9 9 0 0 1 19 10 C19 16 10 29 10 29 Z"/><circle cx="10" cy="10" r="3.4"/></svg><span class="name inking">${esc(p.name)}</span></div>`;
+      const seen = saved.seen || {}; seen['stop' + n] = 1; save({ seen });
+      journeyTimer = setTimeout(() => { location.hash = '#stop' + n; }, reduceMotion() ? 300 : 1500);
+    };
+    if (ring) { ring.onclick = () => arrive(cur.n); }
+    const onward = $('mapOnward');
+    if (onward) { onward.onclick = () => arrive(+onward.dataset.stop); }
+    if (!cur) { if (val) { val.hidden = true; } return; }
+    const len = mask.getTotalLength();
+    mask.style.strokeDasharray = len;
+    const at = (d) => { const a = mask.getPointAtLength(d), b = mask.getPointAtLength(Math.min(len, d + 2)), c = mask.getPointAtLength(Math.max(0, d - 2));
+      return [a.x, a.y, Math.atan2(b.y - c.y, b.x - c.x) * 180 / Math.PI]; };
+    if (!arriving) {
+      // standing at the last place visited, a little to the side of its pin
+      mask.style.strokeDashoffset = 0;
+      const p = placeOf(cur), [, , h] = at(len);
+      put(p.x - 34, p.y - 22, h);
+      return;
+    }
+    const travelled = saved.travelled || {};
+    if (travelled[cur.n] || reduceMotion()) {
+      mask.style.strokeDashoffset = 0;
+      const [x, y, h] = at(len); put(x, y, h); ringOn(true);
+      return;
+    }
+    // the first time: travel the leg (ease in and out), then the ring
+    ringOn(false);
+    const ms = 1800 + len * 4, t0 = performance.now();
+    const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+    const frame = (now) => {
+      if (!document.body.contains(mask)) { return; }
+      const t = Math.min(1, (now - t0) / ms), d = ease(t) * len;
+      mask.style.strokeDashoffset = len - d;
+      const [x, y, h] = at(d); put(x, y, h);
+      if (t < 1) { journeyFrame = requestAnimationFrame(frame); return; }
+      travelled[cur.n] = 1; save({ travelled });
+      journeyTimer = setTimeout(() => ringOn(true), 200);
+    };
+    journeyFrame = requestAnimationFrame(frame);
+  }
+  const reduceMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---------- Meet Val (waypoint 0): a short meeting, not a tour (owner, 2026-12-02) ----------
   // Meet Val and wake Val up, one spread (owner, 2026-12-02: no build at waypoint 0).
@@ -322,6 +379,7 @@
     paged(id);
     if (id !== 'cover') { ribbonOn(id); }
     markSeen(id);
+    if (id !== 'map' && id !== 'cover') { save({ lastPage: id }); }
     skipOn(id);
     VIEWS.forEach((v) => { $(v).hidden = v !== id; });
     window.scrollTo(0, 0);
@@ -351,28 +409,37 @@
 
   // ---------- the pages seen, and skipping a section (owner, 2026-12-07) ----------
   // Two ways forward: the page arrow turns one page; the section arrow (an arrow with a
-  // bar at its tip, ⇥) turns past the rest of a section that has already been seen, such
-  // as a build done once. A section is one step of a waypoint. Most steps are one spread;
-  // a step of several spreads names them <step>-1, <step>-2, ... (a build's are
-  // build-<name>-1, -2, ...), and any such run counts as one section, so a step that
-  // grows past one spread later is skipped the same way.
+  // bar at its tip, ⇥) skips a chunk already seen: the rest of the section this page is
+  // in, or, from a section's last page, the whole next section when it is more than one
+  // spread (the prologue, a build). So: "I've seen the prologue a dozen times: skip", "I
+  // don't need the build again: skip". A section is one step of a waypoint, or a stretch
+  // of narration; a section of several spreads names them <name>1, <name>2, ... or
+  // <name>-1, <name>-2, ... (the prologue: prologue1..3; a build: build-<name>-1, ...), so
+  // anything that grows past one spread later is skipped the same way. The first time
+  // through every page is turned: the arrow shows only over pages already seen.
   function markSeen(id) {
     const seen = saved.seen || {};
     if (!seen[id]) { seen[id] = 1; save({ seen }); }
   }
-  const sectionOf = (id) => id.replace(/-\d+$/, '');
-  // where the section arrow goes from view id: the first page after its section, if every
-  // page passed over has been seen; else nowhere
+  const sectionOf = (id) => id.replace(/-?\d+$/, '');
   function skipTarget(id) {
-    const order = readingOrder(), i = order.indexOf(id);
-    if (i < 0) { return null; }
-    const key = sectionOf(id), seen = saved.seen || {};
+    const order = ['inside'].concat(readingOrder()), i = order.indexOf(id);
+    if (i < 0 || i + 1 >= order.length) { return null; }
+    const seen = saved.seen || {};
     let j = i + 1;
-    while (j < order.length && sectionOf(order[j]) === key) {
-      if (!seen[order[j]]) { return null; }   // not seen yet: turn page by page the first time
-      j++;
+    if (sectionOf(order[j]) === sectionOf(id)) {
+      while (j < order.length && sectionOf(order[j]) === sectionOf(id)) { j++; }   // the rest of this section
+    } else {
+      const next = sectionOf(order[j]);
+      let end = j;
+      while (end < order.length && sectionOf(order[end]) === next) { end++; }
+      if (end - j < 2) { return null; }   // a one-spread step: the page arrow does it, and none is skipped unseen
+      j = end;                            // the whole next section
     }
-    if (j === i + 1 || j >= order.length) { return null; }   // nothing to skip: the page arrow does it
+    if (j >= order.length) { return null; }
+    for (let k = i + 1; k < j; k++) {
+      if (!seen[order[k]]) { return null; }
+    }
     return order[j];
   }
   function skipOn(id) {
@@ -428,6 +495,19 @@
     };
     const old = holder.querySelector('.pagemark');
     if (old) { old.replaceWith(r); } else { holder.appendChild(r); }
+    mapRibbonOn(id, holder);
+  }
+  // The second ribbon (owner, 2026-12-07): it always marks the map, the notebook's table
+  // of contents, so the map is one tap away from any page. On the map it lies down the
+  // page; tapping it there goes back to the page you came from.
+  function mapRibbonOn(id, holder) {
+    const B = G.bookmark, onMap = id === 'map';
+    const back = where(saved.lastPage);
+    const to = onMap ? (VIEWS.includes(back) && back !== 'map' && back !== 'cover' ? back : HOME) : 'map';
+    const label = onMap ? B.mapBack : B.map;
+    const old = holder.querySelector('.mapmark');
+    if (old) { old.remove(); }
+    holder.insertAdjacentHTML('beforeend', `<button type="button" class="mapmark${onMap ? ' here' : ''}" data-go="${to}" aria-label="${esc(label)}" title="${esc(label)}"></button>`);
   }
   document.addEventListener('click', (e) => {
     const go = e.target.closest('[data-go]');

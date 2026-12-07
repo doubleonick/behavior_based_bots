@@ -95,6 +95,14 @@ button{font:inherit}
 .pagemark.here{opacity:1;height:calc(100% + 66px)}
 .mapspread .pagemark.here{height:calc(100% + 50px)}
 @media (max-width:760px){.pagemark{right:8px}.pagemark.here{height:120px}}
+/* the second ribbon (2026-12-07): green, always marks the map; beside the red one */
+.mapmark{position:absolute;z-index:6;top:-14px;right:42px;width:22px;height:44px;padding:0;border:none;cursor:pointer;
+  background:linear-gradient(90deg,#1d4a33,#2f6e4c 30%,#5c9a76 48%,#2f6e4c 66%,#1d4a33);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 13px),0 100%);opacity:.6;filter:drop-shadow(1px 2px 1.5px rgba(0,0,0,.45));transition:height .35s ease,opacity .2s}
+.mapmark:hover,.mapmark:focus-visible{opacity:.95;height:54px}
+.mapspread .mapmark.here{opacity:1;height:12cqw}
+@media (max-width:760px){.mapmark{right:36px}.mapmark.here{height:120px}}
+@media (prefers-reduced-motion:reduce){.mapmark{transition:none}}
 
 /* a die-cut sticker: a white edge round the picture, and a soft shadow */
 .sticker{position:absolute;display:block;z-index:3;
@@ -272,11 +280,19 @@ button{font:inherit}
   background:linear-gradient(90deg,transparent,rgba(70,50,20,.18) 45%,rgba(70,50,20,.28) 50%,rgba(70,50,20,.18) 55%,transparent)}
 .mapspread svg.route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .route path{fill:none;stroke:var(--route);stroke-width:4;stroke-dasharray:3 9;stroke-linecap:round}
+.route mask path{stroke:#fff;stroke-width:16;stroke-dasharray:none}   /* the part of the leg drawn so far */
 .maptitle{position:absolute;left:3%;top:3%;font:italic 2.6cqw var(--print);color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);border-radius:2cqw;padding:.3cqw 2.4cqw}
-.uncharted{position:absolute;right:3%;top:3%;font:italic 2cqw var(--print);color:var(--ink);transform:rotate(8deg)}
+.uncharted{position:absolute;right:9%;top:3%;font:italic 2cqw var(--print);color:var(--ink);transform:rotate(8deg)}
 .place{position:absolute;transform:translate(-50%,0);font:italic 1.75cqw/1.1 var(--print);color:var(--ink);white-space:nowrap;
   background:none;border:none;padding:.2cqw .6cqw;cursor:default;text-align:center}
-.place .creature{position:absolute;pointer-events:none}
+/* Val on the map (2026-12-07): its latest form, travelling the new leg, then waiting */
+.mapval{position:absolute;z-index:3;height:5.2cqw;width:auto;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(.2cqw .3cqw .2cqw rgba(51,37,26,.35))}
+.mapval.still{height:4.6cqw}
+/* arriving: the pin drops and the name is written */
+.place.drop .pin{animation:pinDrop .5s cubic-bezier(.3,1.6,.6,1) both}
+@keyframes pinDrop{from{transform:translate(-50%,-160%);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.place .name.inking{display:inline-block;overflow:hidden;white-space:nowrap;animation:nameWrite 1.1s steps(22) .3s both}
+@keyframes nameWrite{from{max-width:0}to{max-width:30cqw}}
 /* a visited place's pin (2026-12-07): red, its point on the place */
 .place .pin{position:absolute;left:50%;bottom:100%;width:2.2cqw;height:3.3cqw;transform:translate(-50%,0)}
 .place .pin path{fill:var(--route);stroke:var(--ink);stroke-width:1}
@@ -469,7 +485,7 @@ textarea.notes{width:100%;min-height:96px;font:20px/1.5 var(--hand);color:var(--
 .place.soon{cursor:default}
 .turn.soon{text-decoration:none;color:var(--pencil);cursor:default}
 
-@media (prefers-reduced-motion:reduce){.band,.ribbon,.pagemark{transition:none}.touch i{animation:none!important;opacity:1}.place.next::before{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.place.drop .pin,.place .name.inking{animation:none}.band,.ribbon,.pagemark{transition:none}.touch i{animation:none!important;opacity:1}.place.next::before{animation:none;opacity:1}}
 
 /* on a phone the map keeps a readable size and slides sideways (after the rule that
    shrinks the notebook to fit, so it wins) */

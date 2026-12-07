@@ -41,8 +41,14 @@ linked to.
   chooses the cover's colour (six).
 - **The map:** drawn from the owner's sketch (sea, shore, ridge, grass, a river from
   the mountains through a lake to the sea) until the owner's redraw replaces
-  `art/notebook/map.svg`. Places and creatures come from the content; only Val's
-  Workshop opens yet.
+  `art/notebook/map.svg`. Since 2026-12-07: no Workshop; a place shows only once
+  visited (a red pin and its name, which opens it); only the current leg is drawn. Val,
+  in its latest form (`map.valForms`), travels each new leg once and waits at the
+  ring; tapping the ring drops the pin, writes the name and opens the waypoint.
+- **Two ribbons:** the red one is the movable bookmark; the green one always marks the
+  map (on the map, it goes back to the page you came from).
+- **Two arrows:** "turn the page →" and "next section ⇥", which skips a chunk of pages
+  already seen (the prologue, a build, the rest of a section).
 - **Remembered in this browser only:** the explorer's name, the day it was begun, the
   cover colour, the prediction on Meet Val, and whether Val has been met. Add
   `?reset` to the address to start again.
