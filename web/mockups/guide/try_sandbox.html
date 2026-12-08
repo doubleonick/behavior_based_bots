@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set it up yourself</title>
+<!--
+  Mock-up (2026-12-08): the Try window made hands-on, for the owner to choose how it
+  should feel. Owner, 2026-12-08: "you cannot truly experiment with virtual Val. Being
+  able to set up the environment and place the robot after the first viewing would be
+  useful." Answers given: in each Try window (not a separate page); place and turn Val,
+  move the sources, add or remove sources (the wiring stays the waypoint's); it opens
+  after one preset run; virtual runs are not tallied (the tallies are the real Val's).
+  Shown with waypoint 2b's window: Val's two modules, crossed + wires, lamps.
+  Two ways to handle the pieces, A (drag, and a handle to turn) and B (tap to pick, then
+  buttons), to compare. A stand-in simulation, not tray.js.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Kalam&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2ead6;--ink:#33251a;--pencil:#5d5148;--pen:#1f5fa8;--route:#b23a1c;--desk:#5a3d29;--hilite:#f3dc8a;
+  --tray-dark:#5c6676;--tray-lit:#fff6cf;--tray-trail:#E07A2E;--tray-rim:#33251a;
+  --hand:"Kalam","Comic Sans MS",cursive;--print:"IM Fell English",Georgia,serif;--print-sc:"IM Fell English SC",Georgia,serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--desk:#2b1d13}}
+:root[data-theme="dark"]{--desk:#2b1d13}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);padding:16px;font:16px var(--print)}
+.top{max-width:900px;margin:0 auto 12px;color:#f3e6cf}
+.top h1{font:italic 24px var(--print);margin:0 0 4px}
+.top p{margin:0 0 8px;font:15px/1.45 Georgia,serif;color:#e8d9bd;max-width:72ch}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{font:17px var(--hand);background:var(--paper);color:var(--ink);border:1.5px solid var(--ink);border-radius:4px 14px 14px 4px;padding:3px 14px;cursor:pointer}
+.opts button[aria-pressed="true"]{background:#f3c9a0}
+.page{max-width:460px;margin:0 auto;background:var(--paper);border-radius:6px;padding:18px 18px 22px;box-shadow:0 6px 20px rgba(0,0,0,.4);
+  background-image:radial-gradient(#a9b3c0 1px,transparent 1.2px);background-size:22px 22px;color:var(--ink)}
+.note{font:16px/1.4 var(--hand);color:var(--pencil);margin:0 0 6px}
+figure{margin:6px auto 4px;max-width:340px;text-align:center}
+canvas{width:100%;height:auto;aspect-ratio:1;display:block;touch-action:none}
+figcaption{font:13px var(--print-sc);letter-spacing:.12em;color:var(--pencil);margin-top:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:center;margin:8px 0 0}
+.tag{font:18px var(--hand);color:var(--ink);background:#efe6cf;border:1.5px solid #6f6248;border-radius:3px 14px 14px 3px;padding:2px 14px;cursor:pointer;box-shadow:1px 2px 0 rgba(51,37,26,.2)}
+.tag[aria-pressed="true"]{background:var(--hilite)}
+.tag[disabled]{opacity:.45;cursor:default}
+.tag.new{animation:glow 1.6s ease-in-out 3}
+@keyframes glow{50%{background:var(--hilite)}}
+.hint{font:15px/1.35 var(--hand);color:var(--pen);text-align:center;min-height:2.7em;margin:6px 0 0}
+.picked{display:none;gap:8px;justify-content:center;margin-top:6px}
+.picked.on{display:flex}
+@media (prefers-reduced-motion: reduce){.tag.new{animation:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Set it up yourself</h1>
+  <p>Waypoint 2b's Try window. Press Play: the first run is the usual one. After it, "set it up yourself" appears. Then drag Val and the lamps, turn Val, add a lamp or take one away, and Play again. The wires stay as this waypoint has them (crossed, +), and these runs are not tallied.</p>
+  <div class="opts" role="group" aria-label="How to handle the pieces">
+    <button type="button" data-mode="a" aria-pressed="true">A · drag; a handle turns Val</button>
+    <button type="button" data-mode="b" aria-pressed="false">B · tap to pick, then buttons</button>
+  </div>
+</div>
+<div class="page">
+  <p class="note">Can't run the real Val right now? Try it here.</p>
+  <figure><canvas id="tray" width="360" height="360" aria-label="Val in the tray, with lamps"></canvas><figcaption>Val · crossed wires</figcaption></figure>
+  <div class="row">
+    <button class="tag" type="button" id="play" aria-pressed="false">Play</button>
+    <button class="tag" type="button" id="edit" hidden>set it up yourself</button>
+  </div>
+  <div class="row" id="tools" hidden>
+    <button class="tag" type="button" id="addLamp">+ a lamp</button>
+    <button class="tag" type="button" id="again">put Val back</button>
+    <button class="tag" type="button" id="first">the first setup</button>
+  </div>
+  <div class="picked" id="picked">
+    <button class="tag" type="button" id="turnL" aria-label="turn left">↺ turn</button>
+    <button class="tag" type="button" id="turnR" aria-label="turn right">turn ↻</button>
+    <button class="tag" type="button" id="remove">take it away</button>
+  </div>
+  <p class="hint" id="hint"></p>
+</div>
+<script>
+(() => {
+  const SIZE = 360, C = 180, R = 168;
+  const cv = document.getElementById('tray'), g = cv.getContext('2d');
+  const img = new Image(); img.src = '../../guide/art/notebook/build/v2/top2.webp';
+  img.onload = draw;
+  const MAX_LAMPS = 3;
+  const PRESET = { val: { x: 250, y: 220, h: Math.PI }, lamps: [{ x: 70, y: 180 }] };
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  let setup = clone(PRESET);          // what the child has arranged
+  let run = null;                     // Val while running
+  let trail = [];
+  let playing = false, played = false, editing = false, mode = 'a', picked = null;
+  const HINT = {
+    first: 'Press Play to watch the usual run.',
+    a: 'Drag Val or a lamp. Drag the little ring in front of Val to turn it. Drag a lamp out of the tray to take it away.',
+    b: 'Tap Val or a lamp to pick it up; drag to move it, or use the buttons.',
+    full: 'Three lamps is the most.'
+  };
+  const hint = (t) => { document.getElementById('hint').textContent = t; };
+
+  // ---- the run: Val's two eyes, crossed + wires (Vehicle 2b), as in tray.js's val2 ----
+  const B = 0.15, K = 1.6, SPD = 60, AXLE = 22, EYE = [16, 10];
+  function lightAt(x, y) {
+    let l = 0;
+    setup.lamps.forEach((p) => { const d = Math.hypot(x - p.x, y - p.y); l += 1 / (1 + (d / 70) ** 2); });
+    return Math.min(1, l);
+  }
+  function step(dt) {
+    const v = run, c = Math.cos(v.h), s = Math.sin(v.h);
+    const eye = (side) => lightAt(v.x + c * EYE[0] - s * EYE[1] * side, v.y + s * EYE[0] + c * EYE[1] * side);
+    const left = eye(-1), right = eye(1);
+    // crossed: the left eye drives the right wheel, the right eye the left wheel
+    const wl = B + K * right, wr = B + K * left;
+    v.h += (wl - wr) * SPD / AXLE * dt * 0.5;
+    const sp = (wl + wr) / 2 * SPD;
+    v.x += Math.cos(v.h) * sp * dt; v.y += Math.sin(v.h) * sp * dt;
+    v.t += dt;
+    if (v.t - (v.lastDot || 0) > 0.12) { trail.push([v.x, v.y]); v.lastDot = v.t; }
+    // the run ends at the rim, on a lamp, or after 12 s
+    const hitLamp = setup.lamps.some((p) => Math.hypot(v.x - p.x, v.y - p.y) < 16);
+    if (Math.hypot(v.x - C, v.y - C) > R - 16 || hitLamp || v.t > 12) { stop(); }
+  }
+  let last = 0;
+  function tick(now) {
+    if (!playing) { return; }
+    const dt = Math.min(0.25, (now - last) / 1000); last = now;
+    for (let k = 0; k < 8; k++) { if (playing) { step(dt / 8); } }
+    draw();
+    requestAnimationFrame(tick);
+  }
+  function play() {
+    run = Object.assign(clone(setup.val), { t: 0 });
+    trail = []; picked = null; showPicked();
+    playing = true; last = performance.now();
+    document.getElementById('play').textContent = 'Pause'; document.getElementById('play').setAttribute('aria-pressed', 'true');
+    requestAnimationFrame(tick);
+  }
+  function stop() {
+    playing = false;
+    document.getElementById('play').textContent = 'Play'; document.getElementById('play').setAttribute('aria-pressed', 'false');
+    if (!played) {
+      // the first run is done: setting up opens
+      played = true;
+      const e = document.getElementById('edit'); e.hidden = false; e.classList.add('new');
+      hint('Now you can set it up yourself.');
+    }
+    draw();
+  }
+
+  // ---- drawing ----
+  function draw() {
+    g.clearRect(0, 0, SIZE, SIZE);
+    g.save(); g.beginPath(); g.arc(C, C, R, 0, Math.PI * 2); g.clip();
+    g.fillStyle = '#5c6676'; g.fillRect(0, 0, SIZE, SIZE);
+    setup.lamps.forEach((p) => {
+      const pool = g.createRadialGradient(p.x, p.y, 4, p.x, p.y, 170);
+      pool.addColorStop(0, '#fff6cf'); pool.addColorStop(0.35, 'rgba(255,246,207,.55)'); pool.addColorStop(1, 'rgba(255,246,207,0)');
+      g.fillStyle = pool; g.fillRect(0, 0, SIZE, SIZE);
+    });
+    g.fillStyle = '#E07A2E';
+    trail.forEach(([x, y]) => { g.globalAlpha = 0.55; g.fillRect(x - 3, y - 3, 6, 6); });
+    g.globalAlpha = 1;
+    // while setting up, the lamps get a grab point (only then: owner, 2026-12-05, no
+    // source symbol while watching)
+    if (editing && !run) {
+      setup.lamps.forEach((p) => {
+        g.setLineDash([4, 4]); g.strokeStyle = picked === p ? '#b23a1c' : 'rgba(51,37,26,.75)'; g.lineWidth = picked === p ? 3 : 2;
+        g.beginPath(); g.arc(p.x, p.y, 15, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+      });
+    }
+    // Val where the run left it; once anything is moved (or "put Val back"), where it starts
+    drawVal(run || setup.val);
+    if (editing && !run) {
+      const sv = setup.val;
+      if (picked === sv) {
+        g.setLineDash([4, 4]); g.strokeStyle = '#b23a1c'; g.lineWidth = 3;
+        g.beginPath(); g.arc(sv.x, sv.y, 30, 0, Math.PI * 2); g.stroke(); g.setLineDash([]);
+      }
+      if (mode === 'a') {
+        // the turning handle: a ring on a dotted line in front of Val
+        const hx = sv.x + Math.cos(sv.h) * 46, hy = sv.y + Math.sin(sv.h) * 46;
+        g.setLineDash([2, 4]); g.strokeStyle = 'rgba(51,37,26,.8)'; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(sv.x + Math.cos(sv.h) * 22, sv.y + Math.sin(sv.h) * 22); g.lineTo(hx, hy); g.stroke(); g.setLineDash([]);
+        g.fillStyle = '#f2ead6'; g.strokeStyle = '#b23a1c'; g.lineWidth = 3;
+        g.beginPath(); g.arc(hx, hy, 9, 0, Math.PI * 2); g.fill(); g.stroke();
+      }
+    }
+    g.restore();
+    g.strokeStyle = '#33251a'; g.lineWidth = 4; g.beginPath(); g.arc(C, C, R, 0, Math.PI * 2); g.stroke();
+  }
+  function drawVal(v) {
+    if (!img.complete || !img.naturalWidth) { return; }
+    const h = 34, w = h * img.naturalWidth / img.naturalHeight;
+    g.save(); g.translate(v.x, v.y); g.rotate(v.h + Math.PI / 2);
+    g.drawImage(img, -w / 2, -h / 2, w, h); g.restore();
+  }
+
+  // ---- handling the pieces ----
+  const toTray = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * SIZE / r.width, (e.clientY - r.top) * SIZE / r.height]; };
+  function hit(x, y) {
+    const sv = setup.val;
+    if (mode === 'a' && Math.hypot(x - (sv.x + Math.cos(sv.h) * 46), y - (sv.y + Math.sin(sv.h) * 46)) < 16) { return { what: 'turn' }; }
+    if (Math.hypot(x - sv.x, y - sv.y) < 24) { return { what: 'val', obj: sv }; }
+    const lamp = setup.lamps.slice().reverse().find((p) => Math.hypot(x - p.x, y - p.y) < 22);
+    return lamp ? { what: 'lamp', obj: lamp } : null;
+  }
+  let drag = null;
+  cv.addEventListener('pointerdown', (e) => {
+    if (!editing || playing) { return; }
+    if (run) { run = null; trail = []; }   // touching the tray after a run: back to the setup
+    const [x, y] = toTray(e), h = hit(x, y);
+    if (mode === 'b') { picked = h && h.obj ? h.obj : null; showPicked(); }
+    if (!h) { draw(); return; }
+    drag = Object.assign(h, { dx: h.obj ? h.obj.x - x : 0, dy: h.obj ? h.obj.y - y : 0 });
+    cv.setPointerCapture(e.pointerId); draw();
+  });
+  cv.addEventListener('pointermove', (e) => {
+    if (!drag) { return; }
+    const [x, y] = toTray(e), sv = setup.val;
+    if (drag.what === 'turn') { sv.h = Math.atan2(y - sv.y, x - sv.x); }
+    else {
+      drag.obj.x = x + drag.dx; drag.obj.y = y + drag.dy;
+      // Val stays inside the tray; a lamp may be dragged out (to take it away, in A)
+      if (drag.what === 'val') { const d = Math.hypot(sv.x - C, sv.y - C), m = R - 26; if (d > m) { sv.x = C + (sv.x - C) * m / d; sv.y = C + (sv.y - C) * m / d; } }
+    }
+    trail = []; run = null; draw();
+  });
+  cv.addEventListener('pointerup', () => {
+    if (drag && drag.what === 'lamp') {
+      const p = drag.obj;
+      if (Math.hypot(p.x - C, p.y - C) > R + 4) { removeLamp(p); }
+      else { const d = Math.hypot(p.x - C, p.y - C), m = R - 10; if (d > m) { p.x = C + (p.x - C) * m / d; p.y = C + (p.y - C) * m / d; } }
+    }
+    drag = null; draw();
+  });
+  function removeLamp(p) {
+    setup.lamps = setup.lamps.filter((q) => q !== p);
+    if (picked === p) { picked = null; showPicked(); }
+    updateAdd();
+  }
+  function updateAdd() {
+    const full = setup.lamps.length >= MAX_LAMPS;
+    document.getElementById('addLamp').disabled = full;
+    hint(full ? HINT.full : HINT[mode]);
+  }
+  function showPicked() {
+    const on = mode === 'b' && !!picked;
+    document.getElementById('picked').classList.toggle('on', on);
+    document.getElementById('turnL').hidden = document.getElementById('turnR').hidden = picked !== setup.val;
+    document.getElementById('remove').hidden = picked === setup.val;
+  }
+
+  document.getElementById('play').onclick = () => { if (playing) { stop(); } else { play(); } };
+  document.getElementById('edit').onclick = (e) => {
+    editing = !editing;
+    e.target.setAttribute('aria-pressed', editing); e.target.classList.remove('new');
+    document.getElementById('tools').hidden = !editing;
+    picked = null; showPicked();
+    if (editing) { run = null; trail = []; updateAdd(); } else { hint(''); }
+    draw();
+  };
+  document.getElementById('addLamp').onclick = () => {
+    if (setup.lamps.length >= MAX_LAMPS) { return; }
+    const p = { x: C + (Math.random() - 0.5) * 80, y: C - 90 + Math.random() * 30 };
+    setup.lamps.push(p);
+    if (mode === 'b') { picked = p; showPicked(); }
+    run = null; trail = []; updateAdd(); draw();
+  };
+  document.getElementById('again').onclick = () => { run = null; trail = []; draw(); };
+  document.getElementById('first').onclick = () => { setup = clone(PRESET); picked = null; showPicked(); run = null; trail = []; updateAdd(); draw(); };
+  document.getElementById('turnL').onclick = () => { setup.val.h -= Math.PI / 12; draw(); };
+  document.getElementById('turnR').onclick = () => { setup.val.h += Math.PI / 12; draw(); };
+  document.getElementById('remove').onclick = () => { if (picked && picked !== setup.val) { removeLamp(picked); draw(); } };
+  document.querySelectorAll('[data-mode]').forEach((b) => {
+    b.onclick = () => {
+      mode = b.dataset.mode; picked = null; showPicked();
+      document.querySelectorAll('[data-mode]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      if (editing) { updateAdd(); }
+      draw();
+    };
+  });
+  hint(HINT.first);
+  draw();
+})();
+</script>
+</body>
+</html>
