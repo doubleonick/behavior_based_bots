@@ -347,9 +347,10 @@ Mock-up of steps 3 and 4: `web/mockups/guide/waypoint1_flow.html`.
    (Val set down again, or 20 s of play), "set it up yourself" appears under the window,
    and stays for that window from then on. Then: drag Val, drag the little ring on the
    dotted line in front of Val to turn it (the owner chose this, mode A of
-   `web/mockups/guide/try_sandbox.html`, over tap-then-buttons); drag the sources; "+ a
-   lamp" and the like add one; drag one out of the window to take it away; "put Val back",
-   "the first setup". **Only the kinds of source the waypoint has** (owner): waypoint 1
+   `web/mockups/guide/try_sandbox.html`, over tap-then-buttons); drag the sources; one tag
+   per kind, "− lamp +": + adds one, − takes away the last one the child added (owner,
+   2026-12-08: anything added can be removed one at a time); drag any one out of the window
+   to take it away; "put Val back", "the first setup". **Only the kinds of source the waypoint has** (owner): waypoint 1
    only Val (the lit half stays), 2 and 3a/3b, 5, 6b lamps, 3c lamps and damp tape, 4
    boxes, 6a and 8 lamps and boxes, 7 only Val; at most three of each (two strips of
    tape; 5b one lamp, the one a hand brings closer). The wiring stays the waypoint's. These

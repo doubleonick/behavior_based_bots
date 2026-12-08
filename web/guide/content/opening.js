@@ -188,9 +188,12 @@ window.GUIDE = {
   // the sources, add or take some away; the wiring stays the waypoint's; not tallied
   setup: {
     open: 'set it up yourself', done: 'done setting up',
-    add: { lamp: '+ a lamp', box: '+ a box', tape: '+ damp tape' },
+    // the tag for each kind: − on one side, + on the other (owner, 2026-12-08); the − takes
+    // away the last one the child added
+    more: { lamp: 'add a lamp', box: 'add a box', tape: 'add a strip of damp tape' },
+    less: { lamp: 'take away a lamp you added', box: 'take away a box you added', tape: 'take away a strip of tape you added' },
     again: 'put Val back', first: 'the first setup',
-    hint: 'Drag Val or a {things}. The little ring turns Val. Drag a {thing} out of the window to take it away.',
+    hint: 'Drag Val or a {things}. The little ring turns Val. + adds one, − takes away one you added; or drag a {thing} out of the window.',
     hintVal: 'Drag Val to move it. The little ring turns it.',
     names: { lamp: ['lamp', 'lamps'], box: ['box', 'boxes'], tape: ['strip of damp tape', 'strips of damp tape'] },
     or: 'or',

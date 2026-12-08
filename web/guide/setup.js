@@ -157,8 +157,20 @@
         if (near > far) { far = near; best = p; }
       }
       const like = (sim.defaults()[k] || [])[0];
-      list.push(k === 'box' ? [best[0], best[1], like ? like[2] : 20] : best);
+      const p = k === 'box' ? [best[0], best[1], like ? like[2] : 20] : best;
+      p.added = true;                  // the child's own: the − takes it away again
+      list.push(p);
       sim.reset(); sim.draw(); render();
+    }
+    // take away the last one the child added (owner, 2026-12-08: anything added can be removed)
+    const addedOf = (k) => (sim.src[k] || []).filter((p) => p.added).length;
+    function remove(k) {
+      const list = sim.src[k] || [];
+      for (let i = list.length - 1; i >= 0; i--) {
+        if (list[i].added) { list.splice(i, 1); break; }
+      }
+      if (!st.atSetup) { toSetup(); }
+      st.full = false; sim.reset(); sim.draw(); render();
     }
 
     // ---- the tags under the window ----
@@ -179,7 +191,11 @@
       } else {
         row.innerHTML = `<p class="pencilnote">${e(hintText())} ${e(S.notTallied)}</p>
           <div class="tagrow">
-            ${kinds.map((k) => `<button class="tag" type="button" data-s="add" data-k="${k}">${e(S.add[k])}</button>`).join('')}
+            ${kinds.map((k) => `<span class="tag pair">
+              <button type="button" data-s="remove" data-k="${k}" aria-label="${e(S.less[k])}"${addedOf(k) ? '' : ' disabled'}>−</button>
+              <span>${e(S.names[k][0])}</span>
+              <button type="button" data-s="add" data-k="${k}" aria-label="${e(S.more[k])}"${(sim.src[k] || []).length >= most(k) ? ' disabled' : ''}>+</button>
+            </span>`).join('')}
             <button class="tag" type="button" data-s="again">${e(S.again)}</button>
             <button class="tag" type="button" data-s="first">${e(S.first)}</button>
             <button class="tag" type="button" data-s="done">${e(S.done)}</button>
@@ -194,6 +210,7 @@
           else if (what === 'again') { toSetup(); }
           else if (what === 'first') { sim.place = null; sim.src = sim.defaults(); st.full = false; toSetup(); }
           else if (what === 'add') { add(b.dataset.k); return; }
+          else if (what === 'remove') { remove(b.dataset.k); return; }
           render();
         };
       });
