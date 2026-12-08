@@ -477,6 +477,11 @@ textarea.notes{width:100%;min-height:96px;font:20px/1.5 var(--hand);color:var(--
 .trial .pick.picked{background:var(--hilite);border-color:var(--ink)}
 .trial .marks{color:var(--pen);letter-spacing:1px}
 .small-window .window{max-width:220px}
+/* a Try window being set up (setup.js, 2026-12-08): the tags small, so they fit under the window */
+.setup .pencilnote{font-size:14px;line-height:1.3;margin:2px 0 4px}
+.setup .tagrow{gap:6px 10px;margin:2px 0 4px}
+.setup .tag{font-size:15px;padding:1px 10px 1px 9px}
+.leaf.setting > p.pencilnote{display:none}   /* "No Val to hand?": room for the tags */
 
 .place .tag{background:none;border:none;box-shadow:none;padding:0;border-radius:0;cursor:inherit}   /* not the paper tag */
 .place .tag::before,.place.next .tag::before{content:none;position:static;width:auto;height:auto;margin:0;border:none;background:none}

@@ -320,13 +320,19 @@
       <div class="leaf right">
         ${o.sim ? `<p class="pencilnote">${e(T.noVal)}</p>
         <div class="small-window">${W.windowHTML(id, T.valWindow)}</div>
-        <p class="center"><button class="tag" type="button" id="${id}-play" aria-pressed="false">${e(T.play)}</button></p>`
+        <p class="center"><button class="tag" type="button" id="${id}-play" aria-pressed="false">${e(T.play)}</button></p>
+        <div class="setup" id="${id}-setup" hidden></div>`
           : (T.noSim ? `<p class="pencilnote">${e(T.noSim)}</p>` : '')}
         ${next(o.next, T.next)}
         <span class="pageno"></span>
       </div>
     </div>`;
-    if (o.sim) { W.setTrays([o.sim(id)]); W.playTag(id + '-play', T); } else { W.stopTrays(); }
+    if (o.sim) {
+      const sim = o.sim(id);
+      W.setTrays([sim]); W.playTag(id + '-play', T);
+      // after the first run, the child can set the window up (setup.js, 2026-12-08)
+      if (window.SetupWindow) { window.SetupWindow.attach(sim, id, o.view); }
+    } else { W.stopTrays(); }
     W.onTrials(o.view);
   };
 

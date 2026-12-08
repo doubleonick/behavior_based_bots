@@ -184,6 +184,20 @@ window.GUIDE = {
     toMap: 'turn the page for the map'
   },
 
+  // a Try window the child sets up (2026-12-08): after the first run, place and turn Val, move
+  // the sources, add or take some away; the wiring stays the waypoint's; not tallied
+  setup: {
+    open: 'set it up yourself', done: 'done setting up',
+    add: { lamp: '+ a lamp', box: '+ a box', tape: '+ damp tape' },
+    again: 'put Val back', first: 'the first setup',
+    hint: 'Drag Val or a {things}. The little ring turns Val. Drag a {thing} out of the window to take it away.',
+    hintVal: 'Drag Val to move it. The little ring turns it.',
+    names: { lamp: ['lamp', 'lamps'], box: ['box', 'boxes'], tape: ['strip of damp tape', 'strips of damp tape'] },
+    or: 'or',
+    full: 'That is as many as this window holds.',
+    notTallied: 'These runs are yours: not counted in the tally.'
+  },
+
   nav: { back: 'back', turn: 'turn the page', page: 'page', skip: 'next section', skipTitle: 'Skip the pages of this section you have already seen', broken: 'Something went wrong drawing this page. Please tell us what it says:' },
   // the ribbon bookmark (2026-12-01): one ribbon, as in a real notebook. It starts at the
   // inside cover; tap the ribbon at the top of a page to move it there (as in Kindle),

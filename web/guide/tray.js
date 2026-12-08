@@ -49,6 +49,10 @@
       this.two = TWO[who] || null;                         // two eyes, two sides
       this.wiring = this.two ? this.two.wiring : null;     // 'same' or 'cross'
       this.playing = false; this.last = 0;
+      // what a child can set up after the first run (2026-12-08, setup.js): where Val starts
+      // (place: null = the hand's usual way), and the sources, by kind
+      this.place = null;
+      this.src = this.defaults();
       this.reset();
       const css = getComputedStyle(canvas);
       this.col = {
@@ -59,6 +63,10 @@
       };
       this.draw();
     }
+    // the sources a child may move, add or take away (2026-12-08): Val's lamp tray only;
+    // in waypoint 1's tray only Val can be placed (the lit half stays)
+    kinds() { return this.who === 'val2' ? ['lamp'] : this.who === 'val' ? [] : null; }
+    defaults() { return this.who === 'val2' ? { lamp: [LAMP.slice()] } : {}; }
     // light: across the tray (a lit half), or, in the sea, down from the surface
     light(x, y) {
       if (this.who === 'jelly') { return Math.exp(-Math.max(0, y - SURF) / 80); }
@@ -73,7 +81,12 @@
         const u = Math.min(1, Math.max(0, (y - 40) / 260));
         return 0.1 + 0.9 * u * u;
       }
-      if (this.who === 'val2') { return 1 / (1 + ((x - LAMP[0]) ** 2 + (y - LAMP[1]) ** 2) / (60 * 60)); }
+      if (this.who === 'val2') {
+        // each lamp's light, added (no more than full)
+        let L = 0;
+        this.src.lamp.forEach((p) => { L += 1 / (1 + ((x - p[0]) ** 2 + (y - p[1]) ** 2) / (60 * 60)); });
+        return Math.min(1, L);
+      }
       return 1 / (1 + Math.exp(-(x - C) * this.side / 16));
     }
     feel(x, y) { const L = this.light(x, y); return this.wire > 0 ? L : 1 - L; }
@@ -86,6 +99,12 @@
     }
     // A hand sets the creature down: Val on the side where it moves, facing the other half
     setDown() {
+      if (this.place) {
+        // where the child put it (setup.js)
+        this.x = this.place.x; this.y = this.place.y; this.h = this.place.h;
+        this.v = 0; this.phase = 0.999; this.beat = -1; this.still = 0; this.stuck = false;
+        return;
+      }
       const moves = this.wire > 0 ? this.side : -this.side;   // the half where it feels a lot
       if (this.who === 'val') {
         this.x = C + moves * (40 + 50 * rnd()); this.y = C + (rnd() - 0.5) * 120;
@@ -190,7 +209,7 @@
       }
       const nx = this.x + fx * this.v * dt, ny = this.y + fy * this.v * dt;
       if (this.who === 'hatchling' && ny > SURF_Y) { this.setDown(); return; }    // into the surf: the next one
-      if (this.who === 'val2' && Math.hypot(nx - LAMP[0], ny - LAMP[1]) < 18) { this.stuck = true; return; }
+      if (this.who === 'val2' && this.src.lamp.some((p) => Math.hypot(nx - p[0], ny - p[1]) < 18)) { this.stuck = true; return; }
       if (!this.inside(nx, ny)) {
         if (this.who === 'val2') { this.stuck = true; } else { this.h = Math.atan2(C - this.y, C - this.x) + (rnd() - 0.5); }
         return;
@@ -357,9 +376,11 @@
   Tray.prototype.drawLamp = function (g) {
     // the floor, dim, with the lamp's pool of light at the left edge
     g.fillStyle = this.col.dark; g.fillRect(0, 0, SIZE, SIZE);
-    const pool = g.createRadialGradient(LAMP[0], LAMP[1], 4, LAMP[0], LAMP[1], 190);
-    pool.addColorStop(0, this.col.lit); pool.addColorStop(0.35, 'rgba(255,246,207,.55)'); pool.addColorStop(1, 'rgba(255,246,207,0)');
-    g.fillStyle = pool; g.fillRect(0, 0, SIZE, SIZE);
+    this.src.lamp.forEach((p) => {
+      const pool = g.createRadialGradient(p[0], p[1], 4, p[0], p[1], 190);
+      pool.addColorStop(0, this.col.lit); pool.addColorStop(0.35, 'rgba(255,246,207,.55)'); pool.addColorStop(1, 'rgba(255,246,207,0)');
+      g.fillStyle = pool; g.fillRect(0, 0, SIZE, SIZE);
+    });
     // (no source symbol: the cards keep it; here the pool of light shows the lamp. Owner, 2026-12-05)
   };
   window.Tray = Tray;

@@ -580,10 +580,25 @@
 
   // ================= Val, from above: the Try it windows =================
   // set Val down: where, facing where
-  function valAt(s, x, y, h) { s.x = x; s.y = y; s.h = h; s.v = 0; s.still = 0; s.stuck = false; }
+  // (where the child put it, once they have set it up: setup.js, 2026-12-08)
+  function valAt(s, x, y, h) {
+    if (s.place) { x = s.place.x; y = s.place.y; h = s.place.h; }
+    s.x = x; s.y = y; s.h = h; s.v = 0; s.still = 0; s.stuck = false;
+  }
   // the Val windows' floor: dim, as the trays'
   function floor(s, g) { g.fillStyle = s.col.dark; g.fillRect(0, 0, SIZE, SIZE); }
   const lampLight = (p, r) => (x, y) => 1 / (1 + ((x - p[0]) ** 2 + (y - p[1]) ** 2) / (r * r));
+  // The sources a child can move, add or take away are kept on the window, by kind (s.src:
+  // lamp, box, tape), so each Val scene reads them from there (2026-12-08). Each scene gives
+  // its first setup (sources) and the kinds it takes (kinds; [] = only Val can be placed).
+  const lamps = (s) => s.src.lamp || [], boxes = (s) => s.src.box || [], tapes = (s) => s.src.tape || [];
+  // the light of all the lamps, added (no more than full)
+  const lampsLight = (s, r) => (x, y) => Math.min(1, lamps(s).reduce((L, p) => L + lampLight(p, r)(x, y), 0));
+  // the nearest box's nearness
+  const boxesNear = (s, reach) => (x, y) => boxes(s).reduce((n, b) => Math.max(n, nearness(x, y, b, reach)), 0);
+  const atLamp = (s, x, y, r) => lamps(s).some((p) => dist(x, y, p) < r);
+  const atBox = (s, x, y, r) => boxes(s).some((b) => dist(x, y, b) < b[2] + r);
+  const mean = (list) => (list.length ? [list.reduce((a, v) => a + v[0], 0) / list.length, list.reduce((a, v) => a + v[1], 0) / list.length] : [0, 0]);
   // a box's nearness as a ToF sees it: 1 touching, 0 beyond `reach`
   function nearness(x, y, b, reach) { const d = Math.max(0, Math.hypot(x - b[0], y - b[1]) - b[2]); return Math.max(0, 1 - d / reach); }
   // Val's move, with the rim and a hand setting it down after it has been still a while
@@ -594,45 +609,55 @@
   }
 
   // ---------- 3c · light + (same side), damp − ----------
-  const L3 = [C - 125, C - 20], TAPE = [C + 40, C + 20, 120, 110];
-  const tapeAt = (x, y) => (x > TAPE[0] && x < TAPE[0] + TAPE[2] && Math.abs(y - TAPE[1]) < TAPE[3] / 2 ? 1 : 0);
+  // a strip of blue tape (damp) is TAPE_W wide and TAPE_H tall, by its middle
+  const TAPE_W = 120, TAPE_H = 110;
+  const tapeAt = (s) => (x, y) => (tapes(s).some((t) => Math.abs(x - t[0]) < TAPE_W / 2 && Math.abs(y - t[1]) < TAPE_H / 2) ? 1 : 0);
   S['val-damp'] = {
     trail: true,
-    light: lampLight(L3, 80),
-    init(s) { valAt(s, L3[0] + 60 + rnd() * 30, L3[1] + (rnd() - 0.5) * 100, (rnd() - 0.5) * 2.4); },   // by the lamp, facing roughly away
+    kinds: ['lamp', 'tape'],
+    sources: () => ({ lamp: [[C - 125, C - 20]], tape: [[C + 100, C + 20]] }),
+    init(s) { const L = lamps(s)[0] || [C - 125, C - 20]; valAt(s, L[0] + 60 + rnd() * 30, L[1] + (rnd() - 0.5) * 100, (rnd() - 0.5) * 2.4); },   // by the lamp, facing roughly away
     step(s, dt) {
-      const [lL, lR] = eyes(s, this.light, 16, 10), [dL, dR] = eyes(s, tapeAt, 0, 10);
+      const [lL, lR] = eyes(s, lampsLight(s, 80), 16, 10), [dL, dR] = eyes(s, tapeAt(s), 0, 10);
       const push = (l, d) => (0.35 + 1.5 * l) * (1 - 0.95 * d);
       const [nx, ny] = wheels(s, push(lL, dL), push(lR, dR), dt, 60, 22, 0.15);
       if (move(s, nx, ny, dt, 6)) { s.init(); }
     },
     draw(s, g) {
-      floor(s, g); lamp(s, g, L3, 200);
-      g.fillStyle = 'rgba(70,140,200,.75)'; g.fillRect(TAPE[0], TAPE[1] - TAPE[3] / 2, TAPE[2], TAPE[3]);
-      g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1;
-      for (let y = TAPE[1] - TAPE[3] / 2 + 12; y < TAPE[1] + TAPE[3] / 2; y += 16) { g.beginPath(); g.moveTo(TAPE[0], y); g.lineTo(TAPE[0] + TAPE[2], y); g.stroke(); }
+      floor(s, g); lamps(s).forEach((p) => lamp(s, g, p, 200));
+      tapes(s).forEach((t) => {
+        const x0 = t[0] - TAPE_W / 2, y0 = t[1] - TAPE_H / 2;
+        g.fillStyle = 'rgba(70,140,200,.75)'; g.fillRect(x0, y0, TAPE_W, TAPE_H);
+        g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1;
+        for (let y = y0 + 12; y < y0 + TAPE_H; y += 16) { g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + TAPE_W, y); g.stroke(); }
+      });
       s.trailDraw(g, 8); drawVal(s, g);
     }
   };
 
   // ---------- 4 · a wire that weakens each time: the same box, run after run ----------
-  const BOX4 = [C + 26, C - 10, 18];
   S['val-habit'] = {
     trail: false,
+    kinds: ['box'],
+    sources: () => ({ box: [[C + 26, C - 10, 18]] }),
     init(s) { s.gain = 1; s.marks = []; this.start(s); },
-    start(s) { valAt(s, C + (rnd() - 0.5) * 8, 300, -Math.PI / 2); s.wide = 0; s.used = false; },
+    start(s) {
+      valAt(s, C + (rnd() - 0.5) * 8, 300, -Math.PI / 2); s.wide = 0; s.used = false;
+      s.from = [s.x, s.y, s.h];          // each run is measured from where it starts, along its heading
+    },
     step(s, dt) {
       // same side +, so the side nearer the box pushes harder: Val swerves off; how hard is
       // the wire's strength, which drops each time it is used and creeps back resting
       s.gain += (1 - s.gain) * dt / 60;
-      const near = (x, y) => nearness(x, y, BOX4, 70);
-      const [nL, nR] = eyes(s, near, 18, 10);
+      const [nL, nR] = eyes(s, boxesNear(s, 70), 18, 10);
       if (nL + nR > 0.05) { s.used = true; }
       const [nx, ny] = wheels(s, 0.6 + 1.2 * s.gain * nL, 0.6 + 1.2 * s.gain * nR, dt, 55, 22, 0.02);
-      s.wide = Math.max(s.wide, Math.abs(s.x - C));
-      const hit = dist(nx, ny, BOX4) < BOX4[2] + 14;
-      if (hit) { s.stuck = true; }
-      if (move(s, nx, ny, dt, 0.6) || s.y < BOX4[1] - 50 || Math.abs(s.x - C) > 100) {
+      // how far along its first heading, and how far off to the side of it
+      const fx = Math.cos(s.from[2]), fy = Math.sin(s.from[2]), dx = s.x - s.from[0], dy = s.y - s.from[1];
+      const along = dx * fx + dy * fy;
+      s.wide = Math.max(s.wide, Math.abs(dx * fy - dy * fx));
+      if (atBox(s, nx, ny, -4)) { s.stuck = true; }
+      if (move(s, nx, ny, dt, 0.6) || along > 180 || s.wide > 100) {
         // the run is over: mark how wide it swerved, weaken the wire, put Val back
         s.marks.push(Math.min(1, s.wide / 100)); if (s.used) { s.gain *= 0.55; }
         if (s.marks.length >= 6) { this.init(s); } else { this.start(s); }
@@ -640,39 +665,44 @@
     },
     draw(s, g) {
       floor(s, g);
-      box(g, BOX4[0], BOX4[1], 34, 34, s.col.rim);
+      boxes(s).forEach((b) => box(g, b[0], b[1], 34, 34, s.col.rim));
+      // the line each run starts along
+      const f = s.from || [s.x, s.y, s.h];
       g.strokeStyle = 'rgba(255,246,207,.35)'; g.setLineDash([4, 5]); g.lineWidth = 1.2;
-      g.beginPath(); g.moveTo(C, 300); g.lineTo(C, 60); g.stroke(); g.setLineDash([]);
+      g.beginPath(); g.moveTo(f[0], f[1]); g.lineTo(f[0] + Math.cos(f[2]) * 240, f[1] + Math.sin(f[2]) * 240); g.stroke(); g.setLineDash([]);
       drawVal(s, g);
       tally(g, s.marks, C - 120, C + 120, 34, s.col.lit);
     }
   };
 
   // ---------- 5a · a favourite level: crossed wires, each against-the-wire ----------
-  const L5 = [C, C];
   // Connection.h AGAINST_THE_WIRE: the wire, less `against` x a neuron firing above the level
   const favourite = (felt, level) => felt - 2 * Math.max(0, felt - level);
   S['val-orbit'] = {
     trail: true,
-    light: lampLight(L5, 70),
+    kinds: ['lamp'],
+    sources: () => ({ lamp: [[C, C]] }),
     init(s) { const a = rnd() * TAU; valAt(s, C + 140 * Math.cos(a), C + 140 * Math.sin(a), a + Math.PI + (rnd() < 0.5 ? -1 : 1) * (0.65 + 0.3 * rnd())); s.run = 0; },   // the lamp ahead, a little to one side
     step(s, dt) {
       s.run += dt;
-      const [eL, eR] = eyes(s, this.light, 16, 10);
+      const [eL, eR] = eyes(s, lampsLight(s, 70), 16, 10);
       const push = (e) => 0.15 + 8 * Math.max(0, favourite(e, 0.4));
       const [nx, ny] = wheels(s, push(eR), push(eL), dt, 20, 22, 0.05);   // crossed
-      if (dist(nx, ny, L5) < 18) { s.stuck = true; }
+      if (atLamp(s, nx, ny, 18)) { s.stuck = true; }
       if (move(s, nx, ny, dt, 1.2) || s.run > 45) { s.init(); }
     },
-    draw(s, g) { floor(s, g); lamp(s, g, L5, 200); s.trailDraw(g, 8); drawVal(s, g); }
+    draw(s, g) { floor(s, g); lamps(s).forEach((p) => lamp(s, g, p, 200)); s.trailDraw(g, 8); drawVal(s, g); }
   };
 
   // ---------- 5b · a threshold: a lamp brought slowly closer ----------
   const T5 = 0.5;
   S['val-thresh'] = {
     trail: true,
-    init(s) { valAt(s, C + 60, C + 40, Math.PI + 0.5); s.lamp = [52, 70]; s.fire = [0, 0]; },
+    kinds: ['lamp'], max: { lamp: 1 },   // one lamp, brought closer by a hand
+    sources: () => ({ lamp: [[52, 70]] }),
+    init(s) { valAt(s, C + 60, C + 40, Math.PI + 0.5); s.lamp = lamps(s)[0] ? lamps(s)[0].slice() : null; s.fire = [0, 0]; },
     step(s, dt) {
+      if (!s.lamp) { return; }   // no lamp: nothing to feel
       const L = lampLight(s.lamp, 60);
       if (s.fire[0] + s.fire[1] < 0.05) {
         // the hand brings the lamp slowly toward Val
@@ -688,7 +718,9 @@
       if (inside(nx, ny)) { s.x = nx; s.y = ny; } else { s.init(); }
     },
     draw(s, g) {
-      floor(s, g); lamp(s, g, s.lamp, 150);
+      floor(s, g);
+      if (!s.lamp) { drawVal(s, g); return; }
+      lamp(s, g, s.lamp, 150);
       // the dashed ring: where the light is as strong as the threshold
       g.strokeStyle = 'rgba(255,246,207,.85)'; g.setLineDash([4, 4]); g.lineWidth = 1.3;
       g.beginPath(); g.arc(s.lamp[0], s.lamp[1], 60 * Math.sqrt(1 / T5 - 1) + 16, 0, TAU); g.stroke(); g.setLineDash([]);
@@ -697,39 +729,47 @@
   };
 
   // ---------- 6a · the lamp pulls, the box pushes ----------
-  const L6 = [C, 46], BOX6 = [C - 4, C, 20];
   S['val-field'] = {
     trail: true,
+    kinds: ['lamp', 'box'],
+    sources: () => ({ lamp: [[C, 46]], box: [[C - 4, C, 20]] }),
     init(s) { valAt(s, C + (rnd() - 0.5) * 50, 308, -Math.PI / 2); s.pull = [0, 0]; s.push = [0, 0]; },
     step(s, dt) {
-      s.pull = unit(s.x, s.y, L6); s.push = rockPush(s.x, s.y, BOX6, 55, 1.8);
+      // the lamps' pulls, shared out (so two lamps pull no harder than one); each box pushes
+      s.pull = mean(lamps(s).map((p) => unit(s.x, s.y, p)));
+      s.push = boxes(s).reduce((a, b) => { const v = rockPush(s.x, s.y, b, 55, 1.8); return [a[0] + v[0], a[1] + v[1]]; }, [0, 0]);
       const [nx, ny] = steer(s, s.pull[0] + s.push[0], s.pull[1] + s.push[1], dt, 55, 4);
-      if (dist(nx, ny, L6) < 20) { s.stuck = true; }
+      if (atLamp(s, nx, ny, 20)) { s.stuck = true; }
       if (move(s, nx, ny, dt, 1.2)) { s.init(); }
     },
     draw(s, g) {
-      floor(s, g); lamp(s, g, L6, 220); box(g, BOX6[0], BOX6[1], 38, 38, s.col.rim);
+      floor(s, g); lamps(s).forEach((p) => lamp(s, g, p, 220)); boxes(s).forEach((b) => box(g, b[0], b[1], 38, 38, s.col.rim));
       s.trailDraw(g, 8); drawVal(s, g); fieldArrows(g, s, [s.pull, s.push], 42);
     }
   };
 
   // ---------- 6b · two lamps, pulling as hard as each other ----------
-  const LA = [C - 64, 72], LB = [C + 64, 72];
   S['val-two'] = {
     trail: true,
-    init(s) { valAt(s, C + (rnd() - 0.5) * 140, 308, -Math.PI / 2 + (rnd() - 0.5) * 0.6); s.a = [0, 0]; s.b = [0, 0]; },
+    kinds: ['lamp'],
+    sources: () => ({ lamp: [[C - 64, 72], [C + 64, 72]] }),
+    init(s) { valAt(s, C + (rnd() - 0.5) * 140, 308, -Math.PI / 2 + (rnd() - 0.5) * 0.6); s.pulls = []; },
     step(s, dt) {
-      s.a = unit(s.x, s.y, LA).map((v) => v / 2); s.b = unit(s.x, s.y, LB).map((v) => v / 2);
-      const [nx, ny] = steer(s, s.a[0] + s.b[0], s.a[1] + s.b[1], dt, 55, 4);
-      if (dist(nx, ny, LA) < 20 || dist(nx, ny, LB) < 20) { s.stuck = true; }
+      // each lamp pulls as hard as the others: their pulls share one whole
+      const n = Math.max(1, lamps(s).length);
+      s.pulls = lamps(s).map((p) => unit(s.x, s.y, p).map((v) => v / n));
+      const sum = s.pulls.reduce((a, v) => [a[0] + v[0], a[1] + v[1]], [0, 0]);
+      const [nx, ny] = steer(s, sum[0], sum[1], dt, 55, 4);
+      if (atLamp(s, nx, ny, 20)) { s.stuck = true; }
       if (move(s, nx, ny, dt, 2.2)) { s.init(); }
     },
-    draw(s, g) { floor(s, g); lamp(s, g, LA, 150); lamp(s, g, LB, 150); s.trailDraw(g, 8); drawVal(s, g); fieldArrows(g, s, [s.a, s.b], 42); }
+    draw(s, g) { floor(s, g); lamps(s).forEach((p) => lamp(s, g, p, 150)); s.trailDraw(g, 8); drawVal(s, g); fieldArrows(g, s, s.pulls || [], 42); }
   };
 
   // ---------- 7 · a flash of light, and a neuron that feeds itself ----------
   S['val-memory'] = {
     trail: true,
+    kinds: [],   // the flash is the hand's, in front of Val: only Val is placed
     init(s) { valAt(s, C - 10, C + 90, -Math.PI / 2 - 0.3); s.out = 0; s.clock = 0; s.flash = null; },
     step(s, dt) {
       s.clock += dt;
@@ -754,17 +794,17 @@
   };
 
   // ---------- 8 · the hidden Val: layers, the top one wins ----------
-  const L8 = [C - 95, C - 70], BOX8 = [C + 30, C - 10, 20];
   S['val-layers'] = {
     trail: true,
-    light: lampLight(L8, 70),
+    kinds: ['lamp', 'box'],
+    sources: () => ({ lamp: [[C - 95, C - 70]], box: [[C + 30, C - 10, 20]] }),
     init(s) { valAt(s, C + 60, C + 110, -Math.PI / 2 - 0.6); s.escape = 0; s.wander = 0; },
     step(s, dt) {
       const fx = Math.cos(s.h), fy = Math.sin(s.h);
       const ax = s.x + 22 * fx, ay = s.y + 22 * fy;
-      const bumped = dist(ax, ay, BOX8) < BOX8[2] + 4 || dist(ax, ay, L8) < 12 || !inside(ax, ay, 6);
-      const [nL, nR] = eyes(s, (x, y) => nearness(x, y, BOX8, 55), 18, 10);
-      const [lL, lR] = eyes(s, this.light, 16, 10);
+      const bumped = atBox(s, ax, ay, 4) || atLamp(s, ax, ay, 12) || !inside(ax, ay, 6);
+      const [nL, nR] = eyes(s, boxesNear(s, 55), 18, 10);
+      const [lL, lR] = eyes(s, lampsLight(s, 70), 16, 10);
       let pL, pR;
       if (s.escape > 0 || bumped) {
         // top: a bump. Back off and turn (it suppresses everything below)
@@ -788,7 +828,7 @@
       if (inside(nx, ny, 8)) { s.x = nx; s.y = ny; }
       if (Math.abs(s.v) < 1 && s.escape <= 0) { s.still += dt; if (s.still > 2) { s.init(); } } else { s.still = 0; }
     },
-    draw(s, g) { floor(s, g); lamp(s, g, L8, 190); box(g, BOX8[0], BOX8[1], 38, 38, s.col.rim); s.trailDraw(g, 8); drawVal(s, g); }
+    draw(s, g) { floor(s, g); lamps(s).forEach((p) => lamp(s, g, p, 190)); boxes(s).forEach((b) => box(g, b[0], b[1], 38, 38, s.col.rim)); s.trailDraw(g, 8); drawVal(s, g); }
   };
 
   // ================= the window =================
@@ -798,6 +838,9 @@
       this.cv = canvas; this.ctx = canvas.getContext('2d'); this.who = who; this.img = images;
       canvas.width = SIZE; canvas.height = SIZE;
       this.def = S[who]; this.playing = false; this.last = 0;
+      // what a child can set up after the first run (2026-12-08, setup.js)
+      this.place = null;
+      this.src = this.defaults();
       const css = getComputedStyle(canvas);
       this.col = {
         dark: css.getPropertyValue('--tray-dark').trim() || '#5c6676',
@@ -808,6 +851,8 @@
       this.reset();
       this.draw();
     }
+    kinds() { return this.def.kinds || null; }
+    defaults() { return this.def.sources ? this.def.sources() : {}; }
     reset() {
       this.t = 0; this.heat = new Float32Array(900); this.heatMax = 1; this.body = [];
       this.def.init.call(this.def, this);
