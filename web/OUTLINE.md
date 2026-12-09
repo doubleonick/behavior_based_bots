@@ -210,6 +210,26 @@ labelled Lipid Membrane; two labels in all, RNA and Lipid Membrane; then its hea
 the reference. The Earth then made hotter, and the worlds and the Moon rocky and
 matte rather than smooth and shiny (2026-12-09).
 
+**Meet Val, redrafted, and physical Val or digital Val (owner, 2026-12-09).** Meet Val is the
+owner's redraft, in the less stiff version they chose, over two spreads (the meeting, then
+Wake Val up). It promises a choice at every waypoint, and the owner's answers settle its shape:
+- The choice is made at "Can Val do that?": physical Val or digital Val, then straight on to
+  the matching build and setup.
+- Digital Val is built too, as a puzzle that feels like building: the view turns as you would
+  turn the real robot for the next part; sub-assemblies are put together on their own first;
+  pressing and holding a part in the tray is holding it, and shows a phantom of where it goes.
+  (The owner's worry with plain snapping: "Why did the part jump from me? I don't feel like I
+  placed it.")
+- Physical Val keeps the build and setup pages; in place of the simulation come notebook tools:
+  arrange the habitat to match your own table, then for each trial a numbered pin where Val
+  started and a numbered flag where it stopped, and a highlighter to trace Val's path as you
+  watch it (where you linger, it builds up: where Val spent its time). The highlighter replaces
+  the "Val stopped" buttons.
+- Physical explorers can then compare with digital Val in the same habitat (built in; the
+  owner will test whether it helps).
+- The two ways stay as alike as possible: digital explorers place the flags and highlight too.
+A mock-up comes first: web/mockups/guide/medium/.
+
 ### Alternate (not decided): the prologue and the expedition's thread as gates (2026-12-01)
 
 **Status: an alternate to the prologue as it stands (draft 3 in `web/guide/content/prologue.js`

@@ -18,8 +18,9 @@ const { chromium } = require('playwright');
     ['prologue3', '#prologue3 [data-go="prologue4"]'],
     ['prologue4', '#prologue4 [data-go="meet-val"]'],
     // switch Val on: its face says hello (3.45 s), then the promise appears
-    ['meet-val', '#switchOn'],
-    ['meet-val', '#toMap'],
+    ['meet-val', '#meet-val [data-go="wake-val"]'],
+    ['wake-val', '#switchOn'],
+    ['wake-val', '#toMap'],
   ];
   for (const [view, sel] of steps) {
     const shown = await p.evaluate(v => !document.getElementById(v).hidden, view);

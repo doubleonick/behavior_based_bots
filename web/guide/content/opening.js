@@ -152,12 +152,19 @@ window.GUIDE = {
     heading: 'Meet Val',
     sub: 'Waypoint 0: your companion',
     story: '[The story for this waypoint: in the workshop, the robot you will take on the expedition. The owner writes it.]',
+    // the owner's redraft (2026-12-09), in the less stiff version the owner chose; "Meet, Val."
+    // is a first line, not a heading. It promises the choice at each waypoint: physical Val
+    // or digital Val, made at "Can Val do that?" (owner, 2026-12-09)
     lines: [
-      'Val Brooks is a robot. It will come with you on the whole expedition.',
-      'Val starts with almost nothing, like the first cells: no senses, no way to move. Just a little brain, a battery, and a face.',
-      // (owner, 2026-12-03) "Atom" is used in the builds, so it is introduced here
-      "Val's brain is a small square computer called an Atom. Its top is Val's face, and pressing the face is Val's button. The Atom sits on a base called the Motion, which holds the battery and can turn Val's wheels."
+      'Meet, Val.',
+      "Val Brooks is a robot, and your companion on this expedition. Together you'll go looking for the secrets of agency.",
+      'Right now Val has almost nothing, just like the first cells: no senses, and no way to move. Only a brain, a battery and a face.',
+      "That will change. At each expedition waypoint you'll meet a creature from Earth's past or present, and Val will get a new body to help you study it.",
+      "Some parts of Val never change. Its core is a frame; a small square computer called an Atom Matrix, which is Val's brain and its face; and a base called the Atom Motion, which holds the battery and has ports for motors and sensors.",
+      "If you have the parts from Curious Innovations, you'll build each body yourself. If not, you can put together a digital Val right here on the page. At every waypoint, before the experiments begin, you'll choose: physical Val or digital Val."
     ],
+    split: 4,                     // the first spread holds lines 0-3; the picture and the rest on its right page
+    toWake: 'turn the page to wake Val up',
     bodyArt: 'build/v1/s4.webp',
     bodyAlt: "Val's body: the frame, the Atom Motion with its battery, and the Atom Matrix, its face, at the back",
     predict: 'What do you think Val will do when it is switched on?',
@@ -178,7 +185,7 @@ window.GUIDE = {
     faceResting: "Val's face: two blue eyes and an amber mouth",
     promise: [
       'Val is awake! It has a face, and it can show you what it is doing.',
-      "But it can't feel anything yet, and it can't move. Like the first cells, it can't do what agents do. Not yet."
+      "But Val can't feel anything yet, and it can't move. Like the first cells, it can't do what agents do. Not yet."
     ],
     question: 'Will Val become an agent?',
     toMap: 'turn the page for the map'

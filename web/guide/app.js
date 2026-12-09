@@ -11,9 +11,9 @@
   const STYLE = 'notebook';
   // the opening's views, then any pages other files add (stop1.js and stop2.js add their waypoints')
   // (waypoint 0 has no build since 2026-12-02: Meet Val and Wake Val up are one spread)
-  const VIEWS = ['cover', 'inside', 'map', 'meet-val'].concat(Object.keys(window.GUIDE_PAGES || {}));
+  const VIEWS = ['cover', 'inside', 'map', 'meet-val', 'wake-val'].concat(Object.keys(window.GUIDE_PAGES || {}));
   // pages that were folded into others: an old address or bookmark opens where they went
-  const MOVED = { wake: 'meet-val', 'build-v0-1': 'meet-val', 'build-v0-2': 'meet-val' };
+  const MOVED = { wake: 'wake-val', 'build-v0-1': 'meet-val', 'build-v0-2': 'meet-val' };
   const where = (id) => MOVED[id] || id;
   const MAP_W = 1040, MAP_H = 840;
 
@@ -239,7 +239,7 @@
         <div class="maptitle">${esc(M.title)}</div>
         <div class="uncharted">${esc(M.uncharted)}</div>
         ${places}${ring}${valImg}
-        <button class="turn back" type="button" data-go="meet-val">← ${esc(G.nav.back)}</button>
+        <button class="turn back" type="button" data-go="wake-val">← ${esc(G.nav.back)}</button>
         ${onward}
       </div></div>`;
     journey(cur, arriving, placeOf, visited);
@@ -308,21 +308,34 @@
   // Predict, then switch Val on: its face says hello on the page (face.js), as the real
   // Val does, and the promise and the question appear. Then the map.
   function renderMeetVal() {
-    const V = G.meetVal, W = G.wake;
-    const woke = !!saved.woke;
+    const V = G.meetVal, n = V.split;
+    // two spreads (2026-12-09): the owner's longer redraft fills one; waking Val up is the next
     $('meet-val').innerHTML = `<div class="spread">
       <div class="leaf left">
         <h2 class="head"><span>${esc(V.heading)}</span><span class="date">${esc(today())}</span></h2>
         <span class="uline" aria-hidden="true"></span>
         <p class="sub">${esc(V.sub)}</p>
         <div class="placeholder">${esc(V.story)}</div>
-        ${V.lines.slice(0, -1).map((l) => `<p class="write">${esc(l)}</p>`).join('')}
-        <img class="pro-art valbody" src="${art(V.bodyArt)}" alt="${esc(V.bodyAlt)}">
-        <p class="write">${esc(V.lines[V.lines.length - 1])}</p>
+        ${V.lines.slice(0, n).map((l) => `<p class="write">${esc(l)}</p>`).join('')}
         <button class="turn back" type="button" data-go="prologue4">← ${esc(G.nav.back)}</button>
         <span class="pageno"></span>
       </div>
       <div class="leaf right">
+        <img class="pro-art valbody" src="${art(V.bodyArt)}" alt="${esc(V.bodyAlt)}">
+        ${V.lines.slice(n).map((l) => `<p class="write">${esc(l)}</p>`).join('')}
+        <button class="turn" type="button" data-go="wake-val">${esc(V.toWake)} →</button>
+        <span class="pageno"></span>
+      </div>
+    </div>`;
+  }
+
+  // Wake Val up: predict, then switch Val on: its face says hello on the page (face.js), as
+  // the real Val does, and the promise and the question appear. Then the map.
+  function renderWakeVal() {
+    const V = G.meetVal, W = G.wake;
+    const woke = !!saved.woke;
+    $('wake-val').innerHTML = `<div class="spread">
+      <div class="leaf left">
         <p class="runhead">${esc(W.runhead)}</p>
         <label class="fill">${esc(V.predict)} <input id="predict" type="text" maxlength="60" value="${esc(saved.predict || '')}"></label>
         <div class="valstage">
@@ -333,6 +346,10 @@
           <button class="tag" type="button" id="switchOn"${woke ? ' disabled' : ''}>${esc(woke ? W.isOn : W.switchOn)}</button>
           <button class="tag" type="button" id="sayAgain"${woke ? '' : ' disabled'}>${esc(W.again)}</button>
         </div>
+        <button class="turn back" type="button" data-go="meet-val">← ${esc(G.nav.back)}</button>
+        <span class="pageno"></span>
+      </div>
+      <div class="leaf right">
         <div class="awake${woke ? ' on' : ''}" id="awake">
           ${W.promise.map((l) => `<p class="write">${esc(l)}</p>`).join('')}
           <p class="write big pen">${esc(W.question)}</p>
@@ -363,7 +380,7 @@
   }
 
   // ---------- one view at a time ----------
-  const RENDER = Object.assign({ cover: renderCover, inside: renderInside, map: renderMap, 'meet-val': renderMeetVal },
+  const RENDER = Object.assign({ cover: renderCover, inside: renderInside, map: renderMap, 'meet-val': renderMeetVal, 'wake-val': renderWakeVal },
                                window.GUIDE_PAGES || {});
   function show() {
     const asked = where(location.hash.slice(1));
@@ -456,7 +473,7 @@
   function readingOrder() {
     // each waypoint's spreads, in order, as stop1.js and stop2.js give them (waypoint.js)
     const ways = window.GuideWaypoint ? window.GuideWaypoint.order.flat() : [];
-    return ['prologue1', 'prologue2', 'prologue3', 'prologue4', 'meet-val'].concat(ways);
+    return ['prologue1', 'prologue2', 'prologue3', 'prologue4', 'meet-val', 'wake-val'].concat(ways);
   }
   function numberPages(id) {
     const i = readingOrder().indexOf(id);

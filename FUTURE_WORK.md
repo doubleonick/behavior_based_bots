@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-09** · Meet Val: the owner's redraft, in the less stiff version they chose ("Meet, Val." as a first line; "expedition waypoint" where the word is introduced). It promises a choice at every waypoint, physical Val or digital Val, made at "Can Val do that?". Too long for one spread, so Meet Val is now two: the meeting (#meet-val), then Wake Val up (#wake-val). Mock-up of the choice, the digital build puzzle and the physical recording tools in progress.
 - **2026-12-09** · The owner accepted the prologue's pictures. The inside covers' "turn the page" and "back" are now pen blue on a scrap of label paper (they were cream on the patterned slate, hard to read).
 - **2026-12-09** · Prologue: the young Earth hotter (darker, redder crust; wider veins and pools of molten rock); the colliding worlds and the Moon rocky and matte (bumps, craters, light and dark patches, no shine), as are the Earth's crust.
 - **2026-12-09** · Prologue cell: the bilayer's heads bigger and fewer, like the owner's reference (the wall thicker, its tails longer); the speech re-fitted to its bubble.
