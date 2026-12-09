@@ -70,6 +70,8 @@ p{margin:6px 0}
 .tool svg{width:20px;height:20px}
 .trials{display:flex;gap:6px;align-items:center}
 .trials .tool{border-radius:4px}
+.tool:disabled{opacity:.45;cursor:default}
+#predictSel{font:400 17px var(--hand);background:var(--paper);border:1px solid var(--label-rule)}
 table.log{border-collapse:collapse;margin:10px 0;font:400 18px var(--hand);width:100%;max-width:640px}
 table.log th{font:13px var(--sc);letter-spacing:.1em;color:var(--label-rule);text-align:left;border-bottom:1px solid var(--ink);padding:4px 6px}
 table.log td{border-bottom:1px dotted var(--label-rule);padding:4px 6px;vertical-align:middle}
@@ -141,14 +143,16 @@ table.log select{font:400 17px var(--hand);background:var(--paper);border:1px so
       <button class="tag" id="modeDig" aria-pressed="false">digital Val</button>
     </div>
     <p class="hand" id="tryText"></p>
+    <div class="row hand">Trial <span id="trialNo">1</span>: I predict Val will stop <select id="predictSel"><option value="">…</option><option>in the dark</option><option>in the light</option><option>at the wall</option></select></div>
     <div class="tools">
       <span class="trials" id="trialTabs"></span>
       <span style="width:12px"></span>
       <button class="tool" data-tool="move" aria-pressed="true">move things</button>
       <button class="tool" data-tool="pin" aria-pressed="false"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="5" fill="#1f5fa8" stroke="#33251a"/><path d="M10 12v7" stroke="#33251a" stroke-width="2"/></svg>start pin</button>
-      <button class="tool" data-tool="flag" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M5 19V2" stroke="#33251a" stroke-width="2"/><path d="M5 3h11l-3 4 3 4H5z" fill="#b23a1c" stroke="#33251a"/></svg>end flag</button>
+      <button class="tool" data-tool="flag" aria-pressed="false"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="5" fill="#b23a1c" stroke="#33251a"/><path d="M10 12v7" stroke="#33251a" stroke-width="2"/></svg>end pin</button>
       <button class="tool" data-tool="hl" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 17l3-1 10-10-2-2L4 14z" fill="#f6dd3a" stroke="#33251a"/></svg>highlighter</button>
       <button class="tool" id="undoHl">undo</button>
+      <p class="hand" id="nextStep" style="margin:2px 0;width:100%;color:var(--pen)"></p>
     </div>
     <div class="hab" id="hab"><canvas id="habc" width="960" height="600"></canvas></div>
     <div class="tools">
@@ -161,7 +165,7 @@ table.log select{font:400 17px var(--hand);background:var(--paper);border:1px so
       <thead><tr><th>Trial</th><th>I predict</th><th>Val stopped</th><th id="digCol" class="hidden">Digital Val stopped</th></tr></thead>
       <tbody id="logBody"></tbody>
     </table>
-    <p class="note">"Val stopped" is read from where the trial's flag is: in the light, in the dark, or at the wall. The highlighter builds up where you keep it moving over the same place, so the darkest yellow is where Val spent most of its time. Both ways (physical and digital) use the same tools; digital Val's run plays in the habitat while you mark it.</p>
+    <p class="note">"Val stopped" is read from where the trial's end pin is: in the light, in the dark, or at the wall. The highlighter builds up where you keep it moving over the same place, so the darkest yellow is where Val spent most of its time. Both ways (physical and digital) use the same tools; digital Val's run plays in the habitat while you mark it.</p>
   </section>
 </div>
 
@@ -408,14 +412,15 @@ function makeFloor() {
   floorImg = id;
 }
 function where(p) { if (!p) { return ''; } if (p.x < 30 || p.y < 30 || p.x > W - 30 || p.y > Hh - 30) { return 'at the wall'; } return light(p.x, p.y) > 0.45 ? 'in the light' : 'in the dark'; }
-function drawPin(p, n, faded) {
+function drawPin(p, n, faded, col) {
   hx.globalAlpha = faded ? 0.4 : 1;
   hx.strokeStyle = '#33251a'; hx.lineWidth = 3; hx.beginPath(); hx.moveTo(p.x, p.y); hx.lineTo(p.x, p.y - 22); hx.stroke();
-  hx.fillStyle = '#1f5fa8'; hx.beginPath(); hx.arc(p.x, p.y - 30, 12, 0, 7); hx.fill(); hx.stroke();
+  hx.fillStyle = col || '#1f5fa8'; hx.beginPath(); hx.arc(p.x, p.y - 30, 12, 0, 7); hx.fill(); hx.stroke();
   hx.fillStyle = '#fff'; hx.font = '700 16px Kalam'; hx.textAlign = 'center'; hx.fillText(n, p.x, p.y - 25);
   hx.globalAlpha = 1;
 }
-function drawFlag(p, n, faded, dig) {
+function drawFlag(p, n, faded, dig) { drawPin(p, n, faded, dig ? '#E07A2E' : '#b23a1c'); }
+function oldFlagShape(p, n, faded, dig) {
   hx.globalAlpha = faded ? 0.4 : 1;
   hx.strokeStyle = '#33251a'; hx.lineWidth = 3; hx.beginPath(); hx.moveTo(p.x, p.y); hx.lineTo(p.x, p.y - 44); hx.stroke();
   hx.fillStyle = dig ? '#E07A2E' : '#b23a1c'; hx.beginPath(); hx.moveTo(p.x, p.y - 44); hx.lineTo(p.x + 30, p.y - 44); hx.lineTo(p.x + 22, p.y - 35); hx.lineTo(p.x + 30, p.y - 26); hx.lineTo(p.x, p.y - 26); hx.closePath(); hx.fill(); hx.lineWidth = 1.5; hx.stroke();
@@ -443,24 +448,55 @@ function drawHab() {
   T.forEach((t, i) => { if (t.pin) { drawPin(t.pin, i + 1, i !== trial); } if (t.flag) { drawFlag(t.flag, i + 1, i !== trial); } });
   if (simRun) { const q = simRun.pos; hx.save(); hx.translate(q.x, q.y); hx.rotate(q.h + Math.PI / 2); const s = 54; if (valImg.complete) { hx.drawImage(valImg, -s / 2, -s * valImg.height / valImg.width / 2, s, s * valImg.height / valImg.width); } hx.restore(); }
   hx.strokeStyle = '#33251a'; hx.lineWidth = 4; hx.strokeRect(2, 2, W - 4, Hh - 4);
-  renderLog();
+  renderLog(); gate();
 }
 function renderLog() {
   const tb = document.getElementById('logBody');
   const anySim = !digital && T.some((t) => t.sim);
   document.getElementById('digCol').classList.toggle('hidden', !anySim);
   tb.innerHTML = T.map((t, i) => `<tr${i === trial ? ' style="background:rgba(251,231,166,.5)"' : ''}><td>${i + 1}</td>
-    <td><select data-i="${i}"><option value="">…</option>${['in the dark', 'in the light', 'at the wall'].map((o) => `<option${t.predict === o ? ' selected' : ''}>${o}</option>`).join('')}</select></td>
-    <td class="pen">${t.flag ? where(t.flag) : '<span style="color:#9a8f7c">place flag ' + (i + 1) + '</span>'}</td>
+    <td>${t.predict || '<span style="color:#9a8f7c">…</span>'}</td>
+    <td class="pen">${t.flag ? where(t.flag) : '<span style="color:#9a8f7c">place end pin ' + (i + 1) + '</span>'}</td>
     ${anySim ? `<td class="orange">${t.sim && t.sim.done ? where(t.sim.path[t.sim.path.length - 1]) : ''}</td>` : ''}</tr>`).join('');
-  tb.querySelectorAll('select').forEach((s) => { s.onchange = () => { T[+s.dataset.i].predict = s.value; }; });
 }
 function trialTabs() {
   document.getElementById('trialTabs').innerHTML = '<span class="hand">trial</span>' + T.map((t, i) => `<button class="tool" data-tr="${i}" aria-pressed="${i === trial}">${i + 1}</button>`).join('');
-  document.querySelectorAll('[data-tr]').forEach((b) => { b.onclick = () => { trial = +b.dataset.tr; trialTabs(); drawHab(); }; });
+  document.querySelectorAll('[data-tr]').forEach((b) => { b.onclick = () => { trial = +b.dataset.tr; simRun = null; trialTabs(); drawHab(); }; });
 }
-document.querySelectorAll('[data-tool]').forEach((b) => { b.onclick = () => { tool = b.dataset.tool; document.querySelectorAll('[data-tool]').forEach((x) => x.setAttribute('aria-pressed', x === b)); }; });
+function selectTool(name) { tool = name; document.querySelectorAll('[data-tool]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.tool === name)); }
+document.querySelectorAll('[data-tool]').forEach((b) => { b.onclick = () => selectTool(b.dataset.tool); });
 document.getElementById('undoHl').onclick = () => { T[trial].strokes.pop(); drawHab(); };
+// each trial goes in order: prediction, start pin, (play), trace, end pin
+function stage(i) { const t = T[i]; if (t.flag) { return 'done'; } if (!t.predict) { return 'predict'; } if (!t.pin) { return 'pin'; }
+  if (digital && !(t.sim && t.sim.done)) { return t.sim ? 'running' : 'play'; } return 'end'; }
+function midTrial() { const t = T[trial]; return !!t.pin && !t.flag; }
+let lastStage = '';
+const predictSel = document.getElementById('predictSel');
+predictSel.onchange = () => { T[trial].predict = predictSel.value; drawHab(); };
+function gate() {
+  const t = T[trial], s = stage(trial), n = trial + 1;
+  document.getElementById('trialNo').textContent = n;
+  if (predictSel.value !== t.predict) { predictSel.value = t.predict; }
+  predictSel.disabled = !!t.pin;
+  const ok = { move: true, pin: s === 'pin', flag: s === 'end' || s === 'done', hl: s === 'running' || s === 'end' };
+  document.querySelectorAll('[data-tool]').forEach((b) => { b.disabled = !ok[b.dataset.tool]; });
+  document.getElementById('undoHl').disabled = !t.strokes.length || s === 'done';
+  document.getElementById('playBtn').disabled = s !== 'play';
+  document.getElementById('compareBtn').disabled = !T.some((x) => x.flag);
+  document.getElementById('lampMore').disabled = document.getElementById('lampLess').disabled = midTrial();
+  document.querySelectorAll('[data-tr]').forEach((b) => { const i = +b.dataset.tr; b.disabled = i > 0 && !T[i - 1].flag; });
+  const key = trial + s;
+  if (key !== lastStage) { lastStage = key; selectTool({ predict: 'move', pin: 'pin', play: 'move', running: 'hl', end: digital ? 'flag' : 'hl', done: 'move' }[s]); }
+  if (!ok[tool]) { selectTool('move'); }
+  document.getElementById('nextStep').textContent = {
+    predict: `Trial ${n}: first choose your prediction. Where will Val stop?`,
+    pin: `Trial ${n}: put start pin ${n} where Val starts.`,
+    play: 'Press play Val (under the habitat), then trace Val with the highlighter as it goes.',
+    running: 'Val is running. Trace it with the highlighter.',
+    end: digital ? `Val has stopped. Put end pin ${n} where it stopped.` : `Trace Val with the highlighter as you watch it. When it stops, put end pin ${n} there.`,
+    done: n < 3 ? `Trial ${n} is recorded. Change the lamps if you like, then go on to trial ${n + 1}.` : (digital ? 'All three trials are recorded.' : 'All three trials are recorded. Compare them with digital Val below.')
+  }[s];
+}
 function habPt(e) { const r = hc.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * Hh }; }
 let drag = null;
 hc.addEventListener('pointerdown', (e) => {
