@@ -89,11 +89,11 @@ print('rnadna', svg('rna-dna.svg', m, w))
 # 4. the cell: its wall, the water inside, the RNA
 m = load('cell2'); lab = regions(m)
 H, W = m.shape; yy, xx = np.mgrid[0:H, 0:W]; R = np.hypot(xx - 660, yy - 633)
-inner = (R < 505)                 # all the water inside the wall, the RNA's middle loop too (owner, 2026-12-09)
-wall = (R > 498) & (R < 602)
+inner = (R < 482)                 # all the water inside the wall, the RNA's middle loop too (owner, 2026-12-09)
+wall = (R > 474) & (R < 626)
 l2, n2 = ndi.label(m & (R < 470)); s2 = ndi.sum(m, l2, range(1, n2 + 1))
 strand = ndi.binary_dilation(l2 == 1 + int(np.argmax(s2)), iterations=8)
-tails = (R > 528) & (R < 574)       # the wall's oily middle, darker; the heads on either side yellow
+tails = (R > 514) & (R < 586)       # the wall's oily middle, darker; the heads on either side yellow
 w = paint(m.shape, [(inner, (196, 222, 170), 0.8), (wall, (240, 206, 98), 0.8), (tails, (196, 146, 92), 0.8), (strand, (224, 138, 60), 0.85)])
 info = svg('cell.svg', m, w)
 print('cell', info)

@@ -51,26 +51,26 @@ wobline(path)
 # 2. the wall, drawn new: a lipid bilayer. Two rows of heads (little round loops), the outer row
 # facing the ocean, the inner row facing the water inside; each lipid's two tails reach into the
 # middle of the wall, where the two rows' tails meet (oily, so no water gets through)
-R_OUT, R_IN, R_MID = 586, 516, 551
+R_OUT, R_IN, R_MID = 604, 496, 550       # bigger, fewer heads (owner, 2026-12-09: like the reference)
 def lipid(a, rc, inward):
     hx, hy = cx + rc * math.cos(a), cy + rc * math.sin(a)
-    hr = 12.5 + random.uniform(-1, 1)
+    hr = 19 + random.uniform(-1, 1)
     pts = [(hx + hr * math.cos(t), hy + hr * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 26)]
-    g.line(pts, fill=0, width=5, joint='curve')
+    g.line(pts, fill=0, width=6, joint='curve')
     sgn = -1 if inward else 1                           # outer heads' tails go in; inner heads' go out
     r0 = rc + sgn * (hr - 1)
     r1 = R_MID - sgn * 3
-    for off in (-5, 5):
+    for off in (-7, 7):
         ox, oy = off * -math.sin(a), off * math.cos(a)
         seg = []
         for k in range(7):
             t = k / 6; r = r0 + (r1 - r0) * t
             wig = 1.8 * math.sin(t * math.pi * 2 + off)      # a little kink, like a fatty tail
             seg.append((cx + r * math.cos(a) + ox + wig * -math.sin(a), cy + r * math.sin(a) + oy + wig * math.cos(a)))
-        g.line(seg, fill=0, width=3, joint='curve')
+        g.line(seg, fill=0, width=4, joint='curve')
 added = 0
 for rc, inward in ((R_OUT, True), (R_IN, False)):
-    n = int(2 * math.pi * rc / 29)
+    n = int(2 * math.pi * rc / 44)
     for k in range(n):
         lipid(2 * math.pi * k / n + random.uniform(-0.004, 0.004), rc + random.uniform(-1.5, 1.5), inward)
         added += 1
