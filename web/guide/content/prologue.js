@@ -31,7 +31,14 @@ window.GUIDE.prologue = {
       right: [
         { p: 'The copies were never quite perfect. Most tiny mistakes, called __mutations__, were neutral; they changed nothing. A few made things worse. And a few made things better.' },
         { p: 'In time, a thin wall, or __membrane__, wrapped around some of these self-replicating molecules and kept the rest of the ocean out. That wall turned those replicators into the first true living things: __cells__.' },
-        { art: 'prologue/cell.svg', wide: true, alt: "The first cell: a wall of lipid membrane, two layers thick, around a long strand of RNA. The cell says: Hi! I'm alive! I am more active than a rock, but I cannot make my own choices, yet!" }
+        // the words on the picture are lettered by the guide, not traced (owner, 2026-12-09:
+        // the traced handwriting looked bad); x, y, w are percentages of the picture
+        { fig: 'prologue/cell.svg', ratio: 1.368, alt: 'The first cell: a wall of lipid membrane, two layers thick, around a long, curvy strand of RNA',
+          labels: [
+            { t: "Hi! I'm alive! I am more active than a rock, but I cannot make my own choices, yet!", x: 75.5, y: 5.3, w: 22.1, say: true },
+            { t: 'Lipid Membrane', x: 0.5, y: 98.5, w: 40 },
+            { t: 'Membrane enclosed RNA', x: 63.2, y: 83.6, w: 24 }
+          ] }
       ]
     },
     {

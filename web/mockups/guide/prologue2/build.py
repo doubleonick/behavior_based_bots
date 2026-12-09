@@ -2,7 +2,7 @@ import numpy as np, sys
 sys.path.insert(0, '.')
 from PIL import Image
 from scipy import ndimage as ndi
-from tosvg import svg, paint
+from tosvg import svg, paint, sphere
 def load(n): return np.asarray(Image.open(f'm_{n}.png')) < 128
 def regions(m, it=4):
     closed = ndi.binary_dilation(m, iterations=it)
@@ -20,7 +20,12 @@ inside = ndi.binary_erosion(whole, iterations=2)
 open_ = ndi.binary_dilation(lab == 2, iterations=4)
 cracks = ndi.binary_erosion(whole, iterations=10) & ~open_      # the cracks' insides (and their lines)
 glow = ndi.binary_dilation(cracks, iterations=6)
-w = paint(m.shape, [(inside, GREY, 0.9), (glow, GLOW, 0.95)])
+# the two worlds as balls, lit from the upper left; the smaller one in front
+BIG, SMALL = (662, 541, 502), (365, 1027, 335)
+yy_, xx_ = np.mgrid[0:m.shape[0], 0:m.shape[1]]
+in_small = np.hypot(xx_ - SMALL[0], yy_ - SMALL[1]) < SMALL[2]
+rock = np.where(in_small[..., None], sphere(m.shape, *SMALL, GREY), sphere(m.shape, *BIG, GREY))
+w = paint(m.shape, [(inside, rock, 0.95), (glow, GLOW, 0.95)])
 print('collision', svg('collision.svg', m, w))
 # 2. after the crash: a molten Earth with its first rough land, and the Moon
 m = load('earth')
@@ -51,7 +56,8 @@ ImageDraw.Draw(li).polygon([(cx_ + r * np.cos(np.radians(b + .5)), cy_ + r * np.
 land = np.asarray(li) > 0
 assert land.mean() < 0.3, land.mean()
 print('earth', round(ex), round(ey), round(er), 'moon', round(mx), round(my), round(mr))
-w = paint(m.shape, [(disc(m.shape, ex, ey, er), MAGMA, 0.85), (land, LAND, 0.95), (disc(m.shape, mx, my, mr), MOON, 0.85)])
+w = paint(m.shape, [(disc(m.shape, ex, ey, er), sphere(m.shape, ex, ey, er, MAGMA), 0.9), (land, sphere(m.shape, ex, ey, er, LAND), 0.95),
+                    (disc(m.shape, mx, my, mr), sphere(m.shape, mx, my, mr, MOON), 0.9)])
 print('earth', svg('earth-after.svg', m, w))
 # 3. RNA (orange) and DNA (blue), as before
 m = load('rnadna'); lab, k = ndi.label(ndi.binary_dilation(m, iterations=3))
@@ -67,9 +73,11 @@ print('rnadna', svg('rna-dna.svg', m, w))
 # 4. the cell: its wall, the water inside, the RNA
 m = load('cell2'); lab = regions(m)
 H, W = m.shape; yy, xx = np.mgrid[0:H, 0:W]; R = np.hypot(xx - 660, yy - 633)
-inner = ndi.binary_dilation(lab == 52, iterations=4) & (R < 505)
+inner = (R < 505)                 # all the water inside the wall, the RNA's middle loop too (owner, 2026-12-09)
 wall = (R > 498) & (R < 602)
 l2, n2 = ndi.label(m & (R < 470)); s2 = ndi.sum(m, l2, range(1, n2 + 1))
 strand = ndi.binary_dilation(l2 == 1 + int(np.argmax(s2)), iterations=8)
 w = paint(m.shape, [(inner, (196, 222, 170), 0.8), (wall, (230, 190, 110), 0.75), (strand, (224, 138, 60), 0.85)])
-print('cell', svg('cell.svg', m, w))
+info = svg('cell.svg', m, w)
+print('cell', info)
+import json; json.dump(info, open('cell_box.json', 'w'))

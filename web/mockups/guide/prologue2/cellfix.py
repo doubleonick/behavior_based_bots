@@ -13,9 +13,43 @@ R = np.hypot(xx - cx, yy - cy)
 # 1. the old arrow: its pixels outside the main ring, in its strip
 box = (xx >= 1196) & (xx <= 1228) & (yy >= 670) & (yy <= 935) & (R > 546)
 m = m & ~box
+# 1b. the handwriting (2026-12-09, owner: it looks bad): the speech bubble and its words,
+# and the two labels, go; the guide letters them over the picture, and the bubble is drawn
+# again below. By area, outside the wall (the letters touch the bubble's line)
+outside = R > 612
+zone = ((xx > 1232) & (yy < 1030) & outside) | ((xx > 1080) & (yy < 330) & outside)    # the bubble and its words
+zone |= (xx > 1255) & (yy > 400) & (yy < 1000) & (R > 600)                  # the old bubble's line, close by the wall
+zone |= (xx > 1120) & (yy > 880) & outside                                   # "Membrane enclosed RNA"
+zone |= (yy > 1150) & (xx < 760) & outside                                   # "Lipid Membrane"
+zone |= (yy > 1100) & (xx >= 300) & (xx < 760) & outside
+m = m & ~zone
+# and the scraps of the old lettering left under the wall (the top of an M)
+lz, nz = ndi.label(m)
+for i, (sy, sx) in enumerate(ndi.find_objects(lz)):
+    if sy.start > 1222 and 480 < sx.start < 800 and (lz[sy, sx] == i + 1).sum() < 500:
+        m[sy, sx] &= ~(lz[sy, sx] == i + 1)
 img = Image.fromarray(np.where(m, 0, 255).astype(np.uint8))
 g = ImageDraw.Draw(img)
 INKW = 6
+# 1c. the speech bubble, drawn again: a rounded box, its tail pointing at the cell's wall
+BUB = (1300, 40, 1728, 800)          # left, top, right, bottom (the words go inside)
+def wobline(pts, w=6):
+    out = []
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        L_ = math.hypot(x1 - x0, y1 - y0); n = max(2, int(L_ / 10))
+        if L_ < 1:
+            continue
+        for k in range(n):
+            t = k / n; o = 1.6 * math.sin((x0 + y0 + t * L_) / 37.0)
+            out.append((x0 + (x1 - x0) * t - (y1 - y0) / L_ * o, y0 + (y1 - y0) * t + (x1 - x0) / L_ * o))
+    out.append(pts[-1]); g.line(out, fill=0, width=w, joint='curve')
+l, t_, r_, b_ = BUB; rad = 60
+def arc(cx_, cy_, a0, a1):
+    return [(cx_ + rad * math.cos(math.radians(a)), cy_ + rad * math.sin(math.radians(a))) for a in np.linspace(a0, a1, 10)]
+tail_y0, tail_y1, tip = 170, 290, (1222, 236)
+path = [(l, tail_y1)] + [(l, b_ - rad)] + arc(l + rad, b_ - rad, 180, 90) + [(r_ - rad, b_)] + arc(r_ - rad, b_ - rad, 90, 0) \
+    + [(r_, t_ + rad)] + arc(r_ - rad, t_ + rad, 0, -90) + [(l + rad, t_)] + arc(l + rad, t_ + rad, -90, -180) + [(l, tail_y0), tip, (l, tail_y1)]
+wobline(path)
 # 2. where is the outer row already drawn? (ink between R 556 and 600, by angle)
 def outer_drawn(a):
     rs = np.arange(556, 600, 2)
@@ -73,18 +107,22 @@ for s in np.arange(0, dist[-1], 30):
     g.line([(px + nx * 2, py + ny * 2), (px + nx * ln, py + ny * ln)], fill=0, width=4)
     ticks += 1
 print('ticks added', ticks)
-# 4. the arrow, from the label up to the strand's right-hand end
+# 4. the arrow (2026-12-09): straight in through the wall, square to it, to the long curvy
+# RNA line in the middle (not along between the wall's two layers)
+ang = math.radians(36)
+ux, uy = math.cos(ang), math.sin(ang)
 pts = np.argwhere(strand)
-end = pts[np.argmax(pts[:, 1] - 0.3 * abs(pts[:, 0] - 640))]
-ey, ex = end
-tip = (ex + 14, ey + 10)
-start = (1210, 928)
-ctrl = (1150, 760)
-curve = [((1 - t) ** 2 * start[0] + 2 * (1 - t) * t * ctrl[0] + t * t * tip[0], (1 - t) ** 2 * start[1] + 2 * (1 - t) * t * ctrl[1] + t * t * tip[1]) for t in np.linspace(0, 1, 40)]
-g.line(curve, fill=0, width=5, joint='curve')
-dx, dy = curve[-1][0] - curve[-4][0], curve[-1][1] - curve[-4][1]; L = math.hypot(dx, dy); dx, dy = dx / L, dy / L
+# the strand's pixel nearest the line in from the wall at this angle
+dperp = np.abs((pts[:, 1] - cx) * uy - (pts[:, 0] - cy) * ux)
+along = (pts[:, 1] - cx) * ux + (pts[:, 0] - cy) * uy
+cand = np.where(along > 0, dperp, 1e9)
+ty_, tx_ = pts[np.argmin(cand - 0.02 * along)]
+start = (cx + 668 * ux, cy + 668 * uy)
+tip = (tx_ + 14 * ux, ty_ + 14 * uy)
+g.line([start, tip], fill=0, width=5)
+dx, dy = -ux, -uy
 for sgn in (-1, 1):
-    g.line([tip, (tip[0] - 22 * dx + sgn * 11 * -dy, tip[1] - 22 * dy + sgn * 11 * dx)], fill=0, width=5)
-print('arrow to', ex, ey)
+    g.line([tip, (tip[0] - 24 * dx + sgn * 11 * -dy, tip[1] - 24 * dy + sgn * 11 * dx)], fill=0, width=5)
+print('arrow from', [round(v) for v in start], 'to', [round(v) for v in tip])
 img.save('m_cell2.png')
 img.resize((W // 3, H // 3)).save('v_cell2.png')

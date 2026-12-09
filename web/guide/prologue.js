@@ -15,6 +15,12 @@
     if (b.big) { return `<p class="write big">${words(b.big)}</p>`; }
     if (b.p) { return `<p class="write">${words(b.p)}</p>`; }
     if (b.art) { return `<img class="pro-art${b.small ? ' small' : ''}${b.wide ? ' wide' : ''}" src="${K().art(b.art)}" alt="${e(b.alt)}">`; }
+    // a picture with words lettered on it (x, y, w: percentages of the picture). It is as
+    // wide as the page, or as the tallest the page allows (ratio: width / height)
+    if (b.fig) {
+      return `<figure class="pro-fig" style="--ratio:${b.ratio}"><img src="${K().art(b.fig)}" alt="${e(b.alt)}">${b.labels.map((l) =>
+        `<span class="pro-label${l.say ? ' say' : ''}" style="left:${l.x}%;top:${l.y}%;width:${l.w}%" aria-hidden="true">${e(l.t)}</span>`).join('')}</figure>`;
+    }
     // CRASH!, in big letters of cracked rock, on a line of its own (owner, 2026-12-09)
     if (b.crash) { return `<img class="pro-crash" src="${K().art(b.crash)}" alt="${e(b.alt)}">`; }
     // a page with nothing on it but the way on (the prologue's last page)

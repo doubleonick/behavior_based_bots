@@ -1,4 +1,4 @@
-# CRASH!, in big letters of cracked, crumbling grey rock (prologue spread 1)
+# CRASH!, in big letters of cracked, crumbling rock, yellow (owner, 2026-12-09) (prologue spread 1)
 import random, math
 random.seed(11)
 INK = '#2b2118'
@@ -61,7 +61,7 @@ for k in range(14):
     crumbs.append(d(rough([(cx_ + r * math.cos(a), cy_ + r * math.sin(a)) for a in [0, 1.3, 2.4, 3.6, 4.9]], seg=50, amp=1.5)))
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} 178" width="{W:.0f}" height="178">
 <defs>
-<linearGradient id="stone" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#c4bcae"/><stop offset=".55" stop-color="#9c9588"/><stop offset="1" stop-color="#6f6a62"/></linearGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset=".55" stop-color="#f4c22b"/><stop offset="1" stop-color="#c98d12"/></linearGradient>
 <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="5" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0.17  0 0 0 0 0.13  0 0 0 0 0.09  0 0 0 0.55 -0.12" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge></filter>
 {''.join(clips)}
 </defs>
@@ -70,7 +70,7 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} 178" widt
 {''.join(f'<path clip-path="url(#cl{i})" d="M' + ' L'.join(f'{a:.1f} {b:.1f}' for a, b in pts) + f'" stroke-width="{w}"/>' for i, pts, w in cracks)}
 </g>
 <g fill="none" stroke="{INK}" stroke-width="2.6" stroke-linejoin="round" fill-rule="evenodd">{''.join(f'<path d="{p}"/>' for p in parts)}</g>
-<g fill="#8a847a" stroke="{INK}" stroke-width="1.6" stroke-linejoin="round">{''.join(f'<path d="{c}"/>' for c in crumbs)}</g>
+<g fill="#e0a92a" stroke="{INK}" stroke-width="1.6" stroke-linejoin="round">{''.join(f'<path d="{c}"/>' for c in crumbs)}</g>
 </svg>'''
 open('crash.svg', 'w').write(svg)
 print('W', W)

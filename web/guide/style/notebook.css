@@ -397,8 +397,13 @@ button{font:inherit}
 .pro-art{max-height:min(330px,42vh);width:auto}
 .pro-art.small{max-height:84px;margin:0 auto 4px}
 .leaf .checks{margin:0 0 6px;font-size:21px;gap:0 18px}
-/* CRASH!, on a line of its own, to the right, a little askew (2026-12-09) */
-.pro-crash{display:block;width:62%;max-width:330px;height:auto;margin:2px 4% 4px auto;transform:rotate(-4deg)}
+/* CRASH!, on a line of its own, a little askew (2026-12-09; owner: further left) */
+.pro-crash{display:block;width:62%;max-width:330px;height:auto;margin:2px auto 4px 8%;transform:rotate(-4deg)}
+/* a picture with words lettered on it (the cell): the words scale with the picture */
+.pro-fig{position:relative;margin:6px auto calc(10px + 6cqw);width:min(100%,calc(min(330px,42vh) * var(--ratio)));container-type:inline-size}
+.pro-fig img{display:block;width:100%;height:auto}
+.pro-label{position:absolute;font:400 4.3cqw/1.15 var(--hand);color:var(--ink)}
+.pro-label.say{font-size:4.1cqw;line-height:1.18}
 /* the prologue's last page: only the way on, in the middle of the page */
 .pro-onward{display:flex;align-items:center;justify-content:center;min-height:60%;margin:0}
 .pro-onward .turn{position:static;font-size:26px;max-width:none;white-space:nowrap}
