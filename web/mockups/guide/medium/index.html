@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physical or Digital Val</title>
+<!-- Mock-up (2026-12-09) of the owner's plan for every waypoint: at "Can Val do that?" the
+     explorer chooses physical Val or digital Val. Digital Val is built as a 3D puzzle from the
+     real CAD parts (parts.js, made by export_parts.sh); physical Val is recorded in the habitat
+     with numbered pins and flags and a highlighter, and can be compared with digital Val.
+     Not the guide: a click-through to try before it is built in. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Kalam:wght@300;400;700&family=IM+Fell+English+SC&display=swap">
+<style>
+:root{
+  --wood:#5a3a26; --paper:#f2ead6; --dot:#a9b3c0; --label:#efe6cf; --label-rule:#6f6248;
+  --ink:#33251a; --pencil:#5d5148; --pen:#1f5fa8; --route:#b23a1c; --trail:#E07A2E;
+  --tray-dark:#5c6676; --tray-lit:#fff6cf; --hl:rgba(250,226,60,.22);
+  --hand:"Kalam","Comic Sans MS",cursive; --read:"Atkinson Hyperlegible",Verdana,sans-serif; --sc:"IM Fell English SC",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--wood);color:var(--ink);font:17px/1.45 var(--read);min-height:100vh}
+.page{max-width:980px;margin:18px auto;padding:22px 26px 28px;background:var(--paper) radial-gradient(circle,var(--dot) 1px,transparent 1.3px) 0 0/22px 22px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+@media (max-width:640px){.page{margin:8px;padding:16px}}
+.kicker{font:14px var(--sc);letter-spacing:.14em;color:var(--label-rule)}
+h1{font:400 34px/1.15 var(--hand);margin:2px 0 4px}
+h2{font:400 26px/1.2 var(--hand);margin:0 0 6px}
+p{margin:6px 0}
+.hand{font-family:var(--hand);font-size:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 16px;border-bottom:1.5px solid var(--ink)}
+.tabs button{font:400 19px var(--hand);background:none;border:1.5px solid var(--ink);border-bottom:none;border-radius:8px 8px 0 0;padding:4px 14px;color:var(--pencil);cursor:pointer;margin-bottom:-1.5px}
+.tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);border-bottom:1.5px solid var(--paper)}
+.note{font:15px/1.4 var(--read);color:var(--pencil);border-left:3px solid var(--label-rule);padding:2px 10px;margin:10px 0}
+.tag{font:400 19px var(--hand);color:var(--ink);background:var(--label);border:1.2px solid var(--ink);border-radius:2px 10px 10px 2px;padding:3px 14px 3px 18px;cursor:pointer;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.tag::before{content:"";position:absolute;left:5px;top:50%;width:6px;height:6px;margin-top:-3px;border:1px solid var(--ink);border-radius:50%}
+.tag[aria-pressed="true"],.tag.on{background:#fbe7a6}
+.tag:disabled{opacity:.45;cursor:default}
+.link{font:400 20px var(--hand);color:var(--pen);background:none;border:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px}
+/* A: the choice */
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+@media (max-width:640px){.choose{grid-template-columns:1fr}}
+.card{align-self:stretch;background:var(--label);border:1px solid var(--label-rule);outline:.5px solid var(--label-rule);outline-offset:3px;border-radius:2px;padding:14px 16px;cursor:pointer;text-align:left;font:inherit;color:inherit;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.card h3{font:400 24px var(--hand);margin:0 0 4px}
+.card img{height:92px;display:block;margin:4px auto 8px}
+.card.picked{box-shadow:0 0 0 3px var(--pen)}
+.card .small{font-size:14px;color:var(--pencil)}
+/* B: the build */
+.bench{position:relative;border:1.5px solid var(--ink);border-radius:6px;background:#efe6d0;overflow:hidden;touch-action:none}
+.bench canvas{display:block;width:100%;height:440px;cursor:grab}
+@media (max-width:640px){.bench canvas{height:340px}}
+.stepbar{position:absolute;left:10px;right:10px;top:8px;display:flex;align-items:flex-start;gap:10px;pointer-events:none}
+.stepno{font:700 30px var(--hand);color:var(--ink);line-height:1}
+.stepsay{font:400 20px/1.25 var(--hand);background:rgba(242,234,214,.86);padding:2px 8px;border-radius:4px}
+.toast{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font:400 19px var(--hand);background:var(--label);border:1px solid var(--label-rule);padding:3px 12px;border-radius:4px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+.aside{position:absolute;right:10px;bottom:10px;font:400 16px var(--hand);color:var(--pencil);background:rgba(242,234,214,.86);padding:2px 8px;border-radius:4px;display:none}
+.tray{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:10px 0 4px;min-height:112px;padding:8px;border:1.5px dashed var(--label-rule);border-radius:6px;background:rgba(239,230,207,.6)}
+.tray .lbl{font:14px var(--sc);letter-spacing:.12em;color:var(--label-rule);width:100%;margin-bottom:-4px}
+.part{width:118px;border:1px solid var(--label-rule);background:var(--paper);border-radius:4px;padding:6px;text-align:center;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;font:400 15px/1.2 var(--hand)}
+.part img{height:64px;max-width:100%;object-fit:contain;display:block;margin:0 auto 4px;pointer-events:none}
+.part.held{opacity:.35}
+.part.done{display:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+/* C: the record */
+.hab{position:relative;border:2px solid var(--ink);border-radius:6px;overflow:hidden;touch-action:none;background:var(--tray-dark)}
+.hab canvas{display:block;width:100%;aspect-ratio:16/10}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.tool{font:400 18px var(--hand);background:var(--label);border:1.2px solid var(--ink);border-radius:18px;padding:3px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tool[aria-pressed="true"]{background:#fbe7a6;box-shadow:inset 0 0 0 2px var(--ink)}
+.tool svg{width:20px;height:20px}
+.trials{display:flex;gap:6px;align-items:center}
+.trials .tool{border-radius:4px}
+table.log{border-collapse:collapse;margin:10px 0;font:400 18px var(--hand);width:100%;max-width:640px}
+table.log th{font:13px var(--sc);letter-spacing:.1em;color:var(--label-rule);text-align:left;border-bottom:1px solid var(--ink);padding:4px 6px}
+table.log td{border-bottom:1px dotted var(--label-rule);padding:4px 6px;vertical-align:middle}
+table.log select{font:400 17px var(--hand);background:var(--paper);border:1px solid var(--label-rule)}
+.pen{color:var(--pen)} .orange{color:#b85a12}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="kicker">Mock-up · waypoint 1 · 2026-12-09</div>
+  <h1>Physical Val or digital Val</h1>
+  <p class="note">A click-through to try before it goes into the guide. The words are drafts. Three parts: the choice at step 3, building digital Val, and recording what Val did.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="a">3 · Can Val do that?</button>
+    <button role="tab" aria-selected="false" data-tab="b">Build digital Val</button>
+    <button role="tab" aria-selected="false" data-tab="c">4 · Try it: record</button>
+  </div>
+
+  <!-- A: the choice, at "Can Val do that?" -->
+  <section id="tab-a">
+    <h2>3 · Can Val do that?</h2>
+    <p class="hand">Val will have one light sensor and one wheel: no front and back sensors, no left and right. A bit like a jelly.</p>
+    <p class="hand">Could Val end up in the dim, like the jelly? <button class="tag">yes</button> <button class="tag">no</button> <button class="tag">not sure</button></p>
+    <p class="hand">There's only one way to find out: build it. Which Val will you build here?</p>
+    <div class="choose">
+      <button class="card" data-medium="physical">
+        <h3>Physical Val</h3>
+        <img src="art/s9.webp" alt="">
+        <span class="hand">I have the parts. I'll build Val on my table.</span><br>
+        <span class="small">Next: the build pages and Val's setup screens, then record your trials in the notebook.</span>
+      </button>
+      <button class="card" data-medium="digital">
+        <h3>Digital Val</h3>
+        <img src="art/parts.webp" alt="">
+        <span class="hand">I'll put Val together here, on the page.</span><br>
+        <span class="small">Next: build Val part by part, set it up, then run it in the habitat.</span>
+      </button>
+    </div>
+    <p class="hand" id="choiceSaid"></p>
+    <p class="note">The guide remembers the choice and offers it again at the next waypoint, where it can be changed. Choosing goes straight on to that build.</p>
+  </section>
+
+  <!-- B: building digital Val -->
+  <section id="tab-b" class="hidden">
+    <h2>Build Val · Vehicle 1</h2>
+    <p class="hand">Press and hold a part in the tray: you're holding it, and a blue outline shows where it goes. Bring it there and let go.</p>
+    <div class="bench" id="bench">
+      <canvas id="three"></canvas>
+      <div class="stepbar"><span class="stepno" id="stepno">1</span><span class="stepsay" id="stepsay"></span></div>
+      <div class="aside" id="aside">Val waits on the side while you build this.</div>
+      <div class="toast" id="toast"></div>
+    </div>
+    <div class="tray" id="tray"></div>
+    <div class="row">
+      <button class="tag" id="turnBtn" hidden>turn Val over</button>
+      <button class="tag" id="nextBtn" hidden>next step</button>
+      <button class="link" id="restart">start again</button>
+      <span class="note" style="margin:0">Drag the bench to look round Val.</span>
+    </div>
+    <p class="note">The parts are the real CAD's (cad/render/val_v1_build.scad), exported by export_parts.sh. In the mock-up the caster comes ready-made; in the guide it is its own sub-assembly. The view turns by itself at each step, the way you would hold the real Val for that part.</p>
+  </section>
+
+  <!-- C: recording -->
+  <section id="tab-c" class="hidden">
+    <h2>4 · Try it</h2>
+    <div class="row hand">Mock-up only: I'm using
+      <button class="tag" id="modePhys" aria-pressed="true">physical Val</button>
+      <button class="tag" id="modeDig" aria-pressed="false">digital Val</button>
+    </div>
+    <p class="hand" id="tryText"></p>
+    <div class="tools">
+      <span class="trials" id="trialTabs"></span>
+      <span style="width:12px"></span>
+      <button class="tool" data-tool="move" aria-pressed="true">move things</button>
+      <button class="tool" data-tool="pin" aria-pressed="false"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="5" fill="#1f5fa8" stroke="#33251a"/><path d="M10 12v7" stroke="#33251a" stroke-width="2"/></svg>start pin</button>
+      <button class="tool" data-tool="flag" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M5 19V2" stroke="#33251a" stroke-width="2"/><path d="M5 3h11l-3 4 3 4H5z" fill="#b23a1c" stroke="#33251a"/></svg>end flag</button>
+      <button class="tool" data-tool="hl" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 17l3-1 10-10-2-2L4 14z" fill="#f6dd3a" stroke="#33251a"/></svg>highlighter</button>
+      <button class="tool" id="undoHl">undo</button>
+    </div>
+    <div class="hab" id="hab"><canvas id="habc" width="960" height="600"></canvas></div>
+    <div class="tools">
+      <button class="tag" id="lampLess">−</button><span class="hand">lamp</span><button class="tag" id="lampMore">+</button>
+      <span style="width:10px"></span>
+      <button class="tag" id="playBtn" class="hidden">play Val</button>
+      <button class="tag" id="compareBtn">compare with digital Val</button>
+    </div>
+    <table class="log">
+      <thead><tr><th>Trial</th><th>I predict</th><th>Val stopped</th><th id="digCol" class="hidden">Digital Val stopped</th></tr></thead>
+      <tbody id="logBody"></tbody>
+    </table>
+    <p class="note">"Val stopped" is read from where the trial's flag is: in the light, in the dark, or at the wall. The highlighter builds up where you keep it moving over the same place, so the darkest yellow is where Val spent most of its time. Both ways (physical and digital) use the same tools; digital Val's run plays in the habitat while you mark it.</p>
+  </section>
+</div>
+
+<script src="parts.js"></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ---------------- tabs ---------------- */
+const tabs = [...document.querySelectorAll('.tabs button')];
+let buildStarted = false;
+function show(t) {
+  tabs.forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === t));
+  ['a', 'b', 'c'].forEach((k) => document.getElementById('tab-' + k).classList.toggle('hidden', k !== t));
+  if (t === 'b' && !buildStarted) { buildStarted = true; startBuild(); }
+  if (t === 'b') { resize(); }
+  if (t === 'c') { drawHab(); }
+}
+tabs.forEach((b) => { b.onclick = () => show(b.dataset.tab); });
+document.querySelectorAll('#tab-a p .tag').forEach((b) => { b.onclick = () => { document.querySelectorAll('#tab-a p .tag').forEach((x) => x.setAttribute('aria-pressed', x === b)); }; });
+document.querySelectorAll('.card').forEach((c) => {
+  c.onclick = () => {
+    document.querySelectorAll('.card').forEach((x) => x.classList.toggle('picked', x === c));
+    const d = c.dataset.medium === 'digital';
+    document.getElementById('choiceSaid').textContent = d ? 'Digital Val it is. On to the build…' : 'Physical Val it is. (In the guide: the build pages follow.) Then you record your trials.';
+    setMode(d);
+    setTimeout(() => show(d ? 'b' : 'c'), 700);
+  };
+});
+
+/* ---------------- B: the build puzzle ---------------- */
+const P = window.VAL_PARTS;
+const COL = { frame: 0x3a3c42, pins: 0x26262a, motion: 0xa3a6ad, battery: 0x3d6fd4, matrix: 0xc4c6cb, servo: 0x25336f,
+  pulley: 0x9ea1a8, tyre: 0x2e2e33, m12holder: 0x34353a, m12nut: 0xc2c4c8, greybeam: 0x9ea1a8, m12pins: 0x26262a,
+  frontpins: 0x26262a, crossblock: 0x9ea1a8, dlight: 0xefece2, caster: 0xc9b37c, cable: 0xe6e1d3 };
+const NAME = { pins: 'two black pins', motion: 'the Atom Motion', battery: 'the battery', matrix: 'the Atom Matrix', servo: 'the servo',
+  tyre: 'the tyre', m12nut: 'the M12 nut', greybeam: 'a grey 1x3 beam', m12pins: 'two black pins', frontpins: 'two black 3L pins',
+  dlight: 'the DLight', caster: 'the caster', cable: 'the DLight cable', '@wheel': 'the wheel', '@counterweight': 'the counterweight', '@front': 'the front' };
+const PIC = { pins: 'p_pin', motion: 'p_motion', battery: 'p_battery', matrix: 'p_matrix', servo: 'p_servo', tyre: 'p_tyre', m12nut: 'p_m12nut',
+  greybeam: 'p_greybeam', m12pins: 'p_pin', frontpins: 'p_frontpins', dlight: 'p_dlight', caster: 'castersub', cable: null,
+  '@wheel': 'p_pulley', '@counterweight': 'm12sub', '@front': 'frontsub' };
+const SUBS = { wheel: ['pulley', 'tyre'], counterweight: ['m12holder', 'm12nut'], front: ['crossblock', 'frontpins', 'dlight'] };
+// the steps: Val's orientation (flip), the view (azimuth, elevation in degrees), and the parts
+const STEPS = [
+  { say: 'Push two black pins into the frame’s middle holes.', parts: ['pins'], view: [-40, 52] },
+  { say: 'Press the Atom Motion down onto the two pins.', parts: ['motion'], view: [-40, 50] },
+  { say: 'The battery goes in, + toward the front.', parts: ['battery'], view: [-60, 58] },
+  { say: 'Plug the Atom Matrix onto the back end of the Motion, screen up.', parts: ['matrix'], view: [-130, 45] },
+  { turn: 1, say: 'Turn Val over: the next parts go underneath.' },
+  { say: 'The servo, on its side at the back left. Its cable goes to S1.', parts: ['servo'], view: [145, 50] },
+  { sub: 'wheel', say: 'Build the wheel: press the tyre onto the pulley.', base: 'pulley', parts: ['tyre'], subFlip: 1, view: [30, 35] },
+  { say: 'The wheel onto the servo’s shaft.', parts: ['@wheel'], view: [140, 30] },
+  { sub: 'counterweight', say: 'The counterweight: the nut into its holder.', base: 'm12holder', parts: ['m12nut'], subFlip: 1, view: [-30, 60] },
+  { say: 'The counterweight across the front; the grey beam and two pins hold it on.', parts: ['@counterweight', 'greybeam', 'm12pins'], view: [-150, 50] },
+  { turn: 0, say: 'Turn Val back over.' },
+  { sub: 'front', say: 'The front: two long black pins into the cross block, then the DLight on top, looking up.', base: 'crossblock', parts: ['frontpins', 'dlight'], view: [-40, 40] },
+  { say: 'The front onto Val; the caster clicks onto the long pins’ tips underneath.', parts: ['@front', 'caster'], view: [-30, 22] },
+  { say: 'The DLight’s cable round Val’s right side, into Port B.', parts: ['cable'], view: [140, 48] },
+  { end: 1, say: 'Val is built! Next: switch it on and set it up.', view: [-40, 40] }
+];
+let renderer, scene, camera, val, bench, raycaster = new THREE.Raycaster();
+const cam = { az: -40, el: 52, dist: 200, target: new THREE.Vector3(0, 0, 0), want: null };
+const meshes = {};            // part name -> geometry
+function geo(name) {
+  if (meshes[name]) { return meshes[name]; }
+  const bin = atob(P[name]); const n = bin.length / 2; const v = new Float32Array(n);
+  for (let i = 0; i < n; i++) { let x = bin.charCodeAt(2 * i) | (bin.charCodeAt(2 * i + 1) << 8); if (x > 32767) { x -= 65536; } v[i] = x / 10; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(v, 3)); g.computeVertexNormals(); g.computeBoundingBox();
+  meshes[name] = g; return g;
+}
+function partObj(name, ghost) {
+  const grp = new THREE.Group();
+  const names = name[0] === '@' ? SUBS[name.slice(1)] : [name];
+  for (const nm of names) {
+    const g = geo(nm);
+    // the phantom: see-through blue, drawn over everything, so it shows even inside a hole
+    const mat = ghost ? new THREE.MeshBasicMaterial({ color: 0x3f86e0, transparent: true, opacity: 0.3, depthWrite: false, depthTest: false })
+      : new THREE.MeshLambertMaterial({ color: COL[nm], flatShading: false });
+    grp.add(new THREE.Mesh(g, mat));
+    if (ghost) { grp.renderOrder = 10; }
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, 32), new THREE.LineBasicMaterial({ color: ghost ? 0x1f5fa8 : 0x33251a, transparent: ghost, opacity: ghost ? 0.8 : 1, depthTest: !ghost }));
+    grp.add(e);
+  }
+  return grp;
+}
+function centre(name) {
+  const names = name[0] === '@' ? SUBS[name.slice(1)] : [name];
+  const b = new THREE.Box3(); names.forEach((n) => b.union(geo(n).boundingBox)); return b.getCenter(new THREE.Vector3());
+}
+const canvas = document.getElementById('three');
+function resize() {
+  if (!renderer) { return; }
+  const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+let si = 0, flip = 0, flipAnim = null, held = null, subMode = null, subGroup = null;
+function startBuild() {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(35, 1, 1, 3000); camera.up.set(0, 0, 1);
+  scene.add(new THREE.HemisphereLight(0xfffaf0, 0x8a7f6c, 1.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(-120, -160, 300); scene.add(sun);
+  val = new THREE.Group(); scene.add(val);
+  bench = new THREE.Group(); scene.add(bench);
+  val.add(partObj('frame'));
+  resize(); window.addEventListener('resize', resize);
+  setStep(0); loop();
+}
+function restart() {
+  val.clear(); val.add(partObj('frame')); val.rotation.set(0, 0, 0); val.position.set(0, 0, 0); val.scale.setScalar(1); flip = 0;
+  bench.clear(); subMode = null; setStep(0);
+}
+document.getElementById('restart').onclick = restart;
+const tray = document.getElementById('tray'), toastEl = document.getElementById('toast');
+let toastT;
+function toast(t) { toastEl.textContent = t; toastEl.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('on'), 1800); }
+function setStep(i) {
+  si = i; const s = STEPS[i];
+  document.getElementById('stepno').textContent = s.end ? '✓' : (i + 1);
+  document.getElementById('stepsay').textContent = s.say;
+  document.getElementById('turnBtn').hidden = s.turn === undefined;
+  document.getElementById('nextBtn').hidden = true;
+  if (s.view) { cam.want = { az: s.view[0], el: s.view[1] }; }
+  // sub-assembly: Val goes to the side, the base part comes onto the bench
+  const was = subMode; subMode = s.sub || null;
+  document.getElementById('aside').style.display = subMode ? 'block' : 'none';
+  val.visible = !subMode;
+  if (subMode) {
+    bench.clear(); subGroup = new THREE.Group(); bench.add(subGroup);
+    subGroup.add(partObj(s.base)); const c = centre(s.base);
+    subGroup.userData = { base: s.base };
+    if (s.subFlip) { subGroup.rotation.x = Math.PI; c.y = -c.y; c.z = -c.z; }
+    subGroup.position.copy(c).multiplyScalar(-1);
+  } else if (was) { bench.clear(); subGroup = null; }
+  cam.dist = subMode ? 130 : 200;
+  tray.innerHTML = '<div class="lbl">' + (s.parts ? 'this step’s parts' : '') + '</div>';
+  (s.parts || []).forEach((p) => {
+    const d = document.createElement('div'); d.className = 'part'; d.dataset.part = p;
+    d.innerHTML = (PIC[p] ? `<img src="art/${PIC[p]}.webp" alt="">` : '<svg viewBox="0 0 80 50" width="80" height="50"><path d="M8 40 C30 5 50 45 72 10" fill="none" stroke="#33251a" stroke-width="3"/><rect x="64" y="4" width="12" height="9" fill="#c33" stroke="#33251a"/><rect x="2" y="36" width="12" height="9" fill="#eee" stroke="#33251a"/></svg>') + NAME[p];
+    d.addEventListener('pointerdown', (e) => grab(e, p, d));
+    tray.appendChild(d);
+  });
+  if (s.end) { tray.innerHTML = '<div class="lbl">done</div><p class="hand" style="margin:6px">Every part is on. In the guide, the setup cards come next (the same screens as on the real Val), then the habitat.</p>'; }
+}
+document.getElementById('turnBtn').onclick = () => {
+  const s = STEPS[si], want = s.turn; if (flipAnim) { return; }
+  const a0 = val.rotation.x, a1 = want ? Math.PI : 0, t0 = performance.now();
+  flipAnim = true;
+  (function step() { const t = Math.min(1, (performance.now() - t0) / 1100), k = t * t * (3 - 2 * t);
+    val.rotation.x = a0 + (a1 - a0) * k; val.position.z = Math.sin(Math.PI * t) * 40;
+    if (t < 1) { requestAnimationFrame(step); } else { flipAnim = null; flip = want; setStep(si + 1); } })();
+};
+// the target of a part: in Val, or on the sub-assembly bench
+function host() { return subMode ? subGroup : val; }
+function grab(e, p, el) {
+  e.preventDefault();
+  const h = host();
+  const ghost = partObj(p, true); h.add(ghost);
+  const obj = partObj(p); h.add(obj);
+  held = { p, el, ghost, obj, c: centre(p), off: new THREE.Vector3(), pid: e.pointerId, x: e.clientX, y: e.clientY };
+  el.classList.add('held');
+  moveHeld(e.clientX, e.clientY);
+}
+function screenOf(h, c) { const w = h.localToWorld(c.clone()).project(camera); const r = canvas.getBoundingClientRect();
+  return { x: r.left + (w.x + 1) / 2 * r.width, y: r.top + (1 - w.y) / 2 * r.height }; }
+window.__heldTarget = () => (held ? screenOf(host(), held.c) : null);   // for the automated check
+function moveHeld(x, y) {
+  if (!held) { return; }
+  held.x = x; held.y = y;
+  const h = host(), r = canvas.getBoundingClientRect();
+  const ndc = new THREE.Vector2((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  const tw = h.localToWorld(held.c.clone());
+  const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(camera.getWorldDirection(new THREE.Vector3()).negate(), tw);
+  const hit = new THREE.Vector3(); raycaster.ray.intersectPlane(plane, hit);
+  // the pointer sits a little below the part (you hold it, and still see it)
+  const local = h.worldToLocal(hit.clone()).sub(held.c);
+  // the closer to its place, the more the part settles toward it: it is drawn in, never snatched
+  const s = screenOf(h, held.c), d = Math.hypot(x - s.x, y - s.y), R = 110;
+  const k = d < R ? Math.pow(1 - d / R, 2) : 0;
+  held.d = d;
+  held.obj.position.copy(local.multiplyScalar(1 - 0.85 * k));
+  held.ghost.visible = true;
+  held.ghost.children.forEach((m) => { if (m.material) { m.material.opacity = m.isLineSegments ? 0.5 + 0.5 * k : 0.16 + 0.2 * k; } });
+}
+function letGo() {
+  if (!held) { return; }
+  const H = held; held = null;
+  if (H.d < 60) {
+    const from = H.obj.position.clone(), t0 = performance.now();
+    (function step() { const t = Math.min(1, (performance.now() - t0) / 220), k = 1 - Math.pow(1 - t, 3);
+      H.obj.position.copy(from).multiplyScalar(1 - k);
+      if (t < 1) { requestAnimationFrame(step); } else { H.obj.position.set(0, 0, 0); placed(H); } })();
+    H.ghost.removeFromParent();
+  } else {
+    H.obj.removeFromParent(); H.ghost.removeFromParent(); H.el.classList.remove('held');
+    toast('Not quite: bring it to the blue outline.');
+  }
+}
+function placed(H) {
+  toast('click!');
+  H.el.classList.remove('held'); H.el.classList.add('done');
+  const left = [...tray.querySelectorAll('.part:not(.done)')];
+  if (!left.length) {
+    const s = STEPS[si];
+    if (s.sub) {
+      // the sub-assembly is done: it goes on the shelf as one part for the next step
+      toast('The ' + s.sub + ' is ready.');
+      setTimeout(() => setStep(si + 1), 900);
+    } else {
+      setTimeout(() => setStep(si + 1), 700);
+    }
+  }
+}
+window.addEventListener('pointermove', (e) => { if (held) { moveHeld(e.clientX, e.clientY); } else if (orbit) { cam.want = null;
+  cam.az -= (e.clientX - orbit.x) * 0.4; cam.el = Math.max(-80, Math.min(85, cam.el + (e.clientY - orbit.y) * 0.3)); orbit = { x: e.clientX, y: e.clientY }; } });
+window.addEventListener('pointerup', () => { letGo(); orbit = null; });
+let orbit = null;
+canvas.addEventListener('pointerdown', (e) => { if (!held) { orbit = { x: e.clientX, y: e.clientY }; } });
+function loop() {
+  requestAnimationFrame(loop);
+  if (cam.want) { cam.az += (cam.want.az - cam.az) * 0.06; cam.el += (cam.want.el - cam.el) * 0.06; if (Math.abs(cam.want.az - cam.az) < 0.1) { cam.want = null; } }
+  const a = cam.az * Math.PI / 180, e = cam.el * Math.PI / 180;
+  const tgt = subMode ? new THREE.Vector3(0, 0, 0) : new THREE.Vector3(0, 0, val.position.z);
+  camera.position.set(tgt.x + cam.dist * Math.cos(e) * Math.cos(a), tgt.y + cam.dist * Math.cos(e) * Math.sin(a), tgt.z + cam.dist * Math.sin(e));
+  camera.lookAt(tgt);
+  if (held) { moveHeld(held.x, held.y); }
+  renderer.render(scene, camera);
+}
+
+/* ---------------- C: recording in the habitat ---------------- */
+const hc = document.getElementById('habc'), hx = hc.getContext('2d');
+const W = hc.width, Hh = hc.height;
+let digital = false, tool = 'move', trial = 0;
+const lamps = [{ x: 780, y: 300 }];
+const T = [0, 1, 2].map(() => ({ pin: null, flag: null, strokes: [], predict: '', sim: null }));
+const valImg = new Image(); valImg.src = 'art/top.webp'; valImg.onload = () => drawHab();
+function light(x, y) { let L = 0; for (const l of lamps) { L += Math.exp(-((x - l.x) ** 2 + (y - l.y) ** 2) / (2 * 190 * 190)); } return Math.min(1, L); }
+let floorImg = null;
+function makeFloor() {
+  const id = hx.createImageData(W, Hh); const d = id.data;
+  const dk = [0x5c, 0x66, 0x76], lt = [0xff, 0xf6, 0xcf];
+  for (let y = 0; y < Hh; y += 1) { for (let x = 0; x < W; x += 1) { const L = light(x, y), i = (y * W + x) * 4;
+    for (let k = 0; k < 3; k++) { d[i + k] = dk[k] + (lt[k] - dk[k]) * L; } d[i + 3] = 255; } }
+  floorImg = id;
+}
+function where(p) { if (!p) { return ''; } if (p.x < 30 || p.y < 30 || p.x > W - 30 || p.y > Hh - 30) { return 'at the wall'; } return light(p.x, p.y) > 0.45 ? 'in the light' : 'in the dark'; }
+function drawPin(p, n, faded) {
+  hx.globalAlpha = faded ? 0.4 : 1;
+  hx.strokeStyle = '#33251a'; hx.lineWidth = 3; hx.beginPath(); hx.moveTo(p.x, p.y); hx.lineTo(p.x, p.y - 22); hx.stroke();
+  hx.fillStyle = '#1f5fa8'; hx.beginPath(); hx.arc(p.x, p.y - 30, 12, 0, 7); hx.fill(); hx.stroke();
+  hx.fillStyle = '#fff'; hx.font = '700 16px Kalam'; hx.textAlign = 'center'; hx.fillText(n, p.x, p.y - 25);
+  hx.globalAlpha = 1;
+}
+function drawFlag(p, n, faded, dig) {
+  hx.globalAlpha = faded ? 0.4 : 1;
+  hx.strokeStyle = '#33251a'; hx.lineWidth = 3; hx.beginPath(); hx.moveTo(p.x, p.y); hx.lineTo(p.x, p.y - 44); hx.stroke();
+  hx.fillStyle = dig ? '#E07A2E' : '#b23a1c'; hx.beginPath(); hx.moveTo(p.x, p.y - 44); hx.lineTo(p.x + 30, p.y - 44); hx.lineTo(p.x + 22, p.y - 35); hx.lineTo(p.x + 30, p.y - 26); hx.lineTo(p.x, p.y - 26); hx.closePath(); hx.fill(); hx.lineWidth = 1.5; hx.stroke();
+  hx.fillStyle = '#fff'; hx.font = '700 15px Kalam'; hx.textAlign = 'center'; hx.fillText(n, p.x + 12, p.y - 30);
+  hx.globalAlpha = 1;
+}
+let simRun = null;
+function drawHab() {
+  if (!floorImg) { makeFloor(); }
+  hx.putImageData(floorImg, 0, 0);
+  for (const l of lamps) { hx.fillStyle = '#fbe58a'; hx.strokeStyle = '#33251a'; hx.lineWidth = 2; hx.beginPath(); hx.arc(l.x, l.y, 16, 0, 7); hx.fill(); hx.stroke();
+    for (let a = 0; a < 8; a++) { const c = Math.cos(a * Math.PI / 4), s = Math.sin(a * Math.PI / 4); hx.beginPath(); hx.moveTo(l.x + c * 21, l.y + s * 21); hx.lineTo(l.x + c * 29, l.y + s * 29); hx.stroke(); } }
+  // the highlighter: each trial its own layer; the current one full, the others faint
+  T.forEach((t, i) => {
+    hx.save(); hx.globalAlpha = i === trial ? 1 : 0.35;
+    for (const s of t.strokes) { hx.strokeStyle = 'rgba(250,222,40,0.16)'; hx.lineWidth = 26; hx.lineCap = 'round'; hx.lineJoin = 'round';
+      for (let k = 1; k < s.length; k++) { hx.beginPath(); hx.moveTo(s[k - 1].x, s[k - 1].y); hx.lineTo(s[k].x, s[k].y); hx.stroke(); } }
+    hx.restore();
+  });
+  // digital Val's runs (compare, or the digital mode's run)
+  T.forEach((t, i) => { if (!t.sim) { return; }
+    hx.save(); hx.globalAlpha = i === trial ? 0.9 : 0.3; hx.strokeStyle = '#E07A2E'; hx.lineWidth = 2.5; hx.setLineDash([2, 5]);
+    hx.beginPath(); t.sim.path.forEach((q, k) => (k ? hx.lineTo(q.x, q.y) : hx.moveTo(q.x, q.y))); hx.stroke(); hx.restore();
+    if (!digital && t.sim.done) { drawFlag(t.sim.path[t.sim.path.length - 1], i + 1, i !== trial, true); } });
+  T.forEach((t, i) => { if (t.pin) { drawPin(t.pin, i + 1, i !== trial); } if (t.flag) { drawFlag(t.flag, i + 1, i !== trial); } });
+  if (simRun) { const q = simRun.pos; hx.save(); hx.translate(q.x, q.y); hx.rotate(q.h + Math.PI / 2); const s = 54; if (valImg.complete) { hx.drawImage(valImg, -s / 2, -s * valImg.height / valImg.width / 2, s, s * valImg.height / valImg.width); } hx.restore(); }
+  hx.strokeStyle = '#33251a'; hx.lineWidth = 4; hx.strokeRect(2, 2, W - 4, Hh - 4);
+  renderLog();
+}
+function renderLog() {
+  const tb = document.getElementById('logBody');
+  const anySim = !digital && T.some((t) => t.sim);
+  document.getElementById('digCol').classList.toggle('hidden', !anySim);
+  tb.innerHTML = T.map((t, i) => `<tr${i === trial ? ' style="background:rgba(251,231,166,.5)"' : ''}><td>${i + 1}</td>
+    <td><select data-i="${i}"><option value="">…</option>${['in the dark', 'in the light', 'at the wall'].map((o) => `<option${t.predict === o ? ' selected' : ''}>${o}</option>`).join('')}</select></td>
+    <td class="pen">${t.flag ? where(t.flag) : '<span style="color:#9a8f7c">place flag ' + (i + 1) + '</span>'}</td>
+    ${anySim ? `<td class="orange">${t.sim && t.sim.done ? where(t.sim.path[t.sim.path.length - 1]) : ''}</td>` : ''}</tr>`).join('');
+  tb.querySelectorAll('select').forEach((s) => { s.onchange = () => { T[+s.dataset.i].predict = s.value; }; });
+}
+function trialTabs() {
+  document.getElementById('trialTabs').innerHTML = '<span class="hand">trial</span>' + T.map((t, i) => `<button class="tool" data-tr="${i}" aria-pressed="${i === trial}">${i + 1}</button>`).join('');
+  document.querySelectorAll('[data-tr]').forEach((b) => { b.onclick = () => { trial = +b.dataset.tr; trialTabs(); drawHab(); }; });
+}
+document.querySelectorAll('[data-tool]').forEach((b) => { b.onclick = () => { tool = b.dataset.tool; document.querySelectorAll('[data-tool]').forEach((x) => x.setAttribute('aria-pressed', x === b)); }; });
+document.getElementById('undoHl').onclick = () => { T[trial].strokes.pop(); drawHab(); };
+function habPt(e) { const r = hc.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * Hh }; }
+let drag = null;
+hc.addEventListener('pointerdown', (e) => {
+  const p = habPt(e); hc.setPointerCapture(e.pointerId);
+  if (tool === 'pin') { T[trial].pin = p; T[trial].sim = null; drawHab(); return; }
+  if (tool === 'flag') { T[trial].flag = p; drawHab(); return; }
+  if (tool === 'hl') { const s = [p]; T[trial].strokes.push(s); drag = { hl: s }; return; }
+  // move: a lamp, or this trial's pin or flag
+  const near = (q, r) => q && Math.hypot(q.x - p.x, q.y - p.y) < r;
+  const l = lamps.find((q) => near(q, 30));
+  if (l) { drag = { obj: l, lamp: true }; return; }
+  if (near(T[trial].flag && { x: T[trial].flag.x + 10, y: T[trial].flag.y - 30 }, 30) || near(T[trial].flag, 20)) { drag = { obj: T[trial].flag }; return; }
+  if (near(T[trial].pin && { x: T[trial].pin.x, y: T[trial].pin.y - 28 }, 26) || near(T[trial].pin, 20)) { drag = { obj: T[trial].pin }; }
+});
+hc.addEventListener('pointermove', (e) => { if (!drag) { return; } const p = habPt(e);
+  if (drag.hl) { drag.hl.push(p); drawHab(); return; }
+  drag.obj.x = p.x; drag.obj.y = p.y; if (drag.lamp) { floorImg = null; } drawHab(); });
+hc.addEventListener('pointerup', () => { if (drag && drag.lamp) { floorImg = null; drawHab(); } drag = null; });
+document.getElementById('lampMore').onclick = () => { if (lamps.length < 3) { lamps.push({ x: 200 + 260 * lamps.length, y: 150 + 120 * lamps.length }); floorImg = null; drawHab(); } };
+document.getElementById('lampLess').onclick = () => { if (lamps.length > 1) { lamps.pop(); floorImg = null; drawHab(); } };
+// digital Val, Vehicle 1 with the + wire: more light, more pushes; it wanders, and ends up in the dim
+function simulate(start, seed) {
+  let x = start.x, y = start.y, h = seed * 2.1, r = seed * 9301 + 49297; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
+  const path = [{ x, y }];
+  for (let k = 0; k < 900; k++) {
+    const L = light(x, y), v = 0.7 + 3.4 * L;
+    h += (rnd() - 0.5) * 0.35; x += Math.cos(h) * v; y += Math.sin(h) * v;
+    if (x < 26 || x > W - 26) { h = Math.PI - h; x = Math.max(26, Math.min(W - 26, x)); }
+    if (y < 26 || y > Hh - 26) { h = -h; y = Math.max(26, Math.min(Hh - 26, y)); }
+    if (k % 3 === 0) { path.push({ x, y, h }); }
+  }
+  return path;
+}
+function runSim(i, show) {
+  const t = T[i]; const start = t.pin || { x: 480, y: 300 };
+  const path = simulate(start, i + 1); t.sim = { path: [path[0]], done: false };
+  let k = 0;
+  (function step() { k += 3; t.sim.path = path.slice(0, k); const q = path[Math.min(k, path.length - 1)];
+    if (show) { simRun = { pos: { x: q.x, y: q.y, h: q.h || 0 } }; }
+    drawHab();
+    if (k < path.length) { requestAnimationFrame(step); } else { t.sim.done = true; simRun = show ? simRun : null; drawHab(); } })();
+}
+document.getElementById('playBtn').onclick = () => { if (!T[trial].pin) { alert('Place start pin ' + (trial + 1) + ' first: where Val starts.'); return; } runSim(trial, true); };
+document.getElementById('compareBtn').onclick = () => { T.forEach((t, i) => { if (t.pin) { runSim(i, false); } }); if (!T.some((t) => t.pin)) { alert('Place a start pin first.'); } };
+function setMode(d) {
+  digital = d; document.getElementById('modePhys').setAttribute('aria-pressed', !d); document.getElementById('modeDig').setAttribute('aria-pressed', d);
+  document.getElementById('playBtn').classList.toggle('hidden', !d); document.getElementById('compareBtn').classList.toggle('hidden', d);
+  T.forEach((t) => { t.sim = null; }); simRun = null;
+  document.getElementById('tryText').textContent = d
+    ? 'Put the lamp where you like. For each trial: put start pin where Val starts, press play Val, and trace Val with the highlighter as it goes. When it stops, put the flag there.'
+    : 'Set the habitat up like your table: move the lamp, add or take away lamps. For each trial: put start pin where Val starts, trace Val with the highlighter as you watch it, and put the flag where it stops.';
+  drawHab();
+}
+document.getElementById('modePhys').onclick = () => setMode(false);
+document.getElementById('modeDig').onclick = () => setMode(true);
+trialTabs(); setMode(false);
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Physical Val or digital Val: mock-up (2026-12-09)
+
+The owner's plan (web/OUTLINE.md, *Meet Val, redrafted, and physical Val or digital Val*), to try
+before it goes into the guide. Open `index.html` through a local web server (the 3D view loads
+three.js as a module, which browsers refuse from a `file://` page), e.g. from the repository's top
+folder: `python3 -m http.server`, then http://localhost:8000/web/mockups/guide/medium/.
+
+| tab | shows |
+|---|---|
+| 3 · Can Val do that? | the choice of physical Val or digital Val, then straight on to that build |
+| Build digital Val | Vehicle 1 built as a 3D puzzle from the real CAD parts: press and hold a part in the tray to hold it; a blue phantom shows where it goes; the closer you bring it, the more it settles toward its place (drawn in, never snatched); let go near it and it clicks in. The view turns by itself at each step, Val turns over for the parts underneath, and the wheel, the counterweight and the front are put together on their own first |
+| 4 · Try it: record | the habitat set up like your table (lamps added, taken away, moved); for each trial a numbered start pin, a numbered end flag, and a highlighter that builds up where Val spent its time; "Val stopped" read from the flag; physical Val can be compared with digital Val, run from the same pins. A mock-up-only switch shows the digital way: the same tools, with digital Val playing in the habitat |
+
+| file | |
+|---|---|
+| `index.html` | the mock-up |
+| `parts.scad` | picks one of Vehicle 1's parts from cad/render/val_v1_build.scad, placed where it sits on Val |
+| `export_parts.sh`, `pack_parts.py` | export every part as an STL and pack them into `parts.js` (takes about 3 minutes) |
+| `parts.js` | the parts' triangles (0.1 mm, base64) |
+| `vendor/three.module.min.js` | three.js 0.160.0 (MIT, `vendor/three-LICENSE.txt`) |
+| `art/` | the build's ink-and-wash drawings, for the tray (copies from web/guide/art/notebook/build/v1) |
+
+Simplified for the mock-up: the caster comes ready-made (in the guide it has its own
+sub-assembly); one colour per part (the CAD's colours are lost in STL); digital Val's run is a
+plain Vehicle 1 (more light, faster; a wandering heading), not the guide's scenes.js.
