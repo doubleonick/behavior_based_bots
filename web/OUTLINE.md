@@ -207,7 +207,8 @@ grey with glowing molten veins; the cell labelled as in the owner's reference pi
 curvy line; Membrane enclosed RNA between the wall's two layers; Lipid Membrane). Third note
 (2026-12-09): the wall redrawn as a clean bilayer (the owner's traced wall removed), its arrow
 labelled Lipid Membrane; two labels in all, RNA and Lipid Membrane; then its heads made bigger and fewer, like
-the reference.
+the reference. The Earth then made hotter, and the worlds and the Moon rocky and
+matte rather than smooth and shiny (2026-12-09).
 
 ### Alternate (not decided): the prologue and the expedition's thread as gates (2026-12-01)
 

@@ -13,6 +13,30 @@ def fit(xs, ys):
 def disc(shape, cx, cy, r):
     yy, xx = np.mgrid[0:shape[0], 0:shape[1]]; return np.hypot(xx - cx, yy - cy) < r
 GREY, ROCK, GLOW, MAGMA, LAND, MOON = (150, 144, 134), (128, 120, 108), (232, 118, 44), (214, 98, 46), (136, 122, 100), (186, 182, 172)
+
+# rock (owner, 2026-12-09: "rocky, less smooth and shiny"): a bumpy, cratered height field lit from
+# the upper left, matte (no shine), and mottled light and dark
+def rocky(shape, cx, cy, r, col, seed, craters=0):
+    g = np.random.default_rng(seed)
+    yy, xx = np.mgrid[0:shape[0], 0:shape[1]]
+    def noise(s):
+        n = ndi.gaussian_filter(g.standard_normal(shape), s); return n / n.std()
+    h = 0.55 * noise(r * 0.10) + 0.35 * noise(r * 0.035) + 0.2 * noise(4)
+    for _ in range(craters):                       # bowls with a raised rim, more small than big
+        a, d = g.uniform(0, 2 * np.pi), r * np.sqrt(g.uniform(0, 0.85))
+        kx, ky, kr = cx + d * np.cos(a), cy + d * np.sin(a), r * g.uniform(0.04, 0.16) ** 1.2 * 2.2
+        q = np.hypot(xx - kx, yy - ky) / kr
+        h += np.where(q < 1, -2.2 * (1 - q ** 2), 0) + 1.2 * np.exp(-((q - 1) / 0.22) ** 2)
+    gy, gx = np.gradient(h)
+    nx, ny = (xx - cx) / r, (yy - cy) / r
+    nz = np.sqrt(np.clip(1 - nx ** 2 - ny ** 2, 0, 1))
+    k = r * 0.012
+    bx, by, bz = nx - k * gx, ny - k * gy, nz
+    L_ = np.array((-0.55, -0.6, 0.58)); L_ = L_ / np.linalg.norm(L_)
+    lam = np.clip((bx * L_[0] + by * L_[1] + bz * L_[2]) / np.sqrt(bx ** 2 + by ** 2 + bz ** 2), 0, 1)
+    f = 0.32 + 0.8 * lam                                          # matte: no highlight
+    f *= 1 + 0.16 * noise(r * 0.06) + 0.07 * noise(3)               # light and dark patches, grain
+    return np.clip(np.array(col, float)[None, None, :] * f[..., None], 0, 255)
 # 1. the crash: two grey worlds, glowing in the cracks
 m = load('collision'); lab = regions(m)
 whole = ndi.binary_fill_holes(ndi.binary_closing(m | (lab == 2), iterations=14))
@@ -24,7 +48,7 @@ glow = ndi.binary_dilation(cracks, iterations=6)
 BIG, SMALL = (662, 541, 502), (365, 1027, 335)
 yy_, xx_ = np.mgrid[0:m.shape[0], 0:m.shape[1]]
 in_small = np.hypot(xx_ - SMALL[0], yy_ - SMALL[1]) < SMALL[2]
-rock = np.where(in_small[..., None], sphere(m.shape, *SMALL, GREY), sphere(m.shape, *BIG, GREY))
+rock = np.where(in_small[..., None], rocky(m.shape, *SMALL, GREY, 11, 14), rocky(m.shape, *BIG, GREY, 12, 22))
 w = paint(m.shape, [(inside, rock, 0.95), (glow, GLOW, 0.95)])
 print('collision', svg('collision.svg', m, w))
 # 2. after the crash: a molten Earth with its first rough land, and the Moon
@@ -64,16 +88,18 @@ def molten(shape, cx, cy, r, cool, seed):
     n1 = ndi.gaussian_filter(g.standard_normal(shape), 34); n1 = (n1 - n1.min()) / np.ptp(n1)
     n2 = ndi.gaussian_filter(g.standard_normal(shape), 30); n2 = (n2 - n2.mean()) / n2.std()
     n3 = ndi.gaussian_filter(g.standard_normal(shape), 11); n3 = (n3 - n3.mean()) / n3.std()
-    crust = np.array([(84, 76, 72), (128, 116, 106), (164, 80, 40), (126, 58, 32)], float)   # dark grey, grey, rust, dark rust
+    crust = np.array([(70, 56, 52), (120, 92, 80), (176, 72, 30), (120, 40, 22)], float)   # hotter (owner, 2026-12-09): darker, redder crust   # dark grey, grey, rust, dark rust
     t = np.clip(n1 * 3, 0, 2.999); i = t.astype(int); f = (t - i)[..., None]
     base = crust[i] * (1 - f) + crust[np.minimum(i + 1, 3)] * f
-    base = np.clip(base * sphere(shape, cx, cy, r, (255, 255, 255)) / 255, 0, 255)
-    vein = np.clip(1 - np.abs(n2 + 0.3 * n3) / (0.22 if cool else 0.38), 0, 1) ** 1.2      # thin lines along the noise's zero
-    hot = np.array((255, 212, 84), float) * vein[..., None] + np.array((236, 112, 30), float) * (1 - vein[..., None])
-    a = (np.clip(vein * 1.6, 0, 1) * (0.55 if cool else 1.0))[..., None]
+    base = np.clip(base * rocky(shape, cx, cy, r, (255, 255, 255), seed + 20) / 255, 0, 255)   # rough, matte crust
+    vein = np.clip(1 - np.abs(n2 + 0.3 * n3) / (0.4 if cool else 0.75), 0, 1) ** 1.1      # thin lines along the noise's zero
+    hot = np.array((255, 226, 110), float) * vein[..., None] ** 2 + np.array((246, 110, 24), float) * (1 - vein[..., None] ** 2)
+    pool = np.clip((n1 - (0.62 if cool else 0.5)) * 4, 0, 1)                       # pools of molten rock
+    vein = np.maximum(vein, pool)
+    a = (np.clip(vein * 1.7, 0, 1) * (0.75 if cool else 1.0))[..., None]
     return base * (1 - a) + hot * a
 w = paint(m.shape, [(disc(m.shape, ex, ey, er), molten(m.shape, ex, ey, er, False, 7), 0.95), (land, molten(m.shape, ex, ey, er, True, 8), 0.95),
-                    (disc(m.shape, mx, my, mr), sphere(m.shape, mx, my, mr, MOON), 0.9)])
+                    (disc(m.shape, mx, my, mr), rocky(m.shape, mx, my, mr, MOON, 13, 26), 0.92)])
 print('earth', svg('earth-after.svg', m, w))
 # 3. RNA (orange) and DNA (blue), as before
 m = load('rnadna'); lab, k = ndi.label(ndi.binary_dilation(m, iterations=3))
