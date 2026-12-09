@@ -8,8 +8,9 @@ tests/host/*/actual.txt
 __pycache__/
 *.pyc
 
-# Arduino / PlatformIO build output
-build/
+# Arduino / PlatformIO build output (only under firmware/: a plain "build/" also hid the
+# guide's build drawings, web/guide/art/notebook/build/, until 2026-12-09)
+firmware/**/build/
 .pio/
 
 # Web build output (when web/ gets a build step)

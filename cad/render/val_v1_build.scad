@@ -68,6 +68,12 @@ FLOOR = -34.5;                   // where both wheels touch the floor
 module turned() { rotate([180,0,0]) children(); }
 module frame_cad()  { color(C(BLACK,0)) val_brooks(0); }
 module servo_cad() {             // on its broad side on the 1x5 at the back left, its shaft pointing inward
+    // (owner, 2026-12-09) the short end, the shaft's end, points in toward the wheel in the
+    // middle, and the long end hangs out past the frame: the opposite of the usual mounting
+    // with the wheels outside. So the servo is mirrored across its ears (y 24 to 28)
+    translate([0,52,0]) mirror([0,1,0]) servo_shape();
+}
+module servo_shape() {
     color(C([0.13,0.18,0.42],6)) translate([6,12,12]) cube([23,22.5,12.5]);
     color(C(GREY,1)) translate([2,24,12]) cube([31,4,12.5]);                 // its grey frame's ears
     color(C([0.88,0.15,0.35],7)) translate([9,14,24.6]) cube([16,16,0.6]);  // the red "360" label
