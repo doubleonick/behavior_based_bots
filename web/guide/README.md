@@ -17,7 +17,7 @@ apart, so any one can change without touching the others.
 
 ## Pages
 
-Since 2026-11-30: `#cover` → `#inside` → `#prologue1` → `#prologue2` → `#prologue3` →
+Since 2026-11-30: `#cover` → `#inside` → `#prologue1` → … → `#prologue4` (four spreads since 2026-12-09) →
 `#meet-val` → `#button` → `#map` → … (the map shows waypoints 2 and 3 as not reached yet, since 2026-11-29). The cover is a field journal (since 2026-11-29 the ribbon-scroll label, `art/notebook/cover-label.svg`,
 made by `web/mockups/guide/make_cover_label.py` with the lettering as outlines, and the explorer's
 name on a slip below; the Ci pressed into the leather; stickers are earned later; the earlier printed
@@ -71,7 +71,7 @@ reading order (`app.js`), so added spreads renumber what follows. The drawings c
 `art/notebook/build/v1/`); the setup photos from `web/reference/setup_v1/` (into
 `art/notebook/setup/v1/`). A new build reuses the modules and gives its own drawings.
 
-**Since 2026-12-02 (*The story* in `web/OUTLINE.md`):** `#prologue3` → `#meet-val` (Meet
+**Since 2026-12-02 (*The story* in `web/OUTLINE.md`):** `#prologue4` → `#meet-val` (Meet
 Val and Wake Val up: predict, switch Val on, its face says hello; `face.js`) → `#map` →
 `#stop1` (arrive) → `#watch` → `#describe` → `#canval` → `#build-v1-1`…`-6` (the whole
 module, body first) → `#try` → `#look` → `#report` → `#map`. The button tour is gone; so is

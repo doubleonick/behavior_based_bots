@@ -1,6 +1,6 @@
-/* prologue.js - lays out the prologue (content/prologue.js) as three spreads, between
-   the inside cover and the map: #prologue1, #prologue2, #prologue3. No words or colours
-   of its own. In the words, **bold** and __vocabulary__ (underlined) are marked. */
+/* prologue.js - lays out the prologue (content/prologue.js) as its spreads, between
+   the inside cover and Meet Val: #prologue1 to #prologue4 (four since 2026-12-09). No words
+   or colours of its own. In the words, **bold** and __vocabulary__ (underlined) are marked. */
 (function () {
   'use strict';
   const P = (window.GUIDE_PAGES = window.GUIDE_PAGES || {});
@@ -14,7 +14,11 @@
     const e = K().esc;
     if (b.big) { return `<p class="write big">${words(b.big)}</p>`; }
     if (b.p) { return `<p class="write">${words(b.p)}</p>`; }
-    if (b.art) { return `<img class="pro-art${b.small ? ' small' : ''}" src="${K().art(b.art)}" alt="${e(b.alt)}">`; }
+    if (b.art) { return `<img class="pro-art${b.small ? ' small' : ''}${b.wide ? ' wide' : ''}" src="${K().art(b.art)}" alt="${e(b.alt)}">`; }
+    // CRASH!, in big letters of cracked rock, on a line of its own (owner, 2026-12-09)
+    if (b.crash) { return `<img class="pro-crash" src="${K().art(b.crash)}" alt="${e(b.alt)}">`; }
+    // a page with nothing on it but the way on (the prologue's last page)
+    if (b.onward) { return `<p class="pro-onward"><button class="turn" type="button" data-go="meet-val">${e(window.GUIDE.prologue.toVal)} →</button></p>`; }
     if (b.cell) {
       return `<div class="cellsay"><img class="pro-art" src="${K().art(b.cell)}" alt="${e(b.alt)}"><p class="write pen">${words(b.say)}</p></div>`;
     }
@@ -33,11 +37,12 @@
         <button class="turn back" type="button" data-go="${back}">← ${e(window.GUIDE.nav.back)}</button>
         <span class="pageno">${n * 2 - 1}</span></div>
       <div class="leaf right">${S.right.map(block).join('')}
-        <button class="turn" type="button" data-go="${next}">${e(nextLabel)} →</button>
+        ${S.right.some((b) => b.onward) ? '' : `<button class="turn" type="button" data-go="${next}">${e(nextLabel)} →</button>`}
         <span class="pageno">${n * 2}</span></div>
     </div>`;
   }
   P.prologue1 = () => spread(1);
   P.prologue2 = () => spread(2);
   P.prologue3 = () => spread(3);
+  P.prologue4 = () => spread(4);
 })();

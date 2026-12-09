@@ -179,6 +179,27 @@ between the inside cover and the map: cover → inside cover → prologue (3 spr
 → Meet Val. Val is drawn from above in ink and wash until the owner redraws it from the
 full assembly CAD (its wheel is now under the body).
 
+**The prologue, the owner's second draft (2026-12-09; replaces the 3 spreads of draft 3).**
+Written and drawn by the owner in the notebook, four spreads (seven pages, and a last page
+that only turns to Meet Val): the crash and the Moon; cooling, oceans, copying molecules
+(RNA, then DNA); mutations, the membrane, the first cell ("Hi! I'm alive! I am more active
+than a rock, but I cannot make my own choices, yet!"); life grown complex, and how hard
+scientists find it to agree on describing behaviour; "we humans find __agency__ everywhere",
+something "we imagine we can see" in cells, storms and falling things; Meet Val Brooks, not
+alive, with no way yet to really be an agent (☐ navigate ☐ manipulate ☐ communicate, all
+empty); "Can Val help us decide whether something that is not alive can **become** an
+**agent**? Let's find out! And maybe, just maybe, learn something about **you**, too…".
+Underlined: a word to learn; bold: emphasis. The owner's choices the same day: spelling
+fixed only; "something we imagine we can see"; "how living things somehow came to be
+agents"; the boxes all empty; the old "Val can be built, one step at a time" and the
+definition of an agent dropped; the land on the new Earth is a proto-continent, no water
+yet; **CRASH!** in big lettering of cracked, crumbling rock. Pictures: the owner's drawings
+traced, with a wash; the cell finished (the lipid bilayer all the way round, bases along
+the whole RNA, the arrow to the RNA); the thinking picture redrawn to the owner's
+description (a person imagining a cell with organelles, no face; the cell imagining only
+the sun) and open to the owner's own redraw; Val as Vehicle 1 where the owner drew the
+face as a stand-in.
+
 ### Alternate (not decided): the prologue and the expedition's thread as gates (2026-12-01)
 
 **Status: an alternate to the prologue as it stands (draft 3 in `web/guide/content/prologue.js`

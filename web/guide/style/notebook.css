@@ -392,6 +392,16 @@ button{font:inherit}
 .write u{text-decoration-color:var(--ink);text-underline-offset:4px}
 .pro-art{display:block;max-width:100%;height:auto;margin:6px auto 14px}
 .pro-art.small{max-width:200px}
+.pro-art.wide{max-width:100%;width:auto}
+/* the prologue's pictures fit the page (2026-12-09): no taller than this */
+.pro-art{max-height:min(330px,42vh);width:auto}
+.pro-art.small{max-height:84px;margin:0 auto 4px}
+.leaf .checks{margin:0 0 6px;font-size:21px;gap:0 18px}
+/* CRASH!, on a line of its own, to the right, a little askew (2026-12-09) */
+.pro-crash{display:block;width:62%;max-width:330px;height:auto;margin:2px 4% 4px auto;transform:rotate(-4deg)}
+/* the prologue's last page: only the way on, in the middle of the page */
+.pro-onward{display:flex;align-items:center;justify-content:center;min-height:60%;margin:0}
+.pro-onward .turn{position:static;font-size:26px;max-width:none;white-space:nowrap}
 .cellsay{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
 .cellsay .pro-art{flex:0 0 44%;max-width:210px;margin:0}
 .checks{list-style:none;padding:0;margin:6px 0 16px;display:flex;gap:10px 22px;flex-wrap:wrap;font:400 24px var(--hand)}

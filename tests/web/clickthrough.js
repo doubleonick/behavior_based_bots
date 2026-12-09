@@ -15,7 +15,8 @@ const { chromium } = require('playwright');
     ['inside', '#inside [data-go="prologue1"]'],
     ['prologue1', '#prologue1 [data-go="prologue2"]'],
     ['prologue2', '#prologue2 [data-go="prologue3"]'],
-    ['prologue3', '#prologue3 [data-go="meet-val"]'],
+    ['prologue3', '#prologue3 [data-go="prologue4"]'],
+    ['prologue4', '#prologue4 [data-go="meet-val"]'],
     // switch Val on: its face says hello (3.45 s), then the promise appears
     ['meet-val', '#switchOn'],
     ['meet-val', '#toMap'],
@@ -24,7 +25,7 @@ const { chromium } = require('playwright');
     const shown = await p.evaluate(v => !document.getElementById(v).hidden, view);
     if (!shown) { errs.push('not on ' + view); break; }
     try {
-      await p.locator(sel).first().click({ timeout: 3000 });   // a real click: fails if covered
+      await p.locator(sel).first().click({ timeout: view === 'map' ? 9000 : 3000 });   // the map: Val travels the leg first   // a real click: fails if covered
     } catch (e) {
       errs.push('could not click ' + sel + ' on ' + view);
       break;
@@ -62,12 +63,12 @@ const { chromium } = require('playwright');
     const shown = await p.evaluate(v => !document.getElementById(v).hidden, view);
     if (!shown) { errs.push('not on ' + view); break; }
     try {
-      await p.locator(sel).first().click({ timeout: 3000 });
+      await p.locator(sel).first().click({ timeout: view === 'map' ? 9000 : 3000 });   // the map: Val travels the leg first
     } catch (e) {
       errs.push('could not click ' + sel + ' on ' + view);
       break;
     }
-    await p.waitForTimeout(500);
+    await p.waitForTimeout(view === 'map' ? 2200 : 500);   // on the map, the tap drops the pin and writes the name first (2026-12-07)
   }
   // then waypoint 2 (2026-12-02): 2a the flatworm, the build, 2b the hatchling, one Field Entry
   const half = (h, pred) => [
@@ -97,12 +98,12 @@ const { chromium } = require('playwright');
       const shown = await p.evaluate(v => !document.getElementById(v).hidden, view);
       if (!shown) { errs.push('not on ' + view); break; }
       try {
-        await p.locator(sel).first().click({ timeout: 3000 });
+        await p.locator(sel).first().click({ timeout: view === 'map' ? 9000 : 3000 });   // the map: Val travels the leg first
       } catch (e) {
         errs.push('could not click ' + sel + ' on ' + view);
         break;
       }
-      await p.waitForTimeout(400);
+      await p.waitForTimeout(view === 'map' ? 2200 : 400);
     }
   }
   const route2 = await p.evaluate(() => document.querySelectorAll('#map svg.route path').length);
@@ -148,26 +149,27 @@ const { chromium } = require('playwright');
       const over = await p.evaluate(v => [...document.querySelectorAll('#' + v + ' .pagebody')].some((b) => b.scrollHeight > b.clientHeight + 2), view);
       if (over && !overflow.includes(view)) { overflow.push(view); }
       try {
-        await p.locator(sel).first().click({ timeout: 3000 });
+        await p.locator(sel).first().click({ timeout: view === 'map' ? 9000 : 3000 });   // the map: Val travels the leg first
       } catch (e) {
         errs.push('could not click ' + sel + ' on ' + view);
         break;
       }
-      await p.waitForTimeout(250);
+      await p.waitForTimeout(view === 'map' ? 2200 : 250);
     }
   }
   const routeAll = await p.evaluate(() => document.querySelectorAll('#map svg.route path').length);
-  if (!errs.length && routeAll !== 2 + WPS.length) { errs.push('route legs after waypoint ' + (2 + WPS.length) + ': ' + routeAll); }
+  // only the current leg is drawn (2026-12-07): its dashes and the mask that draws them
+  if (!errs.length && routeAll !== 2) { errs.push('route paths after waypoint ' + (2 + WPS.length) + ': ' + routeAll); }
   if (overflow.length) { console.log('overflowing (scrolls inside the page) at ' + width + 'px: ' + overflow.join(', ')); }
   const kept2 = await p.evaluate(() => { const v = JSON.parse(localStorage.getItem('val-guide') || '{}'); return !!(v.report2 && v.report2.val && v.trials.a1 && v.trials.b1 && v.w2aRank && v.w2aRank.tries === 2 && v.w2bRank.tries === 2); });
   if (!kept2) { errs.push('waypoint 2 answers were not kept'); }
-  if (route2 !== 3) { errs.push('route legs after waypoint 2: ' + route2); }
+  if (route2 !== 2) { errs.push('route paths after waypoint 2: ' + route2); }
   // the Field Entry remembers the answer; Try it kept the prediction
   const kept = await p.evaluate(() => { const v = JSON.parse(localStorage.getItem('val-guide') || '{}'); return !!(v.report && v.report.val && v.trials && v.trials.t1 && v.trials.t1.pred && v.trials.t2 && v.rank && v.rank.tries === 2); });
   if (!kept) { errs.push('the trial prediction or the report answer was not kept'); }
   await p.waitForTimeout(400);
   const end = await p.evaluate(() => location.hash);
-  const ok = errs.length === 0 && end === '#map' && route === 1;   // the checklist's corner link ends on the map; the route to waypoint 1 is drawn
+  const ok = errs.length === 0 && end === '#map' && route === 2;   // the checklist's corner link ends on the map; the leg to waypoint 1 is drawn
   console.log((ok ? 'PASS' : 'FAIL') + ' at ' + width + 'px: ended on ' + end + ', route legs ' + route + (errs.length ? ', ' + errs.join('; ') : ''));
   await b.close();
   process.exit(ok ? 0 : 1);

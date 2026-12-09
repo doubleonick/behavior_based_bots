@@ -319,7 +319,7 @@
         ${V.lines.slice(0, -1).map((l) => `<p class="write">${esc(l)}</p>`).join('')}
         <img class="pro-art valbody" src="${art(V.bodyArt)}" alt="${esc(V.bodyAlt)}">
         <p class="write">${esc(V.lines[V.lines.length - 1])}</p>
-        <button class="turn back" type="button" data-go="prologue3">← ${esc(G.nav.back)}</button>
+        <button class="turn back" type="button" data-go="prologue4">← ${esc(G.nav.back)}</button>
         <span class="pageno"></span>
       </div>
       <div class="leaf right">
@@ -414,7 +414,7 @@
   // spread (the prologue, a build). So: "I've seen the prologue a dozen times: skip", "I
   // don't need the build again: skip". A section is one step of a waypoint, or a stretch
   // of narration; a section of several spreads names them <name>1, <name>2, ... or
-  // <name>-1, <name>-2, ... (the prologue: prologue1..3; a build: build-<name>-1, ...), so
+  // <name>-1, <name>-2, ... (the prologue: prologue1..4; a build: build-<name>-1, ...), so
   // anything that grows past one spread later is skipped the same way. The first time
   // through every page is turned: the arrow shows only over pages already seen.
   function markSeen(id) {
@@ -456,7 +456,7 @@
   function readingOrder() {
     // each waypoint's spreads, in order, as stop1.js and stop2.js give them (waypoint.js)
     const ways = window.GuideWaypoint ? window.GuideWaypoint.order.flat() : [];
-    return ['prologue1', 'prologue2', 'prologue3', 'meet-val'].concat(ways);
+    return ['prologue1', 'prologue2', 'prologue3', 'prologue4', 'meet-val'].concat(ways);
   }
   function numberPages(id) {
     const i = readingOrder().indexOf(id);
