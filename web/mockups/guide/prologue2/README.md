@@ -15,5 +15,4 @@ made again; the paths in the scripts point at a working folder, so set them befo
 
 Needs numpy, scipy, scikit-image, Pillow and potrace.
 
-`spreads.png`: the four spreads as the guide shows them at 1100 px (2026-12-09, first version).
-`spreads_1_2.png`: spreads 1 and 2 after the owner's first notes (2026-12-09): yellow CRASH!, shaded planets, the cell's words lettered, the arrow to the RNA line, green in the centre loop.
+`spreads.png`: the four spreads as the guide shows them at 1100 px, as the owner accepted them (2026-12-09): yellow CRASH!, rocky matte worlds and Moon, the hot young Earth, the cell with its drawn bilayer and lettered words.

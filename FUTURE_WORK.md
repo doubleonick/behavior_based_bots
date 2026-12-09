@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-09** · The owner accepted the prologue's pictures. The inside covers' "turn the page" and "back" are now pen blue on a scrap of label paper (they were cream on the patterned slate, hard to read).
 - **2026-12-09** · Prologue: the young Earth hotter (darker, redder crust; wider veins and pools of molten rock); the colliding worlds and the Moon rocky and matte (bumps, craters, light and dark patches, no shine), as are the Earth's crust.
 - **2026-12-09** · Prologue cell: the bilayer's heads bigger and fewer, like the owner's reference (the wall thicker, its tails longer); the speech re-fitted to its bubble.
 - **2026-12-09** · Prologue, owner's third note: the cell's wall is redrawn as a clean lipid bilayer (two rows of round heads, their tails meeting in the middle; heads washed yellow, the oily middle brown, as in the owner's reference), replacing the owner's traced wall. The middle arrow is labelled "Lipid Membrane" (the RNA is inside the whole wall, not between its layers); the old bottom-left label and its arrow are gone.

@@ -221,7 +221,7 @@ button{font:inherit}
 .owner input{display:block;width:100%;margin-top:6px;font:28px var(--hand);color:var(--pen);text-align:center;background:transparent;border:none;border-bottom:1.5px solid #8d7f62;padding:2px 4px}
 .owner input::placeholder{color:#b4a988}
 .endpaper .note{font:italic 19px var(--print);color:#e8dcc0;margin:0;text-align:center}
-.endpaper .turn{color:#f3e6cf}
+.endpaper .turn{color:var(--pen);background:var(--label);padding:4px 10px;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.6)}   /* blue, like every other page, on a scrap of label paper so it reads over the pattern (owner, 2026-12-09) */
 .right.endpaper .turn{bottom:80px}
 .endpaper .pagebody{margin-bottom:0}
 .makerband{position:absolute;left:0;right:0;bottom:0;height:72px;background:var(--slate);display:flex;align-items:center;justify-content:center;border-radius:0 0 16px 2px}
