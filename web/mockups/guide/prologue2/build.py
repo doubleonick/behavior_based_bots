@@ -56,7 +56,23 @@ ImageDraw.Draw(li).polygon([(cx_ + r * np.cos(np.radians(b + .5)), cy_ + r * np.
 land = np.asarray(li) > 0
 assert land.mean() < 0.3, land.mean()
 print('earth', round(ex), round(ey), round(er), 'moon', round(mx), round(my), round(mr))
-w = paint(m.shape, [(disc(m.shape, ex, ey, er), sphere(m.shape, ex, ey, er, MAGMA), 0.9), (land, sphere(m.shape, ex, ey, er, LAND), 0.95),
+# the young Earth (owner, 2026-12-09: more rust; a mix of greys and glowing molten yellow and orange):
+# a cooling crust of greys and rust, cracked by glowing veins; the first land is cooler, fewer veins.
+# Shaded as a ball, but the molten veins glow by themselves, so they stay bright on the dark side
+def molten(shape, cx, cy, r, cool, seed):
+    g = np.random.default_rng(seed)
+    n1 = ndi.gaussian_filter(g.standard_normal(shape), 34); n1 = (n1 - n1.min()) / np.ptp(n1)
+    n2 = ndi.gaussian_filter(g.standard_normal(shape), 30); n2 = (n2 - n2.mean()) / n2.std()
+    n3 = ndi.gaussian_filter(g.standard_normal(shape), 11); n3 = (n3 - n3.mean()) / n3.std()
+    crust = np.array([(84, 76, 72), (128, 116, 106), (164, 80, 40), (126, 58, 32)], float)   # dark grey, grey, rust, dark rust
+    t = np.clip(n1 * 3, 0, 2.999); i = t.astype(int); f = (t - i)[..., None]
+    base = crust[i] * (1 - f) + crust[np.minimum(i + 1, 3)] * f
+    base = np.clip(base * sphere(shape, cx, cy, r, (255, 255, 255)) / 255, 0, 255)
+    vein = np.clip(1 - np.abs(n2 + 0.3 * n3) / (0.22 if cool else 0.38), 0, 1) ** 1.2      # thin lines along the noise's zero
+    hot = np.array((255, 212, 84), float) * vein[..., None] + np.array((236, 112, 30), float) * (1 - vein[..., None])
+    a = (np.clip(vein * 1.6, 0, 1) * (0.55 if cool else 1.0))[..., None]
+    return base * (1 - a) + hot * a
+w = paint(m.shape, [(disc(m.shape, ex, ey, er), molten(m.shape, ex, ey, er, False, 7), 0.95), (land, molten(m.shape, ex, ey, er, True, 8), 0.95),
                     (disc(m.shape, mx, my, mr), sphere(m.shape, mx, my, mr, MOON), 0.9)])
 print('earth', svg('earth-after.svg', m, w))
 # 3. RNA (orange) and DNA (blue), as before

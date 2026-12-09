@@ -202,7 +202,9 @@ face as a stand-in.
 Owner's first notes (2026-12-09): CRASH! yellow and further left; the planets shaded; the cell's
 words lettered over the picture instead of traced handwriting; the RNA arrow goes to the curvy line
 in the middle, not between the lipid layers; green in the RNA's centre loop. The person in the
-thinking picture is to be redrawn by the owner.
+thinking picture is to be redrawn by the owner. Second notes (2026-12-09): the young Earth rust and
+grey with glowing molten veins; the cell labelled as in the owner's reference picture (RNA on the
+curvy line; Membrane enclosed RNA between the wall's two layers; Lipid Membrane).
 
 ### Alternate (not decided): the prologue and the expedition's thread as gates (2026-12-01)
 

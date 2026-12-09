@@ -124,5 +124,16 @@ dx, dy = -ux, -uy
 for sgn in (-1, 1):
     g.line([tip, (tip[0] - 24 * dx + sgn * 11 * -dy, tip[1] - 24 * dy + sgn * 11 * dx)], fill=0, width=5)
 print('arrow from', [round(v) for v in start], 'to', [round(v) for v in tip])
+# 5. a second arrow (owner's reference, 2026-12-09): "Membrane enclosed RNA" points in between
+# the wall's two layers; the first arrow is now labelled "RNA"
+ang = math.radians(20)
+ux, uy = math.cos(ang), math.sin(ang)
+start = (cx + 700 * ux, cy + 700 * uy)
+tip = (cx + 556 * ux, cy + 556 * uy)
+g.line([start, tip], fill=0, width=5)
+dx, dy = -ux, -uy
+for sgn in (-1, 1):
+    g.line([tip, (tip[0] - 24 * dx + sgn * 11 * -dy, tip[1] - 24 * dy + sgn * 11 * dx)], fill=0, width=5)
+print('arrow 2 from', [round(v) for v in start], 'to', [round(v) for v in tip])
 img.save('m_cell2.png')
 img.resize((W // 3, H // 3)).save('v_cell2.png')

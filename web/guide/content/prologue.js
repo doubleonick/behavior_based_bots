@@ -37,7 +37,8 @@ window.GUIDE.prologue = {
           labels: [
             { t: "Hi! I'm alive! I am more active than a rock, but I cannot make my own choices, yet!", x: 75.5, y: 5.3, w: 22.1, say: true },
             { t: 'Lipid Membrane', x: 0.5, y: 98.5, w: 40 },
-            { t: 'Membrane enclosed RNA', x: 63.2, y: 83.6, w: 24 }
+            { t: 'Membrane enclosed RNA', x: 75.8, y: 67.6, w: 22.5 },
+            { t: 'RNA', x: 65.5, y: 85.2, w: 10 }
           ] }
       ]
     },
