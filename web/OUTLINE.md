@@ -204,7 +204,9 @@ words lettered over the picture instead of traced handwriting; the RNA arrow goe
 in the middle, not between the lipid layers; green in the RNA's centre loop. The person in the
 thinking picture is to be redrawn by the owner. Second notes (2026-12-09): the young Earth rust and
 grey with glowing molten veins; the cell labelled as in the owner's reference picture (RNA on the
-curvy line; Membrane enclosed RNA between the wall's two layers; Lipid Membrane).
+curvy line; Membrane enclosed RNA between the wall's two layers; Lipid Membrane). Third note
+(2026-12-09): the wall redrawn as a clean bilayer (the owner's traced wall removed), its arrow
+labelled Lipid Membrane; two labels in all, RNA and Lipid Membrane.
 
 ### Alternate (not decided): the prologue and the expedition's thread as gates (2026-12-01)
 

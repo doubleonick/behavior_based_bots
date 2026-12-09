@@ -23,11 +23,9 @@ zone |= (xx > 1120) & (yy > 880) & outside                                   # "
 zone |= (yy > 1150) & (xx < 760) & outside                                   # "Lipid Membrane"
 zone |= (yy > 1100) & (xx >= 300) & (xx < 760) & outside
 m = m & ~zone
-# and the scraps of the old lettering left under the wall (the top of an M)
-lz, nz = ndi.label(m)
-for i, (sy, sx) in enumerate(ndi.find_objects(lz)):
-    if sy.start > 1222 and 480 < sx.start < 800 and (lz[sy, sx] == i + 1).sum() < 500:
-        m[sy, sx] &= ~(lz[sy, sx] == i + 1)
+# 1d. the owner's wall goes too (owner, 2026-12-09: "get rid of my attempt at the membrane and
+# draw your interpretation"), with the old "Lipid Membrane" arrow; only the RNA inside is kept
+m = m & (R < 480)
 img = Image.fromarray(np.where(m, 0, 255).astype(np.uint8))
 g = ImageDraw.Draw(img)
 INKW = 6
@@ -50,39 +48,33 @@ tail_y0, tail_y1, tip = 170, 290, (1222, 236)
 path = [(l, tail_y1)] + [(l, b_ - rad)] + arc(l + rad, b_ - rad, 180, 90) + [(r_ - rad, b_)] + arc(r_ - rad, b_ - rad, 90, 0) \
     + [(r_, t_ + rad)] + arc(r_ - rad, t_ + rad, 0, -90) + [(l + rad, t_)] + arc(l + rad, t_ + rad, -90, -180) + [(l, tail_y0), tip, (l, tail_y1)]
 wobline(path)
-# 2. where is the outer row already drawn? (ink between R 556 and 600, by angle)
-def outer_drawn(a):
-    rs = np.arange(556, 600, 2)
-    xs = (cx + rs * math.cos(a)).astype(int); ys = (cy + rs * math.sin(a)).astype(int)
-    ok = (xs >= 0) & (xs < W) & (ys >= 0) & (ys < H)
-    return m[ys[ok], xs[ok]].sum()
-step = math.radians(5.3)
-a = -math.pi
+# 2. the wall, drawn new: a lipid bilayer. Two rows of heads (little round loops), the outer row
+# facing the ocean, the inner row facing the water inside; each lipid's two tails reach into the
+# middle of the wall, where the two rows' tails meet (oily, so no water gets through)
+R_OUT, R_IN, R_MID = 586, 516, 551
+def lipid(a, rc, inward):
+    hx, hy = cx + rc * math.cos(a), cy + rc * math.sin(a)
+    hr = 12.5 + random.uniform(-1, 1)
+    pts = [(hx + hr * math.cos(t), hy + hr * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 26)]
+    g.line(pts, fill=0, width=5, joint='curve')
+    sgn = -1 if inward else 1                           # outer heads' tails go in; inner heads' go out
+    r0 = rc + sgn * (hr - 1)
+    r1 = R_MID - sgn * 3
+    for off in (-5, 5):
+        ox, oy = off * -math.sin(a), off * math.cos(a)
+        seg = []
+        for k in range(7):
+            t = k / 6; r = r0 + (r1 - r0) * t
+            wig = 1.8 * math.sin(t * math.pi * 2 + off)      # a little kink, like a fatty tail
+            seg.append((cx + r * math.cos(a) + ox + wig * -math.sin(a), cy + r * math.sin(a) + oy + wig * math.cos(a)))
+        g.line(seg, fill=0, width=3, joint='curve')
 added = 0
-while a < math.pi:
-    # look a little either side: a drawn stretch counts
-    drawn = sum(outer_drawn(a + k * math.radians(1.5)) for k in (-1, 0, 1)) > 4
-    deg = math.degrees(a)
-    # not where the speech bubble's tail is (to the right, just above the middle)
-    if not drawn and not (-40 < deg < -8):
-        rc = 568 + random.uniform(-3, 3)
-        hx, hy = cx + rc * math.cos(a), cy + rc * math.sin(a)
-        # a head: a little loop, longer across the wall than along it
-        rt, rr = 15 + random.uniform(-1.5, 1.5), 19 + random.uniform(-2, 2)
-        pts = []
-        for k in range(28):
-            t = 2 * math.pi * k / 28
-            u, v = rt * math.cos(t), rr * math.sin(t)   # u along the wall, v across it
-            pts.append((hx + u * -math.sin(a) + v * math.cos(a), hy + u * math.cos(a) + v * math.sin(a)))
-        g.line(pts + [pts[0]], fill=0, width=INKW, joint='curve')
-        # its two tails, reaching in to the inner row
-        for off in (-6, 6):
-            ox, oy = off * -math.sin(a), off * math.cos(a)
-            r0, r1 = rc - rr + 2, 541
-            g.line([(cx + r0 * math.cos(a) + ox, cy + r0 * math.sin(a) + oy), (cx + r1 * math.cos(a) + ox * 0.6, cy + r1 * math.sin(a) + oy * 0.6)], fill=0, width=4)
+for rc, inward in ((R_OUT, True), (R_IN, False)):
+    n = int(2 * math.pi * rc / 29)
+    for k in range(n):
+        lipid(2 * math.pi * k / n + random.uniform(-0.004, 0.004), rc + random.uniform(-1.5, 1.5), inward)
         added += 1
-    a += step + math.radians(random.uniform(-0.3, 0.3))
-print('heads added', added)
+print('lipids drawn', added)
 m2 = np.asarray(img) < 128
 # 3. the RNA: the big outline inside the cell; ticks all along its edge, where none are
 lab, n = ndi.label(m & (R < 470))
@@ -124,8 +116,8 @@ dx, dy = -ux, -uy
 for sgn in (-1, 1):
     g.line([tip, (tip[0] - 24 * dx + sgn * 11 * -dy, tip[1] - 24 * dy + sgn * 11 * dx)], fill=0, width=5)
 print('arrow from', [round(v) for v in start], 'to', [round(v) for v in tip])
-# 5. a second arrow (owner's reference, 2026-12-09): "Membrane enclosed RNA" points in between
-# the wall's two layers; the first arrow is now labelled "RNA"
+# 5. a second arrow: "Lipid Membrane", into the middle of the wall (owner, 2026-12-09); the first
+# arrow is labelled "RNA"
 ang = math.radians(20)
 ux, uy = math.cos(ang), math.sin(ang)
 start = (cx + 700 * ux, cy + 700 * uy)

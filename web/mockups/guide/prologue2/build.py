@@ -93,7 +93,8 @@ inner = (R < 505)                 # all the water inside the wall, the RNA's mid
 wall = (R > 498) & (R < 602)
 l2, n2 = ndi.label(m & (R < 470)); s2 = ndi.sum(m, l2, range(1, n2 + 1))
 strand = ndi.binary_dilation(l2 == 1 + int(np.argmax(s2)), iterations=8)
-w = paint(m.shape, [(inner, (196, 222, 170), 0.8), (wall, (230, 190, 110), 0.75), (strand, (224, 138, 60), 0.85)])
+tails = (R > 528) & (R < 574)       # the wall's oily middle, darker; the heads on either side yellow
+w = paint(m.shape, [(inner, (196, 222, 170), 0.8), (wall, (240, 206, 98), 0.8), (tails, (196, 146, 92), 0.8), (strand, (224, 138, 60), 0.85)])
 info = svg('cell.svg', m, w)
 print('cell', info)
 import json; json.dump(info, open('cell_box.json', 'w'))
