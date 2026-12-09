@@ -14,3 +14,5 @@ made again; the paths in the scripts point at a working folder, so set them befo
 | `crash.py` | CRASH! in letters of cracked, crumbling rock: `crash.svg` |
 
 Needs numpy, scipy, scikit-image, Pillow and potrace.
+
+`spreads.png`: the four spreads as the guide shows them at 1100 px (2026-12-09).
