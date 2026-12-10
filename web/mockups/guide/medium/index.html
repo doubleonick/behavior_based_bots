@@ -163,7 +163,7 @@ table.log select{font:400 17px var(--hand);background:var(--paper);border:1px so
       <button class="tool" data-tool="flag" aria-pressed="false"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="5" fill="#b23a1c" stroke="#33251a"/><path d="M10 12v7" stroke="#33251a" stroke-width="2"/></svg>end pin</button>
       <button class="tool" data-tool="hl" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M3 17l3-1 10-10-2-2L4 14z" fill="#f6dd3a" stroke="#33251a"/></svg>highlighter</button>
       <button class="tool" id="undoHl">undo</button>
-      <p class="hand" id="nextStep" style="margin:2px 0;width:100%;color:var(--pen)"></p>
+      <p class="hand" id="nextStep" style="margin:2px 0;width:100%;color:var(--pen);min-height:3.2em"></p>
     </div>
     <div class="hab" id="hab"><canvas id="habc" width="960" height="600"></canvas></div>
     <div class="tools">
@@ -432,13 +432,13 @@ const TALK = [['.....', '.E.E.', '.....', '.MMM.', '.....'], ['.....', '.E.E.', 
   ['.E.E.', '.....', '..M..', '.M.M.', '..M..'], ['.....', '.E.E.', '.....', '..M..', '.....']];
 const HELLO = [1, 3, 1, 4, 5, 0, 0, 0, 2, 3, 1, 3, 3, 0, 3, 1, 0, 1, 2, 2, 1, 0, 0];
 const VIEWS = {   // where the camera looks: azimuth, elevation, distance, target
-  off: [120, 22, 105, [-26, 12, 10]],
+  off: [15, 22, 95, [34, 0, 18]],
   screen: [0, 62, 80, [24, 0, 30]],
   wheel: [-75, -14, 165, [8, 0, -12]],   // from low on the left, to see the wheel turn
   sensor: [25, 48, 185, [-18, 0, 14]]
 };
 const ASK = {
-  off: ['Switch Val on: slide the little white switch on the Atom Motion’s side (at the front, on the right).', []],
+  off: ['Switch Val on: slide the little white switch on the Atom Motion, right under the Matrix.', []],
   hello: ['Val says hello…', []],
   static: ['Snow: setup is starting.', []],
   mount: ['Which way is forward? The wheel turns slowly. Is it pushing Val forward, toward the blue arrow’s point?',
@@ -461,12 +461,14 @@ function powerParts() {
   if (swObj) { return; }
   // the switch: a dark housing on the Motion's right side, a white knob that slides back to switch on
   swObj = new THREE.Group();
-  const house = new THREE.Mesh(new THREE.BoxGeometry(10, 1.2, 4.5), new THREE.MeshLambertMaterial({ color: 0x222226 }));
-  house.position.set(-26, 12.6, 11); swObj.add(house);
-  const knob = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.2, 3), new THREE.MeshLambertMaterial({ color: 0xf4f1e8, emissive: 0x000000 }));
-  knob.position.set(-29, 13.2, 11); swObj.add(knob); swObj.userData.knob = knob;
-  swHit = new THREE.Mesh(new THREE.BoxGeometry(16, 8, 12), new THREE.MeshBasicMaterial({ visible: false }));
-  swHit.position.set(-26, 14, 11); swObj.add(swHit);
+  // (owner, 2026-12-10) right under the Matrix on the Motion's back end, centred left to right,
+  // its top flush with the top of the base; it slides sideways (which way is on: a guess)
+  const house = new THREE.Mesh(new THREE.BoxGeometry(1.2, 10, 4.5), new THREE.MeshLambertMaterial({ color: 0x222226 }));
+  house.position.set(36.6, 0, 15.75); swObj.add(house);
+  const knob = new THREE.Mesh(new THREE.BoxGeometry(2.2, 3.4, 3), new THREE.MeshLambertMaterial({ color: 0xf4f1e8, emissive: 0x000000 }));
+  knob.position.set(37.2, -3, 16.2); swObj.add(knob); swObj.userData.knob = knob;
+  swHit = new THREE.Mesh(new THREE.BoxGeometry(8, 16, 12), new THREE.MeshBasicMaterial({ visible: false }));
+  swHit.position.set(38, 0, 15); swObj.add(swHit);
   // Val's lights: a picture of the 5x5 laid over the Matrix's screen
   ledCv = document.createElement('canvas'); ledCv.width = ledCv.height = 200; ledCtx = ledCv.getContext('2d');
   ledTex = new THREE.CanvasTexture(ledCv); ledTex.colorSpace = THREE.SRGBColorSpace;
@@ -482,7 +484,7 @@ function powerParts() {
 }
 function powerStart() {
   powerParts();
-  val.add(swObj, ledPlane); swObj.userData.knob.position.x = -29;
+  val.add(swObj, ledPlane); swObj.userData.knob.position.y = -3;
   // a white stripe on the wheel's hub, so you can see which way it turns
   const w = placedObj['@wheel'];
   if (w && !w.userData.stripe) { const st = new THREE.Mesh(new THREE.BoxGeometry(3, 0.8, 15), new THREE.MeshBasicMaterial({ color: 0xffffff })); st.position.set(17, -7, -18.3 + 7.5); w.add(st); w.userData.stripe = st; }
@@ -529,7 +531,7 @@ function sayTray() {
 function switchOn() {
   if (!pw || pw.phase !== 'off') { return; }
   const k = swObj.userData.knob, t0 = performance.now();
-  (function slide() { const t = Math.min(1, (performance.now() - t0) / 250); k.position.x = -29 + 6 * t;
+  (function slide() { const t = Math.min(1, (performance.now() - t0) / 250); k.position.y = -3 + 6 * t;
     if (t < 1) { requestAnimationFrame(slide); } else { toast('click: Val is on'); setPhase('hello'); } })();
 }
 // a press on Val's screen (the bench, or the big screen); returns true when it was taken
@@ -643,6 +645,13 @@ function drawPin(p, n, faded, col) {
   hx.fillStyle = '#fff'; hx.font = '700 16px Kalam'; hx.textAlign = 'center'; hx.fillText(n, p.x, p.y - 25);
   hx.globalAlpha = 1;
 }
+// Val from above, front first: about 11 cm long on a habitat about 120 cm across (so 8 px a cm)
+const VAL_PX = 88, TURN = 72;
+function drawVal(x, y, h, alpha) {
+  if (!valImg.complete || !valImg.width) { return; }
+  const w = VAL_PX * valImg.width / valImg.height;
+  hx.save(); hx.globalAlpha = alpha; hx.translate(x, y); hx.rotate(h + Math.PI / 2); hx.drawImage(valImg, -w / 2, -VAL_PX / 2, w, VAL_PX); hx.restore();
+}
 function drawFlag(p, n, faded, dig) { drawPin(p, n, faded, dig ? '#E07A2E' : '#b23a1c'); }
 function oldFlagShape(p, n, faded, dig) {
   hx.globalAlpha = faded ? 0.4 : 1;
@@ -670,7 +679,17 @@ function drawHab() {
     hx.beginPath(); t.sim.path.forEach((q, k) => (k ? hx.lineTo(q.x, q.y) : hx.moveTo(q.x, q.y))); hx.stroke(); hx.restore();
     if (!digital && t.sim.done) { drawFlag(t.sim.path[t.sim.path.length - 1], i + 1, i !== trial, true); } });
   T.forEach((t, i) => { if (t.pin) { drawPin(t.pin, i + 1, i !== trial); } if (t.flag) { drawFlag(t.flag, i + 1, i !== trial); } });
-  if (simRun) { const q = simRun.pos; hx.save(); hx.translate(q.x, q.y); hx.rotate(q.h + Math.PI / 2); const s = 54; if (valImg.complete) { hx.drawImage(valImg, -s / 2, -s * valImg.height / valImg.width / 2, s, s * valImg.height / valImg.width); } hx.restore(); }
+  // Val where it starts, and which way it faces (setup.js's controls: drag Val to move it, drag the ring to turn it)
+  const tp = T[trial].pin;
+  if (tp && !simRun && !(T[trial].sim)) {
+    drawVal(tp.x, tp.y, tp.h, digital ? 1 : 0.55);
+    const tx = tp.x + Math.cos(tp.h) * TURN, ty = tp.y + Math.sin(tp.h) * TURN;
+    hx.save(); hx.strokeStyle = '#fff6cf'; hx.lineWidth = 2; hx.setLineDash([2, 4]);
+    hx.beginPath(); hx.moveTo(tp.x + Math.cos(tp.h) * VAL_PX * 0.55, tp.y + Math.sin(tp.h) * VAL_PX * 0.55); hx.lineTo(tx, ty); hx.stroke();
+    hx.setLineDash([]); hx.lineWidth = 3; hx.beginPath(); hx.arc(tx, ty, 11, 0, 7); hx.stroke(); hx.fillStyle = 'rgba(255,246,207,.35)'; hx.fill(); hx.restore();
+    drawPin(tp, trial + 1, false);
+  }
+  if (simRun) { const q = simRun.pos; drawVal(q.x, q.y, q.h, 1); }
   hx.strokeStyle = '#33251a'; hx.lineWidth = 4; hx.strokeRect(2, 2, W - 4, Hh - 4);
   renderLog(); gate();
 }
@@ -714,8 +733,8 @@ function gate() {
   if (!ok[tool]) { selectTool('move'); }
   document.getElementById('nextStep').textContent = {
     predict: `Trial ${n}: first choose your prediction. Where will Val stop?`,
-    pin: `Trial ${n}: put start pin ${n} where Val starts.`,
-    play: 'Press play Val (under the habitat), then trace Val with the highlighter as it goes.',
+    pin: digital ? `Trial ${n}: put Val where it starts (start pin ${n} goes with it), then drag the ring to turn it the way you want.` : `Trial ${n}: put start pin ${n} where Val starts, then drag the ring the way Val faces.`,
+    play: 'You can still drag Val or its ring. Then press play Val (under the habitat), and trace Val with the highlighter as it goes.',
     running: 'Val is running. Trace it with the highlighter.',
     end: digital ? `Val has stopped. Put end pin ${n} where it stopped.` : `Trace Val with the highlighter as you watch it. When it stops, put end pin ${n} there.`,
     done: n < 3 ? `Trial ${n} is recorded. Change the lamps if you like, then go on to trial ${n + 1}.` : (digital ? 'All three trials are recorded.' : 'All three trials are recorded. Compare them with digital Val below.')
@@ -725,7 +744,11 @@ function habPt(e) { const r = hc.getBoundingClientRect(); return { x: (e.clientX
 let drag = null;
 hc.addEventListener('pointerdown', (e) => {
   const p = habPt(e); hc.setPointerCapture(e.pointerId);
-  if (tool === 'pin') { T[trial].pin = p; T[trial].sim = null; drawHab(); return; }
+  const tp = T[trial].pin, before = tp && !T[trial].sim && !T[trial].flag;
+  // before the run: the turn ring turns Val; Val itself can be dragged
+  if (before && Math.hypot(p.x - (tp.x + Math.cos(tp.h) * TURN), p.y - (tp.y + Math.sin(tp.h) * TURN)) < 18) { drag = { turn: tp }; return; }
+  if (before && Math.hypot(p.x - tp.x, p.y - tp.y) < VAL_PX * 0.45) { drag = { obj: tp, dx: tp.x - p.x, dy: tp.y - p.y }; return; }
+  if (tool === 'pin') { T[trial].pin = { x: p.x, y: p.y, h: tp ? tp.h : -Math.PI / 2 }; T[trial].sim = null; drawHab(); return; }
   if (tool === 'flag') { T[trial].flag = p; drawHab(); return; }
   if (tool === 'hl') { const s = [p]; T[trial].strokes.push(s); drag = { hl: s }; return; }
   // move: a lamp, or this trial's pin or flag
@@ -737,29 +760,42 @@ hc.addEventListener('pointerdown', (e) => {
 });
 hc.addEventListener('pointermove', (e) => { if (!drag) { return; } const p = habPt(e);
   if (drag.hl) { drag.hl.push(p); drawHab(); return; }
-  drag.obj.x = p.x; drag.obj.y = p.y; if (drag.lamp) { floorImg = null; } drawHab(); });
+  if (drag.turn) { drag.turn.h = Math.atan2(p.y - drag.turn.y, p.x - drag.turn.x); drawHab(); return; }
+  drag.obj.x = p.x + (drag.dx || 0); drag.obj.y = p.y + (drag.dy || 0); if (drag.lamp) { floorImg = null; } drawHab(); });
 hc.addEventListener('pointerup', () => { if (drag && drag.lamp) { floorImg = null; drawHab(); } drag = null; });
 document.getElementById('lampMore').onclick = () => { if (lamps.length < 3) { lamps.push({ x: 200 + 260 * lamps.length, y: 150 + 120 * lamps.length }); floorImg = null; drawHab(); } };
 document.getElementById('lampLess').onclick = () => { if (lamps.length > 1) { lamps.pop(); floorImg = null; drawHab(); } };
-// digital Val, Vehicle 1 with the + wire: more light, more pushes; it wanders, and ends up in the dim
-function simulate(start, seed) {
-  let x = start.x, y = start.y, h = seed * 2.1, r = seed * 9301 + 49297; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
-  const path = [{ x, y }];
-  for (let k = 0; k < 900; k++) {
-    const L = light(x, y), v = digWire > 0 ? 0.7 + 3.4 * L : digWire < 0 ? 0.7 + 3.4 * (1 - L) : 0;   // the wire chosen at setup
-    h += (rnd() - 0.5) * 0.35; x += Math.cos(h) * v; y += Math.sin(h) * v;
-    if (x < 26 || x > W - 26) { h = Math.PI - h; x = Math.max(26, Math.min(W - 26, x)); }
-    if (y < 26 || y > Hh - 26) { h = -h; y = Math.max(26, Math.min(Hh - 26, y)); }
-    if (k % 3 === 0) { path.push({ x, y, h }); }
+// digital Val, Vehicle 1: one wheel, so it goes straight and never turns; the pulse drive, as in the
+// guide's tray.js (beats up to 1.6 a second, more where it feels more; each a quick push, then easing
+// off), at Val's real speed: at most about 0.65 of its length a second (measured from the owner's
+// clip web/media/v1/v1_plus.mp4 with tools/video/track_clip.py, 2026-12-10). It stops where it feels
+// nothing, or at the wall.
+const PEAK = 0.65 * VAL_PX, DT = 1 / 60;
+function simulate(start) {
+  let x = start.x, y = start.y, phase = 0.999, beat = -1, still = 0; const h = start.h, beats = 1.6, D = 1 / beats;
+  const path = [{ x, y, h }];
+  for (let k = 0; k < 60 * 120; k++) {
+    const L = light(x, y), f = digWire > 0 ? L : digWire < 0 ? 1 - L : 0;   // the wire chosen at setup
+    phase += f * beats * DT;
+    if (phase >= 1) { phase -= 1; beat = 0; }
+    let push = 0;
+    if (beat >= 0) { const s = beat / D; push = s < 0.15 ? s / 0.15 : Math.exp(-(s - 0.15) * 3.2); beat += DT; if (beat >= D) { beat = -1; } }
+    const v = PEAK * push, nx = x + Math.cos(h) * v * DT, ny = y + Math.sin(h) * v * DT;
+    const m = VAL_PX * 0.45;
+    if (nx < m || ny < m || nx > W - m || ny > Hh - m) { break; }            // at the wall: it stops there
+    x = nx; y = ny; path.push({ x, y, h });
+    still = v < 0.5 ? still + DT : 0;
+    if (still > 3) { break; }                                                // nothing felt: it has stopped
   }
   return path;
 }
+// show: play it in real time (digital Val); otherwise draw it quickly (comparing)
 function runSim(i, show) {
-  const t = T[i]; const start = t.pin || { x: 480, y: 300 };
-  const path = simulate(start, i + 1); t.sim = { path: [path[0]], done: false };
-  let k = 0;
-  (function step() { k += 3; t.sim.path = path.slice(0, k); const q = path[Math.min(k, path.length - 1)];
-    if (show) { simRun = { pos: { x: q.x, y: q.y, h: q.h || 0 } }; }
+  const t = T[i]; const start = t.pin || { x: 480, y: 300, h: -Math.PI / 2 };
+  const path = simulate(start); t.sim = { path: [path[0]], done: false };
+  const t0 = performance.now(), per = show ? 1000 / 60 : 1500 / path.length;
+  (function step() { const k = Math.min(path.length, 1 + Math.floor((performance.now() - t0) / per)); t.sim.path = path.slice(0, k); const q = path[k - 1];
+    if (show) { simRun = { pos: { x: q.x, y: q.y, h: q.h } }; }
     drawHab();
     if (k < path.length) { requestAnimationFrame(step); } else { t.sim.done = true; simRun = show ? simRun : null; drawHab(); } })();
 }
@@ -770,12 +806,13 @@ function setMode(d) {
   document.getElementById('playBtn').classList.toggle('hidden', !d); document.getElementById('compareBtn').classList.toggle('hidden', d);
   T.forEach((t) => { t.sim = null; }); simRun = null;
   document.getElementById('tryText').textContent = d
-    ? 'Put the lamp where you like. For each trial: put start pin where Val starts, press play Val, and trace Val with the highlighter as it goes. When it stops, put the end pin there.'
-    : 'Set the habitat up like your table: move the lamp, add or take away lamps. For each trial: put start pin where Val starts, trace Val with the highlighter as you watch it, and put the end pin where it stops.';
+    ? 'Put the lamp where you like. For each trial: put Val where it starts (the start pin goes with it; drag the ring to turn Val), press play Val, and trace Val with the highlighter as it goes. When it stops, put the end pin there.'
+    : 'Set the habitat up like your table: move the lamp, add or take away lamps. For each trial: put the start pin where Val starts and turn the ring the way Val faces, trace Val with the highlighter as you watch it, and put the end pin where it stops.';
   drawHab();
 }
 document.getElementById('modePhys').onclick = () => setMode(false);
 document.getElementById('modeDig').onclick = () => setMode(true);
+window.__trials = () => T;   // for the automated check
 trialTabs(); setMode(false);
 </script>
 </body>
