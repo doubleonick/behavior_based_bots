@@ -53,6 +53,16 @@ p{margin:6px 0}
 .stepsay{font:400 20px/1.25 var(--hand);background:rgba(242,234,214,.86);padding:2px 8px;border-radius:4px}
 .toast{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);font:400 19px var(--hand);background:var(--label);border:1px solid var(--label-rule);padding:3px 12px;border-radius:4px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
+/* switching Val on and setting it up (2026-12-10): Val's screen, big, as a press pad */
+.inset{position:absolute;left:10px;bottom:10px;background:#c9ced6;border:2px solid var(--ink);border-radius:12px;padding:7px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.inset .lbl{font:400 14px var(--hand);color:var(--ink);text-align:center;margin-top:2px}
+.inset .scr{position:relative;display:grid;grid-template-columns:repeat(5,18px);grid-template-rows:repeat(5,18px);gap:4px;background:#111;padding:6px;border-radius:6px;overflow:hidden}
+.inset .scr i{border-radius:4px;background:#3a3c40}
+.inset .glow{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(circle,rgba(214,236,255,.9) 0,rgba(140,192,246,.45) 35%,rgba(110,165,235,0) 75%)}
+.chip{font:13px var(--sc);border:1.2px solid var(--ink);padding:0 6px;white-space:nowrap;background:var(--paper);letter-spacing:.06em}
+.chip.long{background:#E07A2E;color:#fff;border-color:#E07A2E}
+.say{margin:4px 8px;width:100%}
+.say p{margin:3px 0}
 .aside{position:absolute;right:10px;bottom:10px;font:400 16px var(--hand);color:var(--pencil);background:rgba(242,234,214,.86);padding:2px 8px;border-radius:4px;display:none}
 .tray{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:10px 0 4px;min-height:112px;padding:8px;border:1.5px dashed var(--label-rule);border-radius:6px;background:rgba(239,230,207,.6)}
 .tray .lbl{font:14px var(--sc);letter-spacing:.12em;color:var(--label-rule);width:100%;margin-bottom:-4px}
@@ -123,6 +133,7 @@ table.log select{font:400 17px var(--hand);background:var(--paper);border:1px so
       <canvas id="three"></canvas>
       <div class="stepbar"><span class="stepno" id="stepno">1</span><span class="stepsay" id="stepsay"></span></div>
       <div class="aside" id="aside">Val waits on the side while you build this.</div>
+      <div class="inset" id="inset" hidden><div class="scr" id="insetScr"><div class="glow" id="insetGlow"></div></div><div class="lbl">Val’s screen: press here</div></div>
       <div class="toast" id="toast"></div>
     </div>
     <div class="tray" id="tray"></div>
@@ -307,7 +318,7 @@ function setStep(i) {
     d.addEventListener('pointerdown', (e) => grab(e, p, d));
     tray.appendChild(d);
   });
-  if (s.end) { tray.innerHTML = '<div class="lbl">done</div><p class="hand" style="margin:6px">Every part is on. In the guide, the setup cards come next (the same screens as on the real Val), then the habitat.</p>'; }
+  if (s.end) { powerStart(); } else { powerStop(); }
 }
 document.getElementById('turnBtn').onclick = () => {
   const s = STEPS[si], want = s.turn; if (flipAnim) { return; }
@@ -365,6 +376,7 @@ function letGo() {
   }
 }
 function placed(H) {
+  placedObj[H.p] = H.obj;
   toast('click!');
   H.el.classList.remove('held'); H.el.classList.add('done');
   const left = [...tray.querySelectorAll('.part:not(.done)')];
@@ -381,19 +393,231 @@ function placed(H) {
 }
 window.addEventListener('pointermove', (e) => { if (held) { moveHeld(e.clientX, e.clientY); } else if (orbit) { cam.want = null;
   cam.az -= (e.clientX - orbit.x) * 0.4; cam.el = Math.max(-80, Math.min(85, cam.el + (e.clientY - orbit.y) * 0.3)); orbit = { x: e.clientX, y: e.clientY }; } });
-window.addEventListener('pointerup', () => { letGo(); orbit = null; });
+window.addEventListener('pointerup', () => { letGo(); orbit = null; powerUp(); });
 let orbit = null;
-canvas.addEventListener('pointerdown', (e) => { if (!held) { orbit = { x: e.clientX, y: e.clientY }; } });
+canvas.addEventListener('pointerdown', (e) => { if (powerDown(e, true)) { return; } if (!held) { orbit = { x: e.clientX, y: e.clientY }; } });
 function loop() {
   requestAnimationFrame(loop);
   if (cam.want) { cam.az += (cam.want.az - cam.az) * 0.06; cam.el += (cam.want.el - cam.el) * 0.06; if (Math.abs(cam.want.az - cam.az) < 0.1) { cam.want = null; } }
   const a = cam.az * Math.PI / 180, e = cam.el * Math.PI / 180;
-  const tgt = subMode ? new THREE.Vector3(0, 0, 0) : new THREE.Vector3(0, 0, val.position.z);
+  let tgt = subMode ? new THREE.Vector3(0, 0, 0) : new THREE.Vector3(0, 0, val.position.z);
+  if (pw && pw.view) { camTgt.lerp(pw.view.tgt, 0.07); cam.dist += (pw.view.dist - cam.dist) * 0.07; tgt = camTgt; } else { camTgt.copy(tgt); }
+  powerFrame(performance.now());
   camera.position.set(tgt.x + cam.dist * Math.cos(e) * Math.cos(a), tgt.y + cam.dist * Math.cos(e) * Math.sin(a), tgt.z + cam.dist * Math.sin(e));
   camera.lookAt(tgt);
   if (held) { moveHeld(held.x, held.y); }
   renderer.render(scene, camera);
 }
+
+/* ---------------- switching Val on, and setting it up (2026-12-10) ----------------
+   After the last part: slide the Atom Motion's switch, Val says hello, then the setup
+   screens, as on the real Val (firmware/Val_Vehicle/SetupMode.cpp; the photos in
+   web/reference/setup_v1/): which way is forward, the wire, dark, bright, the check.
+   Val's screen is its only button: press the matrix on the bench, or the big screen in
+   the corner. Short press (under 0.7 s, Button.h's LONG_MS) changes; long press keeps;
+   hold 2 s when Val is ready starts setup again. Then on to the habitat, with the wire chosen.
+   The switch's place on the Motion is a guess (the CAD has none). */
+const placedObj = {};
+let digWire = 1;               // the wire chosen at setup: 1 = +, -1 = −, 0 = x
+const camTgt = new THREE.Vector3();
+const PAL = { eye: [0, 150, 255], mouth: [255, 110, 0], white: [180, 180, 200], green: [0, 255, 60], red: [255, 0, 0],
+  grey: [70, 70, 80], blue: [0, 150, 255], amber: [255, 110, 0], moon: [40, 60, 255], sun: [255, 160, 0], stat: [200, 200, 220] };
+const ICON = { plus: ['.....', '.....', '..#..', '.###.', '..#..'], minus: ['.....', '.....', '.....', '.###.', '.....'],
+  cross: ['.....', '.....', '.#.#.', '..#..', '.#.#.'], moon: ['.....', '.##..', '#....', '#....', '.##..'],
+  sun: ['.....', '#..#.', '.##..', '.##..', '#..#.'], check: ['.....', '....#', '...#.', '#.#..', '.#...'] };
+const ARROW = [[0, 2], [1, 1], [1, 2], [1, 3], [2, 0], [2, 2], [2, 4], [3, 2], [4, 2]];
+// the face (face.js / Face.cpp): mouth shapes, and "Hello, my name is, Val" at 150 ms a shape
+const TALK = [['.....', '.E.E.', '.....', '.MMM.', '.....'], ['.....', '.E.E.', '.....', '.MMM.', '.MMM.'],
+  ['.E.E.', '.....', '.MMM.', '.M.M.', '.MMM.'], ['.....', '.E.E.', '.....', 'MMMMM', '.....'],
+  ['.E.E.', '.....', '..M..', '.M.M.', '..M..'], ['.....', '.E.E.', '.....', '..M..', '.....']];
+const HELLO = [1, 3, 1, 4, 5, 0, 0, 0, 2, 3, 1, 3, 3, 0, 3, 1, 0, 1, 2, 2, 1, 0, 0];
+const VIEWS = {   // where the camera looks: azimuth, elevation, distance, target
+  off: [120, 22, 105, [-26, 12, 10]],
+  screen: [0, 62, 80, [24, 0, 30]],
+  wheel: [-75, -14, 165, [8, 0, -12]],   // from low on the left, to see the wheel turn
+  sensor: [25, 48, 185, [-18, 0, 14]]
+};
+const ASK = {
+  off: ['Switch Val on: slide the little white switch on the Atom Motion’s side (at the front, on the right).', []],
+  hello: ['Val says hello…', []],
+  static: ['Snow: setup is starting.', []],
+  mount: ['Which way is forward? The wheel turns slowly. Is it pushing Val forward, toward the blue arrow’s point?',
+    [['short', 'No, it goes backwards: try the other way (the orange dot moves).'], ['long', 'Yes, that’s forward: keep it.']]],
+  wire: ['Plus or minus? How is the sensor wired to the wheel?',
+    [['short', 'Next: green + (more light, faster), red − (more light, slower), grey x (not connected).'], ['long', 'Keep it. For your first try, keep the green +.']]],
+  dark: ['Show Val what dark is: cover the DLight with your hand. The bar on the right drops.',
+    [['long', 'When it is covered, keep it.']]],
+  bright: ['Show Val what bright is: shine the lamp right at the DLight. The bar climbs.',
+    [['long', 'When it is lit up, keep it.']]],
+  check: ['All set!', []],
+  ready: ['Val is a Vehicle 1 now. Change your mind? Hold Val’s screen for 2 seconds to set it up again.', []]
+};
+let pw = null, swObj = null, swHit = null, ledCv = null, ledCtx = null, ledTex = null, ledPlane = null, handObj = null, lampObj = null;
+const insetEl = document.getElementById('inset'), insetScr = document.getElementById('insetScr'), insetGlow = document.getElementById('insetGlow');
+const insetPx = [];
+for (let i = 0; i < 25; i++) { const d = document.createElement('i'); insetScr.appendChild(d); insetPx.push(d); }
+
+function powerParts() {
+  if (swObj) { return; }
+  // the switch: a dark housing on the Motion's right side, a white knob that slides back to switch on
+  swObj = new THREE.Group();
+  const house = new THREE.Mesh(new THREE.BoxGeometry(10, 1.2, 4.5), new THREE.MeshLambertMaterial({ color: 0x222226 }));
+  house.position.set(-26, 12.6, 11); swObj.add(house);
+  const knob = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.2, 3), new THREE.MeshLambertMaterial({ color: 0xf4f1e8, emissive: 0x000000 }));
+  knob.position.set(-29, 13.2, 11); swObj.add(knob); swObj.userData.knob = knob;
+  swHit = new THREE.Mesh(new THREE.BoxGeometry(16, 8, 12), new THREE.MeshBasicMaterial({ visible: false }));
+  swHit.position.set(-26, 14, 11); swObj.add(swHit);
+  // Val's lights: a picture of the 5x5 laid over the Matrix's screen
+  ledCv = document.createElement('canvas'); ledCv.width = ledCv.height = 200; ledCtx = ledCv.getContext('2d');
+  ledTex = new THREE.CanvasTexture(ledCv); ledTex.colorSpace = THREE.SRGBColorSpace;
+  ledPlane = new THREE.Mesh(new THREE.PlaneGeometry(20, 20), new THREE.MeshBasicMaterial({ map: ledTex }));
+  ledPlane.position.set(24, 0, 31.7);
+  // a hand over the DLight, and a lamp above it
+  handObj = new THREE.Mesh(new THREE.BoxGeometry(44, 34, 9), new THREE.MeshLambertMaterial({ color: 0xe0b48e, transparent: true, opacity: 0.85 }));
+  handObj.position.set(-54, 0, 26);
+  lampObj = new THREE.Group();
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(7, 20, 14), new THREE.MeshBasicMaterial({ color: 0xffe38a }));
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(16, 20, 14), new THREE.MeshBasicMaterial({ color: 0xfff1b8, transparent: true, opacity: 0.35, depthWrite: false }));
+  const pl = new THREE.PointLight(0xffe7a0, 3, 300, 1); lampObj.add(bulb, halo, pl); lampObj.position.set(-54, 0, 75);
+}
+function powerStart() {
+  powerParts();
+  val.add(swObj, ledPlane); swObj.userData.knob.position.x = -29;
+  // a white stripe on the wheel's hub, so you can see which way it turns
+  const w = placedObj['@wheel'];
+  if (w && !w.userData.stripe) { const st = new THREE.Mesh(new THREE.BoxGeometry(3, 0.8, 15), new THREE.MeshBasicMaterial({ color: 0xffffff })); st.position.set(17, -7, -18.3 + 7.5); w.add(st); w.userData.stripe = st; }
+  pw = { phase: 'off', t0: performance.now(), side: 'left', wire: 1, cover: false, lamp: false, level: 0.45, down: null, wheelA: 0 };
+  setPhase('off');
+}
+function powerStop() {
+  if (!pw) { return; }
+  pw = null; insetEl.hidden = true;
+  [swObj, ledPlane, handObj, lampObj].forEach((o) => { if (o) { o.removeFromParent(); } });
+  const w = placedObj['@wheel']; if (w) { w.rotation.set(0, 0, 0); w.position.set(0, 0, 0); }
+}
+function setPhase(ph) {
+  pw.phase = ph; pw.t0 = performance.now();
+  const v = VIEWS[{ off: 'off', mount: 'wheel', dark: 'sensor', bright: 'sensor' }[ph] || 'screen'];
+  pw.view = { dist: v[2], tgt: new THREE.Vector3(...v[3]) }; cam.want = { az: v[0], el: v[1] };
+  insetEl.hidden = ph === 'off';
+  if (ph === 'dark' || ph === 'bright') { val.add(handObj, lampObj); handObj.visible = pw.cover; lampObj.visible = pw.lamp; }
+  else { handObj.removeFromParent(); lampObj.removeFromParent(); }
+  document.getElementById('stepno').textContent = ph === 'ready' ? '✓' : '⏻';
+  document.getElementById('stepsay').textContent = { off: 'Switch Val on.', ready: 'Val is set up.' }[ph] || 'Set Val up: answer with Val’s screen.';
+  sayTray();
+}
+function sayTray() {
+  const [ask, does] = ASK[pw.phase];
+  let h = '<div class="lbl">' + (pw.phase === 'off' ? 'switch on' : 'setup') + '</div><div class="say hand"><p>' + ask + '</p>';
+  if (pw.phase === 'wire') { h += '<p>' + (pw.wire > 0 ? '<b style="color:#1F8A4C">Green +</b>: more light, faster.' : pw.wire < 0 ? '<b style="color:#C2364A">Red −</b>: more light, slower.' : '<b>Grey x</b>: not connected; Val ignores the sensor.') + '</p>'; }
+  does.forEach(([k, t]) => { h += '<p><span class="chip ' + (k === 'long' ? 'long' : '') + '">' + (k === 'long' ? 'LONG' : 'SHORT') + '</span> ' + t + '</p>'; });
+  if (pw.phase === 'off') { h += '<p><button class="tag" id="swBtn">slide the switch</button></p>'; }
+  if (pw.phase === 'dark' || pw.phase === 'bright') {
+    h += '<p><button class="tag" id="handBtn" aria-pressed="' + pw.cover + '">' + (pw.cover ? 'take your hand away' : 'cover the DLight with your hand') + '</button> ' +
+      '<button class="tag" id="lampBtn" aria-pressed="' + pw.lamp + '">' + (pw.lamp ? 'lamp off' : 'shine the lamp on it') + '</button></p>';
+  }
+  if (['mount', 'wire', 'dark', 'bright'].includes(pw.phase)) { h += '<p class="note" style="margin:4px 0">Press Val’s screen on the bench, or the big one in the corner. Short press: a quick tap. Long press: hold, count “one”, let go.</p>'; }
+  if (pw.phase === 'ready') { h += '<p><button class="tag" id="toHab">into the habitat</button></p>'; }
+  h += '</div>';
+  tray.innerHTML = h;
+  const b = (id, f) => { const e = document.getElementById(id); if (e) { e.onclick = f; } };
+  b('swBtn', switchOn);
+  b('handBtn', () => { pw.cover = !pw.cover; if (pw.cover) { pw.lamp = false; } handObj.visible = pw.cover; lampObj.visible = pw.lamp; sayTray(); });
+  b('lampBtn', () => { pw.lamp = !pw.lamp; if (pw.lamp) { pw.cover = false; } handObj.visible = pw.cover; lampObj.visible = pw.lamp; sayTray(); });
+  b('toHab', () => { setMode(true); show('c'); });
+}
+function switchOn() {
+  if (!pw || pw.phase !== 'off') { return; }
+  const k = swObj.userData.knob, t0 = performance.now();
+  (function slide() { const t = Math.min(1, (performance.now() - t0) / 250); k.position.x = -29 + 6 * t;
+    if (t < 1) { requestAnimationFrame(slide); } else { toast('click: Val is on'); setPhase('hello'); } })();
+}
+// a press on Val's screen (the bench, or the big screen); returns true when it was taken
+function powerDown(e, onBench) {
+  if (!pw) { return false; }
+  if (pw.phase === 'off') {
+    if (!onBench) { return false; }
+    const r = canvas.getBoundingClientRect();
+    raycaster.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+    if (raycaster.intersectObject(swHit).length) { switchOn(); return true; }
+    return false;
+  }
+  if (['mount', 'wire', 'dark', 'bright', 'ready'].includes(pw.phase)) { e.preventDefault(); pw.down = performance.now(); pw.held2 = false; return true; }
+  return false;
+}
+insetEl.addEventListener('pointerdown', (e) => { powerDown(e, false); });
+function powerUp() {
+  if (!pw || pw.down === null) { return; }
+  const ms = performance.now() - pw.down; pw.down = null;
+  if (pw.held2) { return; }
+  const long = ms >= 700, ph = pw.phase;
+  if (ph === 'mount') {
+    if (!long) { pw.side = pw.side === 'left' ? 'right' : 'left'; }
+    else if (pw.side === 'left') { toast('kept: that way is forward'); setPhase('wire'); }
+    else { toast('Look at the wheel: it is pushing Val backwards.'); }
+  } else if (ph === 'wire') {
+    if (!long) { pw.wire = pw.wire > 0 ? -1 : pw.wire < 0 ? 0 : 1; sayTray(); }
+    else { digWire = pw.wire; toast('kept'); setPhase('dark'); }
+  } else if (ph === 'dark' && long) {
+    if (pw.level < 0.3) { toast('kept: that is dark'); pw.cover = false; setPhase('bright'); } else { toast('The bar is still up: cover the DLight first.'); }
+  } else if (ph === 'bright' && long) {
+    if (pw.level > 0.7) { toast('kept: that is bright'); pw.lamp = false; setPhase('check'); } else { toast('Not bright enough yet: shine the lamp on it.'); }
+  } else if (!long && (ph === 'dark' || ph === 'bright')) { toast('A long press keeps it: hold, count “one”, let go.'); }
+}
+function rows(buf, pic, col, b) { pic.forEach((s, r) => [...s].forEach((ch, c) => { if (ch === '#') { buf[r * 5 + c] = [col, b]; } })); }
+function face(buf, shape, lids) {
+  TALK[shape].forEach((s, r) => [...s].forEach((ch, c) => {
+    if (ch === 'E') { buf[r * 5 + c] = [PAL.eye, 0.85 * lids]; }
+    if (ch === 'M') { buf[r * 5 + c] = [PAL.mouth, 0.85]; }
+  }));
+}
+function powerFrame(now) {
+  if (!pw) { return; }
+  const t = (now - pw.t0) / 1000, ph = pw.phase, pulse = 0.6 + 0.3 * Math.sin(t * Math.PI * 2), b = new Array(25).fill(null);
+  // the sensor: about half lit on the bench, dark under a hand, bright under the lamp
+  const want = pw.cover ? 0.04 : pw.lamp ? 0.96 : 0.45; pw.level += (want - pw.level) * 0.08;
+  const dot = () => { b[2] = [PAL.white, Math.sin(t * Math.PI * 3) > -0.3 ? 0.9 : 0.15]; };
+  const meter = () => { for (let k = 0; k < 4; k++) { const f = Math.max(0, Math.min(1, pw.level * 4 - k)); b[(4 - k) * 5 + 4] = [PAL.white, 0.12 + 0.78 * f]; } };
+  if (ph === 'off') { const k = swObj.userData.knob; k.material.emissive.setRGB(0.25 + 0.25 * Math.sin(t * 5), 0.15 + 0.15 * Math.sin(t * 5), 0); }
+  else { swObj.userData.knob.material.emissive.setRGB(0, 0, 0); }
+  if (ph === 'hello') { const i = Math.floor(t / 0.15); face(b, HELLO[Math.min(i, HELLO.length - 1)], 1); if (t > HELLO.length * 0.15 + 0.6) { setPhase('static'); } }
+  if (ph === 'static') { const f = Math.floor(t * 12); for (let k = 0; k < 25; k++) { b[k] = [PAL.stat, (Math.abs(Math.sin((f + 1) * (k + 3) * 12.9898) * 43758.5453) % 1) * 0.8]; } if (t > 0.6) { setPhase('mount'); } }
+  if (ph === 'mount') { ARROW.forEach(([r, c]) => { const w = 0.5 + 0.5 * Math.sin((r + t * 4) * 1.6); b[r * 5 + c] = [PAL.blue, 0.35 + 0.55 * w]; }); b[pw.side === 'left' ? 20 : 24] = [PAL.amber, 0.9]; }
+  if (ph === 'wire') { dot(); rows(b, pw.wire > 0 ? ICON.plus : pw.wire < 0 ? ICON.minus : ICON.cross, pw.wire > 0 ? PAL.green : pw.wire < 0 ? PAL.red : PAL.grey, pulse); }
+  if (ph === 'dark') { dot(); rows(b, ICON.moon, PAL.moon, pulse); meter(); }
+  if (ph === 'bright') { dot(); rows(b, ICON.sun, PAL.sun, pulse); meter(); }
+  if (ph === 'check') { rows(b, ICON.check, PAL.green, 0.9); if (t > 1.6) { setPhase('ready'); } }
+  if (ph === 'ready') { const x = t % 6, lids = Math.abs(x - 1.2) < 0.12 || Math.abs(x - 4.5) < 0.12 ? 0.05 : 1; face(b, 0, lids); }
+  // the wheel: it turns slowly while Val asks which way is forward (servo on the left: forward)
+  const w = placedObj['@wheel'];
+  if (w) {
+    if (ph === 'mount') { pw.wheelA += (pw.side === 'left' ? -1 : 1) * 0.02; }
+    const a = pw.wheelA, px = 17, pz = -18.3;
+    w.rotation.set(0, a, 0); w.position.set(px - (px * Math.cos(a) + pz * Math.sin(a)), 0, pz - (-px * Math.sin(a) + pz * Math.cos(a)));
+  }
+  // hold 2 s when ready: set up again
+  if (pw.down !== null && ph === 'ready' && !pw.held2 && now - pw.down > 2000) { pw.held2 = true; toast('setup again'); setPhase('static'); }
+  const press = pw.down !== null ? Math.min(1, (now - pw.down) / 150) : 0;
+  paintLeds(b, press);
+}
+function paintLeds(b, press) {
+  const g = ledCtx; g.fillStyle = '#141416'; g.fillRect(0, 0, 200, 200);
+  for (let r = 0; r < 5; r++) {
+    for (let c = 0; c < 5; c++) {
+      const p = b[r * 5 + c], x = 32 + 36 * r, y = 168 - 36 * c;   // row r toward Val's back, column c toward Val's right
+      g.shadowBlur = 0; g.fillStyle = '#3a3c40';
+      if (p && p[1] > 0.05) { const [col, k] = p; g.fillStyle = `rgb(${col.map((v) => Math.round(58 + (v - 58) * Math.min(1, k + 0.1))).join(',')})`; g.shadowColor = g.fillStyle; g.shadowBlur = 14 * k; }
+      g.fillRect(x - 12, y - 12, 24, 24);
+      insetPx[r * 5 + c].style.background = p && p[1] > 0.05 ? g.fillStyle : '#3a3c40';
+      insetPx[r * 5 + c].style.boxShadow = p && p[1] > 0.05 ? `0 0 ${6 * p[1]}px ${g.fillStyle}` : 'none';
+    }
+  }
+  g.shadowBlur = 0;
+  if (press) { const rg = g.createRadialGradient(100, 100, 0, 100, 100, 110); rg.addColorStop(0, `rgba(214,236,255,${0.8 * press})`); rg.addColorStop(1, 'rgba(110,165,235,0)'); g.fillStyle = rg; g.fillRect(0, 0, 200, 200); }
+  insetGlow.style.opacity = press;
+  ledTex.needsUpdate = true;
+}
+window.__power = () => (pw ? { phase: pw.phase, side: pw.side, wire: pw.wire, level: pw.level } : null);   // for the automated check
 
 /* ---------------- C: recording in the habitat ---------------- */
 const hc = document.getElementById('habc'), hx = hc.getContext('2d');
@@ -522,7 +746,7 @@ function simulate(start, seed) {
   let x = start.x, y = start.y, h = seed * 2.1, r = seed * 9301 + 49297; const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
   const path = [{ x, y }];
   for (let k = 0; k < 900; k++) {
-    const L = light(x, y), v = 0.7 + 3.4 * L;
+    const L = light(x, y), v = digWire > 0 ? 0.7 + 3.4 * L : digWire < 0 ? 0.7 + 3.4 * (1 - L) : 0;   // the wire chosen at setup
     h += (rnd() - 0.5) * 0.35; x += Math.cos(h) * v; y += Math.sin(h) * v;
     if (x < 26 || x > W - 26) { h = Math.PI - h; x = Math.max(26, Math.min(W - 26, x)); }
     if (y < 26 || y > Hh - 26) { h = -h; y = Math.max(26, Math.min(Hh - 26, y)); }
@@ -546,8 +770,8 @@ function setMode(d) {
   document.getElementById('playBtn').classList.toggle('hidden', !d); document.getElementById('compareBtn').classList.toggle('hidden', d);
   T.forEach((t) => { t.sim = null; }); simRun = null;
   document.getElementById('tryText').textContent = d
-    ? 'Put the lamp where you like. For each trial: put start pin where Val starts, press play Val, and trace Val with the highlighter as it goes. When it stops, put the flag there.'
-    : 'Set the habitat up like your table: move the lamp, add or take away lamps. For each trial: put start pin where Val starts, trace Val with the highlighter as you watch it, and put the flag where it stops.';
+    ? 'Put the lamp where you like. For each trial: put start pin where Val starts, press play Val, and trace Val with the highlighter as it goes. When it stops, put the end pin there.'
+    : 'Set the habitat up like your table: move the lamp, add or take away lamps. For each trial: put start pin where Val starts, trace Val with the highlighter as you watch it, and put the end pin where it stops.';
   drawHab();
 }
 document.getElementById('modePhys').onclick = () => setMode(false);
