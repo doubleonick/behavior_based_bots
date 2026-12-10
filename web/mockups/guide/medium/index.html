@@ -171,6 +171,7 @@ table.log select{font:400 17px var(--hand);background:var(--paper);border:1px so
       <span style="width:10px"></span>
       <button class="tag" id="playBtn" class="hidden">play Val</button>
       <button class="tag" id="compareBtn">compare with digital Val</button>
+      <button class="tag" id="redoBtn">put Val back: try this trial again</button>
     </div>
     <table class="log">
       <thead><tr><th>Trial</th><th>I predict</th><th>Val stopped</th><th id="digCol" class="hidden">Digital Val stopped</th></tr></thead>
@@ -646,7 +647,7 @@ function drawPin(p, n, faded, col) {
   hx.globalAlpha = 1;
 }
 // Val from above, front first: about 11 cm long on a habitat about 120 cm across (so 8 px a cm)
-const VAL_PX = 88, TURN = 72;
+const VAL_PX = 88, TURN = 72, RING = '#e6007e';
 function drawVal(x, y, h, alpha) {
   if (!valImg.complete || !valImg.width) { return; }
   const w = VAL_PX * valImg.width / valImg.height;
@@ -684,9 +685,13 @@ function drawHab() {
   if (tp && !simRun && !(T[trial].sim)) {
     drawVal(tp.x, tp.y, tp.h, digital ? 1 : 0.55);
     const tx = tp.x + Math.cos(tp.h) * TURN, ty = tp.y + Math.sin(tp.h) * TURN;
-    hx.save(); hx.strokeStyle = '#fff6cf'; hx.lineWidth = 2; hx.setLineDash([2, 4]);
-    hx.beginPath(); hx.moveTo(tp.x + Math.cos(tp.h) * VAL_PX * 0.55, tp.y + Math.sin(tp.h) * VAL_PX * 0.55); hx.lineTo(tx, ty); hx.stroke();
-    hx.setLineDash([]); hx.lineWidth = 3; hx.beginPath(); hx.arc(tx, ty, 11, 0, 7); hx.stroke(); hx.fillStyle = 'rgba(255,246,207,.35)'; hx.fill(); hx.restore();
+    // the turn ring: magenta, edged dark, so it shows on the lit floor and in the dark (owner, 2026-12-10)
+    hx.save(); hx.lineCap = 'round';
+    const sx = tp.x + Math.cos(tp.h) * VAL_PX * 0.55, sy = tp.y + Math.sin(tp.h) * VAL_PX * 0.55;
+    hx.strokeStyle = 'rgba(40,20,40,.7)'; hx.lineWidth = 5; hx.setLineDash([3, 6]); hx.beginPath(); hx.moveTo(sx, sy); hx.lineTo(tx, ty); hx.stroke();
+    hx.strokeStyle = RING; hx.lineWidth = 2.5; hx.beginPath(); hx.moveTo(sx, sy); hx.lineTo(tx, ty); hx.stroke();
+    hx.setLineDash([]); hx.beginPath(); hx.arc(tx, ty, 12, 0, 7); hx.fillStyle = 'rgba(230,0,126,.35)'; hx.fill();
+    hx.strokeStyle = 'rgba(40,20,40,.8)'; hx.lineWidth = 6; hx.stroke(); hx.strokeStyle = RING; hx.lineWidth = 3.5; hx.stroke(); hx.restore();
     drawPin(tp, trial + 1, false);
   }
   if (simRun) { const q = simRun.pos; drawVal(q.x, q.y, q.h, 1); }
@@ -725,6 +730,7 @@ function gate() {
   document.querySelectorAll('[data-tool]').forEach((b) => { b.disabled = !ok[b.dataset.tool]; });
   document.getElementById('undoHl').disabled = !t.strokes.length || s === 'done';
   document.getElementById('playBtn').disabled = s !== 'play';
+  document.getElementById('redoBtn').disabled = !t.pin || !(t.sim || t.flag || t.strokes.length);
   document.getElementById('compareBtn').disabled = !T.some((x) => x.flag);
   document.getElementById('lampMore').disabled = document.getElementById('lampLess').disabled = midTrial();
   document.querySelectorAll('[data-tr]').forEach((b) => { const i = +b.dataset.tr; b.disabled = i > 0 && !T[i - 1].flag; });
@@ -733,11 +739,11 @@ function gate() {
   if (!ok[tool]) { selectTool('move'); }
   document.getElementById('nextStep').textContent = {
     predict: `Trial ${n}: first choose your prediction. Where will Val stop?`,
-    pin: digital ? `Trial ${n}: put Val where it starts (start pin ${n} goes with it), then drag the ring to turn it the way you want.` : `Trial ${n}: put start pin ${n} where Val starts, then drag the ring the way Val faces.`,
-    play: 'You can still drag Val or its ring. Then press play Val (under the habitat), and trace Val with the highlighter as it goes.',
+    pin: digital ? `Trial ${n}: put Val where it starts (start pin ${n} goes with it), then drag the magenta ring to turn it the way you want.` : `Trial ${n}: put start pin ${n} where Val starts, then drag the magenta ring the way Val faces.`,
+    play: 'You can still drag Val, or its magenta ring to turn it. Then press play Val (under the habitat), and trace Val with the highlighter as it goes.',
     running: 'Val is running. Trace it with the highlighter.',
-    end: digital ? `Val has stopped. Put end pin ${n} where it stopped.` : `Trace Val with the highlighter as you watch it. When it stops, put end pin ${n} there.`,
-    done: n < 3 ? `Trial ${n} is recorded. Change the lamps if you like, then go on to trial ${n + 1}.` : (digital ? 'All three trials are recorded.' : 'All three trials are recorded. Compare them with digital Val below.')
+    end: digital ? `Val has stopped. Put end pin ${n} where it stopped, or put Val back to try again.` : `Trace Val with the highlighter as you watch it. When it stops, put end pin ${n} there.`,
+    done: n < 3 ? `Trial ${n} is recorded. Change the lamps if you like, then go on to trial ${n + 1}. (A false start? Put Val back and try it again.)` : (digital ? 'All three trials are recorded.' : 'All three trials are recorded. Compare them with digital Val below.')
   }[s];
 }
 function habPt(e) { const r = hc.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * Hh }; }
@@ -792,21 +798,27 @@ function simulate(start) {
 // show: play it in real time (digital Val); otherwise draw it quickly (comparing)
 function runSim(i, show) {
   const t = T[i]; const start = t.pin || { x: 480, y: 300, h: -Math.PI / 2 };
-  const path = simulate(start); t.sim = { path: [path[0]], done: false };
+  const path = simulate(start); t.sim = { path: [path[0]], done: false }; const run = t.run = (t.run || 0) + 1;
   const t0 = performance.now(), per = show ? 1000 / 60 : 1500 / path.length;
-  (function step() { const k = Math.min(path.length, 1 + Math.floor((performance.now() - t0) / per)); t.sim.path = path.slice(0, k); const q = path[k - 1];
+  (function step() { if (t.run !== run) { return; }   // put back: this run is over
+    const k = Math.min(path.length, 1 + Math.floor((performance.now() - t0) / per)); t.sim.path = path.slice(0, k); const q = path[k - 1];
     if (show) { simRun = { pos: { x: q.x, y: q.y, h: q.h } }; }
     drawHab();
     if (k < path.length) { requestAnimationFrame(step); } else { t.sim.done = true; simRun = show ? simRun : null; drawHab(); } })();
 }
 document.getElementById('playBtn').onclick = () => { if (!T[trial].pin) { alert('Place start pin ' + (trial + 1) + ' first: where Val starts.'); return; } runSim(trial, true); };
+// put Val back where this trial started, facing the same way, to move or turn it and go again:
+// the run, the end pin and the highlighter for this trial are cleared; the prediction stays
+document.getElementById('redoBtn').onclick = () => {
+  const t = T[trial]; t.run = (t.run || 0) + 1; t.sim = null; t.flag = null; t.strokes = []; simRun = null; lastStage = ''; drawHab();
+};
 document.getElementById('compareBtn').onclick = () => { T.forEach((t, i) => { if (t.pin) { runSim(i, false); } }); if (!T.some((t) => t.pin)) { alert('Place a start pin first.'); } };
 function setMode(d) {
   digital = d; document.getElementById('modePhys').setAttribute('aria-pressed', !d); document.getElementById('modeDig').setAttribute('aria-pressed', d);
   document.getElementById('playBtn').classList.toggle('hidden', !d); document.getElementById('compareBtn').classList.toggle('hidden', d);
   T.forEach((t) => { t.sim = null; }); simRun = null;
   document.getElementById('tryText').textContent = d
-    ? 'Put the lamp where you like. For each trial: put Val where it starts (the start pin goes with it; drag the ring to turn Val), press play Val, and trace Val with the highlighter as it goes. When it stops, put the end pin there.'
+    ? 'Put the lamp where you like. For each trial: put Val where it starts (the start pin goes with it; drag the magenta ring to turn Val), press play Val, and trace Val with the highlighter as it goes. When it stops, put the end pin there.'
     : 'Set the habitat up like your table: move the lamp, add or take away lamps. For each trial: put the start pin where Val starts and turn the ring the way Val faces, trace Val with the highlighter as you watch it, and put the end pin where it stops.';
   drawHab();
 }
