@@ -21,5 +21,12 @@ folder: `python3 -m http.server`, then http://localhost:8000/web/mockups/guide/m
 | `art/` | the build's ink-and-wash drawings, for the tray (copies from web/guide/art/notebook/build/v1) |
 
 Simplified for the mock-up: the caster comes ready-made (in the guide it has its own
-sub-assembly); one colour per part (the CAD's colours are lost in STL); digital Val's run is a
-plain Vehicle 1 (more light, faster, or slower with the − wire; still with x; a wandering heading), not the guide's scenes.js. Which way the switch slides to switch on is a guess. The wrong side on "which way is forward" is not kept (a hint instead), where the real Val would keep it and drive backwards.
+sub-assembly); one colour per part (the CAD's colours are lost in STL); digital Val's run is Vehicle 1's pulse drive, as in the guide's tray.js, but at Val's real speed
+(2026-12-10): at most about 0.65 of Val's length a second, about 0.2 on average, measured from the
+owner's clip `web/media/v1/v1_plus.mp4` with `tools/video/track_clip.py` (to be redone against a
+ruler). One wheel, so it goes straight and never turns; it stops at the wall, or where it feels
+nothing (more light, faster with +; slower with −; still with x). The habitat is taken as about
+120 cm across, Val 11 cm long. Val is placed and turned as in the guide's Try windows (setup.js):
+drag Val, and drag the magenta ring in front of it (magenta to show on the lit floor and in the
+dark). "Put Val back" undoes a false start: the trial's run, end pin and highlighter are cleared,
+the prediction stays. Not the guide's scenes.js. Which way the switch slides to switch on is a guess. The wrong side on "which way is forward" is not kept (a hint instead), where the real Val would keep it and drive backwards.
