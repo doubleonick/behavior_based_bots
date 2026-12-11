@@ -34,7 +34,8 @@ p{margin:6px 0}
 .tag{font:400 19px var(--hand);color:var(--ink);background:var(--label);border:1.2px solid var(--ink);border-radius:2px 10px 10px 2px;padding:3px 14px 3px 18px;cursor:pointer;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.25)}
 .tag::before{content:"";position:absolute;left:5px;top:50%;width:6px;height:6px;margin-top:-3px;border:1px solid var(--ink);border-radius:50%}
 .tag[aria-pressed="true"],.tag.on{background:#fbe7a6}
-.tag:disabled{opacity:.45;cursor:default}
+.tag:disabled,.tool:disabled{opacity:1;color:var(--ink);background:transparent;border-style:dashed;box-shadow:none;cursor:default}
+#predictSel:disabled{color:var(--ink);opacity:1}
 .link{font:400 20px var(--hand);color:var(--pen);background:none;border:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px}
 /* A: the choice */
 .choose{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
@@ -60,7 +61,7 @@ p{margin:6px 0}
 .inset .scr i{border-radius:4px;background:#3a3c40}
 .inset .glow{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(circle,rgba(214,236,255,.9) 0,rgba(140,192,246,.45) 35%,rgba(110,165,235,0) 75%)}
 .chip{font:13px var(--sc);border:1.2px solid var(--ink);padding:0 6px;white-space:nowrap;background:var(--paper);letter-spacing:.06em}
-.chip.long{background:#E07A2E;color:#fff;border-color:#E07A2E}
+.chip.long{background:#f5c08a;color:var(--ink);border-color:#E07A2E}
 .say{margin:4px 8px;width:100%}
 .say p{margin:3px 0}
 .aside{position:absolute;right:10px;bottom:10px;font:400 16px var(--hand);color:var(--pencil);background:rgba(242,234,214,.86);padding:2px 8px;border-radius:4px;display:none}
@@ -80,10 +81,11 @@ p{margin:6px 0}
 .tool svg{width:20px;height:20px}
 .trials{display:flex;gap:6px;align-items:center}
 .trials .tool{border-radius:4px}
-.tool:disabled{opacity:.45;cursor:default}
+
 #predictSel{font:400 17px var(--hand);background:var(--paper);border:1px solid var(--label-rule)}
 table.log{border-collapse:collapse;margin:10px 0;font:400 18px var(--hand);width:100%;max-width:640px}
-table.log th{font:13px var(--sc);letter-spacing:.1em;color:var(--label-rule);text-align:left;border-bottom:1px solid var(--ink);padding:4px 6px}
+table.log th{font:13px var(--sc);letter-spacing:.1em;color:var(--ink);text-align:left;border-bottom:1px solid var(--ink);padding:4px 6px}
+table.log button.tag{font-size:16px;padding:1px 10px 1px 16px}
 table.log td{border-bottom:1px dotted var(--label-rule);padding:4px 6px;vertical-align:middle}
 table.log select{font:400 17px var(--hand);background:var(--paper);border:1px solid var(--label-rule)}
 .pen{color:var(--pen)} .orange{color:#b85a12}
@@ -174,7 +176,7 @@ table.log select{font:400 17px var(--hand);background:var(--paper);border:1px so
       <button class="tag" id="redoBtn">put Val back: try this trial again</button>
     </div>
     <table class="log">
-      <thead><tr><th>Trial</th><th>I predict</th><th>Val stopped</th><th id="digCol" class="hidden">Digital Val stopped</th></tr></thead>
+      <thead><tr><th>Trial</th><th>I predict</th><th>Val stopped</th><th id="digCol" class="hidden">Digital Val stopped</th><th></th></tr></thead>
       <tbody id="logBody"></tbody>
     </table>
     <p class="note">"Val stopped" is read from where the trial's end pin is: in the light, in the dark, or at the wall. The highlighter builds up where you keep it moving over the same place, so the darkest yellow is where Val spent most of its time. Both ways (physical and digital) use the same tools; digital Val's run plays in the habitat while you mark it.</p>
@@ -629,14 +631,16 @@ let digital = false, tool = 'move', trial = 0;
 const lamps = [{ x: 780, y: 300 }];
 const T = [0, 1, 2].map(() => ({ pin: null, flag: null, strokes: [], predict: '', sim: null }));
 const valImg = new Image(); valImg.src = 'art/top.webp'; valImg.onload = () => drawHab();
-function light(x, y) { let L = 0; for (const l of lamps) { L += Math.exp(-((x - l.x) ** 2 + (y - l.y) ** 2) / (2 * 190 * 190)); } return Math.min(1, L); }
+function light(x, y, ls = lamps) { let L = 0; for (const l of ls) { L += Math.exp(-((x - l.x) ** 2 + (y - l.y) ** 2) / (2 * 190 * 190)); } return Math.min(1, L); }
 let floorImg = null;
-function makeFloor() {
+let viewing = null, viewFloor = null;   // a trial's habitat as it was, while looking back at it
+function makeFloor(ls = lamps) {
   const id = hx.createImageData(W, Hh); const d = id.data;
   const dk = [0x5c, 0x66, 0x76], lt = [0xff, 0xf6, 0xcf];
-  for (let y = 0; y < Hh; y += 1) { for (let x = 0; x < W; x += 1) { const L = light(x, y), i = (y * W + x) * 4;
+  for (let y = 0; y < Hh; y += 1) { for (let x = 0; x < W; x += 1) { const L = light(x, y, ls), i = (y * W + x) * 4;
     for (let k = 0; k < 3; k++) { d[i + k] = dk[k] + (lt[k] - dk[k]) * L; } d[i + 3] = 255; } }
-  floorImg = id;
+  if (ls === lamps) { floorImg = id; }
+  return id;
 }
 // an end pin within Val's half-length (and a little) of a wall is "at the wall": Val stops with its nose there
 function where(p) { if (!p) { return ''; } const m = 0.45 * 88 + 14; if (p.x < m || p.y < m || p.x > W - m || p.y > Hh - m) { return 'at the wall'; } return light(p.x, p.y) > 0.45 ? 'in the light' : 'in the dark'; }
@@ -663,7 +667,26 @@ function oldFlagShape(p, n, faded, dig) {
   hx.globalAlpha = 1;
 }
 let simRun = null;
+function lampShape(l) {
+  hx.fillStyle = '#fbe58a'; hx.strokeStyle = '#33251a'; hx.lineWidth = 2; hx.beginPath(); hx.arc(l.x, l.y, 16, 0, 7); hx.fill(); hx.stroke();
+  for (let a = 0; a < 8; a++) { const c = Math.cos(a * Math.PI / 4), s = Math.sin(a * Math.PI / 4); hx.beginPath(); hx.moveTo(l.x + c * 21, l.y + s * 21); hx.lineTo(l.x + c * 29, l.y + s * 29); hx.stroke(); }
+}
+// looking back at one trial: its lamps, its highlighter, its pins and digital Val's run, nothing else
+function drawWasHab(i) {
+  const t = T[i];
+  hx.putImageData(viewFloor, 0, 0);
+  t.lamps.forEach(lampShape);
+  for (const st of t.strokes) { hx.strokeStyle = 'rgba(250,222,40,0.16)'; hx.lineWidth = 26; hx.lineCap = 'round'; hx.lineJoin = 'round';
+    for (let k = 1; k < st.length; k++) { hx.beginPath(); hx.moveTo(st[k - 1].x, st[k - 1].y); hx.lineTo(st[k].x, st[k].y); hx.stroke(); } }
+  if (t.sim) { hx.save(); hx.strokeStyle = '#E07A2E'; hx.lineWidth = 2.5; hx.setLineDash([2, 5]); hx.beginPath(); t.sim.path.forEach((q, k) => (k ? hx.lineTo(q.x, q.y) : hx.moveTo(q.x, q.y))); hx.stroke(); hx.restore(); }
+  if (t.pin) { drawPin(t.pin, i + 1, false); }
+  if (t.flag) { drawFlag(t.flag, i + 1, false); }
+  hx.fillStyle = 'rgba(242,234,214,.92)'; hx.fillRect(12, 12, 300, 34); hx.strokeStyle = '#33251a'; hx.lineWidth = 1.5; hx.strokeRect(12, 12, 300, 34);
+  hx.fillStyle = '#33251a'; hx.font = '400 20px Kalam'; hx.textAlign = 'left'; hx.fillText(`Trial ${i + 1}, as it was`, 24, 36);
+  hx.strokeStyle = '#33251a'; hx.lineWidth = 4; hx.strokeRect(2, 2, W - 4, Hh - 4);
+}
 function drawHab() {
+  if (viewing !== null) { drawWasHab(viewing); renderLog(); gate(); return; }
   if (!floorImg) { makeFloor(); }
   hx.putImageData(floorImg, 0, 0);
   for (const l of lamps) { hx.fillStyle = '#fbe58a'; hx.strokeStyle = '#33251a'; hx.lineWidth = 2; hx.beginPath(); hx.arc(l.x, l.y, 16, 0, 7); hx.fill(); hx.stroke();
@@ -704,13 +727,21 @@ function renderLog() {
   const anySim = !digital && T.some((t) => t.sim);
   document.getElementById('digCol').classList.toggle('hidden', !anySim);
   tb.innerHTML = T.map((t, i) => `<tr${i === trial ? ' style="background:rgba(251,231,166,.5)"' : ''}><td>${i + 1}</td>
-    <td>${t.predict || '<span style="color:#9a8f7c">…</span>'}</td>
-    <td class="pen">${t.flag ? t.stopped + (t.locked ? ' 🔒' : '') : '<span style="color:#9a8f7c">place end pin ' + (i + 1) + '</span>'}</td>
-    ${anySim ? `<td class="orange">${t.sim && t.sim.done ? t.sim.stopped : ''}</td>` : ''}</tr>`).join('');
+    <td>${t.predict || '<span style="color:var(--pencil)">…</span>'}</td>
+    <td class="pen">${t.flag ? t.stopped + (t.locked ? ' 🔒' : '') : '<span style="color:var(--pencil)">place end pin ' + (i + 1) + '</span>'}</td>
+    ${anySim ? `<td class="orange">${t.sim && t.sim.done ? t.sim.stopped : ''}</td>` : ''}
+    <td>${t.flag && t.lamps ? `<button class="tag" data-see="${i}">${viewing === i ? 'back to now' : 'see trial ' + (i + 1)}</button>` : ''}</td></tr>`).join('');
+  tb.querySelectorAll('[data-see]').forEach((b) => { b.onclick = () => { const i = +b.dataset.see; see(viewing === i ? null : i); }; });
+}
+// look back at trial i as it was (its lamps when its end pin went in), or null: back to now
+function see(i) {
+  viewing = i;
+  if (i !== null) { viewFloor = makeFloor(T[i].lamps); }
+  drawHab();
 }
 function trialTabs() {
   document.getElementById('trialTabs').innerHTML = '<span class="hand">trial</span>' + T.map((t, i) => `<button class="tool" data-tr="${i}" aria-pressed="${i === trial}">${i + 1}</button>`).join('');
-  document.querySelectorAll('[data-tr]').forEach((b) => { b.onclick = () => { if (T[trial].flag) { T[trial].locked = true; } trial = +b.dataset.tr; simRun = null; trialTabs(); drawHab(); }; });
+  document.querySelectorAll('[data-tr]').forEach((b) => { b.onclick = () => { if (T[trial].flag) { T[trial].locked = true; } viewing = null; trial = +b.dataset.tr; simRun = null; trialTabs(); drawHab(); }; });
 }
 function selectTool(name) { tool = name; document.querySelectorAll('[data-tool]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.tool === name)); }
 document.querySelectorAll('[data-tool]').forEach((b) => { b.onclick = () => selectTool(b.dataset.tool); });
@@ -746,11 +777,17 @@ function gate() {
     end: digital ? `Val has stopped. Put end pin ${n} where it stopped, or put Val back to try again.` : `Trace Val with the highlighter as you watch it. When it stops, put end pin ${n} there.`,
     done: n < 3 ? `Trial ${n} is recorded. Change the lamps if you like, then go on to trial ${n + 1}. (A false start? Put Val back and try it again.)` : (digital ? 'All three trials are recorded.' : 'All three trials are recorded. Compare them with digital Val below.')
   }[s];
+  if (viewing !== null) {
+    document.querySelectorAll('.tools button, #predictSel').forEach((b) => { b.disabled = true; });
+    document.getElementById('nextStep').textContent = `You’re looking at trial ${viewing + 1} as it was. Press “back to now” to carry on.`;
+    return;
+  }
   if (t.locked) { document.getElementById('nextStep').textContent = `Trial ${n} is kept as it was when you went on to the next trial: moving a lamp now won’t change it.`; }
 }
 function habPt(e) { const r = hc.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * Hh }; }
 let drag = null;
 hc.addEventListener('pointerdown', (e) => {
+  if (viewing !== null) { return; }                               // looking back at a trial: nothing moves
   const p = habPt(e); hc.setPointerCapture(e.pointerId);
   const tp = T[trial].pin, before = tp && !T[trial].sim && !T[trial].flag, locked = T[trial].locked;
   if (locked && tool !== 'move') { return; }                      // a finished trial is kept as it was
@@ -758,7 +795,7 @@ hc.addEventListener('pointerdown', (e) => {
   if (before && Math.hypot(p.x - (tp.x + Math.cos(tp.h) * TURN), p.y - (tp.y + Math.sin(tp.h) * TURN)) < 18) { drag = { turn: tp }; return; }
   if (before && Math.hypot(p.x - tp.x, p.y - tp.y) < VAL_PX * 0.45) { drag = { obj: tp, dx: tp.x - p.x, dy: tp.y - p.y }; return; }
   if (tool === 'pin') { T[trial].pin = { x: p.x, y: p.y, h: tp ? tp.h : -Math.PI / 2 }; T[trial].sim = null; drawHab(); return; }
-  if (tool === 'flag') { T[trial].flag = p; T[trial].stopped = where(p); drawHab(); return; }
+  if (tool === 'flag') { T[trial].flag = p; T[trial].stopped = where(p); T[trial].lamps = lamps.map((l) => ({ x: l.x, y: l.y })); drawHab(); return; }
   if (tool === 'hl') { const s = [p]; T[trial].strokes.push(s); drag = { hl: s }; return; }
   // move: a lamp, or this trial's pin or flag
   const near = (q, r) => q && Math.hypot(q.x - p.x, q.y - p.y) < r;
@@ -772,7 +809,7 @@ hc.addEventListener('pointermove', (e) => { if (!drag) { return; } const p = hab
   if (drag.hl) { drag.hl.push(p); drawHab(); return; }
   if (drag.turn) { drag.turn.h = Math.atan2(p.y - drag.turn.y, p.x - drag.turn.x); drawHab(); return; }
   drag.obj.x = p.x + (drag.dx || 0); drag.obj.y = p.y + (drag.dy || 0); if (drag.lamp) { floorImg = null; }
-  if (drag.obj === T[trial].flag) { T[trial].stopped = where(drag.obj); }   // the end pin moved: read again
+  if (drag.obj === T[trial].flag) { T[trial].stopped = where(drag.obj); T[trial].lamps = lamps.map((l) => ({ x: l.x, y: l.y })); }   // the end pin moved: read again
   drawHab(); });
 hc.addEventListener('pointerup', () => { if (drag && drag.lamp) { floorImg = null; drawHab(); } drag = null; });
 document.getElementById('lampMore').onclick = () => { if (lamps.length < 3) { lamps.push({ x: 200 + 260 * lamps.length, y: 150 + 120 * lamps.length }); floorImg = null; drawHab(); } };
