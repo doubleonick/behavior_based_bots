@@ -638,7 +638,8 @@ function makeFloor() {
     for (let k = 0; k < 3; k++) { d[i + k] = dk[k] + (lt[k] - dk[k]) * L; } d[i + 3] = 255; } }
   floorImg = id;
 }
-function where(p) { if (!p) { return ''; } if (p.x < 30 || p.y < 30 || p.x > W - 30 || p.y > Hh - 30) { return 'at the wall'; } return light(p.x, p.y) > 0.45 ? 'in the light' : 'in the dark'; }
+// an end pin within Val's half-length (and a little) of a wall is "at the wall": Val stops with its nose there
+function where(p) { if (!p) { return ''; } const m = 0.45 * 88 + 14; if (p.x < m || p.y < m || p.x > W - m || p.y > Hh - m) { return 'at the wall'; } return light(p.x, p.y) > 0.45 ? 'in the light' : 'in the dark'; }
 function drawPin(p, n, faded, col) {
   hx.globalAlpha = faded ? 0.4 : 1;
   hx.strokeStyle = '#33251a'; hx.lineWidth = 3; hx.beginPath(); hx.moveTo(p.x, p.y); hx.lineTo(p.x, p.y - 22); hx.stroke();
@@ -704,12 +705,12 @@ function renderLog() {
   document.getElementById('digCol').classList.toggle('hidden', !anySim);
   tb.innerHTML = T.map((t, i) => `<tr${i === trial ? ' style="background:rgba(251,231,166,.5)"' : ''}><td>${i + 1}</td>
     <td>${t.predict || '<span style="color:#9a8f7c">…</span>'}</td>
-    <td class="pen">${t.flag ? where(t.flag) : '<span style="color:#9a8f7c">place end pin ' + (i + 1) + '</span>'}</td>
-    ${anySim ? `<td class="orange">${t.sim && t.sim.done ? where(t.sim.path[t.sim.path.length - 1]) : ''}</td>` : ''}</tr>`).join('');
+    <td class="pen">${t.flag ? t.stopped + (t.locked ? ' 🔒' : '') : '<span style="color:#9a8f7c">place end pin ' + (i + 1) + '</span>'}</td>
+    ${anySim ? `<td class="orange">${t.sim && t.sim.done ? t.sim.stopped : ''}</td>` : ''}</tr>`).join('');
 }
 function trialTabs() {
   document.getElementById('trialTabs').innerHTML = '<span class="hand">trial</span>' + T.map((t, i) => `<button class="tool" data-tr="${i}" aria-pressed="${i === trial}">${i + 1}</button>`).join('');
-  document.querySelectorAll('[data-tr]').forEach((b) => { b.onclick = () => { trial = +b.dataset.tr; simRun = null; trialTabs(); drawHab(); }; });
+  document.querySelectorAll('[data-tr]').forEach((b) => { b.onclick = () => { if (T[trial].flag) { T[trial].locked = true; } trial = +b.dataset.tr; simRun = null; trialTabs(); drawHab(); }; });
 }
 function selectTool(name) { tool = name; document.querySelectorAll('[data-tool]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.tool === name)); }
 document.querySelectorAll('[data-tool]').forEach((b) => { b.onclick = () => selectTool(b.dataset.tool); });
@@ -726,11 +727,11 @@ function gate() {
   document.getElementById('trialNo').textContent = n;
   if (predictSel.value !== t.predict) { predictSel.value = t.predict; }
   predictSel.disabled = !!t.pin;
-  const ok = { move: true, pin: s === 'pin', flag: s === 'end' || s === 'done', hl: s === 'running' || s === 'end' };
+  const ok = { move: true, pin: s === 'pin', flag: (s === 'end' || s === 'done') && !t.locked, hl: s === 'running' || s === 'end' };
   document.querySelectorAll('[data-tool]').forEach((b) => { b.disabled = !ok[b.dataset.tool]; });
   document.getElementById('undoHl').disabled = !t.strokes.length || s === 'done';
   document.getElementById('playBtn').disabled = s !== 'play';
-  document.getElementById('redoBtn').disabled = !t.pin || !(t.sim || t.flag || t.strokes.length);
+  document.getElementById('redoBtn').disabled = t.locked || !t.pin || !(t.sim || t.flag || t.strokes.length);
   document.getElementById('compareBtn').disabled = !T.some((x) => x.flag);
   document.getElementById('lampMore').disabled = document.getElementById('lampLess').disabled = midTrial();
   document.querySelectorAll('[data-tr]').forEach((b) => { const i = +b.dataset.tr; b.disabled = i > 0 && !T[i - 1].flag; });
@@ -745,29 +746,34 @@ function gate() {
     end: digital ? `Val has stopped. Put end pin ${n} where it stopped, or put Val back to try again.` : `Trace Val with the highlighter as you watch it. When it stops, put end pin ${n} there.`,
     done: n < 3 ? `Trial ${n} is recorded. Change the lamps if you like, then go on to trial ${n + 1}. (A false start? Put Val back and try it again.)` : (digital ? 'All three trials are recorded.' : 'All three trials are recorded. Compare them with digital Val below.')
   }[s];
+  if (t.locked) { document.getElementById('nextStep').textContent = `Trial ${n} is kept as it was when you went on to the next trial: moving a lamp now won’t change it.`; }
 }
 function habPt(e) { const r = hc.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * Hh }; }
 let drag = null;
 hc.addEventListener('pointerdown', (e) => {
   const p = habPt(e); hc.setPointerCapture(e.pointerId);
-  const tp = T[trial].pin, before = tp && !T[trial].sim && !T[trial].flag;
+  const tp = T[trial].pin, before = tp && !T[trial].sim && !T[trial].flag, locked = T[trial].locked;
+  if (locked && tool !== 'move') { return; }                      // a finished trial is kept as it was
   // before the run: the turn ring turns Val; Val itself can be dragged
   if (before && Math.hypot(p.x - (tp.x + Math.cos(tp.h) * TURN), p.y - (tp.y + Math.sin(tp.h) * TURN)) < 18) { drag = { turn: tp }; return; }
   if (before && Math.hypot(p.x - tp.x, p.y - tp.y) < VAL_PX * 0.45) { drag = { obj: tp, dx: tp.x - p.x, dy: tp.y - p.y }; return; }
   if (tool === 'pin') { T[trial].pin = { x: p.x, y: p.y, h: tp ? tp.h : -Math.PI / 2 }; T[trial].sim = null; drawHab(); return; }
-  if (tool === 'flag') { T[trial].flag = p; drawHab(); return; }
+  if (tool === 'flag') { T[trial].flag = p; T[trial].stopped = where(p); drawHab(); return; }
   if (tool === 'hl') { const s = [p]; T[trial].strokes.push(s); drag = { hl: s }; return; }
   // move: a lamp, or this trial's pin or flag
   const near = (q, r) => q && Math.hypot(q.x - p.x, q.y - p.y) < r;
   const l = lamps.find((q) => near(q, 30));
   if (l) { drag = { obj: l, lamp: true }; return; }
+  if (locked) { return; }
   if (near(T[trial].flag && { x: T[trial].flag.x + 10, y: T[trial].flag.y - 30 }, 30) || near(T[trial].flag, 20)) { drag = { obj: T[trial].flag }; return; }
   if (near(T[trial].pin && { x: T[trial].pin.x, y: T[trial].pin.y - 28 }, 26) || near(T[trial].pin, 20)) { drag = { obj: T[trial].pin }; }
 });
 hc.addEventListener('pointermove', (e) => { if (!drag) { return; } const p = habPt(e);
   if (drag.hl) { drag.hl.push(p); drawHab(); return; }
   if (drag.turn) { drag.turn.h = Math.atan2(p.y - drag.turn.y, p.x - drag.turn.x); drawHab(); return; }
-  drag.obj.x = p.x + (drag.dx || 0); drag.obj.y = p.y + (drag.dy || 0); if (drag.lamp) { floorImg = null; } drawHab(); });
+  drag.obj.x = p.x + (drag.dx || 0); drag.obj.y = p.y + (drag.dy || 0); if (drag.lamp) { floorImg = null; }
+  if (drag.obj === T[trial].flag) { T[trial].stopped = where(drag.obj); }   // the end pin moved: read again
+  drawHab(); });
 hc.addEventListener('pointerup', () => { if (drag && drag.lamp) { floorImg = null; drawHab(); } drag = null; });
 document.getElementById('lampMore').onclick = () => { if (lamps.length < 3) { lamps.push({ x: 200 + 260 * lamps.length, y: 150 + 120 * lamps.length }); floorImg = null; drawHab(); } };
 document.getElementById('lampLess').onclick = () => { if (lamps.length > 1) { lamps.pop(); floorImg = null; drawHab(); } };
@@ -803,7 +809,7 @@ function runSim(i, show) {
     const k = Math.min(path.length, 1 + Math.floor((performance.now() - t0) / per)); t.sim.path = path.slice(0, k); const q = path[k - 1];
     if (show) { simRun = { pos: { x: q.x, y: q.y, h: q.h } }; }
     drawHab();
-    if (k < path.length) { requestAnimationFrame(step); } else { t.sim.done = true; simRun = show ? simRun : null; drawHab(); } })();
+    if (k < path.length) { requestAnimationFrame(step); } else { t.sim.done = true; t.sim.stopped = where(path[path.length - 1]); simRun = show ? simRun : null; drawHab(); } })();
 }
 document.getElementById('playBtn').onclick = () => { if (!T[trial].pin) { alert('Place start pin ' + (trial + 1) + ' first: where Val starts.'); return; } runSim(trial, true); };
 // put Val back where this trial started, facing the same way, to move or turn it and go again:
@@ -811,7 +817,7 @@ document.getElementById('playBtn').onclick = () => { if (!T[trial].pin) { alert(
 document.getElementById('redoBtn').onclick = () => {
   const t = T[trial]; t.run = (t.run || 0) + 1; t.sim = null; t.flag = null; t.strokes = []; simRun = null; lastStage = ''; drawHab();
 };
-document.getElementById('compareBtn').onclick = () => { T.forEach((t, i) => { if (t.pin) { runSim(i, false); } }); if (!T.some((t) => t.pin)) { alert('Place a start pin first.'); } };
+document.getElementById('compareBtn').onclick = () => { T.forEach((t, i) => { if (t.pin && !(t.locked && t.sim && t.sim.done)) { runSim(i, false); } }); if (!T.some((t) => t.pin)) { alert('Place a start pin first.'); } };
 function setMode(d) {
   digital = d; document.getElementById('modePhys').setAttribute('aria-pressed', !d); document.getElementById('modeDig').setAttribute('aria-pressed', d);
   document.getElementById('playBtn').classList.toggle('hidden', !d); document.getElementById('compareBtn').classList.toggle('hidden', d);
