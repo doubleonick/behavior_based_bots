@@ -771,27 +771,26 @@ hc.addEventListener('pointermove', (e) => { if (!drag) { return; } const p = hab
 hc.addEventListener('pointerup', () => { if (drag && drag.lamp) { floorImg = null; drawHab(); } drag = null; });
 document.getElementById('lampMore').onclick = () => { if (lamps.length < 3) { lamps.push({ x: 200 + 260 * lamps.length, y: 150 + 120 * lamps.length }); floorImg = null; drawHab(); } };
 document.getElementById('lampLess').onclick = () => { if (lamps.length > 1) { lamps.pop(); floorImg = null; drawHab(); } };
-// digital Val, Vehicle 1: one wheel, so it goes straight and never turns; the pulse drive, as in the
-// guide's tray.js (beats up to 1.6 a second, more where it feels more; each a quick push, then easing
-// off), at Val's real speed: at most about 0.65 of its length a second (measured from the owner's
-// clip web/media/v1/v1_plus.mp4 with tools/video/track_clip.py, 2026-12-10). It stops where it feels
-// nothing, or at the wall.
-const PEAK = 0.65 * VAL_PX, DT = 1 / 60;
+// digital Val, Vehicle 1: one wheel, so it goes straight and never turns. The regular drive, as on
+// the real Val (Val_Vehicle with PULSE_DRIVE off): the wheel's speed follows what the sensor feels
+// (0 at setup's dark point, 1 at its bright point; with the − wire, 1 minus that; with x, nothing),
+// eased in as MotionServo.cpp does (15% of the way every 20 ms). Top speed measured from the owner's
+// run against a ruler (IMG_2287, 2026-12-11): about 11.5 cm a second, a little over Val's own 11 cm
+// length a second. Below a few percent the servo doesn't turn (its dead band: an assumption).
+// It stops at the wall, or where it feels too little to move.
+const VMAX = 11.5 / 11 * VAL_PX, DT = 0.02, DEAD = 0.05;
 function simulate(start) {
-  let x = start.x, y = start.y, phase = 0.999, beat = -1, still = 0; const h = start.h, beats = 1.6, D = 1 / beats;
+  let x = start.x, y = start.y, sp = 0, still = 0; const h = start.h;
   const path = [{ x, y, h }];
-  for (let k = 0; k < 60 * 120; k++) {
+  for (let k = 0; k < 50 * 120; k++) {
     const L = light(x, y), f = digWire > 0 ? L : digWire < 0 ? 1 - L : 0;   // the wire chosen at setup
-    phase += f * beats * DT;
-    if (phase >= 1) { phase -= 1; beat = 0; }
-    let push = 0;
-    if (beat >= 0) { const s = beat / D; push = s < 0.15 ? s / 0.15 : Math.exp(-(s - 0.15) * 3.2); beat += DT; if (beat >= D) { beat = -1; } }
-    const v = PEAK * push, nx = x + Math.cos(h) * v * DT, ny = y + Math.sin(h) * v * DT;
+    sp += 0.15 * (f - sp);                                                 // the servo eases toward it
+    const v = sp < DEAD ? 0 : VMAX * sp, nx = x + Math.cos(h) * v * DT, ny = y + Math.sin(h) * v * DT;
     const m = VAL_PX * 0.45;
     if (nx < m || ny < m || nx > W - m || ny > Hh - m) { break; }            // at the wall: it stops there
     x = nx; y = ny; path.push({ x, y, h });
-    still = v < 0.5 ? still + DT : 0;
-    if (still > 3) { break; }                                                // nothing felt: it has stopped
+    still = v === 0 ? still + DT : 0;
+    if (still > 1.5) { break; }                                              // too little felt: it has stopped
   }
   return path;
 }
@@ -799,7 +798,7 @@ function simulate(start) {
 function runSim(i, show) {
   const t = T[i]; const start = t.pin || { x: 480, y: 300, h: -Math.PI / 2 };
   const path = simulate(start); t.sim = { path: [path[0]], done: false }; const run = t.run = (t.run || 0) + 1;
-  const t0 = performance.now(), per = show ? 1000 / 60 : 1500 / path.length;
+  const t0 = performance.now(), per = show ? DT * 1000 : 1500 / path.length;
   (function step() { if (t.run !== run) { return; }   // put back: this run is over
     const k = Math.min(path.length, 1 + Math.floor((performance.now() - t0) / per)); t.sim.path = path.slice(0, k); const q = path[k - 1];
     if (show) { simRun = { pos: { x: q.x, y: q.y, h: q.h } }; }
