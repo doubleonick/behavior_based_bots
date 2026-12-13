@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-13** · Shared numbers (see *One set of numbers* under Firmware): `config/robot_config.json` holds the servo easing, button times and face timing, plus Val's measured length and speed; `tools/gen_config.py` writes them into the firmware (`robot_config.h`) and the web (`robot_config.js`, with `Palette.h`'s colours). The firmware and the mock-up now read them from there. Behaviour unchanged.
 - **2026-12-13** · Firmware, student style pass (see *Student style pass* under Firmware): no `? :` left anywhere; pins in the tools are `const`; every example names its LED brightness; `loop()` in the three robot sketches is marked SENSE / PROCESS / ACT; a note on `uint8_t` and its cousins at first use. Behaviour unchanged; host tests pass.
 - **2026-12-11** · Digital Val mock-up, owner: each recorded trial has a "see trial N" button in the record. It shows the habitat as it was for that trial: its lamps (kept when its end pin went in), its highlighter, its pins and digital Val's run. "Back to now" returns to the current setup, and nothing can be changed while looking back. Lettering is black throughout: a button that can't be used is now dashed, not faded, and the LONG chip is pale orange with black letters.
 - **2026-12-11** · Digital Val mock-up, owner: moving a lamp after a trial changed that trial's "Val stopped", which was read from the end pin against the current lamps. Now each trial's result is read when its end pin goes in (or is moved), and going on to the next trial locks it: its pins, put-back and result stay as they were, shown with a lock. Also fixed: "at the wall" now allows for Val's size. Val stops with its nose at the wall and its middle about 40 px out, so a run into the wall had read "in the light".
@@ -793,6 +794,28 @@ A web interface that carries the instructions, with a game/story layer:
   `tools/RFID_Test` sketch.
 
 ## Firmware
+
+- **One set of numbers for the real and the digital Val (2026-12-13).** Step 2 of
+  closing the reality gap. `config/robot_config.json` holds each shared number with its
+  unit, a plain "why", its source (measured, tested, or chosen) and who uses it
+  (firmware, web). `python tools/gen_config.py` writes `firmware/shared/robot_config.h`
+  (copied once into the three robot sketches; the sync keeps it current), and
+  `robot_config.js` in `web/guide/` and the mock-up's folder; `--check` exits 1 on drift.
+  Units go in the name (`_MS`, `_MM`, `_DEG`). In it so far: `SERVO_UPDATE_MS` 20,
+  `SERVO_SMOOTHING` 0.15, `SERVO_STOP_DEG` 90, `BUTTON_DEBOUNCE_MS` 30,
+  `BUTTON_LONG_MS` 700, `BUTTON_HOLD_MS` 2000, `FACE_SAY_FRAME_MS` 150, and for the web
+  only `VAL_LENGTH_MM` 110 and `TOP_SPEED_MM_PER_S` 115. **Colours stay in `Palette.h`**
+  (already "every colour in one place"); the generator reads them from there into the JS,
+  so there's still one place to change a colour. MotionServo, Button and Face read the
+  header; the mock-up reads `ROBOT.*` for its drive, button times, hello timing and LED
+  colours. **Not yet in it, on purpose:** the sketches' own settings (hues, `PULSE_BEATS_AT_FULL`,
+  the neuron numbers) stay `#ifndef` settings in the sketch, where a child changes them and the
+  host tests override them; whether they move is a question for the reality-gap plan. The
+  mock-up's 0.05 dead band is web-only and an assumption. `web/guide/robot_config.js` is
+  written but nothing in the guide loads it yet (the Try windows' `tray.js` still has its own
+  pulse-drive numbers; switching it waits on the owner). **Tested:** host tests, all 19, same
+  output and LED checksums; the mock-up's switch-on, setup, run speed (peak 11.4 cm/s as
+  before), lock and put-back runs in Playwright with no errors.
 
 - **Student style pass (2026-12-13).** Against the new `student-arduino-style` skill.
   Every `? :` in the firmware (shared, the three robot sketches, the tools, the examples)

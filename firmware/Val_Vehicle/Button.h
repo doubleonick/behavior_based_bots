@@ -2,13 +2,14 @@
   Button - the Atom Matrix's one programmable button (press the screen, G39).
 
   update() reports:
-    SHORT_PRESS  released after less than LONG_MS
-    LONG_PRESS   released after LONG_MS or more
-    HOLD         still held after HOLD_MS (only when hold is enabled);
+    SHORT_PRESS  released after less than BUTTON_LONG_MS
+    LONG_PRESS   released after BUTTON_LONG_MS or more
+    HOLD         still held after BUTTON_HOLD_MS (only when hold is enabled);
                  the release that follows reports nothing
 */
 #pragma once
 #include <Arduino.h>
+#include "robot_config.h"   // the times, shared with the digital Val
 
 class Button {
 public:
@@ -21,9 +22,9 @@ public:
   }
 
   Event update(bool holdEnabled) {
-    const uint32_t DEBOUNCE_MS = 30;
-    const uint32_t LONG_MS = 700;
-    const uint32_t HOLD_MS = 2000;
+    const uint32_t DEBOUNCE_MS = BUTTON_DEBOUNCE_MS;
+    const uint32_t LONG_MS = BUTTON_LONG_MS;
+    const uint32_t HOLD_MS = BUTTON_HOLD_MS;
 
     bool down = digitalRead(_pin) == LOW;
     uint32_t now = millis();

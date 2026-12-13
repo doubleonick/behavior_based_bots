@@ -18,6 +18,7 @@
 #pragma once
 #include <Arduino.h>
 #include <Wire.h>
+#include "robot_config.h"   // SERVO_STOP_DEG
 
 class MotionServo {
 public:
@@ -44,7 +45,7 @@ private:
   uint8_t  _channel;
   Mount    _mount = LEFT;
   bool     _allowReverse = false;
-  int      _stopAngle = 90;
+  int      _stopAngle = SERVO_STOP_DEG;
   float    _target = 0;               // requested drive
   float    _smooth = 0;               // eased drive actually sent
   int      _lastAngle = -1;

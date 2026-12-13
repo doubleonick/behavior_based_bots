@@ -1,9 +1,8 @@
 #include "MotionServo.h"
+#include "robot_config.h"   // SERVO_SMOOTHING, SERVO_UPDATE_MS: shared with the digital Val
 
 namespace {
 const uint8_t  MOTION_ADDRESS = 0x38;
-const float    SMOOTHING      = 0.15f;   // 0..1, lower = smoother, slower to follow
-const uint32_t UPDATE_MS      = 20;
 }
 
 MotionServo::MotionServo(uint8_t channel) : _channel(channel) {
@@ -63,11 +62,11 @@ void MotionServo::stopNow() {
 }
 
 void MotionServo::update() {
-  if (millis() - _lastUpdateMs < UPDATE_MS) {
+  if (millis() - _lastUpdateMs < SERVO_UPDATE_MS) {
     return;
   }
   _lastUpdateMs = millis();
-  _smooth += SMOOTHING * (_target - _smooth);
+  _smooth += SERVO_SMOOTHING * (_target - _smooth);   // close part of the gap each step
   sendAngle(angleFor(_smooth));
 }
 

@@ -184,6 +184,7 @@ table.log select{font:400 17px var(--hand);background:var(--paper);border:1px so
 </div>
 
 <script src="parts.js"></script>
+<script src="robot_config.js"></script>   <!-- ROBOT: numbers shared with the firmware (tools/gen_config.py) -->
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 <script type="module">
 import * as THREE from 'three';
@@ -423,13 +424,15 @@ function loop() {
 const placedObj = {};
 let digWire = 1;               // the wire chosen at setup: 1 = +, -1 = −, 0 = x
 const camTgt = new THREE.Vector3();
-const PAL = { eye: [0, 150, 255], mouth: [255, 110, 0], white: [180, 180, 200], green: [0, 255, 60], red: [255, 0, 0],
-  grey: [70, 70, 80], blue: [0, 150, 255], amber: [255, 110, 0], moon: [40, 60, 255], sun: [255, 160, 0], stat: [200, 200, 220] };
+const RP = ROBOT.PALETTE;   // the matrix's colours, from the firmware's Palette.h
+const PAL = { eye: RP.EYE, mouth: RP.MOUTH, white: RP.WHITE, green: RP.GREEN, red: RP.RED,
+  grey: RP.GREY, blue: RP.BLUE, amber: RP.AMBER, moon: RP.MOON, sun: RP.SUN, stat: RP.STATIC };
+const SAY_S = ROBOT.FACE_SAY_FRAME_MS / 1000;   // seconds a mouth shape
 const ICON = { plus: ['.....', '.....', '..#..', '.###.', '..#..'], minus: ['.....', '.....', '.....', '.###.', '.....'],
   cross: ['.....', '.....', '.#.#.', '..#..', '.#.#.'], moon: ['.....', '.##..', '#....', '#....', '.##..'],
   sun: ['.....', '#..#.', '.##..', '.##..', '#..#.'], check: ['.....', '....#', '...#.', '#.#..', '.#...'] };
 const ARROW = [[0, 2], [1, 1], [1, 2], [1, 3], [2, 0], [2, 2], [2, 4], [3, 2], [4, 2]];
-// the face (face.js / Face.cpp): mouth shapes, and "Hello, my name is, Val" at 150 ms a shape
+// the face (face.js / Face.cpp): mouth shapes, and "Hello, my name is, Val" at SAY_S a shape
 const TALK = [['.....', '.E.E.', '.....', '.MMM.', '.....'], ['.....', '.E.E.', '.....', '.MMM.', '.MMM.'],
   ['.E.E.', '.....', '.MMM.', '.M.M.', '.MMM.'], ['.....', '.E.E.', '.....', 'MMMMM', '.....'],
   ['.E.E.', '.....', '..M..', '.M.M.', '..M..'], ['.....', '.E.E.', '.....', '..M..', '.....']];
@@ -555,7 +558,7 @@ function powerUp() {
   if (!pw || pw.down === null) { return; }
   const ms = performance.now() - pw.down; pw.down = null;
   if (pw.held2) { return; }
-  const long = ms >= 700, ph = pw.phase;
+  const long = ms >= ROBOT.BUTTON_LONG_MS, ph = pw.phase;
   if (ph === 'mount') {
     if (!long) { pw.side = pw.side === 'left' ? 'right' : 'left'; }
     else if (pw.side === 'left') { toast('kept: that way is forward'); setPhase('wire'); }
@@ -585,7 +588,7 @@ function powerFrame(now) {
   const meter = () => { for (let k = 0; k < 4; k++) { const f = Math.max(0, Math.min(1, pw.level * 4 - k)); b[(4 - k) * 5 + 4] = [PAL.white, 0.12 + 0.78 * f]; } };
   if (ph === 'off') { const k = swObj.userData.knob; k.material.emissive.setRGB(0.25 + 0.25 * Math.sin(t * 5), 0.15 + 0.15 * Math.sin(t * 5), 0); }
   else { swObj.userData.knob.material.emissive.setRGB(0, 0, 0); }
-  if (ph === 'hello') { const i = Math.floor(t / 0.15); face(b, HELLO[Math.min(i, HELLO.length - 1)], 1); if (t > HELLO.length * 0.15 + 0.6) { setPhase('static'); } }
+  if (ph === 'hello') { const i = Math.floor(t / SAY_S); face(b, HELLO[Math.min(i, HELLO.length - 1)], 1); if (t > HELLO.length * SAY_S + 0.6) { setPhase('static'); } }
   if (ph === 'static') { const f = Math.floor(t * 12); for (let k = 0; k < 25; k++) { b[k] = [PAL.stat, (Math.abs(Math.sin((f + 1) * (k + 3) * 12.9898) * 43758.5453) % 1) * 0.8]; } if (t > 0.6) { setPhase('mount'); } }
   if (ph === 'mount') { ARROW.forEach(([r, c]) => { const w = 0.5 + 0.5 * Math.sin((r + t * 4) * 1.6); b[r * 5 + c] = [PAL.blue, 0.35 + 0.55 * w]; }); b[pw.side === 'left' ? 20 : 24] = [PAL.amber, 0.9]; }
   if (ph === 'wire') { dot(); rows(b, pw.wire > 0 ? ICON.plus : pw.wire < 0 ? ICON.minus : ICON.cross, pw.wire > 0 ? PAL.green : pw.wire < 0 ? PAL.red : PAL.grey, pulse); }
@@ -601,7 +604,7 @@ function powerFrame(now) {
     w.rotation.set(0, a, 0); w.position.set(px - (px * Math.cos(a) + pz * Math.sin(a)), 0, pz - (-px * Math.sin(a) + pz * Math.cos(a)));
   }
   // hold 2 s when ready: set up again
-  if (pw.down !== null && ph === 'ready' && !pw.held2 && now - pw.down > 2000) { pw.held2 = true; toast('setup again'); setPhase('static'); }
+  if (pw.down !== null && ph === 'ready' && !pw.held2 && now - pw.down > ROBOT.BUTTON_HOLD_MS) { pw.held2 = true; toast('setup again'); setPhase('static'); }
   const press = pw.down !== null ? Math.min(1, (now - pw.down) / 150) : 0;
   paintLeds(b, press);
 }
@@ -817,17 +820,17 @@ document.getElementById('lampLess').onclick = () => { if (lamps.length > 1) { la
 // digital Val, Vehicle 1: one wheel, so it goes straight and never turns. The regular drive, as on
 // the real Val (Val_Vehicle with PULSE_DRIVE off): the wheel's speed follows what the sensor feels
 // (0 at setup's dark point, 1 at its bright point; with the − wire, 1 minus that; with x, nothing),
-// eased in as MotionServo.cpp does (15% of the way every 20 ms). Top speed measured from the owner's
-// run against a ruler (IMG_2287, 2026-12-11): about 11.5 cm a second, a little over Val's own 11 cm
-// length a second. Below a few percent the servo doesn't turn (its dead band: an assumption).
+// eased in as MotionServo.cpp does (SERVO_SMOOTHING of the way every SERVO_UPDATE_MS). Top speed measured
+// from the owner's run against a ruler (IMG_2287, 2026-12-11): about 11.5 cm a second, a little over
+// Val's own 11 cm length a second. All four numbers come from robot_config.js. Below a few percent the servo doesn't turn (its dead band: an assumption).
 // It stops at the wall, or where it feels too little to move.
-const VMAX = 11.5 / 11 * VAL_PX, DT = 0.02, DEAD = 0.05;
+const VMAX = ROBOT.TOP_SPEED_MM_PER_S / ROBOT.VAL_LENGTH_MM * VAL_PX, DT = ROBOT.SERVO_UPDATE_MS / 1000, DEAD = 0.05;
 function simulate(start) {
   let x = start.x, y = start.y, sp = 0, still = 0; const h = start.h;
   const path = [{ x, y, h }];
-  for (let k = 0; k < 50 * 120; k++) {
+  for (let k = 0; k < 120 / DT; k++) {   // two minutes at most
     const L = light(x, y), f = digWire > 0 ? L : digWire < 0 ? 1 - L : 0;   // the wire chosen at setup
-    sp += 0.15 * (f - sp);                                                 // the servo eases toward it
+    sp += ROBOT.SERVO_SMOOTHING * (f - sp);                                // the servo eases toward it
     const v = sp < DEAD ? 0 : VMAX * sp, nx = x + Math.cos(h) * v * DT, ny = y + Math.sin(h) * v * DT;
     const m = VAL_PX * 0.45;
     if (nx < m || ny < m || nx > W - m || ny > Hh - m) { break; }            // at the wall: it stops there

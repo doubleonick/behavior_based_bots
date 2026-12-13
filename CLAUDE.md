@@ -33,6 +33,8 @@ convention yet.
 | `firmware/examples/` | standalone beginner examples, one device each (servo, ToF, IR, Light Unit, Key, Color, DLight, Mini PDM microphone), with hook-up notes. Use no shared files |
 | `cad/` | OpenSCAD models: `vechicles_v2.scad` (the chassis for Vehicle, Field and Brooks, mirrored pair; needs `foundational_modules.scad` beside it); `vehicles_v3.scad` (Val Brooks Version 3, the owner's test platform, as the owner made it); `vehicles_v31.scad` (v3 with the M12 counterweight as its own part, pegged by 1x3 tabs onto a 1x9 row so it can be moved to trim the balance; `part` picks what to export; previews `vehicles_v31_*.png`); `render/val_v1_render.py` (Val's V1 avatar as 16-bit pixel art, rendered from the chassis CAD plus parts placed from photos; `val_v1_above_rear.png` is the avatar); `render/val_v1_build.scad` + `sketch_build.py` + `render_build_v1.sh` (Vehicle 1's build steps: the v31 frame plus stand-in parts, rendered step by step and sketched over in the notebook's ink and wash, into `render/build_v1/`; `package_build.py` copies them into the guide); `servo_wheel.scad` (the vechicles_v2 wheel with its tire, as a one-piece servo horn: M5 kit cross axle or SG90 horn pocket; optional TPU tire / rigid core split); `mg996_brick_mount.scad` (a clamp that pins an MG996 servo's broad side to a Technic beam, holes 6 apart, plus a Technic horn adapter; extrapolated from M5's brick-compatible servo kits) and its preview images |
 | `firmware/sync_shared.py` | copies `shared/` into the sketches |
+| `config/robot_config.json` | numbers the real Val and the digital Val share (drive, button times, face timing), each with its unit, why and source |
+| `tools/gen_config.py` | writes `config/robot_config.json` out as `firmware/shared/robot_config.h` (then syncs) and `robot_config.js` for the guide and the mock-up, with `Palette.h`'s colours; `--check` for drift |
 | `tests/host/` | runs the real sketches against fake hardware |
 | `docs/hardware.md` | pins, Motion registers, sensor chip IDs, port limits, quirks |
 | `docs/code-survey.md` | where the firmware's lines go, duplication, and a proposed tidy-up plan |
@@ -48,7 +50,7 @@ points), `ColorSensor` (light, or one colour: magenta / yellow / cyan, fuzzy by 
 `DLightSensor` (light in lux; found by itself in any port), `ReflectiveIRSensor` (a level on Port A; on/off on
 Port B), `LightUnitSensor` (a level, Port A), `KeySensor` (button + LED, any port), `MicSensor` (Mini PDM
 microphone: loudness below a cut-off; one per Atom; Val_Vehicle's `MIC_PORT`),
-`Button` (short / long / hold).
+`Button` (short / long / hold), `robot_config.h` (generated: see rule 1).
 
 Usual layouts: **Val_Vehicle** Color, DLight or ToF in B, IR or Light Unit in A, Key in C.
 **Val_Field** the same without the Key. **Val_Brooks** ToF / Color pairs on a PaHub
@@ -68,6 +70,12 @@ sketch's copy: the next sync overwrites it.**
 python firmware/sync_shared.py --check   # exit 1 if any copy has drifted
 python firmware/sync_shared.py           # propagate
 ```
+
+Numbers the digital Val must match (servo easing, button times, the face's timing) live
+in `config/robot_config.json`, not in the code: edit the JSON, then
+`python tools/gen_config.py` (it writes `shared/robot_config.h`, syncs, and writes the JS).
+Never edit `robot_config.h` or `robot_config.js` by hand. Colours stay in `Palette.h`; the
+generator copies them into the JS.
 
 A sketch only receives a shared file it already has. To give a sketch a new shared
 file, copy it in once by hand; the sync keeps it current after that. New sketches go

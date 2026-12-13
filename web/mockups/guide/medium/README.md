@@ -24,7 +24,9 @@ Simplified for the mock-up: the caster comes ready-made (in the guide it has its
 sub-assembly); one colour per part (the CAD's colours are lost in STL); digital Val's run is the regular drive, as on the owner's Val (2026-12-11): speed follows what
 the sensor feels, eased in as MotionServo.cpp does, up to about 11.5 cm a second, measured from the
 owner's run against a ruler (IMG_2287; Val is 11 cm from the back of the frame to the front of the
-sensor). One wheel, so it goes straight and never turns; it stops at the wall, or where it feels
+sensor). These numbers, the servo's easing and the button times come from `robot_config.js`,
+written by `tools/gen_config.py` from `config/robot_config.json`, the same numbers the firmware
+uses (2026-12-13). One wheel, so it goes straight and never turns; it stops at the wall, or where it feels
 nothing (more light, faster with +; slower with −; still with x). The habitat is taken as about
 120 cm across. Val is placed and turned as in the guide's Try windows (setup.js):
 drag Val, and drag the magenta ring in front of it (magenta to show on the lit floor and in the

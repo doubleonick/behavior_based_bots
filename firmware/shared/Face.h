@@ -13,6 +13,7 @@
 */
 #pragma once
 #include <Arduino.h>
+#include "robot_config.h"   // FACE_SAY_FRAME_MS
 #include <FastLED.h>
 #include "Canvas.h"
 
@@ -59,7 +60,7 @@ public:
   // ---- Talking ----
   // Play a sequence of mouth shapes, one every frameMs, then switch to `then`.
   // The `shapes` array must stay valid while it plays (make it static/global).
-  void say(const Mouth* shapes, uint8_t count, uint16_t frameMs = 150, Expression then = NEUTRAL);
+  void say(const Mouth* shapes, uint8_t count, uint16_t frameMs = FACE_SAY_FRAME_MS, Expression then = NEUTRAL);
   void sayHello();   // "Hello, my name is, Val"
   bool isTalking() const { return _expr == TALKING; }
 
@@ -79,7 +80,7 @@ private:
 
   const Mouth* _sayShapes = nullptr;
   uint8_t      _sayCount = 0;
-  uint16_t     _sayFrameMs = 150;
+  uint16_t     _sayFrameMs = FACE_SAY_FRAME_MS;
   Expression   _sayThen = NEUTRAL;
 
   void drawExpression(Expression e, float t, uint32_t elapsedMs);

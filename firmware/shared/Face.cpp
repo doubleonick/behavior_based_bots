@@ -162,14 +162,14 @@ void Face::say(const Mouth* shapes, uint8_t count, uint16_t frameMs, Expression 
   _sayCount = count;
   _sayFrameMs = frameMs;
   if (_sayFrameMs == 0) {
-    _sayFrameMs = 150;                         // no time given: 150 ms a mouth shape
+    _sayFrameMs = FACE_SAY_FRAME_MS;           // no time given: the usual time a mouth shape
   }
   _sayThen = then;
   show(TALKING);
 }
 
 void Face::sayHello() {
-  say(HELLO_VAL, sizeof(HELLO_VAL) / sizeof(HELLO_VAL[0]), 150, NEUTRAL);
+  say(HELLO_VAL, sizeof(HELLO_VAL) / sizeof(HELLO_VAL[0]), FACE_SAY_FRAME_MS, NEUTRAL);
 }
 
 const char* Face::name(Expression e) {
