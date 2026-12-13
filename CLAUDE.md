@@ -38,6 +38,7 @@ convention yet.
 | `tests/host/` | runs the real sketches against fake hardware |
 | `docs/hardware.md` | pins, Motion registers, sensor chip IDs, port limits, quirks |
 | `docs/code-survey.md` | where the firmware's lines go, duplication, and a proposed tidy-up plan |
+| `docs/reality-gap-plan.md` | the proposed plan for making digital Val behave like the real one (2026-12-13; awaiting the owner) |
 | `web/` | the web guide: `OUTLINE.md` (its structure and design principle); `guide/` (the guide itself: cover to waypoint 1, with its LEGO-style build made of reusable modules in `content/builds.js`; style in `style/`, words in `content/`, drawings in `art/`); `mockups/v1-lesson/` (design canvas source of the Vehicle 1 lesson mock-up); `mockups/setup/` (click-through mock-ups of setup screens and displays on the 5x5 matrix); `mockups/guide/` (the guide's opening sequence, the notebook cover and its restyle, the Ci icon and wordmark, the front and back covers, Vehicle 1's setup cards); `reference/notebook/` (photos of the owner's notebook, the look's reference); `media/v1/` (Val's V1 clips) |
 | `tools/video/` | phone clip to guide: `convert_clip.sh` (HDR to web MP4, trim, turn), `track_clip.py` (Val's path and the pool of light) |
 | `FUTURE_WORK.md` | plans, open questions, and records of things dropped or corrected |
