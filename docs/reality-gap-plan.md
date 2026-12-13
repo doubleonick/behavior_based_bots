@@ -177,3 +177,18 @@ potential fields and arbitration are worth reading first.
 6. **The scorecard:** are "within 10 cm, 8 of 10 runs" the right kind of targets?
 7. **The guide's Try windows:** switch them to the regular drive now (as the mock-up), or
    wait for Stage 6?
+
+### Answers so far (2026-12-13)
+
+1. **Val_Vehicle first** for anything schema-specific (the brain, its parity tests, its
+   scorecard). Shared parts (the simulated servo, the config, the logs) are built so Field and
+   Brooks can use them later.
+2. **C++ first.** The physical robot's code is what gets taught; the JS brain is a faithful
+   twin kept for parity, not (yet) something the guide reveals. So the C++ brain file is the
+   one written for children to read; the JS mirrors it name for name.
+3. Measurements: being scoped with the owner (what each is for, how long it takes, which
+   matter most).
+4. **Pulse stays where it is** (the guide's Try windows). The owner will film both pulse
+   shapes against the ruler, as for IMG_2287: `PULSE_DRIVE 1` with
+   `PULSE_SHAPE PulseDrive::ON_OFF`, then with `PulseDrive::PUSH_GLIDE`. Their numbers go
+   into the config and `tray.js` follows them.

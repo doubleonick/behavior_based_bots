@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-13** · Reality-gap plan, owner's answers: Val_Vehicle first; the C++ is what gets taught (the JS twin is for parity); pulse drive stays in the Try windows, and the owner will film both pulse shapes against the ruler. See *Answers so far* in `docs/reality-gap-plan.md`.
 - **2026-12-13** · `docs/reality-gap-plan.md`: a proposed plan (no code yet) for making digital Val behave like the real one. Measure first; one brain written twice (C++ and JS) with parity tests; simulated sensor and servo from measurements; common CSV logs and a scorecard. Seven questions for the owner at the end.
 - **2026-12-13** · Shared numbers (see *One set of numbers* under Firmware): `config/robot_config.json` holds the servo easing, button times and face timing, plus Val's measured length and speed; `tools/gen_config.py` writes them into the firmware (`robot_config.h`) and the web (`robot_config.js`, with `Palette.h`'s colours). The firmware and the mock-up now read them from there. Behaviour unchanged.
 - **2026-12-13** · Firmware, student style pass (see *Student style pass* under Firmware): no `? :` left anywhere; pins in the tools are `const`; every example names its LED brightness; `loop()` in the three robot sketches is marked SENSE / PROCESS / ACT; a note on `uint8_t` and its cousins at first use. Behaviour unchanged; host tests pass.
