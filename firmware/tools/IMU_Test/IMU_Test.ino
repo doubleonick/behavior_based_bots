@@ -83,6 +83,8 @@ const int BUTTON_PIN = 39;
 const int LED_BRIGHTNESS = 20;
 
 // ---------- Hardware ----------
+// uint8_t is a whole number from 0 to 255: 8 bits, no minus sign ("u" = unsigned).
+// Its cousins work the same way: int16_t is -32768 to 32767, uint32_t is 0 to about 4 billion.
 const uint8_t IMU_ADDRESS = 0x68;     // both chips answer here
 const uint8_t MOTION_ADDRESS = 0x38;  // the Atom Motion base (the servos)
 
@@ -290,7 +292,11 @@ void updateWheel() {
   }
   if (shouldTurn != wheelTurning) {
     wheelTurning = shouldTurn;
-    Serial.println(wheelTurning ? "Wheels: turning" : "Wheels: STOPPED");
+    if (wheelTurning) {
+      Serial.println("Wheels: turning");
+    } else {
+      Serial.println("Wheels: STOPPED");
+    }
   }
   if (wheelTurning) {
     driveBy(SPEED_STEPS[speedStep - 1]);

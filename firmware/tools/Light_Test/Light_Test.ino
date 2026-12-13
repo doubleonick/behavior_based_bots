@@ -25,22 +25,22 @@
 #include <FastLED.h>
 
 // PORT A (both pins can read a voltage)
-#define PIN_ONE 26
-#define PIN_ONE_HAS_ADC true
-#define PIN_TWO 32
-#define PIN_TWO_HAS_ADC true
+const int PIN_ONE = 26;
+const bool PIN_ONE_HAS_ADC = true;
+const int PIN_TWO = 32;
+const bool PIN_TWO_HAS_ADC = true;
 
 // PORT B (only G33 can read a voltage)
-// #define PIN_ONE 33
-// #define PIN_ONE_HAS_ADC true
-// #define PIN_TWO 23
-// #define PIN_TWO_HAS_ADC false
+// const int PIN_ONE = 33;
+// const bool PIN_ONE_HAS_ADC = true;
+// const int PIN_TWO = 23;
+// const bool PIN_TWO_HAS_ADC = false;
 
 // PORT C (neither can read a voltage: on/off only)
-// #define PIN_ONE 19
-// #define PIN_ONE_HAS_ADC false
-// #define PIN_TWO 22
-// #define PIN_TWO_HAS_ADC false
+// const int PIN_ONE = 19;
+// const bool PIN_ONE_HAS_ADC = false;
+// const int PIN_TWO = 22;
+// const bool PIN_TWO_HAS_ADC = false;
 
 const int MATRIX_PIN = 27;
 const int LED_BRIGHTNESS = 20;
@@ -90,6 +90,14 @@ void setup() {
   Serial.printf("Light test: first pin G%d, second pin G%d\n", PIN_ONE, PIN_TWO);
 }
 
+// What kind of reading a pin gives, for Serial: a level needs an ADC
+const char* readingKind(bool hasAdc) {
+  if (hasAdc) {
+    return "(level) ";
+  }
+  return "(on/off)";
+}
+
 void loop() {
   int one = readPin(PIN_ONE, PIN_ONE_HAS_ADC);
   int two = readPin(PIN_TWO, PIN_TWO_HAS_ADC);
@@ -102,7 +110,7 @@ void loop() {
   FastLED.show();
 
   Serial.printf("G%d: %4d %s   G%d: %4d %s\n",
-                PIN_ONE, one, PIN_ONE_HAS_ADC ? "(level) " : "(on/off)",
-                PIN_TWO, two, PIN_TWO_HAS_ADC ? "(level) " : "(on/off)");
+                PIN_ONE, one, readingKind(PIN_ONE_HAS_ADC),
+                PIN_TWO, two, readingKind(PIN_TWO_HAS_ADC));
   delay(100);
 }

@@ -54,6 +54,8 @@ const int PORT_PIN_2 = 32;
 // Only for a DLight Unit plugged into a PaHub (in the port above): its channel, 0..5.
 // -1 = no PaHub, the DLight Unit is plugged straight into the port.
 int HUB_CHANNEL = -1;
+// uint8_t is a whole number from 0 to 255: 8 bits, no minus sign ("u" = unsigned).
+// Its cousins work the same way: int16_t is -32768 to 32767, uint32_t is 0 to about 4 billion.
 const uint8_t HUB_ADDRESS = 0x70;
 
 const uint8_t POWER_ON = 0x01;
@@ -62,6 +64,7 @@ const uint8_t MEASURE_AGAIN_AND_AGAIN = 0x10;   // continuous, 1 lux steps, ~120
 const float FULL_BAR_LUX = 50000;     // this bright (or brighter) fills the whole matrix
 
 const int MATRIX_PIN = 27;
+const int LED_BRIGHTNESS = 20;        // 0 to 255; keep low: the matrix is very bright and gets warm
 CRGB leds[25];
 uint8_t address = 0;                  // which address the chip answered at (0 = none)
 
@@ -123,7 +126,7 @@ int ledsFor(float lux) {
 void setup() {
   Serial.begin(115200);
   FastLED.addLeds<WS2812, MATRIX_PIN, GRB>(leds, 25);
-  FastLED.setBrightness(20);
+  FastLED.setBrightness(LED_BRIGHTNESS);
 
   // Try both wire orders
   bool found = tryPins(PORT_PIN_1, PORT_PIN_2);

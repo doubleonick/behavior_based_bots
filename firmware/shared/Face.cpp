@@ -97,7 +97,16 @@ Color mix(const Color& a, const Color& b, float k) {
   return {a.r + (b.r - a.r) * k, a.g + (b.g - a.g) * k, a.b + (b.b - a.b) * k};
 }
 
-float smooth(float x) { return x <= 0 ? 0 : (x >= 1 ? 1 : x * x * (3 - 2 * x)); }
+// 0 for x up to 0, 1 for x from 1, easing smoothly in between
+float smooth(float x) {
+  if (x <= 0) {
+    return 0;
+  }
+  if (x >= 1) {
+    return 1;
+  }
+  return x * x * (3 - 2 * x);
+}
 
 // 0 before a, 1 after b, easing smoothly in between
 float ramp(float x, float a, float b) { return smooth((x - a) / (b - a)); }
@@ -151,7 +160,10 @@ void Face::curious()   { show(CURIOUS); }
 void Face::say(const Mouth* shapes, uint8_t count, uint16_t frameMs, Expression then) {
   _sayShapes = shapes;
   _sayCount = count;
-  _sayFrameMs = frameMs ? frameMs : 150;
+  _sayFrameMs = frameMs;
+  if (_sayFrameMs == 0) {
+    _sayFrameMs = 150;                         // no time given: 150 ms a mouth shape
+  }
   _sayThen = then;
   show(TALKING);
 }
@@ -369,7 +381,7 @@ void Face::drawLove(float t) {
       }
       float d = sqrtf((r - 1.8f) * (r - 1.8f) + (c - 2.0f) * (c - 2.0f));
       float lit = reach - d + 0.6f;
-      lit = lit < 0 ? 0 : (lit > 1 ? 1 : lit);
+      lit = constrain(lit, 0.0f, 1.0f);
       _canvas.put(r, c, HEART, 0.3f + 0.7f * lit);
     }
   }
@@ -389,7 +401,11 @@ void Face::drawScared(float t) {
     if (flip) {
       high = !high;
     }
-    _canvas.put(high ? 3 : 4, c, MOUTH, BASE);
+    int row = 4;
+    if (high) {
+      row = 3;
+    }
+    _canvas.put(row, c, MOUTH, BASE);
   }
 }
 

@@ -85,6 +85,8 @@
 #define INERTIAL_COLLISION 0
 
 // ---------- Settings ----------
+// uint8_t is a whole number from 0 to 255: 8 bits, no minus sign ("u" = unsigned).
+// Its cousins work the same way: int16_t is -32768 to 32767, uint32_t is 0 to about 4 billion.
 const uint8_t LED_BRIGHTNESS = 20;    // keep low: the matrix is very bright and gets warm
 const bool SHOW_LAYERS_AT_START = true;   // false: start with the behaviour display off (dark)
 
@@ -364,7 +366,11 @@ unsigned long lastImuMs = 0;
 
 void beginImu() {
   imuReady = (imu.beginI2C(BMI2_I2C_PRIM_ADDR, Wire) == BMI2_OK);
-  Serial.printf("IMU (BMI270) %s\n", imuReady ? "found" : "NOT found");
+  if (imuReady) {
+    Serial.printf("IMU (BMI270) found\n");
+  } else {
+    Serial.printf("IMU (BMI270) NOT found\n");
+  }
 }
 
 // Read the IMU every 10 ms; a sudden change = this reading minus the slow average
@@ -791,7 +797,10 @@ const Canvas::Color* signFor(Behaviour b) {
     case APPROACH_LIGHT:
       return &Palette::GREEN;
     case WANDER:
-      return wander_goes_forward() ? &Palette::GREEN : &Palette::RED;
+      if (wander_goes_forward()) {
+        return &Palette::GREEN;
+      }
+      return &Palette::RED;
     case CRUISE_STRAIGHT:
       return &Palette::GREEN;            // always forwards
     default:
@@ -833,6 +842,14 @@ void drawLayers() {
 // =====================================================================
 //  Serial
 // =====================================================================
+// For the status line: the mark when something is on, '-' when it is off.
+char markIf(bool on, char mark) {
+  if (on) {
+    return mark;
+  }
+  return '-';
+}
+
 void printLong(const char* label, Sensor* s) {
   if (present(s)) {
     Serial.printf("%s %5ld  ", label, s->raw());
@@ -852,11 +869,11 @@ void printStatus() {
 #if INERTIAL_COLLISION
   Serial.printf("jolt fwd %+.2f left %+.2f  ", impactForward, impactLeft);
 #elif BUMPERS == 1
-  Serial.printf("key %c  ", keyC.pressed() ? 'X' : '-');
+  Serial.printf("key %c  ", markIf(keyC.pressed(), 'X'));
 #elif BUMPERS == 3
-  Serial.printf("keys %c%c  ", is_left_bumper_pressed() ? 'L' : '-', is_right_bumper_pressed() ? 'R' : '-');
+  Serial.printf("keys %c%c  ", markIf(is_left_bumper_pressed(), 'L'), markIf(is_right_bumper_pressed(), 'R'));
 #else
-  Serial.printf("bumpers %c%c  ", is_left_bumper_pressed() ? 'L' : '-', is_right_bumper_pressed() ? 'R' : '-');
+  Serial.printf("bumpers %c%c  ", markIf(is_left_bumper_pressed(), 'L'), markIf(is_right_bumper_pressed(), 'R'));
 #endif
   if (paused) {
     Serial.printf("| paused\n");
@@ -923,27 +940,46 @@ void setup() {
 
   Serial.printf("Hierarchy (top first):");
   for (int level = 0; level < LEVELS; level++) {
-    Serial.printf(" %s%s", behaviourName(HIERARCHY[level]), level < LEVELS - 1 ? " ->" : "\n");
+    Serial.printf(" %s", behaviourName(HIERARCHY[level]));
+    if (level < LEVELS - 1) {
+      Serial.printf(" ->");
+    }
   }
+  Serial.printf("\n");
 
   face.sayHello();
 }
 
+// Every pass through loop() does three things, like every robot:
+//   SENSE   read the sensors and the button
+//   PROCESS decide what to do
+//   ACT     drive the wheels, show it on the matrix, print to Serial
 void loop() {
+  // ---- SENSE: every sensor, then the button ----
   updateSensors();
   sample_light();
   updateImu();
 
   Button::Event press = button.update(false);
+
+  // ---- PROCESS: the button (long: the display on or off; short: pause) ----
   if (greetingDone && press == Button::LONG_PRESS) {
     showLayers = !showLayers;
     matrixDark = false;
     layers.start();
-    Serial.println(showLayers ? "Display: on" : "Display: off");
+    if (showLayers) {
+      Serial.println("Display: on");
+    } else {
+      Serial.println("Display: off");
+    }
   }
   if (greetingDone && press == Button::SHORT_PRESS) {
     paused = !paused;
-    Serial.println(paused ? "Paused" : "Carrying on");
+    if (paused) {
+      Serial.println("Paused");
+    } else {
+      Serial.println("Carrying on");
+    }
     if (paused) {
       face.tuneIn(Face::NEUTRAL);
     } else {
@@ -965,11 +1001,13 @@ void loop() {
     leftWheel.drive(0);
     rightWheel.drive(0);
   } else {
+    // ---- PROCESS: the highest behaviour that wants control gets it ----
     int before = inControl;
     arbitrate();
     if (inControl != before) {
       Serial.printf("Control: %s\n", behaviourName(HIERARCHY[inControl]));
     }
+    // ---- ACT: drive the wheels and show the layers ----
     pulse.step(max(fabsf(wheelLeft), fabsf(wheelRight)));   // the pulse drive (if on)
     leftWheel.drive(pulse.apply(wheelLeft));
     rightWheel.drive(pulse.apply(wheelRight));
@@ -981,6 +1019,7 @@ void loop() {
     }
   }
 
+  // ---- ACT, every pass: the keys' lights, Serial; the servos ease towards their new speeds ----
   keyA.showColour(&Palette::RED);      // a bumper pushes away: red, like the setup screens
   keyC.showColour(&Palette::RED);
   printStatus();

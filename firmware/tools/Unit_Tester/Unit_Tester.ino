@@ -45,6 +45,8 @@
 #include <FastLED.h>
 
 // ---------- Settings ----------
+// uint8_t is a whole number from 0 to 255: 8 bits, no minus sign ("u" = unsigned).
+// Its cousins work the same way: int16_t is -32768 to 32767, uint32_t is 0 to about 4 billion.
 const uint8_t LED_BRIGHTNESS = 20;    // the matrix, out of 255: keep low, it is very bright and gets warm
 const int MATRIX_PIN = 27;
 const int BUTTON_PIN = 39;            // the matrix is the button (LOW when pressed)
@@ -153,14 +155,20 @@ void readPin(int k) {
   if (PINS[k].hasAdc) {
     state[k].value = analogRead(PINS[k].pin);
   } else {
-    state[k].value = (digitalRead(PINS[k].pin) == HIGH) ? 4095 : 0;
+    state[k].value = 0;                 // LOW reads as the bottom of the scale
+    if (digitalRead(PINS[k].pin) == HIGH) {
+      state[k].value = 4095;            // HIGH reads as the top
+    }
   }
 }
 
 void updatePins() {
   unsigned long now = millis();
   // While the key test waits for a press, look often, so a quick press isn't missed
-  unsigned long testEvery = (keyTest.armed && keyTest.buttonPin < 0) ? 20 : 250;
+  unsigned long testEvery = 250;
+  if (keyTest.armed && keyTest.buttonPin < 0) {
+    testEvery = 20;
+  }
   if (now - lastTestMs >= testEvery) {
     lastTestMs = now;
     for (int k = 0; k < PIN_COUNT; k++) {
@@ -280,7 +288,10 @@ void drawPin(int k, int col) {
   } else {
     colour = CRGB(50, 50, 60);        // grey: floating, nothing drives it
   }
-  float level = isDrivenByUs(k) ? 5 : state[k].value / 4095.0f * 5;
+  float level = state[k].value / 4095.0f * 5;
+  if (isDrivenByUs(k)) {
+    level = 5;                        // a pin we drive: a full column
+  }
   for (int row = 0; row < 5; row++) {
     int fromBottom = 4 - row;
     float fill = constrain(level - fromBottom, 0.0f, 1.0f);
@@ -306,7 +317,10 @@ void draw() {
   drawPin(shownPort * 2, 0);
   drawPin(shownPort * 2 + 1, 3);
   // which port: a dot in the middle column, top = A, middle = B, bottom = C
-  CRGB marker = keyTest.armed ? CRGB(255, 110, 0) : CRGB(180, 180, 200);   // amber while the key test is armed
+  CRGB marker = CRGB(180, 180, 200);  // pale grey
+  if (keyTest.armed) {
+    marker = CRGB(255, 110, 0);       // amber while the key test is armed
+  }
   putLed(shownPort * 2, 2, marker);
   // Dim only the matrix (the key LED stays at full brightness)
   for (int n = 0; n < 25; n++) {

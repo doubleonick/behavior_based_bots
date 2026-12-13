@@ -99,6 +99,8 @@
 // ---------- Settings ----------
 const bool SAVE_SETUP = false;        // true: remember mount, wiring and calibration after power-off
 const bool ALLOW_REVERSE = false;     // true: a negative sum drives the wheel backwards
+// uint8_t is a whole number from 0 to 255: 8 bits, no minus sign ("u" = unsigned).
+// Its cousins work the same way: int16_t is -32768 to 32767, uint32_t is 0 to about 4 billion.
 const uint8_t LED_BRIGHTNESS = 20;    // keep low: the matrix is very bright and gets warm
 
 // Which units are plugged in. The ToF and Color Units say what they are, so Val finds
@@ -240,8 +242,20 @@ DLightSensor   dLight[PORT_COUNT]         = {DLightSensor(PORT_A), DLightSensor(
 ReflectiveIRSensor reflectiveIR(PORT_A);   // in Port A if PORT_A_UNIT says so
 LightUnitSensor lightUnit(PORT_A);         // in Port A if PORT_A_UNIT says so
 KeySensor key(PORT_C);                     // assumed in Port C when no I2C sensor answers
-MicSensor mic(MIC_PORT == 'B' ? PORT_B : (MIC_PORT == 'C' ? PORT_C : PORT_A));   // where MIC_PORT says
-const int MIC_INDEX = (MIC_PORT == 'A') ? 0 : ((MIC_PORT == 'B') ? 1 : ((MIC_PORT == 'C') ? 2 : -1));
+// the microphone, where MIC_PORT says (MIC_INDEX: its port's number, or -1 for none)
+#if MIC_PORT == 'B'
+MicSensor mic(PORT_B);
+const int MIC_INDEX = 1;
+#elif MIC_PORT == 'C'
+MicSensor mic(PORT_C);
+const int MIC_INDEX = 2;
+#elif MIC_PORT == 'A'
+MicSensor mic(PORT_A);
+const int MIC_INDEX = 0;
+#else
+MicSensor mic(PORT_A);                     // no microphone: made, but never used
+const int MIC_INDEX = -1;
+#endif
 const int PORT_A_INDEX = 0;
 const int PORT_C_INDEX = 2;
 
@@ -623,7 +637,11 @@ void saveSetup() {
     snprintf(key, sizeof(key), "c%d", i);
     saved.putUChar(key, record[i].channel);
     snprintf(key, sizeof(key), "n%d", i);
-    saved.putUChar(key, record[i].neuronSet ? 1 : 0);
+    uint8_t neuronSet = 0;                     // saved as a number: 1 = a neuron is set up
+    if (record[i].neuronSet) {
+      neuronSet = 1;
+    }
+    saved.putUChar(key, neuronSet);
     snprintf(key, sizeof(key), "np%d", i);
     saved.putUChar(key, record[i].place);
     snprintf(key, sizeof(key), "nt%d", i);
@@ -921,13 +939,19 @@ void printStatus(float sum) {
                     s->value(), wires[i].weight);
     }
   }
+  const char* showing = Face::name(face.expression());   // what the matrix shows
+  if (showingSpikes) {
+    showing = "Spikes";
+  }
   if (pulse.enabled()) {
-    Serial.printf("| sum %+.2f %s -> servo %d deg | %s\n", sum, pulse.inBeat() ? "BEAT" : "wait", servo.angle(),
-                  showingSpikes ? "Spikes" : Face::name(face.expression()));
+    const char* beat = "wait";
+    if (pulse.inBeat()) {
+      beat = "BEAT";
+    }
+    Serial.printf("| sum %+.2f %s -> servo %d deg | %s\n", sum, beat, servo.angle(), showing);
     return;
   }
-  Serial.printf("| sum %+.2f -> servo %d deg | %s\n", sum, servo.angle(),
-                showingSpikes ? "Spikes" : Face::name(face.expression()));
+  Serial.printf("| sum %+.2f -> servo %d deg | %s\n", sum, servo.angle(), showing);
 }
 
 // =====================================================================
@@ -971,7 +995,12 @@ void setup() {
   lastActivityMs = millis();
 }
 
+// Every pass through loop() does three things, like every robot:
+//   SENSE   read the sensors and the button
+//   PROCESS decide what to do
+//   ACT     drive the wheels, show it on the matrix, print to Serial
 void loop() {
+  // ---- SENSE: every sensor, then the button ----
   // Sensors keep reading all the time, so the setup meter is live
   for (int i = 0; i < PORT_COUNT; i++) {
     if (wires[i].sensor != nullptr) {
@@ -1021,9 +1050,11 @@ void loop() {
       }
     }
 
+    // ---- PROCESS: add up what the wires ask for ----
     float sum = 0;
     if (greetingDone && !setupMode.active()) {
       sum = sumWires();
+      // ---- ACT: drive the wheel ----
       servo.setAllowReverse(reverseAllowed());
       pulse.step(sum);                 // the pulse drive (if on) turns the speed into beats
       servo.drive(pulse.apply(sum));
@@ -1031,6 +1062,7 @@ void loop() {
       servo.drive(0);                  // stay stopped during the greeting
     }
 
+    // ---- ACT: the face, then Serial ----
     updateDisplay(sum);
     updateIdle();
     printStatus(sum);
@@ -1041,6 +1073,7 @@ void loop() {
     }
   }
 
+  // ---- ACT, every pass: the key's light; the servo eases towards its new speed ----
   updateKeyLed();
   servo.update();
 }

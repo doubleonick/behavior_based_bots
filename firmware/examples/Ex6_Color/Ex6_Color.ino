@@ -48,6 +48,8 @@ const int PORT_PIN_2 = 32;
 // Only for a Color Unit plugged into a PaHub (in the port above): its channel, 0..5.
 // -1 = no PaHub, the Color Unit is plugged straight into the port.
 int HUB_CHANNEL = -1;
+// uint8_t is a whole number from 0 to 255: 8 bits, no minus sign ("u" = unsigned).
+// Its cousins work the same way: int16_t is -32768 to 32767, uint32_t is 0 to about 4 billion.
 const uint8_t HUB_ADDRESS = 0x70;
 
 const uint8_t COLOR_ADDRESS = 0x29;
@@ -55,6 +57,7 @@ const uint8_t COMMAND = 0x80;         // added to every register number
 const long FULL_SCALE = 20000;        // a reading this big fills a bar
 
 const int MATRIX_PIN = 27;
+const int LED_BRIGHTNESS = 20;        // 0 to 255; keep low: the matrix is very bright and gets warm
 CRGB leds[25];
 
 // One column's bar: fraction 0..1, filling from the bottom
@@ -106,7 +109,7 @@ bool tryPins(int sda, int scl) {
 void setup() {
   Serial.begin(115200);
   FastLED.addLeds<WS2812, MATRIX_PIN, GRB>(leds, 25);
-  FastLED.setBrightness(20);
+  FastLED.setBrightness(LED_BRIGHTNESS);
 
   // Try both wire orders
   bool found = tryPins(PORT_PIN_1, PORT_PIN_2);

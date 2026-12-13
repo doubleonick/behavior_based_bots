@@ -52,6 +52,7 @@ const bool LEVEL_HAS_ADC = true;
 const bool FLIP = false;              // true: a bigger reading means DARKER
 
 const int MATRIX_PIN = 27;
+const int LED_BRIGHTNESS = 20;        // 0 to 255; keep low: the matrix is very bright and gets warm
 CRGB leds[25];
 
 // Light `count` of the 25 LEDs, bottom row first
@@ -73,11 +74,16 @@ void setup() {
   pinMode(ON_OFF_PIN, INPUT);
   pinMode(LEVEL_PIN, INPUT);
   FastLED.addLeds<WS2812, MATRIX_PIN, GRB>(leds, 25);
-  FastLED.setBrightness(20);
+  FastLED.setBrightness(LED_BRIGHTNESS);
 }
 
 void loop() {
   bool on = (digitalRead(ON_OFF_PIN) == HIGH);    // the on/off wire
+
+  const char* onOffWords = "LOW";   // the on/off wire, in words for Serial
+  if (on) {
+    onOffWords = "HIGH";
+  }
 
   int count;
   if (LEVEL_HAS_ADC) {
@@ -86,14 +92,14 @@ void loop() {
       level = 4095 - level;
     }
     count = level * 25 / 4095;
-    Serial.printf("level %4d   on/off: %s\n", level, on ? "HIGH" : "LOW");
+    Serial.printf("level %4d   on/off: %s\n", level, onOffWords);
   } else {
     if (on) {
       count = 25;
     } else {
       count = 0;
     }
-    Serial.printf("on/off: %s\n", on ? "HIGH" : "LOW");
+    Serial.printf("on/off: %s\n", onOffWords);
   }
 
   drawBar(count, CRGB(255, 200, 0));

@@ -43,14 +43,14 @@
 #include <math.h>
 
 // PORT A
-#define DATA_PIN 26
-#define CLOCK_PIN 32
+const int DATA_PIN = 26;
+const int CLOCK_PIN = 32;
 // PORT B (wired the other way round: yellow on G33)
-// #define DATA_PIN 33
-// #define CLOCK_PIN 23
+// const int DATA_PIN = 33;
+// const int CLOCK_PIN = 23;
 // PORT C
-// #define DATA_PIN 19
-// #define CLOCK_PIN 22
+// const int DATA_PIN = 19;
+// const int CLOCK_PIN = 22;
 
 const float LOWPASS_HZ = 400;         // the LEVEL and ONSET views hear below this
 const float TONE_HZ = 2000;           // the TONE view listens for this pitch
@@ -61,6 +61,9 @@ const float FULL_DB = -20;            // ...and full here
 
 const int BUTTON_PIN = 39;
 const int MATRIX_PIN = 27;
+const int LED_BRIGHTNESS = 20;        // 0 to 255; keep low: the matrix is very bright and gets warm
+// uint8_t is a whole number from 0 to 255: 8 bits, no minus sign ("u" = unsigned).
+// Its cousins work the same way: int16_t is -32768 to 32767, uint32_t is 0 to about 4 billion.
 const uint8_t MOTION_ADDRESS = 0x38;  // the Atom Motion: servo angle registers 0..3
 const int BAND_COUNT = 5;
 const float BAND_HZ[BAND_COUNT] = {125, 300, 700, 1600, 4000};
@@ -405,7 +408,7 @@ void setup() {
   pinMode(BUTTON_PIN, INPUT);
   Wire.begin(25, 21);                           // the Atom's inside I2C, to the Motion
   FastLED.addLeds<WS2812, MATRIX_PIN, GRB>(leds, 25);
-  FastLED.setBrightness(20);
+  FastLED.setBrightness(LED_BRIGHTNESS);
   for (int b = 0; b < BAND_COUNT; b++) {
     bands[b].bandPass(BAND_HZ[b], 1.4f);        // Q 1.4: about an octave wide
   }
@@ -439,6 +442,10 @@ void loop() {
     for (int b = 0; b < BAND_COUNT; b++) {
       Serial.printf("b%.0f:%.1f,", BAND_HZ[b], toDb(bandPower[b]));
     }
-    Serial.printf("level:%.1f,onset:%d,tone:%.2f\n", levelDb, onset ? -20 : -70, toneShare);
+    int onsetMark = -70;            // low on the plotter: no sudden sound
+    if (onset) {
+      onsetMark = -20;              // high on the plotter: a sudden sound
+    }
+    Serial.printf("level:%.1f,onset:%d,tone:%.2f\n", levelDb, onsetMark, toneShare);
   }
 }

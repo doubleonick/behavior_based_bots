@@ -92,7 +92,10 @@ void Spikes::fireWheel(Wheel& wheel) {
 
 // A wheel's spikes start at startCol and spread one LED per frame, within fromCol..toCol
 void Spikes::drawWheel(const Wheel& wheel, int fromCol, int toCol, int startCol) {
-  const Canvas::Color& rgb = (wheel.speed >= 0) ? Palette::WHITE : Palette::AMBER;
+  Canvas::Color rgb = Palette::WHITE;               // forward: white
+  if (wheel.speed < 0) {
+    rgb = Palette::AMBER;                           // backward: amber
+  }
   for (int k = 0; k < MAX_AGES; k++) {
     if (wheel.ages[k] < 0) {
       continue;
@@ -151,7 +154,10 @@ bool Spikes::update() {
   // ---- The lanes: one per sensor ----
   for (int j = 0; j < _count; j++) {
     Lane& lane = _lane[j];
-    const Canvas::Color& rgb = (lane.weight >= 0) ? Palette::GREEN : Palette::RED;
+    Canvas::Color rgb = Palette::GREEN;             // a + wire: green
+    if (lane.weight < 0) {
+      rgb = Palette::RED;                           // a − wire: red
+    }
     int col = Icons::DOT_COLS[_count][j];
 
     // Move the spikes already on their way, then maybe send a new one

@@ -5,7 +5,7 @@
 [  0.00s] Light sensor found on Hub 2 (SDA=G32, SCL=G26)
 [  0.00s] Light sensor found on Hub 3 (SDA=G32, SCL=G26)
 [  0.00s] Hierarchy (top first): Escape front collision -> Avoid object -> Approach light -> Wander
-distL  1500  distR  1500  lightL  3000  lightR  3000  bumpers --  | starting
+[  0.50s] distL  1500  distR  1500  lightL  3000  lightR  3000  bumpers --  | starting
 [  1.00s] distL  1500  distR  1500  lightL  3000  lightR  3000  bumpers --  | starting
 [  1.50s] distL  1500  distR  1500  lightL  3000  lightR  3000  bumpers --  | starting
 [  2.00s] distL  1500  distR  1500  lightL  3000  lightR  3000  bumpers --  | starting

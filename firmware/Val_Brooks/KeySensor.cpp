@@ -42,7 +42,10 @@ bool KeySensor::readRaw(long& out) {
     Serial.printf("Key on %s: button on G%d, LED on G%d\n", _port.name, _buttonPin, _ledPin);
     addLed();
   }
-  out = (digitalRead(_buttonPin) == LOW) ? 1 : 0;
+  out = 0;
+  if (digitalRead(_buttonPin) == LOW) {
+    out = 1;                                   // pressed (the button pulls the pin LOW)
+  }
   return true;
 }
 
@@ -81,7 +84,10 @@ void KeySensor::showColour(const Canvas::Color* colour) {
     _led[0] = CRGB::Black;
     return;
   }
-  float i = pressed() ? BRIGHT : DIM;
+  float i = DIM;
+  if (pressed()) {
+    i = BRIGHT;
+  }
   float s = i * i;
   _led[0] = CRGB((uint8_t)(colour->r * s), (uint8_t)(colour->g * s), (uint8_t)(colour->b * s));
 }

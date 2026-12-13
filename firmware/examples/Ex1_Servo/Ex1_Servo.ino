@@ -36,10 +36,13 @@
 #include <Wire.h>
 #include <FastLED.h>
 
+// uint8_t is a whole number from 0 to 255: 8 bits, no minus sign ("u" = unsigned).
+// Its cousins work the same way: int16_t is -32768 to 32767, uint32_t is 0 to about 4 billion.
 const uint8_t MOTION_ADDRESS = 0x38;  // the Motion base's I2C address
 const uint8_t SERVO = 0;              // 0 = S1, 1 = S2, 2 = S3, 3 = S4
 
 const int MATRIX_PIN = 27;            // the 5x5 matrix
+const int LED_BRIGHTNESS = 20;        // 0 to 255; keep low: the matrix is very bright and gets warm
 CRGB leds[25];
 
 // Tell the Motion to put the servo at this angle (0..180)
@@ -62,7 +65,7 @@ void setup() {
   Serial.begin(115200);
   Wire.begin(25, 21);                 // the Atom's inside I2C: SDA = G25, SCL = G21
   FastLED.addLeds<WS2812, MATRIX_PIN, GRB>(leds, 25);
-  FastLED.setBrightness(20);          // keep low: the matrix is very bright
+  FastLED.setBrightness(LED_BRIGHTNESS);
 
   Wire.beginTransmission(MOTION_ADDRESS);
   if (Wire.endTransmission() == 0) {

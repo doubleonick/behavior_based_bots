@@ -79,6 +79,8 @@
 
 // ---------- Settings ----------
 const bool SAVE_SETUP = false;        // true: remember wheels, sensors and calibration after power-off
+// uint8_t is a whole number from 0 to 255: 8 bits, no minus sign ("u" = unsigned).
+// Its cousins work the same way: int16_t is -32768 to 32767, uint32_t is 0 to about 4 billion.
 const uint8_t LED_BRIGHTNESS = 20;    // keep low: the matrix is very bright and gets warm
 
 const float BASE_SPEED   = 0.3f;      // cruising speed with nothing in the field (0..1)
@@ -692,7 +694,10 @@ void feedSpikes(float left, float right) {
   }
   for (int lane = 0; lane < count; lane++) {
     PotentialField::Source& s = field.source[order[lane]];
-    float weight = (s.policy == PotentialField::PULL) ? 1 : -1;   // pull green, push red
+    float weight = -1;                            // push: red
+    if (s.policy == PotentialField::PULL) {
+      weight = 1;                                 // pull: green
+    }
     spikes.setLane(lane, s.sensor->valueFor(s.channel), weight);
   }
   if (printLanes) {
@@ -764,8 +769,11 @@ void printStatus(float left, float right) {
       }
     }
   }
-  Serial.printf("| field (%+.2f, %+.2f) -> L %+.2f R %+.2f | %s\n", field.vx(), field.vy(),
-                left, right, showingSpikes ? "Spikes" : Face::name(face.expression()));
+  const char* showing = Face::name(face.expression());   // what the matrix shows
+  if (showingSpikes) {
+    showing = "Spikes";
+  }
+  Serial.printf("| field (%+.2f, %+.2f) -> L %+.2f R %+.2f | %s\n", field.vx(), field.vy(), left, right, showing);
 }
 
 // =====================================================================
@@ -810,7 +818,12 @@ void setup() {
   lastActivityMs = millis();
 }
 
+// Every pass through loop() does three things, like every robot:
+//   SENSE   read the sensors and the button
+//   PROCESS decide what to do
+//   ACT     drive the wheels, show it on the matrix, print to Serial
 void loop() {
+  // ---- SENSE: every sensor, then the button ----
   // Sensors keep reading all the time, so the setup meter is live
   for (int i = 0; i < PLACE_COUNT; i++) {
     Sensor* s = field.source[i].sensor;
@@ -861,6 +874,7 @@ void loop() {
       }
     }
 
+    // ---- PROCESS: add up the pushes and pulls, and turn them into wheel speeds ----
     // Only sensors that are plugged in AND set up take part in the field
     for (int i = 0; i < PLACE_COUNT; i++) {
       field.source[i].enabled = isSetUp(i);
@@ -873,6 +887,7 @@ void loop() {
       field.compute();
       field.toWheels(left, right);
     }
+    // ---- ACT: drive the wheels, show the face, print to Serial ----
     if (!setupMode.active()) {
       pulse.step(max(fabsf(left), fabsf(right)));   // the pulse drive (if on) turns speed into beats
       leftWheel.drive(pulse.apply(left));
@@ -889,6 +904,7 @@ void loop() {
     }
   }
 
+  // ---- ACT, every pass: the key's light; the servos ease towards their new speeds ----
   updateKeyLed();
   leftWheel.update();
   rightWheel.update();

@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-13** · Firmware, student style pass (see *Student style pass* under Firmware): no `? :` left anywhere; pins in the tools are `const`; every example names its LED brightness; `loop()` in the three robot sketches is marked SENSE / PROCESS / ACT; a note on `uint8_t` and its cousins at first use. Behaviour unchanged; host tests pass.
 - **2026-12-11** · Digital Val mock-up, owner: each recorded trial has a "see trial N" button in the record. It shows the habitat as it was for that trial: its lamps (kept when its end pin went in), its highlighter, its pins and digital Val's run. "Back to now" returns to the current setup, and nothing can be changed while looking back. Lettering is black throughout: a button that can't be used is now dashed, not faded, and the LONG chip is pale orange with black letters.
 - **2026-12-11** · Digital Val mock-up, owner: moving a lamp after a trial changed that trial's "Val stopped", which was read from the end pin against the current lamps. Now each trial's result is read when its end pin goes in (or is moved), and going on to the next trial locks it: its pins, put-back and result stay as they were, shown with a lock. Also fixed: "at the wall" now allows for Val's size. Val stops with its nose at the wall and its middle about 40 px out, so a run into the wall had read "in the light".
 - **2026-12-11** · Val's real speed, measured (owner's run against a ruler, IMG_2287; regular drive, Vehicle 1, + wire, a torch for the light): top speed about 11.5 cm a second (±1.5), a little over Val's own length (11 cm, back of the frame to the front of the sensor) a second. It speeds up over about 0.3 s and slows over about 0.3 s, which matches MotionServo's easing (15% every 20 ms). It travelled about 16 cm in 1.6 s. Method: the ruler's inch marks gave the floor's scale; Val's battery was followed, and the camera's drift and zoom were corrected from the ruler and the battery's size. **Correction:** the camera was close, so Val's top looks about 19% bigger than the floor; scaled at the floor, the speed first came out as 14 cm a second. **Correction (2026-12-10 entry):** the 0.65-of-a-length figure came from a pulse-drive clip and a guessed length, and is dropped. The digital Val mock-up now uses the regular drive at this speed. The guide's Try-window Val (pulse drive, `web/guide/tray.js`) is not yet changed.
@@ -792,6 +793,26 @@ A web interface that carries the instructions, with a game/story layer:
   `tools/RFID_Test` sketch.
 
 ## Firmware
+
+- **Student style pass (2026-12-13).** Against the new `student-arduino-style` skill.
+  Every `? :` in the firmware (shared, the three robot sketches, the tools, the examples)
+  is now an if/else, a named local (`const char* showing`), or a small named helper
+  (`markIf` in Val_Brooks, `readingKind` in Light_Test, `yellowPin` / `whitePin` in
+  MicSensor). The pins in Light_Test, IR_Test and Mic_Test are `const`, and Mic_Test and the
+  eight examples call their brightness `LED_BRIGHTNESS`. `loop()` in Val_Vehicle, Val_Field
+  and Val_Brooks has SENSE / PROCESS / ACT markers (comments only; nothing moved). Each
+  sketch, tool and example explains `uint8_t` and its cousins where they first appear.
+  **Kept as `#define`, on purpose:** the robot sketches' settings (`MAGENTA_HUE`,
+  `NEURON_GAIN`, `PULSE_BEATS_AT_FULL` and the rest) sit inside `#ifndef`, so a host test
+  can set them before the sketch is read (`vehicle_neuron_step` sets `NEURON_GAIN 20`); a
+  `const` can't be overridden that way. Likewise the switches used by `#if` (`PORT_A_UNIT`,
+  `MIC_PORT`, `BUMPERS`, ...) and Ex5_Key's pin pair (FastLED needs the LED pin fixed at
+  compile time). **Tested:** host tests, all 19 (two Brooks tests' expected output gained a
+  timestamp the old stub missed: the hierarchy line used to end its line inside a `%s`;
+  the robot prints the same). Syntax-only compiles of Light_Test, IR_Test, Color_Test and
+  Ex1, Ex3 to Ex7 against the test stubs. **Not checked here:** IMU_Test, Mic_Test and Ex8
+  (their libraries have no stub); their changes are an if/else, `const` pins and the named
+  brightness. A real build in the Arduino IDE is still the final check.
 
 - **Merging the firmware modularly (decided 2026-11-29; not started).** Plan in
   `docs/code-survey.md`, *Updated plan*: `core/` (common code, edited once),

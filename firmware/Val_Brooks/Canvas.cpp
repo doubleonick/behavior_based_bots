@@ -14,7 +14,10 @@ void Canvas::put(int row, int col, const Color& c, float intensity) {
   }
   Pixel& p = px[row * 5 + col];
   if (intensity > p.i) {
-    p.i = intensity > 1 ? 1 : intensity;
+    p.i = intensity;
+    if (p.i > 1) {
+      p.i = 1;
+    }
     p.c = c;
   }
 }
@@ -44,7 +47,10 @@ void Canvas::blend(const Canvas& a, const Canvas& b, float k) {
   for (int n = 0; n < 25; n++) {
     float ia = a.px[n].i * (1 - k);
     float ib = b.px[n].i * k;
-    px[n].c = (ib > ia) ? b.px[n].c : a.px[n].c;
+    px[n].c = a.px[n].c;                      // the colour of whichever is brighter here
+    if (ib > ia) {
+      px[n].c = b.px[n].c;
+    }
     px[n].i = ia + ib;
   }
 }
@@ -67,6 +73,9 @@ bool FrameTimer::due() {
   if (_lastMs != 0 && now - _lastMs < FRAME_MS) {
     return false;
   }
-  _lastMs = now ? now : 1;
+  _lastMs = now;
+  if (_lastMs == 0) {
+    _lastMs = 1;                               // 0 means "never", so the first frame is always due
+  }
   return true;
 }

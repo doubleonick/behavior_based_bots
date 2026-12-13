@@ -21,14 +21,14 @@
 #include <FastLED.h>
 
 // PORT A
-#define DIGITAL_PIN 26
-#define ANALOG_PIN  32
-#define ANALOG_HAS_ADC true
+const int DIGITAL_PIN = 26;
+const int ANALOG_PIN  = 32;
+const bool ANALOG_HAS_ADC = true;
 
 // PORT B
-// #define DIGITAL_PIN 33
-// #define ANALOG_PIN  23
-// #define ANALOG_HAS_ADC false
+// const int DIGITAL_PIN = 33;
+// const int ANALOG_PIN  = 23;
+// const bool ANALOG_HAS_ADC = false;
 
 const int MATRIX_PIN = 27;
 const int LED_BRIGHTNESS = 20;

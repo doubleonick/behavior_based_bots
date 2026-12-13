@@ -103,16 +103,32 @@ void MicSensor::reclaimPins() {
 
 // The yellow wire is data, the white is clock (Port B is wired the other way round
 // from A and C, so its yellow wire is on G33).
+int MicSensor::yellowPin() const {
+  if (_port.pin1 == 23) {
+    return 33;                                 // Port B: the yellow wire lands on G33
+  }
+  return _port.pin1;
+}
+
+int MicSensor::whitePin() const {
+  if (_port.pin1 == 23) {
+    return 23;
+  }
+  return _port.pin2;
+}
+
 int MicSensor::dataPin() const {
-  int yellow = (_port.pin1 == 23) ? 33 : _port.pin1;
-  int white = (_port.pin1 == 23) ? 23 : _port.pin2;
-  return MIC_WIRES_SWAPPED ? white : yellow;
+  if (MIC_WIRES_SWAPPED) {
+    return whitePin();
+  }
+  return yellowPin();
 }
 
 int MicSensor::clockPin() const {
-  int yellow = (_port.pin1 == 23) ? 33 : _port.pin1;
-  int white = (_port.pin1 == 23) ? 23 : _port.pin2;
-  return MIC_WIRES_SWAPPED ? yellow : white;
+  if (MIC_WIRES_SWAPPED) {
+    return yellowPin();
+  }
+  return whitePin();
 }
 
 bool MicSensor::begin() {

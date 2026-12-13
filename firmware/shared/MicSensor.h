@@ -56,6 +56,8 @@ protected:
   long defaultHigh() const override { return 650; }   // -25 dB: a clap nearby (a guess)
 
 private:
+  int yellowPin() const;                              // the unit's yellow and white wires, in this port
+  int whitePin() const;
   int dataPin() const;
   int clockPin() const;
   bool startHardware();

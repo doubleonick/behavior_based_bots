@@ -40,6 +40,7 @@
 // #define BUTTON_PIN 22
 
 const int MATRIX_PIN = 27;
+const int LED_BRIGHTNESS = 20;        // 0 to 255; keep low: the matrix is very bright and gets warm
 CRGB leds[25];
 CRGB keyLed[1];                       // the key's own LED
 
@@ -61,7 +62,7 @@ void setup() {
   pinMode(BUTTON_PIN, INPUT_PULLUP);  // the pull-up holds it HIGH until pressed
   FastLED.addLeds<WS2812, MATRIX_PIN, GRB>(leds, 25);
   FastLED.addLeds<SK6812, LED_PIN, GRB>(keyLed, 1);
-  FastLED.setBrightness(20);          // the matrix and the key's LED both
+  FastLED.setBrightness(LED_BRIGHTNESS);   // the matrix and the key's LED both
 }
 
 void loop() {

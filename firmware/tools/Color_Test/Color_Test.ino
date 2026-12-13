@@ -60,6 +60,8 @@ const int BUTTON_PIN = 39;
 const int LED_BRIGHTNESS = 20;        // keep low: the matrix is very bright and gets warm
 
 // ---------- Hardware ----------
+// uint8_t is a whole number from 0 to 255: 8 bits, no minus sign ("u" = unsigned).
+// Its cousins work the same way: int16_t is -32768 to 32767, uint32_t is 0 to about 4 billion.
 const uint8_t HUB_ADDRESS = 0x70;
 const uint8_t COLOR_ADDRESS = 0x29;
 const uint8_t COMMAND = 0x80;         // added to every register number

@@ -6,7 +6,7 @@
 [  0.00s] Key assumed on Port A (press it once so Val knows which pin is the button)
 [  0.00s] Key assumed on Port C (press it once so Val knows which pin is the button)
 [  0.00s] Hierarchy (top first): Escape front collision -> Avoid object -> Approach light -> Cruise straight
-distL  1500  distR  1500  lightL  3000  keys --  | starting
+[  0.50s] distL  1500  distR  1500  lightL  3000  keys --  | starting
 [  1.00s] distL  1500  distR  1500  lightL  3000  keys --  | starting
 [  1.50s] distL  1500  distR  1500  lightL  3000  keys --  | starting
 [  2.00s] distL  1500  distR  1500  lightL  3000  keys --  | starting
