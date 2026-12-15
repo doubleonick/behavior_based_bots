@@ -11,8 +11,10 @@ const ROBOT = Object.freeze({
   // Each step closes this much of the gap between the wheel's speed and the speed asked
   // for: 0 never moves, 1 jumps at once. With 20 ms steps it is most of the way in
   // about 0.3 s.
-  // Unit: share of the gap, each step. Source: chosen in MotionServo; the 0.3 s ramp
-  // matches the ruler clip IMG_2287 (2026-12-11).
+  // Unit: share of the gap, each step. Source: chosen in MotionServo. Corrected
+  // 2026-12-15: on its own this eases from 10% to 90% in about 0.27 s, but the ruler
+  // clip IMG_2287 shows about 0.6 s on the real Val (the servo and Val's weight add to
+  // it; measured with tools/video/ruler_speed.py).
   SERVO_SMOOTHING: 0.15,
   // The angle that tells a continuous servo to stand still; further from it is faster.
   // Unit: degrees. Source: docs/hardware.md, tested on the Atom Motion.

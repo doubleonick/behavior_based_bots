@@ -17,7 +17,14 @@
 
    `--floor` takes a still of the empty floor for the pool (better when Val starts
    in the light). `--picture` draws the path with a dot every 0.2 s.
-4. The lesson page replays every other point of the path in its round lens; the
+4. **Speed** against a ruler (see `docs/measuring-val.md`):
+
+       python tools/video/ruler_speed.py step3.mp4 --still still.png --at 1.0
+       python tools/video/ruler_speed.py step3.mp4 --scale X1,Y1,X2,Y2 [--steady X0,Y0,X1,Y1]
+
+   The scale comes from two points on Val 110 mm apart (its back edge and the front of
+   its sensor), read off the still's grid. Needs numpy and opencv-python.
+5. The lesson page replays every other point of the path in its round lens; the
    mapping is in `track_clip.py`'s header.
 
 | clip | from | wire | what Val does |

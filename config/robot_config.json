@@ -19,7 +19,7 @@
           "value": 0.15,
           "unit": "share of the gap, each step",
           "why": "Each step closes this much of the gap between the wheel's speed and the speed asked for: 0 never moves, 1 jumps at once. With 20 ms steps it is most of the way in about 0.3 s.",
-          "source": "chosen in MotionServo; the 0.3 s ramp matches the ruler clip IMG_2287 (2026-12-11)",
+          "source": "chosen in MotionServo. Corrected 2026-12-15: on its own this eases from 10% to 90% in about 0.27 s, but the ruler clip IMG_2287 shows about 0.6 s on the real Val (the servo and Val's weight add to it; measured with tools/video/ruler_speed.py)",
           "for": ["firmware", "web"]
         },
         {

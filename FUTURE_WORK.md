@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-15** · Measuring tools (see *Measuring the real Val* under Firmware): `SPEED_STEPS 1` in Val_Vehicle (nine fixed speeds, one per short press); `tools/video/ruler_speed.py` (speed from a ruler clip); printable lamp sheets; `docs/measuring-val.md`. **Correction:** the real Val ramps up in about 0.6 s, not the firmware's 0.27 s.
 - **2026-12-13** · Reality-gap plan, owner's answers: Val_Vehicle first; the C++ is what gets taught (the JS twin is for parity); pulse drive stays in the Try windows, and the owner will film both pulse shapes against the ruler. See *Answers so far* in `docs/reality-gap-plan.md`.
 - **2026-12-13** · `docs/reality-gap-plan.md`: a proposed plan (no code yet) for making digital Val behave like the real one. Measure first; one brain written twice (C++ and JS) with parity tests; simulated sensor and servo from measurements; common CSV logs and a scorecard. Seven questions for the owner at the end.
 - **2026-12-13** · Shared numbers (see *One set of numbers* under Firmware): `config/robot_config.json` holds the servo easing, button times and face timing, plus Val's measured length and speed; `tools/gen_config.py` writes them into the firmware (`robot_config.h`) and the web (`robot_config.js`, with `Palette.h`'s colours). The firmware and the mock-up now read them from there. Behaviour unchanged.
@@ -796,6 +797,24 @@ A web interface that carries the instructions, with a game/story layer:
   `tools/RFID_Test` sketch.
 
 ## Firmware
+
+- **Measuring the real Val (2026-12-15).** Stage 1 of `docs/reality-gap-plan.md`; how-to in
+  `docs/measuring-val.md`. New: `SPEED_STEPS 1` in Val_Vehicle, a measuring mode. After the hello,
+  each short press waits 1 s then drives at the next of 5, 10, 15, 20, 30, 40, 50, 70, 100% for
+  3 s; dots on the matrix show the step (white waiting, amber driving); a long press goes
+  back to step 1. Host test `vehicle_speed_steps`. `tools/video/ruler_speed.py`: speed from a
+  clip, scaled by Val's own 110 mm (two points read off a gridded still), optional steadying
+  against the ruler; frames where the lamp washes out part of the blue battery are left out
+  (their centres jumped and gave 270 mm/s peaks). On IMG_2287 it gives a top speed of 118 mm/s
+  (config: 115). `tools/measuring/lamp_sheets.py`: lamp card (true size, lines at 0/30/60/90°),
+  record sheet, scale check; PDFs in `docs/measuring/`.
+  **Correction (ramp):** `robot_config.json` said the clip's ramp "matches" the firmware's
+  easing. It doesn't: the easing alone goes from 10% to 90% in about 0.27 s, and IMG_2287 shows
+  about 0.63 s up and 0.47 s down. The script's 0.1 s smoothing widens that only a little. The
+  servo and Val's weight probably add the rest (confidence medium: one clip). Not changed in the
+  model yet; the speed-step clips will show it again at other speeds. **Not tested on the
+  robot:** the speed-step mode (host test only); the pulse counting in ruler_speed.py (no pulse
+  clip yet).
 
 - **One set of numbers for the real and the digital Val (2026-12-13).** Step 2 of
   closing the reality gap. `config/robot_config.json` holds each shared number with its

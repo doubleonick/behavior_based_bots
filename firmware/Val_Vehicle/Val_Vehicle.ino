@@ -208,6 +208,15 @@ const uint8_t LED_BRIGHTNESS = 20;    // keep low: the matrix is very bright and
 #define PULSE_SHAPE PulseDrive::ON_OFF   // ON_OFF (same average speed) or PUSH_GLIDE (gentler, slower)
 #endif
 
+// Speed steps: a MEASURING mode (2026-12-15), for filming Val against a ruler.
+// 1 = no setup and no wiring: each short press drives the wheel at the next speed in
+// SPEED_STEPS_LIST for SPEED_STEP_MS, then stops. The matrix shows which step is next
+// (one dot per step; amber while driving). A long press goes back to step 1.
+// The wheel turns the way the last setup's mount screen said. See docs/measuring-val.md.
+#ifndef SPEED_STEPS
+#define SPEED_STEPS 0
+#endif
+
 const unsigned long UNSURE_AFTER_MS = 30000;   // no activity for this long -> Unsure
 const unsigned long ASLEEP_AFTER_MS = 60000;   // ... and this long in total -> Asleep
 const unsigned long SURPRISE_MS     = 3300;    // how long Val looks surprised at a new sensor
@@ -995,11 +1004,88 @@ void setup() {
   lastActivityMs = millis();
 }
 
+// ---------- Speed steps (the measuring mode, SPEED_STEPS 1) ----------
+const float SPEED_STEPS_LIST[] = {0.05f, 0.10f, 0.15f, 0.20f, 0.30f, 0.40f, 0.50f, 0.70f, 1.00f};
+const int SPEED_STEP_COUNT = sizeof(SPEED_STEPS_LIST) / sizeof(SPEED_STEPS_LIST[0]);
+const unsigned long SPEED_STEP_WAIT_MS = 1000;   // after the press: time to take your hand away
+const unsigned long SPEED_STEP_MS = 3000;        // how long each speed runs
+
+int speedStep = 0;                 // which step runs next (0 = the first)
+bool speedStepRunning = false;     // true from the press until the step has finished
+unsigned long speedStepPressMs = 0;
+bool speedStepsGreeted = false;    // the hello has finished
+bool speedStepShownAmber = false;  // the dots have turned amber for this step
+const CRGB STEP_WAITING = CRGB(180, 180, 200);   // Palette's white: the next step, waiting
+const CRGB STEP_DRIVING = CRGB(255, 110, 0);     // Palette's amber: driving
+
+// One dot per step, in reading order: step 3 = three dots
+void drawSpeedStep(int step, const CRGB& colour) {
+  FastLED.clear(false);             // all off (shown below)
+  for (int n = 0; n <= step; n++) {
+    leds[n] = colour;
+  }
+  FastLED.show();
+}
+
+void speedStepsLoop() {
+  // ---- SENSE: the button ----
+  Button::Event press = button.update(false);
+
+  // ---- PROCESS and ACT ----
+  if (!speedStepsGreeted) {
+    face.update();                 // let Val say hello first
+    if (!face.isTalking()) {
+      speedStepsGreeted = true;
+      Serial.printf("Speed steps: %d steps of %lu ms. Short press: run the next step. Long press: back to step 1.\n",
+                    SPEED_STEP_COUNT, SPEED_STEP_MS);
+      drawSpeedStep(speedStep, STEP_WAITING);
+    }
+  } else if (!speedStepRunning) {
+    if (press == Button::LONG_PRESS) {
+      speedStep = 0;
+      Serial.println("Back to step 1");
+      drawSpeedStep(speedStep, STEP_WAITING);
+    } else if (press == Button::SHORT_PRESS) {
+      speedStepRunning = true;
+      speedStepShownAmber = false;
+      speedStepPressMs = millis();
+    }
+  } else {
+    unsigned long since = millis() - speedStepPressMs;
+    float amount = SPEED_STEPS_LIST[speedStep];
+    if (since < SPEED_STEP_WAIT_MS) {
+      servo.drive(0);              // waiting for your hand to move away
+    } else if (since < SPEED_STEP_WAIT_MS + SPEED_STEP_MS) {
+      if (!speedStepShownAmber) {
+        drawSpeedStep(speedStep, STEP_DRIVING);
+        speedStepShownAmber = true;
+      }
+      servo.drive(amount);
+    } else {
+      servo.drive(0);
+      Serial.printf("step %d of %d: %.0f%% for %lu ms, servo at %d deg\n", speedStep + 1, SPEED_STEP_COUNT,
+                    amount * 100, SPEED_STEP_MS, servo.angle());
+      speedStepRunning = false;
+      speedStep = speedStep + 1;
+      if (speedStep >= SPEED_STEP_COUNT) {
+        speedStep = 0;             // all done: start again
+        Serial.println("All steps done. The next press runs step 1.");
+      }
+      drawSpeedStep(speedStep, STEP_WAITING);
+    }
+  }
+  servo.update();                  // the servo eases towards its speed, as in a normal run
+}
+
 // Every pass through loop() does three things, like every robot:
 //   SENSE   read the sensors and the button
 //   PROCESS decide what to do
 //   ACT     drive the wheels, show it on the matrix, print to Serial
 void loop() {
+#if SPEED_STEPS
+  speedStepsLoop();                // the measuring mode replaces everything below
+  return;
+#endif
   // ---- SENSE: every sensor, then the button ----
   // Sensors keep reading all the time, so the setup meter is live
   for (int i = 0; i < PORT_COUNT; i++) {

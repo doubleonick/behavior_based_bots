@@ -1,0 +1,65 @@
+[  0.00s] Atom Motion found (SDA=G25, SCL=G21)
+[  3.48s] Speed steps: 9 steps of 3000 ms. Short press: run the next step. Long press: back to step 1.
+   >> t=3.48s matrix: 1 dot(s), white
+   >> t=4.50s servo 90 deg
+   >> t=5.00s servo 90 deg
+   >> t=5.50s servo 90 deg
+   >> t=6.00s servo 90 deg
+   >> t=6.20s matrix: 1 dot(s), amber
+   >> t=6.50s servo 94 deg
+   >> t=7.00s servo 94 deg
+   >> t=7.50s servo 94 deg
+   >> t=8.00s servo 95 deg
+   >> t=8.50s servo 95 deg
+   >> t=9.00s servo 95 deg
+[  9.20s] step 1 of 9: 5% for 3000 ms, servo at 95 deg
+   >> t=9.20s matrix: 2 dot(s), white
+   >> t=9.50s servo 90 deg
+   >> t=10.00s servo 90 deg
+   >> t=10.50s servo 90 deg
+   >> t=11.00s servo 90 deg
+   >> t=11.20s matrix: 2 dot(s), amber
+   >> t=11.50s servo 98 deg
+   >> t=12.00s servo 99 deg
+   >> t=12.50s servo 99 deg
+   >> t=13.00s servo 99 deg
+   >> t=13.50s servo 99 deg
+   >> t=14.00s servo 99 deg
+[ 14.20s] step 2 of 9: 10% for 3000 ms, servo at 99 deg
+   >> t=14.20s matrix: 3 dot(s), white
+   >> t=14.50s servo 91 deg
+   >> t=15.00s servo 90 deg
+   >> t=15.50s servo 90 deg
+   >> t=16.00s servo 90 deg
+   >> t=16.20s matrix: 3 dot(s), amber
+   >> t=16.50s servo 102 deg
+   >> t=17.00s servo 103 deg
+   >> t=17.50s servo 103 deg
+   >> t=18.00s servo 104 deg
+   >> t=18.50s servo 104 deg
+   >> t=19.00s servo 104 deg
+[ 19.20s] step 3 of 9: 15% for 3000 ms, servo at 104 deg
+   >> t=19.20s matrix: 4 dot(s), white
+   >> t=19.50s servo 91 deg
+   >> t=20.00s servo 90 deg
+   >> t=20.50s servo 90 deg
+[ 21.00s] [ 21.00s] Back to step 1
+   >> t=21.00s matrix: 1 dot(s), white
+   >> t=21.00s servo 90 deg
+   >> t=21.50s servo 90 deg
+   >> t=22.00s servo 90 deg
+   >> t=22.50s servo 90 deg
+   >> t=23.00s servo 90 deg
+   >> t=23.50s servo 90 deg
+   >> t=24.00s servo 90 deg
+   >> t=24.20s matrix: 1 dot(s), amber
+   >> t=24.50s servo 94 deg
+   >> t=25.00s servo 94 deg
+   >> t=25.50s servo 94 deg
+   >> t=26.00s servo 95 deg
+   >> t=26.50s servo 95 deg
+   >> t=27.00s servo 95 deg
+[ 27.20s] step 1 of 9: 5% for 3000 ms, servo at 95 deg
+   >> t=27.20s matrix: 2 dot(s), white
+   >> t=27.50s servo 90 deg
+LED frames shown: 99, checksum fe32a804

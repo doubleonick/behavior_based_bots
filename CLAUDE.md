@@ -21,7 +21,7 @@ convention yet.
 | path | holds |
 |---|---|
 | `firmware/shared/` | **the originals** of every class the sketches share |
-| `firmware/Val_Vehicle/` | Braitenberg vehicle: sensors wired +/−/off to one servo (S1); a wire can have one `Neuron` on the way for Vehicles 4 and 5 (a threshold, a favourite level, memory), set in the sketch or, with `NEURONS_IN_SETUP 1`, on Val's setup screens |
+| `firmware/Val_Vehicle/` | Braitenberg vehicle: sensors wired +/−/off to one servo (S1); a wire can have one `Neuron` on the way for Vehicles 4 and 5 (a threshold, a favourite level, memory), set in the sketch or, with `NEURONS_IN_SETUP 1`, on Val's setup screens; `SPEED_STEPS 1` is a measuring mode (short press: the next of nine fixed speeds for 3 s) |
 | `firmware/Val_Field/` | potential field: sensors push/pull by direction; two wheels (S1 left, S2 right); a Color Unit is one sensor with up to four wires (light, magenta, yellow, cyan), 3 on at once |
 | `firmware/Val_Brooks/` | subsumption test bench: behaviours in a fixed hierarchy, picked by uncommenting one `TEST_` line (and `BOTTOM`: wander or cruise); two wheels, ToF / Color pairs on a PaHub in Port B, left Key in Port A, right Key in Port C |
 | `firmware/tools/Unit_Tester/` | diagnostics: every port pin's reading and "is anything driving it?" on the matrix and Serial; a key LED test. Uses no shared files |
@@ -40,7 +40,9 @@ convention yet.
 | `docs/code-survey.md` | where the firmware's lines go, duplication, and a proposed tidy-up plan |
 | `docs/reality-gap-plan.md` | the proposed plan for making digital Val behave like the real one (2026-12-13; awaiting the owner) |
 | `web/` | the web guide: `OUTLINE.md` (its structure and design principle); `guide/` (the guide itself: cover to waypoint 1, with its LEGO-style build made of reusable modules in `content/builds.js`; style in `style/`, words in `content/`, drawings in `art/`); `mockups/v1-lesson/` (design canvas source of the Vehicle 1 lesson mock-up); `mockups/setup/` (click-through mock-ups of setup screens and displays on the 5x5 matrix); `mockups/guide/` (the guide's opening sequence, the notebook cover and its restyle, the Ci icon and wordmark, the front and back covers, Vehicle 1's setup cards); `reference/notebook/` (photos of the owner's notebook, the look's reference); `media/v1/` (Val's V1 clips) |
-| `tools/video/` | phone clip to guide: `convert_clip.sh` (HDR to web MP4, trim, turn), `track_clip.py` (Val's path and the pool of light) |
+| `tools/video/` | phone clip to guide: `convert_clip.sh` (HDR to web MP4, trim, turn), `track_clip.py` (Val's path and the pool of light), `ruler_speed.py` (Val's speed from a clip beside a ruler, scaled by Val's own length: top speed, ramps, pushes a second) |
+| `tools/measuring/` | `lamp_sheets.py`: the printed lamp card, record sheet and scale check for measuring the light round the lamp (PDFs in `docs/measuring/`) |
+| `docs/measuring-val.md` | how to measure the real Val for the digital one: speed steps, the light round the lamp, noise, straightness, the pulse drives |
 | `FUTURE_WORK.md` | plans, open questions, and records of things dropped or corrected |
 
 Shared classes: `Canvas` (the 5x5 picture every display draws on, and `FrameTimer`),
