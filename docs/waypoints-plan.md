@@ -29,7 +29,7 @@ the mock-up. Digital Val is in three separate places that don't share code:
 |---|---|---|---|---|
 | 0 | Meet Val | one Atom, no sensor | ready | `face.js`: true to the firmware |
 | 1 | Vehicle 1: jellies, woodlouse | one module, a light sensor; pulse and regular drive | ready | tray.js (pulse, too fast); mock-up (regular, measured) |
-| 2 | 2a flatworm, 2b hatchling | two modules joined, two DLights | ready; **the join isn't designed** | tray.js |
+| 2 | 2a flatworm, 2b hatchling | two modules joined, two DLights | ready (the join is designed: the owner's CAD, not yet in the repo) | tray.js |
 | 3 | 3a roundworm, 3b hummingbird, 3c earthworm | two ToF / two DLights / DLight + Color Unit down | ready; setups unverified | scenes.js |
 | 4 | sea hare: habituation | two modules, a habituating wire | **not in the firmware**; behaviour undecided | scenes.js |
 | 5 | toad, tick: Vehicle 4 | two modules, a nerve cell on the wire | ready (`Neuron`, `NEURONS_IN_SETUP`) | scenes.js |
@@ -114,7 +114,7 @@ along, and doing it fully shows what every later waypoint will need.
 5. Run waypoint 1 both ways, end to end, with a child if possible. Fix what that shows.
 
 **Phase 2: the two-module waypoints (2, 3, 5).** One brain already covers them. They need
-the join designed, the two-wheel turning measured (wheelbase, how much the two servos
+the join's CAD brought into the repo (designed by the owner), the two-wheel turning measured (wheelbase, how much the two servos
 differ), and sensor models for distance (3a) and colour from above (3c). Habitats and
 cards for each.
 
@@ -154,3 +154,10 @@ Val where theirs isn't enough. The guide should say up front which kit each wayp
    off switch and the hidden presets for you to choose from, before Phase 3?
 7. **"Explorer":** shall I add it to the expedition glossary and use it in the guide's
    words for parents and in the docs?
+
+## Decided (owner, 2026-12-15)
+
+- **Waypoint 1 first**, all the way through both ways: its infrastructure and patterns
+  carry the other waypoints and keep the notebook consistent.
+- **The two-module join is designed:** the owner's minimalist CAD, on another machine,
+  not yet in `cad/`. (The plan had wrongly listed it as undesigned.)
