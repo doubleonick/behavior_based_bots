@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-15** · Roadmap, owner: habitats in two layers (a reference habitat per waypoint, built in the development space; a household's adjusted copy later), reference habitats first. What to record: `docs/measuring-val.md`, H.
 - **2026-12-15** · Roadmap, owner: waypoint 1 first, all the way through both ways. **Correction:** the two-module join is designed (the owner's CAD, on another machine, not yet in `cad/`); the plan had listed it as undesigned.
 - **2026-12-15** · `docs/waypoints-plan.md`: a roadmap (proposal, no code) for waypoints 0 to 8 done with either Val. Shared habitat definitions (and printable habitat cards), one trial record whichever Val ran it, realism levels 1 to 4 (target: level 2 everywhere), six workstreams, waypoint 1 first as the pattern. Seven questions for the owner. "Explorer" is the owner's word for the person using the guide.
 - **2026-12-15** · Measuring tools (see *Measuring the real Val* under Firmware): `SPEED_STEPS 1` in Val_Vehicle (nine fixed speeds, one per short press); `tools/video/ruler_speed.py` (speed from a ruler clip); printable lamp sheets; `docs/measuring-val.md`. **Correction:** the real Val ramps up in about 0.6 s, not the firmware's 0.27 s.

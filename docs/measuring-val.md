@@ -15,6 +15,7 @@ changes speed more than anything else.
 | C | how jumpy the readings are | Light_Test (or the sensor's example) | 5 min |
 | D | how straight Val runs | phone, 1 m of floor | 5 min |
 | E | the two pulse drives | `PULSE_DRIVE 1`, ruler, phone | 10 min |
+| H | a reference habitat | tape measure, phone, the lamp sheets | 20 min |
 
 ---
 
@@ -111,3 +112,44 @@ dim light:
 
 Leave `PULSE_BEATS_AT_FULL` at 1.6. The script reports pushes a second and the speed in and
 between pushes, for the guide's Try windows.
+
+## H. Recording a reference habitat (added 2026-12-15)
+
+Each waypoint has one reference habitat, built in the development space (see
+`docs/waypoints-plan.md`). Its record becomes the waypoint's habitat definition: what digital
+Val lives in, and what the habitat card asks a household to build. Measure in cm from one
+corner of the floor area (call it the back-left corner, as seen from where you stand).
+
+**The floor**
+- The usable area, width x depth, and what bounds it (boards, books, a wall, nothing: Val
+  drives off).
+- What it's made of (wood, tile, carpet, paper, a mat) and its colour.
+
+**Each lamp**
+- What it is (desk lamp, clip lamp, torch), the bulb (LED or not, watts or lumens if printed,
+  warm or cool white).
+- Where: the spot on the floor straight under the bulb (from the corner), the bulb's height
+  above the floor, and whether it points straight down or tilts (and which way).
+
+**Each object** (box, tape, wall)
+- What it is, its size, where its corners are, and its colour.
+
+**The room**
+- Other lights on or off; a window, and whether the curtains are drawn; the time of day.
+
+**Photos**
+- One straight down over the whole area (stand on a chair or tape the phone to a broom
+  handle), one from the side showing the lamp's height. Put a ruler or the lamp card in each.
+
+**The light**
+- Page 1 of the lamp sheets under the lamp, and B above (the readings at each distance and
+  angle).
+- The edge of the visible pool of light: a piece of tape where it fades, on the 0° and 90°
+  lines and their opposites, with each distance from the cross.
+
+**The trials you ran**
+- Where Val started and which way it faced, and where it stopped (a photo of the floor
+  with tape marks works). These become the reference trials digital Val is checked against.
+
+A photo of a filled-in page is fine; so is a voice-note typed up. Claude turns it into the
+habitat definition and a drawing for you to check.

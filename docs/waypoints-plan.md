@@ -167,3 +167,11 @@ Val where theirs isn't enough. The guide should say up front which kit each wayp
   its ring) and the end pin. The outcome ("in the dark", ...) is **worked out from where
   the end pin lands**, never picked from a list. Open: what "in the light" is judged
   against for physical Val (proposed: the explorer traces their pool of light's edge once).
+- **Habitats come in two layers.** Each waypoint has one **reference habitat**, built by
+  the owner in the development space, so its numbers come from a real setup tested with
+  Val; it is what digital Val lives in and what the habitat card asks a household to aim
+  for. A household's copy will differ (lamp, floor size, flooring); their drawing starts
+  as the reference and they adjust only what decides the outcome (where the lamp is, the
+  floor's size, the edge of their pool of light). **Order (owner, 2026-12-15): the
+  reference habitats first; what a household can do comes after.** What to record for a
+  reference habitat: `docs/measuring-val.md`, *Recording a reference habitat*.
