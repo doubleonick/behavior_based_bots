@@ -175,3 +175,10 @@ Val where theirs isn't enough. The guide should say up front which kit each wayp
   floor's size, the edge of their pool of light). **Order (owner, 2026-12-15): the
   reference habitats first; what a household can do comes after.** What to record for a
   reference habitat: `docs/measuring-val.md`, *Recording a reference habitat*.
+- **Waypoint 1 uses the pulse drive (the jelly's), for both Vals** (owner, 2026-12-15).
+  Physical Val is flashed with `PULSE_DRIVE 1` for waypoint 1. The shape is still open:
+  the guide's Try windows push and glide, the firmware's default is on and off; the
+  owner's two pulse clips decide, then both Vals use the same one. The guide's pulsing
+  Val also lacks the servo's easing; the shared brain and servo fix that.
+- **The two formats are drafted:** `docs/habitats-and-trials.md` (habitat definition, trial
+  record), with waypoint 1's stand-in values from the mock-up.
