@@ -1,6 +1,7 @@
 # Closing the reality gap: a plan (2026-12-13)
 
-**Status: a proposal for the owner. No code for it yet.**
+**Status: a proposal for the owner. No code for it yet.** Since 2026-12-15 it is workstream D of
+`docs/waypoints-plan.md`, which sets the order.
 
 The aim: what digital Val does in the guide is what the real Val does on the floor, close
 enough that a child's prediction tested on one holds on the other. Where they still differ,

@@ -38,7 +38,8 @@ convention yet.
 | `tests/host/` | runs the real sketches against fake hardware |
 | `docs/hardware.md` | pins, Motion registers, sensor chip IDs, port limits, quirks |
 | `docs/code-survey.md` | where the firmware's lines go, duplication, and a proposed tidy-up plan |
-| `docs/reality-gap-plan.md` | the proposed plan for making digital Val behave like the real one (2026-12-13; awaiting the owner) |
+| `docs/waypoints-plan.md` | the roadmap (2026-12-15, a proposal): waypoints 0 to 8 doable with digital or physical Val, shared habitat definitions and trial records, realism levels, workstreams and phases |
+| `docs/reality-gap-plan.md` | the digital-Val engine part of that roadmap (2026-12-13) |
 | `web/` | the web guide: `OUTLINE.md` (its structure and design principle); `guide/` (the guide itself: cover to waypoint 1, with its LEGO-style build made of reusable modules in `content/builds.js`; style in `style/`, words in `content/`, drawings in `art/`); `mockups/v1-lesson/` (design canvas source of the Vehicle 1 lesson mock-up); `mockups/setup/` (click-through mock-ups of setup screens and displays on the 5x5 matrix); `mockups/guide/` (the guide's opening sequence, the notebook cover and its restyle, the Ci icon and wordmark, the front and back covers, Vehicle 1's setup cards); `reference/notebook/` (photos of the owner's notebook, the look's reference); `media/v1/` (Val's V1 clips) |
 | `tools/video/` | phone clip to guide: `convert_clip.sh` (HDR to web MP4, trim, turn), `track_clip.py` (Val's path and the pool of light), `ruler_speed.py` (Val's speed from a clip beside a ruler, scaled by Val's own length: top speed, ramps, pushes a second) |
 | `tools/measuring/` | `lamp_sheets.py`: the printed lamp card, record sheet and scale check for measuring the light round the lamp (PDFs in `docs/measuring/`) |
