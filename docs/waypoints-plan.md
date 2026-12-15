@@ -161,3 +161,9 @@ Val where theirs isn't enough. The guide should say up front which kit each wayp
   carry the other waypoints and keep the notebook consistent.
 - **The two-module join is designed:** the owner's minimalist CAD, on another machine,
   not yet in `cad/`. (The plan had wrongly listed it as undesigned.)
+- **Physical trials are recorded with pins**, as digital ones are: on a cartoon, top-down
+  drawing of the explorer's own setup (the notebook's ink and wash, drawn from the same
+  habitat definition as the habitat card), the explorer places the start pin (and turns
+  its ring) and the end pin. The outcome ("in the dark", ...) is **worked out from where
+  the end pin lands**, never picked from a list. Open: what "in the light" is judged
+  against for physical Val (proposed: the explorer traces their pool of light's edge once).
