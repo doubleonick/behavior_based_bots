@@ -25,12 +25,13 @@
       + - x   the wire's sign               short press: the next one     long press: yes
       moon    cover the sensor (dark)       long press
       sun     shine a light on it (bright)  long press
-    The screens, the face and the button are in ValBox, a library kept out of sight
-    (firmware/libraries/ValBox). It only fills in the four "setup" variables below.
+    The screens, the face and the button are in ValBox, kept out of sight in this
+    sketch's src/ValBox folder (the Arduino IDE compiles it but doesn't show it as
+    tabs). It only fills in the four "setup" variables below.
 
-  Needs: the ValBox library (in firmware/libraries) and FastLED.
+  Needs: FastLED, and the M5Stack board package (M5Atom). Nothing else to install.
 */
-#include <ValBox.h>
+#include "src/ValBox/ValBox.h"   // in this sketch's src folder: compiled, but not shown as a tab
 
 // ---------------------------------------------------------------------
 //  Settings

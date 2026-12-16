@@ -29,7 +29,6 @@ TESTS = {"vehicle": "Val_Vehicle", "vehicle_emotions": "Val_Vehicle", "vehicle_u
          "field": "Val_Field",
          "field_hub": "Val_Field", "field_color": "Val_Field", "brooks": "Val_Brooks", "brooks_keys": "Val_Brooks", "unit_tester": "tools/Unit_Tester",
          "w1_vehicle1": "waypoints/W1_Vehicle1"}
-LIBRARIES = FIRMWARE / "libraries"
 
 
 def normalise(text):
@@ -94,16 +93,6 @@ def join_tabs(sketch_dir, out_dir):
     (out_dir / "sketch_tabs.cpp").write_text("\n".join(lines))
 
 
-def libraries_used(sketch_dir):
-    """Libraries of our own (firmware/libraries/<name>) that the sketch #includes"""
-    used = []
-    for ino in sketch_dir.glob("*.ino"):
-        for name in re.findall(r"#include\s*<(\w+)\.h>", ino.read_text()):
-            if (LIBRARIES / name / "src").is_dir() and name not in used:
-                used.append(name)
-    return used
-
-
 def run(test, sketch, update):
     folder = HERE / test
     sketch_dir = FIRMWARE / sketch
@@ -115,9 +104,8 @@ def run(test, sketch, update):
         return False
     sources = [str(p) for p in sorted(sketch_dir.glob("*.cpp"))]
     includes = ["-I", str(folder / "stub"), "-I", str(sketch_dir)]
-    for library in libraries_used(sketch_dir):
-        includes += ["-I", str(LIBRARIES / library / "src")]
-        sources += [str(p) for p in sorted((LIBRARIES / library / "src").glob("*.cpp"))]
+    # The IDE also compiles everything in the sketch's src/ folder (not shown as tabs)
+    sources += [str(p) for p in sorted((sketch_dir / "src").rglob("*.cpp"))]
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp) / "test"
         if len(list(sketch_dir.glob("*.ino"))) > 1:

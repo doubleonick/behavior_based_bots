@@ -11,6 +11,8 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-16** · Simpler code: no install step (owner). ValBox moved from a library (`firmware/libraries/`) into the sketch's own `src/ValBox/` folder: the Arduino IDE compiles a sketch's `src/` but opens no tabs for it, so students see three tabs and nothing needs installing. Originals in `firmware/shared/`, synced in.
+
 - **2026-12-16** · **Simpler code** (owner): students got lost in object-oriented code on another project, so Val's sensing, deciding and servo commands are to be plain, close to the Arduino libraries. Branch `code-simplification`: a mock-up of waypoint 1 as its own sketch (`firmware/waypoints/W1_Vehicle1/`) and the ValBox library for what stays out of sight. Owner's choices: sensors found the "middle way" (the box says which kind is in which port; reading is plain code), sketches split by waypoint. Phase 1 of the roadmap waits on this. See *Simpler code* under Firmware.
 
 - **2026-12-16** · Phase 1, step 2 (see `docs/reality-gap-plan.md`, Stages 2 and 3): Val_Vehicle's deciding moved into `VehicleBrain.h/.cpp` (`decideSpeed`, readings in, wheel speed out; no behaviour change, host tests and LED checksums identical). Its JS twin `web/brain/vehicleBrain.js`, and `tests/brain/` (11 stories, C++ and JS must agree; part of `tests/host/run.py`). The brain sits in Val_Vehicle, not `shared/`, beside `Connection.h` and `Neuron.h`. Not yet built for the robot.
@@ -817,13 +819,15 @@ A web interface that carries the instructions, with a game/story layer:
   waypoint. Done (mock-up): `firmware/waypoints/W1_Vehicle1/` (main tab with `loop()` as
   SENSE / PROCESS / ACT in about 25 lines; `Senses` tab: DLight, Color Unit and Light Unit
   read with `Wire1` / `analogRead`; `Wheel` tab: easing, the jelly's pushes, the `Wire` message
-  to the Motion) and `firmware/libraries/ValBox/` (face, spikes, setup screens, button,
+  to the Motion) and ValBox (face, spikes, setup screens, button,
   finder, saving; a plain-number interface; the sketch owns the setup's variables and the
   box fills them in). Kept out of the mock-up for now: a sensor plugged in while running
   (Val_Vehicle's surprise), neurons, the Key, PaHub. Host test `w1_vehicle1`; against
   Val_Vehicle with the same story the wheel matches within about a degree. Not yet built
-  for the robot. Open: whether ValBox as a library (an extra install step for a family)
-  is right; how the JS twin and `tests/brain/` follow the plain C++ (they test readings
+  for the robot. **Changed the same day (owner: no install step):** ValBox was first an
+  Arduino library in `firmware/libraries/`, which a family would have had to install; it
+  now sits in the sketch's own `src/ValBox/` folder (compiled by the IDE, not opened as
+  tabs), synced from `firmware/shared/` like any shared file. Open: how the JS twin and `tests/brain/` follow the plain C++ (they test readings
   in, speed out, so they carry over); what happens to Val_Vehicle / Field / Brooks.
 
 - **Measuring the real Val (2026-12-15).** Stage 1 of `docs/reality-gap-plan.md`; how-to in

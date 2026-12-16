@@ -16,24 +16,22 @@ Each sketch has a few tabs:
 - **Wheel:** the drive (easing, the jelly's pushes) and the `Wire` message to the Atom Motion.
 
 The face, the setup screens, the button, finding which sensor is in which port, and
-remembering the setup are kept out of sight in the **ValBox** library
-(`firmware/libraries/ValBox/`). It talks to the sketch only in plain numbers: the
+remembering the setup are kept out of sight in **ValBox**, in each sketch's own
+`src/ValBox/` folder. The Arduino IDE compiles everything in a sketch's `src/` folder but
+opens only the files beside the `.ino` as tabs, so a student sees just the three tabs, and
+there is nothing to install. It talks to the sketch only in plain numbers: the
 sketch hands it readings and the button; its setup screens fill in the sketch's own
 `wireSign`, `darkReading`, `brightReading` and `wheelDirection`.
 
 ## Building
 
-The Arduino IDE has to find ValBox. Either:
+Open the `.ino` in the Arduino IDE and upload, as for any sketch. Needs FastLED and the
+M5Stack board package (M5Atom), as the other sketches do. No library to install.
 
-- set **File > Preferences > Sketchbook location** to this repo's `firmware` folder (its
-  `libraries` folder is then found by itself), or
-- copy `firmware/libraries/ValBox` into your own `Arduino/libraries` folder, or
-- with arduino-cli: `arduino-cli compile --libraries firmware/libraries ...`.
-
-Also needs FastLED, and the M5Stack board package (M5Atom).
-
-ValBox's copies of the shared classes (Face, Canvas, ...) are kept in step by
-`firmware/sync_shared.py`, like the sketches' copies. Edit `firmware/shared/`, never the copies.
+Everything in `src/ValBox/` is a copy, kept in step by `firmware/sync_shared.py`
+(originals in `firmware/shared/`, including `ValBox.h` / `.cpp`). Edit the originals,
+never the copies. A new waypoint sketch gets its own `src/ValBox/` (copy it in once, add
+the folder to `SKETCHES` in `sync_shared.py`).
 
 ## Tested
 

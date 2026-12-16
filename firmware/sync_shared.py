@@ -20,7 +20,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SHARED = ROOT / "shared"
 SKETCHES = ["Val_Vehicle", "Val_Field", "Val_Brooks",
-            "libraries/ValBox/src"]   # the box the waypoint sketches use (code-simplification trial)
+            # the waypoint sketches (code-simplification trial): their ValBox lives in src/ValBox,
+            # where the Arduino IDE compiles it without showing it as tabs
+            "waypoints/W1_Vehicle1/src/ValBox"]
 
 
 def main():

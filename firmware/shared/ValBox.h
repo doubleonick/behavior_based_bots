@@ -18,7 +18,10 @@
   variables (wireSign, darkReading, brightReading, wheelDirection).
 
   You don't need to read this box to understand what Val decides. You can, though:
-  it is all in this folder (firmware/libraries/ValBox/src).
+  it is all in the sketch's src/ValBox folder. The Arduino IDE compiles everything in
+  src/ but doesn't open it as tabs, so the sketch shows only its own three.
+  These files are copies: the originals are in firmware/shared/, copied in by
+  firmware/sync_shared.py. Edit the originals, never the copies.
 */
 #pragma once
 #include <Arduino.h>
