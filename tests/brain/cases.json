@@ -1,0 +1,88 @@
+{
+  "about": "Stories for Val_Vehicle's brain. Each case sets up the wires, then feeds readings over time; expect is the wheel speed after each step. Run by C++ (firmware/Val_Vehicle/VehicleBrain.cpp) and by JavaScript (web/brain/vehicleBrain.js); both must match expect, within 0.0001. Wire fields: weight (+1/-1), place (none / in_the_wire / against_the_wire), and for a neuron threshold, gain, time_ms, self, against. A reading is [in_use, is_bumper, felt].",
+  "cases": [
+    {
+      "story": "In the dark with a + wire, Val sits still.",
+      "wires": [{ "weight": 1 }],
+      "steps": [{ "ms": 0, "readings": [[true, false, 0]], "expect": 0 }]
+    },
+    {
+      "story": "Under the lamp with a + wire, Val goes full speed; halfway lit, half speed.",
+      "wires": [{ "weight": 1 }],
+      "steps": [
+        { "ms": 0, "readings": [[true, false, 1]], "expect": 1 },
+        { "ms": 20, "readings": [[true, false, 0.5]], "expect": 0.5 }
+      ]
+    },
+    {
+      "story": "A - wire on its own: full speed in the dark, stopped under the lamp.",
+      "wires": [{ "weight": -1 }],
+      "steps": [
+        { "ms": 0, "readings": [[true, false, 0]], "expect": 1 },
+        { "ms": 20, "readings": [[true, false, 0.3]], "expect": 0.7 },
+        { "ms": 40, "readings": [[true, false, 1]], "expect": 0 }
+      ]
+    },
+    {
+      "story": "A + wire and a - wire together: they pull against each other, and there is no head start.",
+      "wires": [{ "weight": 1 }, { "weight": -1 }],
+      "steps": [{ "ms": 0, "readings": [[true, false, 0.6], [true, false, 0.2]], "expect": 0.4 }]
+    },
+    {
+      "story": "A wire that isn't set up yet does nothing, even under the lamp.",
+      "wires": [{ "weight": -1 }, { "weight": 1 }],
+      "steps": [{ "ms": 0, "readings": [[false, false, 1], [false, false, 1]], "expect": 0 }]
+    },
+    {
+      "story": "The Key on a + wire: forwards until it is pressed, then backwards.",
+      "wires": [{ "weight": 1 }],
+      "steps": [
+        { "ms": 0, "readings": [[true, true, 0]], "expect": 1 },
+        { "ms": 20, "readings": [[true, true, 1]], "expect": -1 }
+      ]
+    },
+    {
+      "story": "The Key on a - wire: backwards until it is pressed, then forwards.",
+      "wires": [{ "weight": -1 }],
+      "steps": [
+        { "ms": 0, "readings": [[true, true, 0]], "expect": -1 },
+        { "ms": 20, "readings": [[true, true, 1]], "expect": 1 }
+      ]
+    },
+    {
+      "story": "A - light wire with a + Key: the Key doesn't count, so the light wire still gets its head start.",
+      "wires": [{ "weight": -1 }, { "weight": 1 }],
+      "steps": [{ "ms": 0, "readings": [[true, false, 0.5], [true, true, 0]], "expect": 1.5 }]
+    },
+    {
+      "story": "Vehicle 4b, a neuron in the wire: nothing gets through below its threshold, and above it the wheel speeds up over a moment.",
+      "wires": [{ "weight": 1, "place": "in_the_wire", "threshold": 0.5, "gain": 1, "time_ms": 100, "self": 0 }],
+      "steps": [
+        { "ms": 1000, "readings": [[true, false, 0.4]], "expect": 0 },
+        { "ms": 1100, "readings": [[true, false, 0.9]], "expect": 0.4 },
+        { "ms": 1150, "readings": [[true, false, 1]], "expect": 0.45 },
+        { "ms": 1200, "readings": [[true, false, 1]], "expect": 0.475 }
+      ]
+    },
+    {
+      "story": "Vehicle 4a, a neuron against the wire: Val likes one level of light best, and goes slower on either side of it.",
+      "wires": [{ "weight": 1, "place": "against_the_wire", "threshold": 0.5, "gain": 1, "time_ms": 0, "self": 0, "against": 2 }],
+      "steps": [
+        { "ms": 0, "readings": [[true, false, 0.3]], "expect": 0.3 },
+        { "ms": 20, "readings": [[true, false, 0.5]], "expect": 0.5 },
+        { "ms": 40, "readings": [[true, false, 0.7]], "expect": 0.3 },
+        { "ms": 60, "readings": [[true, false, 1]], "expect": 0 }
+      ]
+    },
+    {
+      "story": "Vehicle 5, a neuron that listens to itself: once the lamp has switched it on, it stays on in the dark.",
+      "wires": [{ "weight": 1, "place": "in_the_wire", "threshold": 0.5, "gain": 20, "time_ms": 0, "self": 1 }],
+      "steps": [
+        { "ms": 0, "readings": [[true, false, 0]], "expect": 0 },
+        { "ms": 20, "readings": [[true, false, 1]], "expect": 1 },
+        { "ms": 40, "readings": [[true, false, 0]], "expect": 1 },
+        { "ms": 60, "readings": [[true, false, 0]], "expect": 1 }
+      ]
+    }
+  ]
+}

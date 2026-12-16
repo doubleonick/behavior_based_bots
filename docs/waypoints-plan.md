@@ -106,7 +106,8 @@ along, and doing it fully shows what every later waypoint will need.
 1. Agree the habitat definition and the trial record, from what the mock-up already
    does. Make waypoint 1's habitat card.
 2. The vehicle brain in C++ (the version that is taught) and its JS twin, with parity
-   tests. Mock-up habitat on it.
+   tests. Mock-up habitat on it. *(2026-12-16: brain and twin done, parity tests pass;
+   next the pulse drive and servo easing in JS, then the mock-up habitat on them.)*
 3. Measurements for waypoint 1: speed steps, the lamp, the pulse clips. Digital Val to
    level 3 for waypoint 1.
 4. Bring the mock-up's build, setup and habitat into the guide's waypoint 1, with the

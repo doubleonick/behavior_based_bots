@@ -34,6 +34,7 @@
     ColorSensor.h / ColorSensor.cpp        light sensor
     DistanceSensor.h / DistanceSensor.cpp  distance sensor
     DLightSensor.h / DLightSensor.cpp      DLight (light in lux)
+    VehicleBrain.h / VehicleBrain.cpp      what Val decides: the wires added up
     Connection.h                           one wire from a sensor to the motor
     Neuron.h                               one nerve cell (Vehicles 4 and 5)
     Button.h                               short press / long press / hold
@@ -94,6 +95,7 @@
 #include "MicSensor.h"
 #include "Palette.h"
 #include "Connection.h"
+#include "VehicleBrain.h"
 #include "SetupMode.h"
 
 // ---------- Settings ----------
@@ -320,43 +322,20 @@ void printWiring();
 bool isSetUp(int i);
 
 // =====================================================================
-//  The wiring: add up what every wire delivers to the motor
+//  SENSE for the brain: what every wire feels this moment
 // =====================================================================
-// Each wire delivers weight x sensor value:
-//   excitatory (+1): more stimulus -> more speed
-//   inhibitory (-1): more stimulus -> less speed
-// If there are only inhibitory wires, the motor needs something to slow down
-// FROM, so it starts at full speed (bias = 1). Otherwise it starts at 0.
-// The key is different: it is a bumper, and drives the wheel itself (see below).
-float sumWires() {
-  bool anyExcitatory = false;
-  bool anyInhibitory = false;
-  float total = 0;
+// The brain itself (adding the wires up) is in VehicleBrain.h / .cpp.
+WireReading readings[PORT_COUNT];
 
+void readWires() {
   for (int i = 0; i < PORT_COUNT; i++) {
-    if (!isSetUp(i) || !wires[i].isActive()) {
-      continue;                        // a new sensor does nothing until it has been set up
-    }
-    if (wires[i].sensor == &key) {
-      // + wire: forwards (+1) until pressed, then backwards (-1). - wire: the opposite.
-      float pressed = wires[i].sensor->value();
-      total += wires[i].weight * (1 - 2 * pressed);
-      continue;                        // not counted for the bias
-    }
-    total += wires[i].output();
-    if (wires[i].weight > 0) {
-      anyExcitatory = true;
-    }
-    if (wires[i].weight < 0) {
-      anyInhibitory = true;
+    readings[i].inUse = isSetUp(i) && wires[i].isActive();   // a new sensor does nothing until set up
+    readings[i].isBumper = (wires[i].sensor == &key);
+    readings[i].felt = 0;
+    if (readings[i].inUse) {
+      readings[i].felt = wires[i].sensor->value();
     }
   }
-
-  float bias = 0;
-  if (anyInhibitory && !anyExcitatory) {
-    bias = 1;
-  }
-  return bias + total;
 }
 
 // =====================================================================
@@ -1136,10 +1115,11 @@ void loop() {
       }
     }
 
-    // ---- PROCESS: add up what the wires ask for ----
+    // ---- PROCESS: the brain adds up what the wires ask for ----
     float sum = 0;
     if (greetingDone && !setupMode.active()) {
-      sum = sumWires();
+      readWires();                     // what each wire feels now
+      sum = decideSpeed(wires, readings, PORT_COUNT, millis());
       // ---- ACT: drive the wheel ----
       servo.setAllowReverse(reverseAllowed());
       pulse.step(sum);                 // the pulse drive (if on) turns the speed into beats

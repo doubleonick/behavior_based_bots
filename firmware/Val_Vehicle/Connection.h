@@ -49,17 +49,13 @@ public:
     return sensor != nullptr && sensor->isConnected() && weight != 0;
   }
 
-  // What this wire delivers to the motor
-  float output() {
-    if (!isActive()) {
-      return 0;
-    }
-    float felt = sensor->value();      // what the sensor feels, 0..1
-
+  // What this wire delivers to the motor, given what its sensor feels (0..1) and the
+  // time now in milliseconds (for the neuron). VehicleBrain calls this.
+  float deliver(float felt, unsigned long nowMs) {
     if (place == IN_THE_WIRE) {
-      _passed = neuron.update(felt);
+      _passed = neuron.update(felt, nowMs);
     } else if (place == AGAINST_THE_WIRE) {
-      _passed = felt - against * neuron.update(felt);
+      _passed = felt - against * neuron.update(felt, nowMs);
       if (_passed < 0) {
         _passed = 0;                   // held back completely: nothing gets through
       }
@@ -69,7 +65,7 @@ public:
     return weight * _passed;
   }
 
-  // What got through the last time output() ran (for printing)
+  // What got through the last time deliver() ran (for printing)
   float passed() const {
     return _passed;
   }

@@ -11,6 +11,8 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-16** · Phase 1, step 2 (see `docs/reality-gap-plan.md`, Stages 2 and 3): Val_Vehicle's deciding moved into `VehicleBrain.h/.cpp` (`decideSpeed`, readings in, wheel speed out; no behaviour change, host tests and LED checksums identical). Its JS twin `web/brain/vehicleBrain.js`, and `tests/brain/` (11 stories, C++ and JS must agree; part of `tests/host/run.py`). The brain sits in Val_Vehicle, not `shared/`, beside `Connection.h` and `Neuron.h`. Not yet built for the robot.
+
 - **2026-12-16** · Owner: the pulse is **push_glide** for waypoint 1, and it is now the firmware's default (`PulseDrive`, and `PULSE_SHAPE` in all three sketches; `ON_OFF` stays as a setting). The `vehicle_pulse` test pins `ON_OFF`, which is what it checks. The trial formats are approved; a digital trial keeps its whole run (`digital_run`), since reruns won't stay the same once digital Val's numbers or noise change. See `docs/habitats-and-trials.md`. Untested on the robot.
 
 - **2026-12-15** · Waypoint 1 uses the **pulse drive** for both Vals (owner). Found: the guide's Try windows pulse with push and glide and no servo easing, the firmware defaults to on and off; the pulse clips decide the shape. Drafted `docs/habitats-and-trials.md`: the habitat definition and trial record, mm and degrees, the outcome worked out from the end pin.

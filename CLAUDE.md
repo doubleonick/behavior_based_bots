@@ -21,7 +21,7 @@ convention yet.
 | path | holds |
 |---|---|
 | `firmware/shared/` | **the originals** of every class the sketches share |
-| `firmware/Val_Vehicle/` | Braitenberg vehicle: sensors wired +/−/off to one servo (S1); a wire can have one `Neuron` on the way for Vehicles 4 and 5 (a threshold, a favourite level, memory), set in the sketch or, with `NEURONS_IN_SETUP 1`, on Val's setup screens; `SPEED_STEPS 1` is a measuring mode (short press: the next of nine fixed speeds for 3 s) |
+| `firmware/Val_Vehicle/` | Braitenberg vehicle: sensors wired +/−/off to one servo (S1); the deciding is in `VehicleBrain.h/.cpp` (readings in, wheel speed out; twinned in `web/brain/vehicleBrain.js`, keep the two in step); a wire can have one `Neuron` on the way for Vehicles 4 and 5 (a threshold, a favourite level, memory), set in the sketch or, with `NEURONS_IN_SETUP 1`, on Val's setup screens; `SPEED_STEPS 1` is a measuring mode (short press: the next of nine fixed speeds for 3 s) |
 | `firmware/Val_Field/` | potential field: sensors push/pull by direction; two wheels (S1 left, S2 right); a Color Unit is one sensor with up to four wires (light, magenta, yellow, cyan), 3 on at once |
 | `firmware/Val_Brooks/` | subsumption test bench: behaviours in a fixed hierarchy, picked by uncommenting one `TEST_` line (and `BOTTOM`: wander or cruise); two wheels, ToF / Color pairs on a PaHub in Port B, left Key in Port A, right Key in Port C |
 | `firmware/tools/Unit_Tester/` | diagnostics: every port pin's reading and "is anything driving it?" on the matrix and Serial; a key LED test. Uses no shared files |
@@ -36,12 +36,13 @@ convention yet.
 | `config/robot_config.json` | numbers the real Val and the digital Val share (drive, button times, face timing), each with its unit, why and source |
 | `tools/gen_config.py` | writes `config/robot_config.json` out as `firmware/shared/robot_config.h` (then syncs) and `robot_config.js` for the guide and the mock-up, with `Palette.h`'s colours; `--check` for drift |
 | `tests/host/` | runs the real sketches against fake hardware |
+| `tests/brain/` | one brain, written twice: `cases.json` (stories with expected wheel speeds) run through Val_Vehicle's `VehicleBrain.cpp` and its JS twin `web/brain/vehicleBrain.js`; `run.py` runs it |
 | `docs/hardware.md` | pins, Motion registers, sensor chip IDs, port limits, quirks |
 | `docs/code-survey.md` | where the firmware's lines go, duplication, and a proposed tidy-up plan |
 | `docs/waypoints-plan.md` | the roadmap (2026-12-15, a proposal): waypoints 0 to 8 doable with digital or physical Val, shared habitat definitions and trial records, realism levels, workstreams and phases |
 | `docs/reality-gap-plan.md` | the digital-Val engine part of that roadmap (2026-12-13) |
 | `docs/habitats-and-trials.md` | the habitat definition and the trial record, shared by both Vals (draft, 2026-12-15) |
-| `web/` | the web guide: `OUTLINE.md` (its structure and design principle); `guide/` (the guide itself: cover to waypoint 1, with its LEGO-style build made of reusable modules in `content/builds.js`; style in `style/`, words in `content/`, drawings in `art/`); `mockups/v1-lesson/` (design canvas source of the Vehicle 1 lesson mock-up); `mockups/setup/` (click-through mock-ups of setup screens and displays on the 5x5 matrix); `mockups/guide/` (the guide's opening sequence, the notebook cover and its restyle, the Ci icon and wordmark, the front and back covers, Vehicle 1's setup cards); `reference/notebook/` (photos of the owner's notebook, the look's reference); `media/v1/` (Val's V1 clips) |
+| `web/` | the web guide: `OUTLINE.md` (its structure and design principle); `brain/` (digital Val's brain, the line-for-line twin of the firmware's); `guide/` (the guide itself: cover to waypoint 1, with its LEGO-style build made of reusable modules in `content/builds.js`; style in `style/`, words in `content/`, drawings in `art/`); `mockups/v1-lesson/` (design canvas source of the Vehicle 1 lesson mock-up); `mockups/setup/` (click-through mock-ups of setup screens and displays on the 5x5 matrix); `mockups/guide/` (the guide's opening sequence, the notebook cover and its restyle, the Ci icon and wordmark, the front and back covers, Vehicle 1's setup cards); `reference/notebook/` (photos of the owner's notebook, the look's reference); `media/v1/` (Val's V1 clips) |
 | `tools/video/` | phone clip to guide: `convert_clip.sh` (HDR to web MP4, trim, turn), `track_clip.py` (Val's path and the pool of light), `ruler_speed.py` (Val's speed from a clip beside a ruler, scaled by Val's own length: top speed, ramps, pushes a second) |
 | `tools/measuring/` | `lamp_sheets.py`: the printed lamp card, record sheet and scale check for measuring the light round the lamp (PDFs in `docs/measuring/`) |
 | `docs/measuring-val.md` | how to measure the real Val for the digital one: speed steps, the light round the lamp, noise, straightness, the pulse drives |
@@ -180,6 +181,9 @@ Ethology correspond to Braitenberg vehicles (`Val_Vehicle`), potential fields
 python tests/host/run.py            # compile both sketches with fake hardware and compare output
 python tests/host/run.py --update   # accept new output after an intended behaviour change
 ```
+
+`run.py` ends with the brain parity check (`tests/brain/run_brain.py`, needs Node): a change to
+`VehicleBrain`, `Connection.h` or `Neuron.h` needs the same change in `web/brain/vehicleBrain.js`.
 
 Each test is a scripted story (`tests/host/<test>/main.cpp`: button presses and
 sensor readings over time) run against stub Arduino libraries (`stub/`). A failing

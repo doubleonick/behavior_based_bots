@@ -32,12 +32,11 @@ public:
   float timeMs     = 100.0f;
   float selfWeight = 0.0f;
 
-  // Give the neuron its input (the sum of what is wired into it) and let a little
-  // time pass. Returns how hard it is firing now, 0..1.
-  float update(float input) {
-    unsigned long now = millis();
-    float elapsedMs = (float)(now - _lastMs);
-    _lastMs = now;
+  // Give the neuron its input (the sum of what is wired into it) and the time now
+  // (in milliseconds since Val was switched on). Returns how hard it is firing, 0..1.
+  float update(float input, unsigned long nowMs) {
+    float elapsedMs = (float)(nowMs - _lastMs);
+    _lastMs = nowMs;
 
     float drive = input + selfWeight * _output;
 

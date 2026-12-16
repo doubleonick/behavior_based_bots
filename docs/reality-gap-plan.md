@@ -74,7 +74,7 @@ Files (names to agree, see the questions):
 
 | real Val | digital Val |
 |---|---|
-| `firmware/shared/VehicleBrain.h/.cpp` | `web/brain/vehicleBrain.js` |
+| `firmware/Val_Vehicle/VehicleBrain.h/.cpp` (with `Connection.h`, `Neuron.h`) | `web/brain/vehicleBrain.js` |
 | `firmware/shared/robot_config.h` (generated) | `web/.../robot_config.js` (generated) |
 | `Sensor` classes, `MotionServo` | `web/brain/simLight.js`, `web/brain/simServo.js` |
 
@@ -111,12 +111,25 @@ Move what `sumWires()` and the `Neuron` updates do into `VehicleBrain`, called f
 PROCESS section. Readings go in, a wheel speed comes out. The host tests must show the same
 output and LED frames before and after. Needs the owner's build on the real robot to finish.
 
+**Done in code (2026-12-16), not yet built for the robot.** `decideSpeed()` in
+`firmware/Val_Vehicle/VehicleBrain.cpp`, fed by `readWires()` (SENSE) in the sketch. It sits in
+Val_Vehicle, not `shared/`, beside `Connection.h` and `Neuron.h`, which only Val_Vehicle has.
+The neuron now gets the time from the brain (`update(input, nowMs)`) instead of reading the
+clock itself, so the digital Val can hand it the same time. All 20 host tests unchanged,
+LED checksums included.
+
 ### Stage 3: the same brain in JavaScript, and parity tests
 
 Write `vehicleBrain.js` line for line. Add `tests/brain_cases.json` (readings, starting state,
 expected wheel speed and next state), run by Node against the JS and by g++ against the C++,
 from `tests/host/run.py`, so one command checks both. Every bug found on either side becomes a
 case. C++ `float` and JS numbers round differently, so comparisons allow 0.0001.
+
+**Done (2026-12-16).** `web/brain/vehicleBrain.js` (Neuron, Connection, WireReading,
+decideSpeed). The cases are `tests/brain/cases.json`: 11 stories in words ("A - wire on its
+own: full speed in the dark, stopped under the lamp"), each step with its expected speed;
+`tests/brain/run_brain.py` runs them through both, and `tests/host/run.py` runs it last.
+Checked that it catches a change on one side (a wrong bias in the JS fails 4 steps).
 
 ### Stage 4: the simulated hardware
 

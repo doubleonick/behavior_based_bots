@@ -9,6 +9,9 @@ compared with expected.txt.
     python tests/host/run.py            run all tests, compare with expected output
     python tests/host/run.py --update   accept the current output as the new expected
 
+It also runs tests/brain/run_brain.py: Val_Vehicle's brain in C++ and its JavaScript twin
+(web/brain/vehicleBrain.js) against the same stories (needs Node).
+
 Needs a C++17 compiler (g++ or clang++). This checks LOGIC (setup flow, detection,
 calibration, wiring sums, potential field); it cannot check timing on the real
 ESP32, LED colours, or anything electrical. Say so when reporting results.
@@ -107,6 +110,10 @@ def run(test, sketch, update):
 def main():
     update = "--update" in sys.argv
     results = [run(test, sketch, update) for test, sketch in TESTS.items()]
+    # One brain, written twice: the real Val's (C++) and digital Val's (JS) must agree
+    sys.path.insert(0, str(HERE.parent / "brain"))
+    import run_brain
+    results.append(run_brain.main())
     if not all(results):
         sys.exit(1)
 
