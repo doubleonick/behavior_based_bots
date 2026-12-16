@@ -155,7 +155,7 @@ Val where theirs isn't enough. The guide should say up front which kit each wayp
 7. **"Explorer":** shall I add it to the expedition glossary and use it in the guide's
    words for parents and in the docs?
 
-## Decided (owner, 2026-12-15)
+## Decided (owner, 2026-12-15 and 2026-12-16)
 
 - **Waypoint 1 first**, all the way through both ways: its infrastructure and patterns
   carry the other waypoints and keep the notebook consistent.
@@ -176,9 +176,11 @@ Val where theirs isn't enough. The guide should say up front which kit each wayp
   reference habitats first; what a household can do comes after.** What to record for a
   reference habitat: `docs/measuring-val.md`, *Recording a reference habitat*.
 - **Waypoint 1 uses the pulse drive (the jelly's), for both Vals** (owner, 2026-12-15).
-  Physical Val is flashed with `PULSE_DRIVE 1` for waypoint 1. The shape is still open:
-  the guide's Try windows push and glide, the firmware's default is on and off; the
-  owner's two pulse clips decide, then both Vals use the same one. The guide's pulsing
+  Physical Val is flashed with `PULSE_DRIVE 1` for waypoint 1. **The shape is
+  `push_glide`** (owner, 2026-12-16: the more lifelike pulse), and it is now the
+  firmware's default as well (`ON_OFF` stays as a setting). The guide's pulsing
   Val also lacks the servo's easing; the shared brain and servo fix that.
 - **The two formats are drafted:** `docs/habitats-and-trials.md` (habitat definition, trial
-  record), with waypoint 1's stand-in values from the mock-up.
+  record), with waypoint 1's stand-in values from the mock-up. The owner approved them
+  (2026-12-16). A digital trial keeps its whole run (`digital_run`), because a rerun
+  won't stay the same once digital Val's numbers or noise change.

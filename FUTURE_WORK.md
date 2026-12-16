@@ -11,6 +11,8 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-16** · Owner: the pulse is **push_glide** for waypoint 1, and it is now the firmware's default (`PulseDrive`, and `PULSE_SHAPE` in all three sketches; `ON_OFF` stays as a setting). The `vehicle_pulse` test pins `ON_OFF`, which is what it checks. The trial formats are approved; a digital trial keeps its whole run (`digital_run`), since reruns won't stay the same once digital Val's numbers or noise change. See `docs/habitats-and-trials.md`. Untested on the robot.
+
 - **2026-12-15** · Waypoint 1 uses the **pulse drive** for both Vals (owner). Found: the guide's Try windows pulse with push and glide and no servo easing, the firmware defaults to on and off; the pulse clips decide the shape. Drafted `docs/habitats-and-trials.md`: the habitat definition and trial record, mm and degrees, the outcome worked out from the end pin.
 - **2026-12-15** · Roadmap, owner: habitats in two layers (a reference habitat per waypoint, built in the development space; a household's adjusted copy later), reference habitats first. What to record: `docs/measuring-val.md`, H.
 - **2026-12-15** · Roadmap, owner: waypoint 1 first, all the way through both ways. **Correction:** the two-module join is designed (the owner's CAD, on another machine, not yet in `cad/`); the plan had listed it as undesigned.

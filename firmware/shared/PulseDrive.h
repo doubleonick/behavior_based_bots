@@ -47,7 +47,7 @@ public:
 private:
   bool     _enabled = false;
   float    _beatsAtFull = 1.6f;
-  Shape    _shape = ON_OFF;
+  Shape    _shape = PUSH_GLIDE;        // the default since 2026-12-16 (more lifelike)
   float    _phase = 0.999f;           // just short of a beat, so the first push comes at once
   float    _beatAge = -1;             // seconds since this beat began; -1 = between beats
   float    _gain = 1;                 // what apply() multiplies by now

@@ -82,6 +82,17 @@ The same whichever Val ran it.
 }
 ```
 
+A digital trial also keeps its whole run:
+
+```json
+"digital_run": {
+  "model": "val-digital 0.1",
+  "config": "robot_config 2026-12-16",
+  "every_ms": 100,
+  "path": [[900, 400, 180], [891, 400, 181], [880, 399, 183]]
+}
+```
+
 - **val:** `digital` or `physical`. Every trial says which, so an explorer can change Val
   at any step, and the two can be compared later.
 - **lamps_at_end:** where the lamps were when the end pin went in. Moving a lamp afterwards
@@ -94,10 +105,16 @@ The same whichever Val ran it.
      or by the pool if they haven't traced it. `judged_by` says which.
 - **trace:** the highlighter's line, if drawn.
 - **locked:** set when the explorer goes on to the next trial.
+- **wiring.pulse_shape:** `push_glide` (owner, 2026-12-16): the more lifelike pulse, used
+  for waypoint 1 by both Vals and now the firmware's default too.
+- **digital_run** (digital Val only): the whole run, `[x_mm, y_mm, heading_deg]` every
+  100 ms, with the model and config versions that made it. The owner's rule (2026-12-16):
+  rerun if a rerun is certain to give the same run, otherwise keep the run. Today's
+  digital Val would rerun the same, but it won't once its numbers change (a new
+  measurement in `config/robot_config.json`) or once its sensors get real noise (realism
+  level 3), so the run is kept. A 30 s run is about 300 points, a few kilobytes.
 
-## Open
+## Decided
 
-- The pulse shape for waypoint 1 (`push_glide` in the guide's Try windows, `on_off` as the
-  firmware's default): settled by the owner's pulse clips.
-- Whether a trial also keeps digital Val's whole run (for the "compare" button) or just
-  reruns it.
+- The pulse shape: `push_glide` (owner, 2026-12-16).
+- Digital Val's run is kept, not rerun (owner's rule, 2026-12-16; see `digital_run`).

@@ -205,7 +205,7 @@ const uint8_t LED_BRIGHTNESS = 20;    // keep low: the matrix is very bright and
 #endif
 
 #ifndef PULSE_SHAPE
-#define PULSE_SHAPE PulseDrive::ON_OFF   // ON_OFF (same average speed) or PUSH_GLIDE (gentler, slower)
+#define PULSE_SHAPE PulseDrive::PUSH_GLIDE   // PUSH_GLIDE (more lifelike: owner, 2026-12-16) or ON_OFF (same average speed)
 #endif
 
 // Speed steps: a MEASURING mode (2026-12-15), for filming Val against a ruler.

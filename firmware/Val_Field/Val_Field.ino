@@ -131,7 +131,7 @@ const float MOVING_SPEED = 0.05f;              // below this a wheel counts as s
 #define PULSE_BEATS_AT_FULL 1.6f      // pushes a second when the strongest wheel asks for full speed
 #endif
 #ifndef PULSE_SHAPE
-#define PULSE_SHAPE PulseDrive::ON_OFF   // ON_OFF (same average speed) or PUSH_GLIDE (gentler, slower)
+#define PULSE_SHAPE PulseDrive::PUSH_GLIDE   // PUSH_GLIDE (more lifelike: owner, 2026-12-16) or ON_OFF (same average speed)
 #endif
 
 // ---------- Hardware ----------
