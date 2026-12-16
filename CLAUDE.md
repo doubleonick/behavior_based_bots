@@ -24,6 +24,8 @@ convention yet.
 | `firmware/Val_Vehicle/` | Braitenberg vehicle: sensors wired +/−/off to one servo (S1); the deciding is in `VehicleBrain.h/.cpp` (readings in, wheel speed out; twinned in `web/brain/vehicleBrain.js`, keep the two in step); a wire can have one `Neuron` on the way for Vehicles 4 and 5 (a threshold, a favourite level, memory), set in the sketch or, with `NEURONS_IN_SETUP 1`, on Val's setup screens; `SPEED_STEPS 1` is a measuring mode (short press: the next of nine fixed speeds for 3 s) |
 | `firmware/Val_Field/` | potential field: sensors push/pull by direction; two wheels (S1 left, S2 right); a Color Unit is one sensor with up to four wires (light, magenta, yellow, cyan), 3 on at once |
 | `firmware/Val_Brooks/` | subsumption test bench: behaviours in a fixed hierarchy, picked by uncommenting one `TEST_` line (and `BOTTOM`: wander or cruise); two wheels, ToF / Color pairs on a PaHub in Port B, left Key in Port A, right Key in Port C |
+| `firmware/waypoints/` | **trial (branch `code-simplification`)**: one plain sketch per waypoint (`W1_Vehicle1/`: tabs main / `Senses` / `Wheel`; no classes in student code), see its `README.md` |
+| `firmware/libraries/ValBox/` | the box those sketches keep out of sight (face, setup screens, button, finding sensors, remembering setup); plain-number interface in `src/ValBox.h`; its copies of shared classes are synced |
 | `firmware/tools/Unit_Tester/` | diagnostics: every port pin's reading and "is anything driving it?" on the matrix and Serial; a key LED test. Uses no shared files |
 | `firmware/tools/IR_Test/` | just the Reflective IR Unit on Port A or B: digital and analog readings on the matrix and Serial. Uses no shared files |
 | `firmware/tools/Light_Test/` | just the Light Unit on Port A, B or C: both pins' readings (level or on/off) on the matrix and Serial. Uses no shared files |
@@ -181,6 +183,10 @@ Ethology correspond to Braitenberg vehicles (`Val_Vehicle`), potential fields
 python tests/host/run.py            # compile both sketches with fake hardware and compare output
 python tests/host/run.py --update   # accept new output after an intended behaviour change
 ```
+
+A sketch with several `.ino` tabs (the waypoint sketches) is joined as the IDE does (main tab, then
+the others alphabetically, with a declaration for every function); its test includes
+`sketch_tabs.cpp`. A library it `#include`s from `firmware/libraries/` is compiled in too.
 
 `run.py` ends with the brain parity check (`tests/brain/run_brain.py`, needs Node): a change to
 `VehicleBrain`, `Connection.h` or `Neuron.h` needs the same change in `web/brain/vehicleBrain.js`.

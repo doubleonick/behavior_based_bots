@@ -27,7 +27,9 @@ HERE = Path(__file__).resolve().parent
 FIRMWARE = HERE.parent.parent / "firmware"
 TESTS = {"vehicle": "Val_Vehicle", "vehicle_emotions": "Val_Vehicle", "vehicle_units": "Val_Vehicle", "vehicle_light": "Val_Vehicle", "vehicle_neuron_step": "Val_Vehicle", "vehicle_neuron_favourite": "Val_Vehicle", "vehicle_neuron_memory": "Val_Vehicle", "vehicle_color": "Val_Vehicle", "vehicle_no_sensor": "Val_Vehicle", "vehicle_neuron_setup": "Val_Vehicle", "vehicle_dlight": "Val_Vehicle", "vehicle_pulse": "Val_Vehicle", "vehicle_speed_steps": "Val_Vehicle", "vehicle_mic": "Val_Vehicle",
          "field": "Val_Field",
-         "field_hub": "Val_Field", "field_color": "Val_Field", "brooks": "Val_Brooks", "brooks_keys": "Val_Brooks", "unit_tester": "tools/Unit_Tester"}
+         "field_hub": "Val_Field", "field_color": "Val_Field", "brooks": "Val_Brooks", "brooks_keys": "Val_Brooks", "unit_tester": "tools/Unit_Tester",
+         "w1_vehicle1": "waypoints/W1_Vehicle1"}
+LIBRARIES = FIRMWARE / "libraries"
 
 
 def normalise(text):
@@ -74,6 +76,34 @@ def prototype_problems(sketch_dir):
     return problems
 
 
+def join_tabs(sketch_dir, out_dir):
+    """A sketch with several .ino tabs, joined as the Arduino IDE does: the main tab
+    first, then the others in alphabetical order, with a declaration for every function
+    put in after the main tab's #includes. Tests then #include "sketch_tabs.cpp"."""
+    main_tab = sketch_dir / (sketch_dir.name + ".ino")
+    others = sorted(p for p in sketch_dir.glob("*.ino") if p != main_tab)
+    text = main_tab.read_text() + "\n"
+    for tab in others:
+        text += f"// ---- tab {tab.name} ----\n" + tab.read_text() + "\n"
+    signature = re.compile(r"^([A-Za-z_][\w:<>\*& ]*?\b[A-Za-z_]\w*\s*\([^;{]*\))\s*\{", re.M)
+    prototypes = [m.group(1) + ";" for m in signature.finditer(text)
+                  if not re.match(r"^(if|for|while|switch|else|return)\b", m.group(1))]
+    lines = text.split("\n")
+    last_include = max([n for n, line in enumerate(lines) if line.startswith("#include")], default=-1)
+    lines.insert(last_include + 1, "\n".join(prototypes))
+    (out_dir / "sketch_tabs.cpp").write_text("\n".join(lines))
+
+
+def libraries_used(sketch_dir):
+    """Libraries of our own (firmware/libraries/<name>) that the sketch #includes"""
+    used = []
+    for ino in sketch_dir.glob("*.ino"):
+        for name in re.findall(r"#include\s*<(\w+)\.h>", ino.read_text()):
+            if (LIBRARIES / name / "src").is_dir() and name not in used:
+                used.append(name)
+    return used
+
+
 def run(test, sketch, update):
     folder = HERE / test
     sketch_dir = FIRMWARE / sketch
@@ -84,10 +114,16 @@ def run(test, sketch, update):
             print("  " + p)
         return False
     sources = [str(p) for p in sorted(sketch_dir.glob("*.cpp"))]
+    includes = ["-I", str(folder / "stub"), "-I", str(sketch_dir)]
+    for library in libraries_used(sketch_dir):
+        includes += ["-I", str(LIBRARIES / library / "src")]
+        sources += [str(p) for p in sorted((LIBRARIES / library / "src").glob("*.cpp"))]
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp) / "test"
-        cmd = [compiler(), "-std=gnu++17", "-I", str(folder / "stub"), "-I", str(sketch_dir),
-               "-o", str(exe), str(folder / "main.cpp")] + sources
+        if len(list(sketch_dir.glob("*.ino"))) > 1:
+            join_tabs(sketch_dir, Path(tmp))
+            includes += ["-I", tmp]
+        cmd = [compiler(), "-std=gnu++17"] + includes + ["-o", str(exe), str(folder / "main.cpp")] + sources
         built = subprocess.run(cmd, capture_output=True, text=True)
         if built.returncode != 0:
             print(f"FAIL {test}: does not compile\n{built.stderr}")

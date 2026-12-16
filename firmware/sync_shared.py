@@ -19,7 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SHARED = ROOT / "shared"
-SKETCHES = ["Val_Vehicle", "Val_Field", "Val_Brooks"]
+SKETCHES = ["Val_Vehicle", "Val_Field", "Val_Brooks",
+            "libraries/ValBox/src"]   # the box the waypoint sketches use (code-simplification trial)
 
 
 def main():

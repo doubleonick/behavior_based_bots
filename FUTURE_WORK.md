@@ -11,6 +11,8 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-16** · **Simpler code** (owner): students got lost in object-oriented code on another project, so Val's sensing, deciding and servo commands are to be plain, close to the Arduino libraries. Branch `code-simplification`: a mock-up of waypoint 1 as its own sketch (`firmware/waypoints/W1_Vehicle1/`) and the ValBox library for what stays out of sight. Owner's choices: sensors found the "middle way" (the box says which kind is in which port; reading is plain code), sketches split by waypoint. Phase 1 of the roadmap waits on this. See *Simpler code* under Firmware.
+
 - **2026-12-16** · Phase 1, step 2 (see `docs/reality-gap-plan.md`, Stages 2 and 3): Val_Vehicle's deciding moved into `VehicleBrain.h/.cpp` (`decideSpeed`, readings in, wheel speed out; no behaviour change, host tests and LED checksums identical). Its JS twin `web/brain/vehicleBrain.js`, and `tests/brain/` (11 stories, C++ and JS must agree; part of `tests/host/run.py`). The brain sits in Val_Vehicle, not `shared/`, beside `Connection.h` and `Neuron.h`. Not yet built for the robot.
 
 - **2026-12-16** · Owner: the pulse is **push_glide** for waypoint 1, and it is now the firmware's default (`PulseDrive`, and `PULSE_SHAPE` in all three sketches; `ON_OFF` stays as a setting). The `vehicle_pulse` test pins `ON_OFF`, which is what it checks. The trial formats are approved; a digital trial keeps its whole run (`digital_run`), since reruns won't stay the same once digital Val's numbers or noise change. See `docs/habitats-and-trials.md`. Untested on the robot.
@@ -805,6 +807,24 @@ A web interface that carries the instructions, with a game/story layer:
   `tools/RFID_Test` sketch.
 
 ## Firmware
+
+- **Simpler code (owner, 2026-12-16; branch `code-simplification`).** Why: on another
+  project students were lost by object-oriented code; the owner wants this one as direct to
+  the native Arduino libraries as possible, with reading sensors, deciding and commanding
+  servos simple and transparent, and only what must be kept out of sight black-boxed.
+  Owner's choices: a mock-up of Vehicle 1 first; the "middle way" for sensors (the box
+  finds which kind is in which port, the sketch reads it in plain code); one sketch per
+  waypoint. Done (mock-up): `firmware/waypoints/W1_Vehicle1/` (main tab with `loop()` as
+  SENSE / PROCESS / ACT in about 25 lines; `Senses` tab: DLight, Color Unit and Light Unit
+  read with `Wire1` / `analogRead`; `Wheel` tab: easing, the jelly's pushes, the `Wire` message
+  to the Motion) and `firmware/libraries/ValBox/` (face, spikes, setup screens, button,
+  finder, saving; a plain-number interface; the sketch owns the setup's variables and the
+  box fills them in). Kept out of the mock-up for now: a sensor plugged in while running
+  (Val_Vehicle's surprise), neurons, the Key, PaHub. Host test `w1_vehicle1`; against
+  Val_Vehicle with the same story the wheel matches within about a degree. Not yet built
+  for the robot. Open: whether ValBox as a library (an extra install step for a family)
+  is right; how the JS twin and `tests/brain/` follow the plain C++ (they test readings
+  in, speed out, so they carry over); what happens to Val_Vehicle / Field / Brooks.
 
 - **Measuring the real Val (2026-12-15).** Stage 1 of `docs/reality-gap-plan.md`; how-to in
   `docs/measuring-val.md`. New: `SPEED_STEPS 1` in Val_Vehicle, a measuring mode. After the hello,
