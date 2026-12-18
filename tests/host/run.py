@@ -28,7 +28,8 @@ FIRMWARE = HERE.parent.parent / "firmware"
 TESTS = {"vehicle": "Val_Vehicle", "vehicle_emotions": "Val_Vehicle", "vehicle_units": "Val_Vehicle", "vehicle_light": "Val_Vehicle", "vehicle_neuron_step": "Val_Vehicle", "vehicle_neuron_favourite": "Val_Vehicle", "vehicle_neuron_memory": "Val_Vehicle", "vehicle_color": "Val_Vehicle", "vehicle_no_sensor": "Val_Vehicle", "vehicle_neuron_setup": "Val_Vehicle", "vehicle_dlight": "Val_Vehicle", "vehicle_pulse": "Val_Vehicle", "vehicle_speed_steps": "Val_Vehicle", "vehicle_mic": "Val_Vehicle",
          "field": "Val_Field",
          "field_hub": "Val_Field", "field_color": "Val_Field", "brooks": "Val_Brooks", "brooks_keys": "Val_Brooks", "unit_tester": "tools/Unit_Tester",
-         "w1_vehicle1": "waypoints/W1_Vehicle1"}
+         "w1_vehicle1": "waypoints/W1_Vehicle1",
+         "w2_vehicle2": "waypoints/W2_Vehicle2"}
 
 
 def normalise(text):

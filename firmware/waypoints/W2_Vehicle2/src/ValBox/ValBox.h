@@ -1,0 +1,88 @@
+/*
+  ValBox - the parts of Val kept out of sight.
+
+  A Val sketch does three things itself, in plain code you can read:
+    SENSE    read the sensor            (its Senses tab)
+    PROCESS  decide how fast to go      (its main tab)
+    ACT      turn the wheel             (its Wheel tab)
+
+  Everything else is in this box:
+    - the face, and the spikes while Val drives
+    - the setup screens (hold the button 2 s): the wire's sign, dark and bright
+    - the button: short press, long press, hold
+    - finding which sensor is in which port
+    - remembering the setup when Val is switched off
+
+  The box never reads a sensor for the sketch and never moves the wheel itself.
+  It is handed numbers, and it fills in the setup's choices in the sketch's own
+  variables (wireSign, darkReading, brightReading, wheelDirection).
+
+  You don't need to read this box to understand what Val decides. You can, though:
+  it is all in the sketch's src/ValBox folder. The Arduino IDE compiles everything in
+  src/ but doesn't open it as tabs, so the sketch shows only its own three.
+  These files are copies: the originals are in firmware/shared/, copied in by
+  firmware/sync_shared.py. Edit the originals, never the copies.
+*/
+#pragma once
+#include <Arduino.h>
+#include <Wire.h>
+#include "robot_config.h"   // numbers the real Val and the digital Val share
+
+// ---------------------------------------------------------------------
+//  The setup's choices. The SKETCH makes these variables (in its main tab);
+//  the setup screens change them, and the box remembers them.
+// ---------------------------------------------------------------------
+extern int  wireSign;         // +1 excitatory, -1 inhibitory, 0 not connected
+extern long darkReading;      // the sensor's reading that counts as "no light"
+extern long brightReading;    // the sensor's reading that counts as "full light"
+extern int  wheelDirection;   // +1: forward is towards angle 180; -1: towards 0
+
+// ---------------------------------------------------------------------
+//  Ports and the kinds of sensor the box can find
+// ---------------------------------------------------------------------
+const char PORT_A = 'A';      // on the Atom Matrix: G26, G32
+const char PORT_B = 'B';      // on the Atom Motion: G23, G33
+const char PORT_C = 'C';      // on the Atom Motion: G19, G22
+
+const int NOTHING_FOUND = 0;
+const int DLIGHT_UNIT   = 1;  // light, in lux
+const int COLOR_UNIT    = 2;  // light through red, green, blue and clear filters
+const int DISTANCE_UNIT = 3;  // ToF
+const int LIGHT_UNIT    = 4;  // can't say what it is: the sketch's setting assumes it
+
+// Button presses
+const int NO_PRESS    = 0;
+const int SHORT_PRESS = 1;    // changes a choice on the setup screens
+const int LONG_PRESS  = 2;    // confirms it
+const int HOLD        = 3;    // held 2 s: starts setup
+
+// ---------------------------------------------------------------------
+//  What the sketch calls
+// ---------------------------------------------------------------------
+// In setup(): Serial, the LEDs and the button; loads the saved setup; Val says hello.
+void startVal();
+
+// Is there an I2C sensor in this port, and what kind? Tries both wire orders. When it
+// finds one, Wire1 is left talking to that port, ready for the sketch to use.
+int findSensor(char port);
+
+// Tell the box which sensor the sketch is using (for the setup screens' pictures and
+// meter, and to know when a different sensor has been plugged in since last time).
+void useSensor(int kind, char port);
+
+// The button, once per loop
+int readButton();
+
+// Val's own business: saying hello, and the setup screens. Returns true while it is
+// busy; the sketch then leaves the matrix alone and drives the wheel at
+// setupWheelSpeed() (the mount screen turns it slowly, to show which way is forward).
+// reading = the sensor's own number now, for the setup's dark and bright points.
+bool valIsBusy(int press, long reading);
+float setupWheelSpeed();
+
+// The face (or the spikes while the wheel turns), once per loop when Val isn't busy.
+// felt = 0..1, speed = what the wiring asks the wheel for.
+void showVal(float felt, float speed);
+
+// The names of things, for Serial
+const char* sensorName(int kind);

@@ -22,7 +22,8 @@ SHARED = ROOT / "shared"
 SKETCHES = ["Val_Vehicle", "Val_Field", "Val_Brooks",
             # the waypoint sketches (code-simplification trial): their ValBox lives in src/ValBox,
             # where the Arduino IDE compiles it without showing it as tabs
-            "waypoints/W1_Vehicle1/src/ValBox"]
+            "waypoints/W1_Vehicle1/src/ValBox",
+            "waypoints/W2_Vehicle2/src/ValBox"]
 
 
 def main():

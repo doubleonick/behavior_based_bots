@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-18** · Waypoint 2 sketch (`W2_Vehicle2`): W1's code for each half of Val, a steady speed; 2a/2b by swapping cables. Untested on Val. See *Simpler code*.
 - **2026-12-18** · `docs/commenting.md` (owner's framework): comments for a child and an adult who may not code; the expedition says what Val does and why, plain words then the real term say how; header / function / line layers; one standard explanation per term; settings under "CHANGE THESE AND SEE" or "THESE MUST MATCH THE HARDWARE", with predict-then-try invitations. Waypoint 1's three tabs re-commented to it (code unchanged: checked with comments stripped). Branch `code-simplification`.
 
 - **2026-12-16** · Simpler code: no install step (owner). ValBox moved from a library (`firmware/libraries/`) into the sketch's own `src/ValBox/` folder: the Arduino IDE compiles a sketch's `src/` but opens no tabs for it, so students see three tabs and nothing needs installing. Originals in `firmware/shared/`, synced in.
@@ -831,6 +832,12 @@ A web interface that carries the instructions, with a game/story layer:
   now sits in the sketch's own `src/ValBox/` folder (compiled by the IDE, not opened as
   tabs), synced from `firmware/shared/` like any shared file. Open: how the JS twin and `tests/brain/` follow the plain C++ (they test readings
   in, speed out, so they carry over); what happens to Val_Vehicle / Field / Brooks.
+  **Waypoint 2 (2026-12-18):** `firmware/waypoints/W2_Vehicle2/`. Owner's choices: a steady
+  speed (`PULSE_DRIVE` false; true brings back the jelly's pushes as something to try); one
+  sketch uploaded to both Atoms, the arrow screen picking each half's side; only the story
+  changes, so the code is W1's (2a same-side wires, 2b crossed by swapping the DLight cables
+  between the modules, then setting both up again). Host test `w2_vehicle2` (right side, steady
+  speed). Not yet built for the robot.
 
 - **Measuring the real Val (2026-12-15).** Stage 1 of `docs/reality-gap-plan.md`; how-to in
   `docs/measuring-val.md`. New: `SPEED_STEPS 1` in Val_Vehicle, a measuring mode. After the hello,

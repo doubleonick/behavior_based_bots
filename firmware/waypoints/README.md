@@ -6,6 +6,7 @@ senses, decides and does without meeting a class, a pointer or a virtual functio
 | sketch | waypoint | what it is |
 |---|---|---|
 | `W1_Vehicle1/` | 1, the jelly | one light sensor, one wire (+, - or none), one wheel, the jelly's push-and-glide drive |
+| `W2_Vehicle2/` | 2a the flatworm, 2b the hatchling | one half of Val: upload to both Atoms, the arrow screen picks the side; a steady speed (`PULSE_DRIVE` false); 2a and 2b differ only in the cables (swap the sensors between the modules to cross the wires) |
 
 Each sketch has a few tabs:
 
