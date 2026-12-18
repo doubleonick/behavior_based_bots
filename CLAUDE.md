@@ -39,6 +39,7 @@ convention yet.
 | `tests/host/` | runs the real sketches against fake hardware |
 | `tests/brain/` | one brain, written twice: `cases.json` (stories with expected wheel speeds) run through Val_Vehicle's `VehicleBrain.cpp` and its JS twin `web/brain/vehicleBrain.js`; `run.py` runs it |
 | `docs/hardware.md` | pins, Motion registers, sensor chip IDs, port limits, quirks |
+| `docs/commenting.md` | how comments are written in code students read: the expedition says what and why, plain words then the real term say how; three layers; standard explanations for each term; settings marked safe to change or hardware |
 | `docs/code-survey.md` | where the firmware's lines go, duplication, and a proposed tidy-up plan |
 | `docs/waypoints-plan.md` | the roadmap (2026-12-15, a proposal): waypoints 0 to 8 doable with digital or physical Val, shared habitat definitions and trial records, realism levels, workstreams and phases |
 | `docs/reality-gap-plan.md` | the digital-Val engine part of that roadmap (2026-12-13) |
@@ -93,6 +94,10 @@ in `SKETCHES` in `sync_shared.py`.
 In all C/C++/Arduino code, every `if` / `else` / `for` / `while` body goes in curly
 brackets, never the one-line form. Students read this code; mixed styles confuse
 them. Prefer plain, commented code over clever code for the same reason.
+
+Comments in code students read (the waypoint sketches first) follow `docs/commenting.md`:
+written for a child and an adult who may never have coded; each term explained at its first
+use in a sketch, in the guide's standard wording.
 
 ### 3. Servos go through the Motion's angle register
 

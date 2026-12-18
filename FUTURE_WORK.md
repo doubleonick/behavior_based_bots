@@ -11,6 +11,8 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-18** · `docs/commenting.md` (owner's framework): comments for a child and an adult who may not code; the expedition says what Val does and why, plain words then the real term say how; header / function / line layers; one standard explanation per term; settings under "CHANGE THESE AND SEE" or "THESE MUST MATCH THE HARDWARE", with predict-then-try invitations. Waypoint 1's three tabs re-commented to it (code unchanged: checked with comments stripped). Branch `code-simplification`.
+
 - **2026-12-16** · Simpler code: no install step (owner). ValBox moved from a library (`firmware/libraries/`) into the sketch's own `src/ValBox/` folder: the Arduino IDE compiles a sketch's `src/` but opens no tabs for it, so students see three tabs and nothing needs installing. Originals in `firmware/shared/`, synced in.
 
 - **2026-12-16** · **Simpler code** (owner): students got lost in object-oriented code on another project, so Val's sensing, deciding and servo commands are to be plain, close to the Arduino libraries. Branch `code-simplification`: a mock-up of waypoint 1 as its own sketch (`firmware/waypoints/W1_Vehicle1/`) and the ValBox library for what stays out of sight. Owner's choices: sensors found the "middle way" (the box says which kind is in which port; reading is plain code), sketches split by waypoint. Phase 1 of the roadmap waits on this. See *Simpler code* under Firmware.
