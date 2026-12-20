@@ -51,7 +51,42 @@ Preferences saved;
 
 int  kindInUse = NOTHING_FOUND;
 char portInUse = PORT_B;
+int  secondKind = NOTHING_FOUND;       // a second sense (Vehicle 3c)
+char secondPort = PORT_B;
+int  wireCount = 1;                    // 2 once the sketch uses a second sense
+int  wireNow = 0;                      // the wire the setup screens are on (0 or 1)
+long readingNow[2] = {0, 0};           // each sense's reading now, for the setup
 bool setUpBefore = false;              // the setup was done (this time on, or remembered)
+
+// Each port's wire order, as findSensor() found it (for talkToPort())
+int foundSda[3] = {-1, -1, -1};
+int foundScl[3] = {-1, -1, -1};
+
+// The setup's choices for wire 0 (the sketch's first sense) or wire 1 (its second)
+int& signOf(int w) {
+  if (w == 1) {
+    return wireSign2;
+  }
+  return wireSign;
+}
+long& noneOf(int w) {
+  if (w == 1) {
+    return noneReading2;
+  }
+  return noneReading;
+}
+long& fullOf(int w) {
+  if (w == 1) {
+    return fullReading2;
+  }
+  return fullReading;
+}
+int kindOf(int w) {
+  if (w == 1) {
+    return secondKind;
+  }
+  return kindInUse;
+}
 
 // ---- The setup screens ----
 // NOTHING: the moon (light) or small square (distance); FULL: the sun or big square
@@ -88,10 +123,15 @@ void saveSetup() {
   saved.putLong("none", noneReading);
   saved.putLong("full", fullReading);
   saved.putLong("dir", wheelDirection);
+  saved.putUChar("kind2", (uint8_t)secondKind);
+  saved.putLong("sign2", wireSign2);
+  saved.putLong("none2", noneReading2);
+  saved.putLong("full2", fullReading2);
   saved.end();
 }
 
 int savedKind = NOTHING_FOUND;
+int savedKind2 = NOTHING_FOUND;
 
 void loadSetup() {
   if (!REMEMBER_SETUP) {
@@ -104,6 +144,10 @@ void loadSetup() {
     noneReading = saved.getLong("none", noneReading);
     fullReading = saved.getLong("full", fullReading);
     wheelDirection = saved.getLong("dir", wheelDirection);
+    savedKind2 = saved.getUChar("kind2", NOTHING_FOUND);
+    wireSign2 = saved.getLong("sign2", wireSign2);
+    noneReading2 = saved.getLong("none2", noneReading2);
+    fullReading2 = saved.getLong("full2", fullReading2);
   }
   saved.end();
 }
@@ -141,49 +185,70 @@ void finishSetup() {
   if (servoOnLeft()) {
     side = "left";
   }
-  Serial.printf("Setup done: servo on the %s, wire %+d, nothing %ld, full %ld\n", side, wireSign,
-                noneReading, fullReading);
+  if (wireCount == 2) {
+    Serial.printf("Setup done: servo on the %s, wire %+d, nothing %ld, full %ld; "
+                  "wire 2 %+d, nothing %ld, full %ld\n", side, wireSign, noneReading, fullReading,
+                  wireSign2, noneReading2, fullReading2);
+  } else {
+    Serial.printf("Setup done: servo on the %s, wire %+d, nothing %ld, full %ld\n", side, wireSign,
+                  noneReading, fullReading);
+  }
   face.tuneIn(Face::HAPPY);
   lastActivityMs = millis();
 }
 
-void handleSetupPress(int press, long reading) {
+// Set up wire w, or the next one with a sensor; after the last, done
+void startWire(int w) {
+  while (w < wireCount && kindOf(w) == NOTHING_FOUND) {
+    w++;
+  }
+  if (w >= wireCount) {
+    goTo(DONE);
+    return;
+  }
+  wireNow = w;
+  goTo(SIGN);
+}
+
+void handleSetupPress(int press) {
+  long reading = readingNow[wireNow];
   if (screen == MOUNT) {
     if (press == SHORT_PRESS) {
       wheelDirection = -wheelDirection;  // the other side: the wheel turns the other way
     } else if (press == LONG_PRESS) {
-      if (kindInUse == NOTHING_FOUND) {
+      if (kindInUse == NOTHING_FOUND && secondKind == NOTHING_FOUND) {
         goTo(NO_SENSOR);
       } else {
-        goTo(SIGN);
+        startWire(0);
       }
     }
   } else if (screen == SIGN) {
+    int& sign = signOf(wireNow);
     if (press == SHORT_PRESS) {
       // + -> - -> x -> +
-      if (wireSign > 0) {
-        wireSign = -1;
-      } else if (wireSign < 0) {
-        wireSign = 0;
+      if (sign > 0) {
+        sign = -1;
+      } else if (sign < 0) {
+        sign = 0;
       } else {
-        wireSign = 1;
+        sign = 1;
       }
     } else if (press == LONG_PRESS) {
-      if (wireSign == 0) {
-        goTo(DONE);                      // not connected: nothing to calibrate
+      if (sign == 0) {
+        startWire(wireNow + 1);          // not connected: nothing to calibrate
       } else {
         goTo(NOTHING);
       }
     }
   } else if (screen == NOTHING) {
     if (press == LONG_PRESS) {
-      noneReading = reading;
+      noneOf(wireNow) = reading;
       goTo(FULL);
     }
   } else if (screen == FULL) {
     if (press == LONG_PRESS) {
-      fullReading = reading;
-      goTo(DONE);
+      fullOf(wireNow) = reading;
+      startWire(wireNow + 1);
     }
   }
 }
@@ -200,25 +265,46 @@ const Canvas::Color& colorForSign(int sign) {
 
 // 0..1 for the setup's meter: scaled so a dark room, a room and a lamp all show;
 // for distance, a hand close fills it
-float meterLevel(long reading) {
+float meterLevel(int kind, long reading) {
   float level = 0;
-  if (kindInUse == DLIGHT_UNIT) {
+  if (kind == DLIGHT_UNIT) {
     level = log10f(1 + (float)reading) / log10f(1 + 54612.0f);
-  } else if (kindInUse == COLOR_UNIT) {
+  } else if (kind == COLOR_UNIT) {
     level = sqrtf(constrain((float)reading / 65535.0f, 0.0f, 1.0f));
-  } else if (kindInUse == LIGHT_UNIT) {
+  } else if (kind == LIGHT_UNIT) {
     level = (float)reading / 4095.0f;
-  } else if (kindInUse == DISTANCE_UNIT) {
+  } else if (kind == DISTANCE_UNIT) {
     level = 1.0f - (float)reading / 1200.0f;   // nearer = fuller, as in Val_Vehicle
+  } else if (kind == COLOR_BLUE) {
+    level = (float)reading / 600.0f;           // thousandths blue: blue tape is about half
   }
   return constrain(level, 0.0f, 1.0f);
 }
 
-void drawSetup(long reading) {
+// The top row: a dot for each wire. Set up already (or all of them, when done): its
+// sign's colour; being set up: blinking white; still to come: dim.
+void drawDots(float t) {
+  for (int j = 0; j < wireCount; j++) {
+    int col = Icons::DOT_COLS[wireCount][j];
+    if (screen == DONE || j < wireNow) {
+      canvas.put(0, col, colorForSign(signOf(j)), 0.7f);
+    } else if (j == wireNow) {
+      float blink = 0.15f;
+      if (sinf(t * PI * 3) > -0.3f) {
+        blink = 0.9f;
+      }
+      canvas.put(0, col, Palette::WHITE, blink);
+    } else {
+      canvas.put(0, col, Palette::WHITE, 0.15f);
+    }
+  }
+}
+
+void drawSetup() {
   canvas.clear();
   float t = (millis() - screenMs) / 1000.0f;
   float pulse = 0.6f + 0.3f * sinf(t * PI * 2);
-  int dotCol = Icons::DOT_COLS[1][0];  // one wire: its dot in the middle of the top row
+  int kind = kindOf(wireNow);
 
   if (screen == ENTER) {
     uint32_t frame = (millis() - screenMs) / Static::FRAME_MS;
@@ -238,24 +324,26 @@ void drawSetup(long reading) {
   } else if (screen == NO_SENSOR) {
     canvas.putRows(Icons::NO_SENSOR, '#', Palette::GREY, pulse);
   } else if (screen == DONE) {
-    canvas.put(0, dotCol, colorForSign(wireSign), 0.7f);
+    drawDots(t);
     canvas.putRows(Icons::CHECK, '#', Palette::GREEN, 0.9f);
   } else {
-    // the wire's dot blinks while it is being set up
-    float blink = 0.15f;
-    if (sinf(t * PI * 3) > -0.3f) {
-      blink = 0.9f;
-    }
-    canvas.put(0, dotCol, Palette::WHITE, blink);
+    drawDots(t);                       // the wire's dot blinks while it is being set up
     if (screen == SIGN) {
-      if (wireSign > 0) {
+      if (signOf(wireNow) > 0) {
         canvas.putRows(Icons::PLUS, '#', Palette::GREEN, pulse);
-      } else if (wireSign < 0) {
+      } else if (signOf(wireNow) < 0) {
         canvas.putRows(Icons::MINUS, '#', Palette::RED, pulse);
       } else {
         canvas.putRows(Icons::CROSS, '#', Palette::GREY, pulse);
       }
-    } else if (kindInUse == DISTANCE_UNIT) {
+    } else if (kind == COLOR_BLUE) {
+      // damp ground: a grey block (dry floor), then a cyan one (on the tape)
+      if (screen == NOTHING) {
+        canvas.putRows(Icons::BLOCK, '#', Palette::GREY, pulse);
+      } else {
+        canvas.putRows(Icons::BLOCK, '#', Palette::CYAN, pulse);
+      }
+    } else if (kind == DISTANCE_UNIT) {
       if (screen == NOTHING) {
         canvas.putRows(Icons::FAR, '#', Palette::TEAL, pulse * 0.7f);
       } else {
@@ -267,7 +355,7 @@ void drawSetup(long reading) {
       canvas.putRows(Icons::SUN, '#', Palette::SUN, pulse);
     }
     // the right-hand column: a live meter of the sensor
-    float level = meterLevel(reading);
+    float level = meterLevel(kind, readingNow[wireNow]);
     for (int k = 0; k < 4; k++) {
       float fill = constrain(level * 4 - k, 0.0f, 1.0f);
       canvas.put(4 - k, 4, Palette::WHITE, 0.15f + 0.75f * fill);
@@ -277,8 +365,8 @@ void drawSetup(long reading) {
 }
 
 // Runs the setup screens for one pass of loop(). Returns false once they are over.
-bool runSetup(int press, long reading) {
-  handleSetupPress(press, reading);
+bool runSetup(int press) {
+  handleSetupPress(press);
   uint32_t now = millis();
   if (screen == ENTER && now - screenMs >= ENTER_MS) {
     goTo(MOUNT);
@@ -290,7 +378,7 @@ bool runSetup(int press, long reading) {
     return false;
   }
   if (timer.due()) {
-    drawSetup(reading);                // (drawing ends with the picture shown on the matrix)
+    drawSetup();                       // (drawing ends with the picture shown on the matrix)
   }
   return true;
 }
@@ -348,13 +436,38 @@ void updateIdle() {
   }
 }
 
-// The face that ends a run: a + wire stopped (it got away) -> Scared;
-// a - wire stopped (it slowed right down by what it feels) -> Love
+// The wires' signs, together: +1 only + wires, -1 only - wires, 0 both or none
+// (a wire whose sensor wasn't found doesn't count)
+int wiring() {
+  bool plus = false;
+  bool minus = false;
+  for (int w = 0; w < wireCount; w++) {
+    if (kindOf(w) == NOTHING_FOUND && w > 0) {
+      continue;
+    }
+    if (signOf(w) > 0) {
+      plus = true;
+    }
+    if (signOf(w) < 0) {
+      minus = true;
+    }
+  }
+  if (plus && !minus) {
+    return 1;
+  }
+  if (minus && !plus) {
+    return -1;
+  }
+  return 0;
+}
+
+// The face that ends a run: + wires stopped (it got away) -> Scared;
+// - wires stopped (it slowed right down by what it feels) -> Love; both -> Neutral
 Face::Expression restingFace() {
-  if (wireSign > 0) {
+  if (wiring() > 0) {
     return Face::SCARED;
   }
-  if (wireSign < 0) {
+  if (wiring() < 0) {
     return Face::LOVE;
   }
   return Face::NEUTRAL;
@@ -363,7 +476,7 @@ Face::Expression restingFace() {
 // + wire: feeling it strongly at full speed for a second -> Angry (charging at it)
 // - wire: felt it, then it faded while the wheel sped up -> Curious (moving on)
 Face::Expression emotionDuringRun(float felt, float speed, unsigned long now) {
-  if (wireSign > 0) {
+  if (wiring() > 0) {
     if (felt < 0.5f) {
       canCharge = true;
     }
@@ -379,7 +492,7 @@ Face::Expression emotionDuringRun(float felt, float speed, unsigned long now) {
       chargingSinceMs = 0;
     }
   }
-  if (wireSign < 0) {
+  if (wiring() < 0) {
     if (felt > peakFeeling) {
       peakFeeling = felt;
       speedAtPeak = speed;
@@ -395,110 +508,14 @@ Face::Expression emotionDuringRun(float felt, float speed, unsigned long now) {
   return Face::NEUTRAL;
 }
 
-}  // namespace
-
-// ---------------------------------------------------------------------
-//  What the sketch calls
-// ---------------------------------------------------------------------
-void startVal() {
-  Serial.begin(115200);
-  delay(200);
-  button.begin();
-  FastLED.addLeds<WS2812, MATRIX_PIN, GRB>(leds, 25);
-  FastLED.setBrightness(LED_BRIGHTNESS);
-  FastLED.clear(true);
-  loadSetup();
-  face.sayHello();
-  lastActivityMs = millis();
-}
-
-int findSensor(char port) {
-  int pin1 = 23;
-  int pin2 = 33;
-  if (port == PORT_A) {
-    pin1 = 26;
-    pin2 = 32;
-  } else if (port == PORT_C) {
-    pin1 = 19;
-    pin2 = 22;
-  }
-  const int orders[2][2] = {{pin1, pin2}, {pin2, pin1}};
-  for (int n = 0; n < 2; n++) {
-    I2CBus::use(orders[n][0], orders[n][1]);
-    if (I2CBus::answers(0x23) || I2CBus::answers(0x5C)) {
-      return DLIGHT_UNIT;
-    }
-    if (I2CBus::answers(I2CBus::SHARED_ADDRESS)) {
-      if (I2CBus::isDistanceChip()) {
-        return DISTANCE_UNIT;
-      }
-      if (I2CBus::isColorChip()) {
-        return COLOR_UNIT;
-      }
+// What Val feels and does, once per loop (one sense or two)
+void showFeelings(const float felts[], float speed) {
+  float felt = felts[0];               // the strongest feeling, for the face
+  for (int w = 1; w < wireCount; w++) {
+    if (felts[w] > felt) {
+      felt = felts[w];
     }
   }
-  I2CBus::release();                   // nothing here: let go of the pins
-  return NOTHING_FOUND;
-}
-
-void useSensor(int kind, char port) {
-  kindInUse = kind;
-  portInUse = port;
-  if (kind != NOTHING_FOUND) {
-    Serial.printf("%s in Port %c\n", sensorName(kind), port);
-  } else {
-    Serial.println("No sensor found. Is it plugged in? (A Light Unit can't say what it is: see LIGHT_UNIT_IN_PORT_A.)");
-  }
-  if (kind != NOTHING_FOUND && kind == savedKind) {
-    setUpBefore = true;                // the same kind of sensor as last time: keep its setup
-  }
-}
-
-int readButton() {
-  Button::Event e = button.update(greetingDone && screen == OFF);
-  int press = NO_PRESS;
-  if (e == Button::SHORT_PRESS) {
-    press = SHORT_PRESS;
-  } else if (e == Button::LONG_PRESS) {
-    press = LONG_PRESS;
-  } else if (e == Button::HOLD) {
-    press = HOLD;
-  }
-  if (press != NO_PRESS && screen == OFF) {
-    noteActivity("button");
-  }
-  return press;
-}
-
-bool valIsBusy(int press, long reading) {
-  // Saying hello
-  if (!greetingDone) {
-    if (face.isTalking()) {
-      face.update();
-      return true;
-    }
-    greetingDone = true;
-    if (!setUpBefore) {
-      startSetup();                    // the first time: set up
-    }
-  }
-  if (screen == OFF && press == HOLD) {
-    startSetup();
-  }
-  if (screen != OFF) {
-    return runSetup(press, reading);
-  }
-  return false;
-}
-
-float setupWheelSpeed() {
-  if (screen == MOUNT) {
-    return MOUNT_SPEED;                // turn slowly "forward" so you can check it
-  }
-  return 0;
-}
-
-void showVal(float felt, float speed) {
   noticeChange(felt);
   bool moving = speed > MOVING_SPEED;
   unsigned long now = millis();
@@ -544,14 +561,173 @@ void showVal(float felt, float speed) {
     lastActivityMs = now;
   }
   if (showingSpikes) {
-    spikes.setLanes(1);
-    spikes.setLane(0, felt, (float)wireSign);
+    spikes.setLanes(wireCount);
+    for (int w = 0; w < wireCount; w++) {
+      spikes.setLane(w, felts[w], (float)signOf(w));
+    }
     spikes.setWheel(speed);
     spikes.update();
   } else {
     face.update();
   }
   updateIdle();
+}
+
+// Saying hello, then the setup screens
+bool busy(int press) {
+  // Saying hello
+  if (!greetingDone) {
+    if (face.isTalking()) {
+      face.update();
+      return true;
+    }
+    greetingDone = true;
+    if (!setUpBefore) {
+      startSetup();                    // the first time: set up
+    }
+  }
+  if (screen == OFF && press == HOLD) {
+    startSetup();
+  }
+  if (screen != OFF) {
+    return runSetup(press);
+  }
+  return false;
+}
+
+}  // namespace
+
+// The second sense's setup, when a sketch has only one (a sketch that makes its own
+// replaces these: "weak" means "use this only if nothing else has the name")
+__attribute__((weak)) int  wireSign2 = 0;
+__attribute__((weak)) long noneReading2 = 0;
+__attribute__((weak)) long fullReading2 = 1000;
+
+// ---------------------------------------------------------------------
+//  What the sketch calls
+// ---------------------------------------------------------------------
+void startVal() {
+  Serial.begin(115200);
+  delay(200);
+  button.begin();
+  FastLED.addLeds<WS2812, MATRIX_PIN, GRB>(leds, 25);
+  FastLED.setBrightness(LED_BRIGHTNESS);
+  FastLED.clear(true);
+  loadSetup();
+  face.sayHello();
+  lastActivityMs = millis();
+}
+
+int findSensor(char port) {
+  int pin1 = 23;
+  int pin2 = 33;
+  if (port == PORT_A) {
+    pin1 = 26;
+    pin2 = 32;
+  } else if (port == PORT_C) {
+    pin1 = 19;
+    pin2 = 22;
+  }
+  const int orders[2][2] = {{pin1, pin2}, {pin2, pin1}};
+  for (int n = 0; n < 2; n++) {
+    I2CBus::use(orders[n][0], orders[n][1]);
+    int kind = NOTHING_FOUND;
+    if (I2CBus::answers(0x23) || I2CBus::answers(0x5C)) {
+      kind = DLIGHT_UNIT;
+    } else if (I2CBus::answers(I2CBus::SHARED_ADDRESS)) {
+      if (I2CBus::isDistanceChip()) {
+        kind = DISTANCE_UNIT;
+      } else if (I2CBus::isColorChip()) {
+        kind = COLOR_UNIT;
+      }
+    }
+    if (kind != NOTHING_FOUND) {
+      foundSda[port - 'A'] = orders[n][0];   // remembered for talkToPort()
+      foundScl[port - 'A'] = orders[n][1];
+      return kind;
+    }
+  }
+  I2CBus::release();                   // nothing here: let go of the pins
+  return NOTHING_FOUND;
+}
+
+void useSensor(int kind, char port) {
+  kindInUse = kind;
+  portInUse = port;
+  if (kind != NOTHING_FOUND) {
+    Serial.printf("%s in Port %c\n", sensorName(kind), port);
+  } else {
+    Serial.println("No sensor found. Is it plugged in? (A Light Unit can't say what it is: see LIGHT_UNIT_IN_PORT_A.)");
+  }
+  if (kind != NOTHING_FOUND && kind == savedKind) {
+    setUpBefore = true;                // the same kind of sensor as last time: keep its setup
+  }
+}
+
+void useSecondSensor(int kind, char port) {
+  wireCount = 2;
+  secondKind = kind;
+  secondPort = port;
+  if (kind != NOTHING_FOUND) {
+    Serial.printf("Second sense: %s in Port %c\n", sensorName(kind), port);
+  } else {
+    Serial.println("No second sensor found. Is it plugged in?");
+  }
+  if (kind != savedKind2) {
+    setUpBefore = false;               // a different second sensor from last time: set up again
+  }
+}
+
+void talkToPort(char port) {
+  int i = port - 'A';
+  if (i < 0 || i > 2 || foundSda[i] < 0) {
+    return;                            // nothing found there
+  }
+  I2CBus::use(foundSda[i], foundScl[i]);
+}
+
+int readButton() {
+  Button::Event e = button.update(greetingDone && screen == OFF);
+  int press = NO_PRESS;
+  if (e == Button::SHORT_PRESS) {
+    press = SHORT_PRESS;
+  } else if (e == Button::LONG_PRESS) {
+    press = LONG_PRESS;
+  } else if (e == Button::HOLD) {
+    press = HOLD;
+  }
+  if (press != NO_PRESS && screen == OFF) {
+    noteActivity("button");
+  }
+  return press;
+}
+
+bool valIsBusy(int press, long reading) {
+  readingNow[0] = reading;
+  return busy(press);
+}
+
+bool valIsBusyWithTwo(int press, long reading, long reading2) {
+  readingNow[0] = reading;
+  readingNow[1] = reading2;
+  return busy(press);
+}
+
+float setupWheelSpeed() {
+  if (screen == MOUNT) {
+    return MOUNT_SPEED;                // turn slowly "forward" so you can check it
+  }
+  return 0;
+}
+
+void showVal(float felt, float speed) {
+  float felts[2] = {felt, 0};
+  showFeelings(felts, speed);
+}
+
+void showValWithTwo(float felt, float felt2, float speed) {
+  float felts[2] = {felt, felt2};
+  showFeelings(felts, speed);
 }
 
 const char* sensorName(int kind) {
@@ -566,6 +742,9 @@ const char* sensorName(int kind) {
   }
   if (kind == LIGHT_UNIT) {
     return "Light Unit";
+  }
+  if (kind == COLOR_BLUE) {
+    return "Color Unit (how blue)";
   }
   return "nothing";
 }

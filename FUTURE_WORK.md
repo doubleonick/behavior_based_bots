@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-20** · Waypoint 3c sketch (`W3_Vehicle3c`, the earthworm): + light and - damp (how blue the ground looks), summed into one wheel, no head start; ValBox handles a second sense. Untested on Val. See *Simpler code*.
 - **2026-12-20** · Waypoint sketches: one per creature (`W2_Vehicle2a`/`2b`, `W3_Vehicle3a`/`3b`), all Vehicle 1's code with the changes marked; `Senses` and `Wheel` identical everywhere (originals in `waypoints/common/`), `Senses` reads a ToF too (Pololu's library in `src/`). 3c to come. Untested on Val. See *Simpler code*.
 - **2026-12-18** · Waypoint 2 sketch (`W2_Vehicle2`): W1's code for each half of Val, a steady speed; 2a/2b by swapping cables. Untested on Val. See *Simpler code*.
 - **2026-12-18** · `docs/commenting.md` (owner's framework): comments for a child and an adult who may not code; the expedition says what Val does and why, plain words then the real term say how; header / function / line layers; one standard explanation per term; settings under "CHANGE THESE AND SEE" or "THESE MUST MATCH THE HARDWARE", with predict-then-try invitations. Waypoint 1's three tabs re-commented to it (code unchanged: checked with comments stripped). Branch `code-simplification`.
@@ -857,6 +858,19 @@ A web interface that carries the instructions, with a game/story layer:
   big square's distance); `run.py` fakes a `src/` library the test stubs, and puts the
   IDE's declarations before the first function. Open: 3c (two senses per half, so its own
   `Senses`); not built for the robot.
+  **3c, the earthworm (2026-12-20):** `W3_Vehicle3c/`. Owner: each wheel gets the sum of the
+  inputs going to it; an offset ("a battery always powering the wheels") only if that has
+  issues. So `speed = wireSign * lightFelt + wireSign2 * dampFelt`, kept to 0..1, no head start:
+  in the dark the earthworm rests (the lone - wire of 3a/3b keeps its "1 - felt", which is
+  that battery; the comment invites trying one in 3c). Matches Val_Vehicle's rule (its bias
+  of 1 only when every wire is -). Chosen without asking, as Val_Vehicle already does them
+  (owner may redirect): the two wires set up in turn, a dot each on the top row; damp read as
+  blue / clear in thousandths, calibrated on the dry floor (a grey block) and the tape (a
+  cyan block). Its own `Senses` (`OWN_TABS` in `sync_shared.py`); ValBox gained
+  `useSecondSensor`, `talkToPort`, `valIsBusyWithTwo`, `showValWithTwo`, `COLOR_BLUE`, and the
+  sketch's `wireSign2` / `noneReading2` / `fullReading2` (weak defaults in ValBox for one-sense
+  sketches, whose output and LED frames are unchanged). Host test `w3_vehicle3c`. Unverified:
+  whether blue / clear tells the tape from the floor at Val's height (medium confidence).
 
 - **Measuring the real Val (2026-12-15).** Stage 1 of `docs/reality-gap-plan.md`; how-to in
   `docs/measuring-val.md`. New: `SPEED_STEPS 1` in Val_Vehicle, a measuring mode. After the hello,

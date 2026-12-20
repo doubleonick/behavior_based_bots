@@ -1,0 +1,62 @@
+[  0.00s] DLight in Port B
+[  0.00s] Second sense: Color Unit (how blue) in Port C
+[  0.00s] [  0.00s] Waypoint 3: Vehicle 3c, the earthworm (one half of Val)
+   >> t=0.00s servo 90
+[  3.49s] Setup: DLight
+   >> t=4.00s servo 86
+   >> t=4.28s servo 65
+   >> t=7.00s servo 67
+   >> t=7.28s servo 88
+   >> t=7.48s servo 90
+[ 17.60s] Setup done: servo on the left, wire +1, nothing 5, full 1000; wire 2 -1, nothing 250, full 500
+[ 17.60s] [ 17.60s] Matrix: spikes
+[ 17.60s] Light: 1000 (felt 1.00)  Damp: 250 (felt 0.00)  Speed: 1.00  Push: 1.00
+   >> t=17.60s servo 77
+   >> t=17.86s servo 9
+[ 18.10s] Light: 1000 (felt 1.00)  Damp: 250 (felt 0.00)  Speed: 1.00  Push: 1.00
+   >> t=18.22s servo 0
+[ 18.60s] Light: 1000 (felt 1.00)  Damp: 250 (felt 0.00)  Speed: 1.00  Push: 1.00
+[ 19.10s] Light: 1000 (felt 1.00)  Damp: 250 (felt 0.00)  Speed: 1.00  Push: 1.00
+[ 19.60s] Light: 1000 (felt 1.00)  Damp: 250 (felt 0.00)  Speed: 1.00  Push: 1.00
+   >> t=20.00s servo 14
+[ 20.10s] Light: 1000 (felt 1.00)  Damp: 500 (felt 1.00)  Speed: 0.00  Push: 0.00
+   >> t=20.26s servo 81
+[ 20.60s] Light: 1000 (felt 1.00)  Damp: 500 (felt 1.00)  Speed: 0.00  Push: 0.00
+   >> t=20.62s servo 90
+[ 21.10s] Light: 1000 (felt 1.00)  Damp: 500 (felt 1.00)  Speed: 0.00  Push: 0.00
+[ 21.50s] [ 21.50s] Matrix: face
+[ 21.60s] Light: 1000 (felt 1.00)  Damp: 500 (felt 1.00)  Speed: 0.00  Push: 0.00
+[ 22.10s] Light: 1000 (felt 1.00)  Damp: 500 (felt 1.00)  Speed: 0.00  Push: 0.00
+[ 22.60s] Light: 1000 (felt 1.00)  Damp: 500 (felt 1.00)  Speed: 0.00  Push: 0.00
+[ 23.00s] [ 23.00s] Matrix: spikes
+   >> t=23.00s servo 83
+[ 23.10s] Light: 1000 (felt 1.00)  Damp: 371 (felt 0.48)  Speed: 0.52  Push: 0.52
+   >> t=23.26s servo 48
+[ 23.60s] Light: 1000 (felt 1.00)  Damp: 371 (felt 0.48)  Speed: 0.52  Push: 0.52
+[ 24.10s] Light: 1000 (felt 1.00)  Damp: 371 (felt 0.48)  Speed: 0.52  Push: 0.52
+[ 24.60s] Light: 1000 (felt 1.00)  Damp: 371 (felt 0.48)  Speed: 0.52  Push: 0.52
+[ 25.10s] Light: 1000 (felt 1.00)  Damp: 371 (felt 0.48)  Speed: 0.52  Push: 0.52
+[ 25.60s] Light: 1000 (felt 1.00)  Damp: 371 (felt 0.48)  Speed: 0.52  Push: 0.52
+   >> t=26.00s servo 47
+[ 26.10s] Light: 300 (felt 0.30)  Damp: 250 (felt 0.00)  Speed: 0.30  Push: 0.30
+   >> t=26.28s servo 62
+[ 26.60s] Light: 300 (felt 0.30)  Damp: 250 (felt 0.00)  Speed: 0.30  Push: 0.30
+[ 27.10s] Light: 300 (felt 0.30)  Damp: 250 (felt 0.00)  Speed: 0.30  Push: 0.30
+[ 27.60s] Light: 300 (felt 0.30)  Damp: 250 (felt 0.00)  Speed: 0.30  Push: 0.30
+[ 28.10s] Light: 300 (felt 0.30)  Damp: 250 (felt 0.00)  Speed: 0.30  Push: 0.30
+[ 28.60s] Light: 300 (felt 0.30)  Damp: 250 (felt 0.00)  Speed: 0.30  Push: 0.30
+   >> t=29.00s servo 67
+[ 29.10s] Light: 5 (felt 0.00)  Damp: 250 (felt 0.00)  Speed: 0.00  Push: 0.00
+   >> t=29.28s servo 88
+   >> t=29.48s servo 90
+[ 29.60s] Light: 5 (felt 0.00)  Damp: 250 (felt 0.00)  Speed: 0.00  Push: 0.00
+[ 30.10s] Light: 5 (felt 0.00)  Damp: 250 (felt 0.00)  Speed: 0.00  Push: 0.00
+[ 30.50s] [ 30.50s] Matrix: face
+[ 30.60s] Light: 5 (felt 0.00)  Damp: 250 (felt 0.00)  Speed: 0.00  Push: 0.00
+[ 31.10s] Light: 5 (felt 0.00)  Damp: 250 (felt 0.00)  Speed: 0.00  Push: 0.00
+[ 31.60s] Light: 5 (felt 0.00)  Damp: 250 (felt 0.00)  Speed: 0.00  Push: 0.00
+[ 32.10s] Light: 5 (felt 0.00)  Damp: 250 (felt 0.00)  Speed: 0.00  Push: 0.00
+[ 32.60s] Light: 5 (felt 0.00)  Damp: 250 (felt 0.00)  Speed: 0.00  Push: 0.00
+[ 33.10s] Light: 5 (felt 0.00)  Damp: 250 (felt 0.00)  Speed: 0.00  Push: 0.00
+[ 33.60s] Light: 5 (felt 0.00)  Damp: 250 (felt 0.00)  Speed: 0.00  Push: 0.00
+LED frames shown: 858, checksum 16d7314a

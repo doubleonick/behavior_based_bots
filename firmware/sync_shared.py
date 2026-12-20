@@ -14,8 +14,8 @@ doesn't need (say) DistanceSensor isn't given one.
 
 The waypoint sketches (firmware/waypoints/) also share whole tabs: the originals of
 Senses.ino, Wheel.ino and the libraries in src/ are in waypoints/common/, copied into
-every waypoint sketch that has a copy (a sketch with its own Senses, say, keeps it
-under another name). Their ValBox comes from shared/, into src/ValBox.
+every waypoint sketch that has a copy, except a tab a sketch has its own version of
+(OWN_TABS: the earthworm's Senses). Their ValBox comes from shared/, into src/ValBox.
 """
 import filecmp
 import shutil
@@ -27,7 +27,10 @@ SHARED = ROOT / "shared"
 # the waypoint sketches, in route order (code-simplification trial)
 WAYPOINTS = ROOT / "waypoints"
 WAYPOINT_COMMON = WAYPOINTS / "common"
-WAYPOINT_SKETCHES = ["W1_Vehicle1", "W2_Vehicle2a", "W2_Vehicle2b", "W3_Vehicle3a", "W3_Vehicle3b"]
+WAYPOINT_SKETCHES = ["W1_Vehicle1", "W2_Vehicle2a", "W2_Vehicle2b", "W3_Vehicle3a", "W3_Vehicle3b",
+                     "W3_Vehicle3c"]
+# tabs a waypoint sketch has its own version of, never overwritten from common/
+OWN_TABS = {"W3_Vehicle3c": {"Senses.ino"}}   # the earthworm reads two senses
 
 SKETCHES = ["Val_Vehicle", "Val_Field", "Val_Brooks"]
 # a waypoint sketch's ValBox lives in src/ValBox, where the Arduino IDE compiles it
@@ -48,6 +51,8 @@ def main():
     for name in WAYPOINT_SKETCHES:
         for original in sorted(p for p in WAYPOINT_COMMON.rglob("*") if p.is_file()):
             relative = original.relative_to(WAYPOINT_COMMON)
+            if str(relative) in OWN_TABS.get(name, set()):
+                continue
             pairs.append((original, WAYPOINTS / name / relative, f"waypoints/{name}/{relative}"))
     for original, copy, label in pairs:
         if not copy.exists():

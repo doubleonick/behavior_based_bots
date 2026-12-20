@@ -17,7 +17,7 @@ their header and the lines marked `NEW AT WAYPOINT n`.
 | `W2_Vehicle2b/` | 2b, the sea turtle hatchling | only the body: wires crossed (take the two sensors off and swap them between the halves); the code is 2a's |
 | `W3_Vehicle3a/` | 3a, the roundworm | the wire's sign starts at - (`wireSign = -1`); two ToF distance sensors, same side |
 | `W3_Vehicle3b/` | 3b, the hummingbird | only the body: two light sensors, crossed; the code is 3a's |
-| `W3_Vehicle3c/` | 3c, the earthworm | *to come:* two senses on each half, so its own Senses tab |
+| `W3_Vehicle3c/` | 3c, the earthworm | two senses on each half (+ light, - damp: a Color Unit looking down, damp = how blue the ground looks), two wires summed into one wheel; its own `Senses` tab; no head start (in the dark it rests) |
 
 Each half is set up on its own Atom (the arrow screen picks the side; + - x the sign).
 
@@ -47,7 +47,8 @@ firmware/waypoints/
 - **Senses** reads any sensor ValBox finds (DLight, Color Unit, Light Unit, ToF), with
   `Wire1`, `analogRead` or the ToF library, and turns its number into "how much Val
   feels" (0 to 1) between the setup's two readings, `noneReading` and `fullReading`.
-  The same in every sketch; a sketch that needs more (3c) will have its own.
+  The same in every sketch except the earthworm's (3c), which reads two sensors and has
+  its own (`OWN_TABS` in `sync_shared.py` keeps the sync off it).
 - **Wheel** eases the wheel, makes the jelly's pushes when `PULSE_DRIVE` is on, and
   sends the angle to the Atom Motion over `Wire`. The same in every sketch.
 
@@ -76,8 +77,10 @@ rename the folder and its main tab, and add it to `WAYPOINT_SKETCHES` in
 ## Tested
 
 Host tests run the sketches against fake hardware: `w1_vehicle1`, `w2_vehicle2a`
-(the right half, a steady speed) and `w3_vehicle3a` (a ToF and a - wire: Val slows as the
-box nears and stops at the distance the big square set). 2b and 3b are 2a's and 3a's
+(the right half, a steady speed), `w3_vehicle3a` (a ToF and a - wire: Val slows as the
+box nears and stops at the distance the big square set) and `w3_vehicle3c` (a DLight and
+a Color Unit, two wires set up in turn: full speed in the light, stopped over the tape,
+resting in the dark). 2b and 3b are 2a's and 3a's
 code. The tests fake the ToF library; the real one is only checked to compile. With the
 same story as Val_Vehicle (pulse drive on), W1's wheel matches within about a degree.
 **None is yet built for the robot.**

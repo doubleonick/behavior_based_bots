@@ -30,7 +30,8 @@ TESTS = {"vehicle": "Val_Vehicle", "vehicle_emotions": "Val_Vehicle", "vehicle_u
          "field_hub": "Val_Field", "field_color": "Val_Field", "brooks": "Val_Brooks", "brooks_keys": "Val_Brooks", "unit_tester": "tools/Unit_Tester",
          "w1_vehicle1": "waypoints/W1_Vehicle1",
          "w2_vehicle2a": "waypoints/W2_Vehicle2a",
-         "w3_vehicle3a": "waypoints/W3_Vehicle3a"}
+         "w3_vehicle3a": "waypoints/W3_Vehicle3a",
+         "w3_vehicle3c": "waypoints/W3_Vehicle3c"}
 
 
 def normalise(text):

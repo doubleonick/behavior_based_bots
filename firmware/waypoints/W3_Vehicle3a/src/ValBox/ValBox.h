@@ -38,6 +38,12 @@ extern long noneReading;      // the sensor's reading that counts as feeling not
 extern long fullReading;      // the sensor's reading that counts as feeling it fully (bright; near)
 extern int  wheelDirection;   // +1: forward is towards angle 180; -1: towards 0
 
+// A second sense, for a sketch with two wires into its wheel (Vehicle 3c). A sketch
+// with one sense doesn't make these; the box then has its own, unused.
+extern int  wireSign2;
+extern long noneReading2;
+extern long fullReading2;
+
 // ---------------------------------------------------------------------
 //  Ports and the kinds of sensor the box can find
 // ---------------------------------------------------------------------
@@ -50,6 +56,7 @@ const int DLIGHT_UNIT   = 1;  // light, in lux
 const int COLOR_UNIT    = 2;  // light through red, green, blue and clear filters
 const int DISTANCE_UNIT = 3;  // ToF
 const int LIGHT_UNIT    = 4;  // can't say what it is: the sketch's setting assumes it
+const int COLOR_BLUE    = 5;  // a Color Unit read for how blue it looks (damp ground), not light
 
 // Button presses
 const int NO_PRESS    = 0;
@@ -71,6 +78,13 @@ int findSensor(char port);
 // meter, and to know when a different sensor has been plugged in since last time).
 void useSensor(int kind, char port);
 
+// A second sense (Vehicle 3c): its kind and port, for the setup screens' second wire
+void useSecondSensor(int kind, char port);
+
+// Two sensors in two ports share the Atom's one sensor line, Wire1: point it at a
+// port before reading the sensor there. (findSensor() remembers each port's wire order.)
+void talkToPort(char port);
+
 // The button, once per loop
 int readButton();
 
@@ -79,11 +93,13 @@ int readButton();
 // setupWheelSpeed() (the mount screen turns it slowly, to show which way is forward).
 // reading = the sensor's own number now, for the setup's nothing and full points.
 bool valIsBusy(int press, long reading);
+bool valIsBusyWithTwo(int press, long reading, long reading2);   // two senses
 float setupWheelSpeed();
 
 // The face (or the spikes while the wheel turns), once per loop when Val isn't busy.
 // felt = 0..1, speed = what the wiring asks the wheel for.
 void showVal(float felt, float speed);
+void showValWithTwo(float felt, float felt2, float speed);       // two senses
 
 // The names of things, for Serial
 const char* sensorName(int kind);
