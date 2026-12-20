@@ -1,42 +1,83 @@
 # Waypoint sketches (trial, branch `code-simplification`, 2026-12-16)
 
-One sketch per waypoint of the notebook, written so a student can follow what Val
+One sketch per creature in the notebook, written so a student can follow what Val
 senses, decides and does without meeting a class, a pointer or a virtual function.
 
-| sketch | waypoint | what it is |
+**The lesson in the layout (owner, 2026-12-20):** every sketch is Vehicle 1's program.
+Vehicle 2 is two Vehicle 1 halves, each running the same code on its own Atom: the new
+behaviour comes from the body (two halves, wires straight or crossed), not the program.
+Vehicle 3 changes one thing, the wire's sign. So the sketches are deliberately
+near-copies, and the code looks like the difference: comparing two sketches shows only
+their header and the lines marked `NEW AT WAYPOINT n`.
+
+| sketch | creature | what changes from the sketch before |
 |---|---|---|
-| `W1_Vehicle1/` | 1, the jelly | one light sensor, one wire (+, - or none), one wheel, the jelly's push-and-glide drive |
-| `W2_Vehicle2/` | 2a the flatworm, 2b the hatchling | one half of Val: upload to both Atoms, the arrow screen picks the side; a steady speed (`PULSE_DRIVE` false); 2a and 2b differ only in the cables (swap the sensors between the modules to cross the wires) |
+| `W1_Vehicle1/` | 1, the jelly | (the first) one sensor, one wire (+, - or none), one wheel, the jelly's push-and-glide drive |
+| `W2_Vehicle2a/` | 2a, the flatworm | the body: two halves, same-side + wires; in the code only `PULSE_DRIVE` (false: a steady speed) |
+| `W2_Vehicle2b/` | 2b, the sea turtle hatchling | only the body: wires crossed (take the two sensors off and swap them between the halves); the code is 2a's |
+| `W3_Vehicle3a/` | 3a, the roundworm | the wire's sign starts at - (`wireSign = -1`); two ToF distance sensors, same side |
+| `W3_Vehicle3b/` | 3b, the hummingbird | only the body: two light sensors, crossed; the code is 3a's |
+| `W3_Vehicle3c/` | 3c, the earthworm | *to come:* two senses on each half, so its own Senses tab |
 
-Each sketch has a few tabs:
+Each half is set up on its own Atom (the arrow screen picks the side; + - x the sign).
 
-- **the main tab:** settings, the setup's choices (plain variables), `setup()`, and `loop()` as
-  SENSE / PROCESS / ACT;
-- **Senses:** reading the sensor with `Wire1` (or `analogRead`), and turning its number into
-  "how much Val feels" (0 to 1);
-- **Wheel:** the drive (easing, the jelly's pushes) and the `Wire` message to the Atom Motion.
+## Every sketch has the same files
+
+```
+firmware/waypoints/
+  common/                 the originals of the shared tabs (edit these)
+    Senses.ino
+    Wheel.ino
+    src/VL53L0X/          Pololu's ToF library (MIT, with ST's BSD notice: LICENSE.txt)
+  W1_Vehicle1/
+    W1_Vehicle1.ino       the main tab: this creature's own
+    Senses.ino            copy of common/Senses.ino
+    Wheel.ino             copy of common/Wheel.ino
+    src/ValBox/           copy of firmware/shared/ValBox.* and what it uses
+    src/VL53L0X/          copy of common/src/VL53L0X/
+  W2_Vehicle2a/ ...       (the same)
+```
+
+- **The main tab** (`W<n>_Vehicle<n><letter>.ino`, named after its folder as the IDE
+  needs) is in the same order in every sketch: the header (WHAT VAL DOES, WHAT IS NEW
+  AT THIS WAYPOINT, HOW THE CODE IS ARRANGED, HARDWARE, SETTING VAL UP, WHAT IS KEPT
+  OUT OF SIGHT, a note for readers new to code); CHANGE THESE AND SEE; WHAT THE SETUP
+  SCREENS CHOSE (plain variables); `setup()`; `loop()` as SENSE / PROCESS / ACT. Only
+  the header, the marked lines and the name sent to Serial differ between sketches.
+- **Senses** reads any sensor ValBox finds (DLight, Color Unit, Light Unit, ToF), with
+  `Wire1`, `analogRead` or the ToF library, and turns its number into "how much Val
+  feels" (0 to 1) between the setup's two readings, `noneReading` and `fullReading`.
+  The same in every sketch; a sketch that needs more (3c) will have its own.
+- **Wheel** eases the wheel, makes the jelly's pushes when `PULSE_DRIVE` is on, and
+  sends the angle to the Atom Motion over `Wire`. The same in every sketch.
 
 The face, the setup screens, the button, finding which sensor is in which port, and
 remembering the setup are kept out of sight in **ValBox**, in each sketch's own
 `src/ValBox/` folder. The Arduino IDE compiles everything in a sketch's `src/` folder but
 opens only the files beside the `.ino` as tabs, so a student sees just the three tabs, and
-there is nothing to install. It talks to the sketch only in plain numbers: the
+there is nothing to install. ValBox talks to the sketch only in plain numbers: the
 sketch hands it readings and the button; its setup screens fill in the sketch's own
-`wireSign`, `darkReading`, `brightReading` and `wheelDirection`.
+`wireSign`, `noneReading`, `fullReading` and `wheelDirection`. For light the setup's
+two pictures are the moon and the sun; for distance, a small square (far) and a big
+square (near).
 
 ## Building
 
 Open the `.ino` in the Arduino IDE and upload, as for any sketch. Needs FastLED and the
-M5Stack board package (M5Atom), as the other sketches do. No library to install.
+M5Stack board package (M5Atom), as the other sketches do. No library to install: the
+ToF library is in `src/`.
 
-Everything in `src/ValBox/` is a copy, kept in step by `firmware/sync_shared.py`
-(originals in `firmware/shared/`, including `ValBox.h` / `.cpp`). Edit the originals,
-never the copies. A new waypoint sketch gets its own `src/ValBox/` (copy it in once, add
-the folder to `SKETCHES` in `sync_shared.py`).
+Everything in `src/` and the two shared tabs are copies, kept in step by
+`firmware/sync_shared.py` (`--check` reports drift). Edit the originals (`common/` and
+`firmware/shared/`), never the copies. A new waypoint sketch: copy a sketch's folder,
+rename the folder and its main tab, and add it to `WAYPOINT_SKETCHES` in
+`sync_shared.py`.
 
 ## Tested
 
-The host test `tests/host/w1_vehicle1` runs the sketch against fake hardware. With the
-same story as Val_Vehicle (pulse drive on), the wheel's angle matches within about a
-degree. The small drifts that remain come from Val_Vehicle reading the DLight only every
-150 ms. **Not yet built for the robot.**
+Host tests run the sketches against fake hardware: `w1_vehicle1`, `w2_vehicle2a`
+(the right half, a steady speed) and `w3_vehicle3a` (a ToF and a - wire: Val slows as the
+box nears and stops at the distance the big square set). 2b and 3b are 2a's and 3a's
+code. The tests fake the ToF library; the real one is only checked to compile. With the
+same story as Val_Vehicle (pulse drive on), W1's wheel matches within about a degree.
+**None is yet built for the robot.**

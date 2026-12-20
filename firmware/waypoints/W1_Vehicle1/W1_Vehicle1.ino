@@ -9,35 +9,46 @@
       - wire: the more light Val feels, the less often it pushes.
     Each push is the same: a quick push, then a glide, as a jelly swims.
 
+  WHAT IS NEW AT THIS WAYPOINT
+    Everything: this is the first. Each later waypoint's sketch starts as a copy of
+    this one, and the few lines that change are marked NEW AT WAYPOINT, with the
+    waypoint's number.
+
   HOW THE CODE IS ARRANGED
     Every time round, Val does what an animal does:
-      SENSE    feel the light
-      PROCESS  decide how fast to go
-      ACT      move the wheel, and show its face
+      SENSE    feel, through the sensor
+      PROCESS  decide how fast to turn its wheel
+      ACT      turn the wheel, and show its face
     The code is in three tabs. Each tab is a file; the Arduino IDE joins them into
     one program.
       W1_Vehicle1   this tab: the settings, and what Val decides
-      Senses        reading the light sensor
-      Wheel         the jelly's pushes, and turning the wheel
+      Senses        reading the sensor (the same in every waypoint sketch)
+      Wheel         turning the wheel, and the jelly's pushes (the same in every
+                    waypoint sketch)
 
   HARDWARE
     M5Stack Atom Matrix on an Atom Motion
     one continuous servo in S1
     one light sensor: a DLight Unit (any port; the guide puts it in Port B),
-      a Color Unit (any port), or a Light Unit (Port A only: see LIGHT_UNIT_IN_PORT_A)
+      a Color Unit (any port), or a Light Unit (Port A only: see LIGHT_UNIT_IN_PORT_A).
+      A ToF distance sensor works too: then Val feels how near things are.
 
   SETTING VAL UP (no computer needed)
     The first time, after Val says hello, the setup screens start by themselves.
     Hold the screen for 2 seconds to start them again.
       arrow   which side the servo is on    short press: the other side   long press: yes
+              (the amber dot shows the side)
       + - x   the wire's sign               short press: the next one     long press: yes
-      moon    cover the sensor (dark)       long press
-      sun     shine a light on it (bright)  long press
+      moon    (light) or small square (distance): feeling nothing. Cover a light
+              sensor, or clear the space in front of a distance sensor. Long press.
+      sun     (light) or big square (distance): feeling it fully. Shine a light on a
+              light sensor, or hold something close to a distance sensor. Long press.
 
   WHAT IS KEPT OUT OF SIGHT
     Val's face, the setup screens, the button, and finding which sensor is plugged in
-    are in ValBox, in this sketch's src/ValBox folder. The Arduino IDE builds it but
-    doesn't show it as tabs. You don't need it to follow what Val decides.
+    are in ValBox, in this sketch's src/ValBox folder. The ToF sensor's library is in
+    src/VL53L0X. The Arduino IDE builds both but doesn't show them as tabs. You don't
+    need them to follow what Val decides.
 
   Needs: FastLED, and the M5Stack board package (M5Atom). Nothing else to install.
 
@@ -76,17 +87,20 @@ const unsigned long PRINT_EVERY_MS = 500;
 // screens change them (and ValBox remembers them). The numbers here are only where
 // they start. "int" and "long" are whole numbers; a long can hold bigger ones.
 
-// The wire's sign: +1 more light, more pushes. -1 more light, fewer. 0 no wire.
+// The wire's sign: +1 feel more, go faster. -1 feel more, go slower. 0 no wire.
+// The setup's + - x screen starts on this one.
 int wireSign = 1;
 
-// The sensor's reading when it is covered (the moon screen): counts as no light.
-long darkReading = 0;
+// The sensor's reading that counts as feeling nothing (the moon screen for light,
+// the small square for distance).
+long noneReading = 0;
 
-// The sensor's reading under the lamp (the sun screen): counts as full light.
-long brightReading = 1000;
+// The sensor's reading that counts as feeling it fully (the sun screen for light,
+// the big square for distance).
+long fullReading = 1000;
 
 // Which way is forward: +1 or -1. It depends on which side the servo is on
-// (the arrow screen). -1 with the servo on Val's left on the v31 frame.
+// (the arrow screen): -1 with the servo on Val's left, +1 on Val's right (v31 frame).
 int wheelDirection = -1;
 
 // When Val last sent a line to the computer, in milliseconds
@@ -99,60 +113,60 @@ unsigned long lastPrintMs = 0;
 // "void" means the function hands nothing back.
 void setup() {
   startVal();                // ValBox: the matrix, the button, the computer link; Val says hello
-  findLightSensor();         // Senses tab: which light sensor is plugged in?
+  findTheSensor();           // Senses tab: which sensor is plugged in?
   startWheel();              // Wheel tab: get ready to talk to the servo
-  Serial.println("Waypoint 1: Vehicle 1");
+  Serial.println("Waypoint 1: Vehicle 1, the jelly");
 }
 
 // =====================================================================
 //  loop() runs again and again, many times a second, while Val is on
 // =====================================================================
 void loop() {
-  // ---- SENSE: how much light does Val feel? ----
+  // ---- SENSE: how much does Val feel? ----
   // "float" is a number with a decimal point, like 0.5.
-  long lightReading = readLight();          // the sensor's own number (Senses tab)
-  float felt = howMuchLight(lightReading);  // 0 = as dark as the moon screen, 1 = as bright as the sun
-  int press = readButton();                 // was the button pressed? (ValBox)
+  long reading = readSensor();          // the sensor's own number (Senses tab)
+  float felt = howMuchFelt(reading);    // 0 = nothing, 1 = fully, as set on the setup screens
+  int press = readButton();             // was the button pressed? (ValBox)
 
   // Val's own business comes first: saying hello, and the setup screens.
   // "if" runs the steps in { } only when the test is true.
   // "return" ends loop() here for this time round, so the rest waits until they're done.
-  if (valIsBusy(press, lightReading)) {
-    turnWheel(setupWheelSpeed());           // the arrow screen turns the wheel slowly
+  if (valIsBusy(press, reading)) {
+    turnWheel(setupWheelSpeed());       // the arrow screen turns the wheel slowly
     return;
   }
 
-  // ---- PROCESS: the wire, from what Val feels to how fast to go ----
-  // speed: 0 = stay still, 1 = as fast as Val can.
+  // ---- PROCESS: the wire, from what Val feels to how fast its wheel turns ----
+  // speed: 0 = stay still, 1 = as fast as the wheel can.
   // Only one of these two tests can be true; with a 0 wire neither is, and speed stays 0.
   float speed = 0;
   if (wireSign > 0) {
-    speed = felt;               // + wire: more light, faster
+    speed = felt;               // + wire: feel more, go faster
   }
   if (wireSign < 0) {
-    speed = 1 - felt;           // - wire: more light, slower (full speed in the dark)
+    speed = 1 - felt;           // - wire: feel more, go slower (full speed when it feels nothing)
   }
 
-  // ---- ACT: move the wheel, then show Val's face ----
-  float push = speed;
+  // ---- ACT: turn the wheel, then show Val's face ----
+  float push = speed;           // a steady speed: the wheel gets the speed as it is
   if (PULSE_DRIVE) {
-    push = jellyPush(speed);    // the jelly: speed sets how often Val pushes (Wheel tab)
+    push = jellyPush(speed);    // the jelly's pushes: speed sets how often Val pushes (Wheel tab)
   }
   turnWheel(push);              // Wheel tab
   showVal(felt, speed);         // ValBox: Val's face, or its spikes while it moves
-  printWhatValFeels(lightReading, felt, speed, push);
+  printWhatValFeels(reading, felt, speed, push);
 }
 
 // Send what Val feels and does to the computer, twice a second. To see it, open the
 // Arduino IDE's Serial Monitor at 115200 baud.
 // The values in ( ) are what this function is handed when it is called.
-void printWhatValFeels(long lightReading, float felt, float speed, float push) {
+void printWhatValFeels(long reading, float felt, float speed, float push) {
   // millis() is how many milliseconds since Val was switched on.
   // Not time yet? "return" ends the function here, and nothing is sent.
   if (millis() - lastPrintMs < PRINT_EVERY_MS) {
     return;
   }
   lastPrintMs = millis();
-  Serial.printf("Light reading: %ld  Felt: %.2f  Speed: %.2f  Push: %.2f\n",
-                lightReading, felt, speed, push);
+  Serial.printf("Reading: %ld  Felt: %.2f  Speed: %.2f  Push: %.2f\n",
+                reading, felt, speed, push);
 }

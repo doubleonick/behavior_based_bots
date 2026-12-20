@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-20** · Waypoint sketches: one per creature (`W2_Vehicle2a`/`2b`, `W3_Vehicle3a`/`3b`), all Vehicle 1's code with the changes marked; `Senses` and `Wheel` identical everywhere (originals in `waypoints/common/`), `Senses` reads a ToF too (Pololu's library in `src/`). 3c to come. Untested on Val. See *Simpler code*.
 - **2026-12-18** · Waypoint 2 sketch (`W2_Vehicle2`): W1's code for each half of Val, a steady speed; 2a/2b by swapping cables. Untested on Val. See *Simpler code*.
 - **2026-12-18** · `docs/commenting.md` (owner's framework): comments for a child and an adult who may not code; the expedition says what Val does and why, plain words then the real term say how; header / function / line layers; one standard explanation per term; settings under "CHANGE THESE AND SEE" or "THESE MUST MATCH THE HARDWARE", with predict-then-try invitations. Waypoint 1's three tabs re-commented to it (code unchanged: checked with comments stripped). Branch `code-simplification`.
 
@@ -838,6 +839,24 @@ A web interface that carries the instructions, with a game/story layer:
   changes, so the code is W1's (2a same-side wires, 2b crossed by swapping the DLight cables
   between the modules, then setting both up again). Host test `w2_vehicle2` (right side, steady
   speed). Not yet built for the robot.
+  **Changed 2026-12-20 (owner):** one sketch per creature, not per waypoint, all of them
+  Vehicle 1's program: "not redundancy, but the power of embodiment" (the old Val_Vehicle
+  was always one aggregate program on one Atom for one side of the body). Flat folders in
+  route order, named `W<n>_Vehicle<n><letter>`: `W1_Vehicle1`, `W2_Vehicle2a`, `W2_Vehicle2b`,
+  `W3_Vehicle3a`, `W3_Vehicle3b` (`W2_Vehicle2` became 2a). Comparing two sketches shows only
+  the header, the name sent to Serial and the lines marked `NEW AT WAYPOINT n` (2: a steady
+  speed; 3: `wireSign = -1`). `Senses` and `Wheel` are identical in every sketch, originals in
+  `firmware/waypoints/common/`, synced (`WAYPOINT_SKETCHES` in `sync_shared.py`). `Senses` now
+  reads whatever ValBox finds, the ToF included, through Pololu's VL53L0X library copied into
+  `src/VL53L0X/` (MIT plus ST's BSD notice, kept in `LICENSE.txt`; nothing to install).
+  ValBox's calibration points renamed `darkReading`/`brightReading` -> `noneReading`/`fullReading`
+  (they mean far/near for distance); its setup shows a small and a big square for a ToF, as
+  Val_Vehicle does. 2a/2b and 3a/3b differ only in the body: crossing is done by taking the
+  two sensors off and swapping them between the halves (the owner found this easiest). Host
+  tests `w2_vehicle2a`, `w3_vehicle3a` (ToF, - wire: slows as a box nears, stops at the
+  big square's distance); `run.py` fakes a `src/` library the test stubs, and puts the
+  IDE's declarations before the first function. Open: 3c (two senses per half, so its own
+  `Senses`); not built for the robot.
 
 - **Measuring the real Val (2026-12-15).** Stage 1 of `docs/reality-gap-plan.md`; how-to in
   `docs/measuring-val.md`. New: `SPEED_STEPS 1` in Val_Vehicle, a measuring mode. After the hello,

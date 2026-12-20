@@ -1,8 +1,12 @@
 // =====================================================================
-//  Senses: reading the light sensor
+//  Senses: reading the sensor
 // =====================================================================
-// ValBox finds WHICH light sensor is plugged in, and in which port. This tab asks
-// it how bright it is. Each kind of sensor is asked in its own way.
+// ValBox finds WHICH sensor is plugged in, and in which port. This tab asks it what
+// it feels. Each kind of sensor is asked in its own way:
+//   DLight Unit   light, in lux (the unit for how bright light looks to our eyes)
+//   Color Unit    light: all its colours together
+//   Light Unit    light, as a voltage on a pin
+//   ToF Unit      distance, in millimetres: how far away the nearest thing is
 //
 // Most sensors talk I2C: the way the Atom talks to its sensors over two wires, a bit
 // like a phone line where each chip has its own number, its address. "Wire1" is the
@@ -11,13 +15,21 @@
 //
 // Numbers written like 0x23 are in hexadecimal (base 16), the way chip makers write
 // addresses and registers. 0x23 is 35 in ordinary numbers.
+//
+// This tab is the same in every waypoint sketch: any of these sensors can be any
+// creature's sense. Its original is in firmware/waypoints/common/.
+
+// The ToF sensor needs dozens of settings sent before it can measure, so it uses a
+// library: code someone else wrote and shared, for a job many sketches need. This
+// one is Pololu's, in this sketch's src/VL53L0X folder (VL53L0X is the ToF's chip).
+#include "src/VL53L0X/VL53L0X.h"
 
 // =====================================================================
 //  THESE MUST MATCH THE HARDWARE
 // =====================================================================
 // These come from the chips' data sheets. Changing them stops Val working.
 
-// The DLight Unit (light in lux: the unit for how bright light looks to our eyes)
+// The DLight Unit
 const int DLIGHT_ADDRESS = 0x23;                   // its usual address...
 const int DLIGHT_OTHER_ADDRESS = 0x5C;             // ...and the one some boards use
 const int DLIGHT_POWER_ON = 0x01;                  // command: switch on
@@ -35,27 +47,35 @@ const int COLOR_CLEAR_LOW = 0x14;         // register: the clear reading, low by
 // metal connections; the number is its name, G32)
 const int LIGHT_UNIT_PIN = 32;            // Port A's pin that can measure a voltage
 
+// The ToF Unit
+const long TOF_FARTHEST_MM = 2000;        // further than this (or nothing seen) counts as this
+
 // ---- Remembered while Val runs ----
 int sensorKind = NOTHING_FOUND;           // which kind ValBox found
 int dlightAddress = DLIGHT_ADDRESS;       // which address the DLight answered at
 
-// Look in Port B, then A, then C, for a sensor that feels light.
+// The ToF sensor, as the library sees it. "VL53L0X tof" makes an object: a variable
+// that also has its own functions. A dot asks it to do one of its jobs, like
+// tof.init(): "get yourself ready".
+VL53L0X tof;
+
+// Look in Port B, then A, then C, for a sensor.
 // "ports" is an array: a row of values under one name. ports[0] is the first, PORT_B.
 // "char" is one letter, like 'B'. "for" repeats the steps in { }, counting i from
-// 0 to 2. As soon as a light sensor is found, "return" ends the function, so the
-// ports after it aren't checked.
-void findLightSensor() {
+// 0 to 2. As soon as a sensor is found, "return" ends the function, so the ports
+// after it aren't checked.
+void findTheSensor() {
   char ports[3] = {PORT_B, PORT_A, PORT_C};
   for (int i = 0; i < 3; i++) {
     int kind = findSensor(ports[i]);       // ValBox: what is in this port?
-    if (kind == DLIGHT_UNIT || kind == COLOR_UNIT) {    // || means "or"
+    if (kind != NOTHING_FOUND) {           // != means "is not"
       sensorKind = kind;
       useSensor(kind, ports[i]);           // tell ValBox, for its setup screens
-      startLightSensor();
+      startTheSensor();
       return;
     }
   }
-  // No I2C light sensor answered. A Light Unit can't answer, so the setting says
+  // No I2C sensor answered. A Light Unit can't answer, so the setting says
   // whether one is there.
   if (LIGHT_UNIT_IN_PORT_A) {
     sensorKind = LIGHT_UNIT;
@@ -67,7 +87,7 @@ void findLightSensor() {
 }
 
 // Switch the sensor on and tell it how to measure
-void startLightSensor() {
+void startTheSensor() {
   if (sensorKind == DLIGHT_UNIT) {
     if (!isThere(dlightAddress)) {         // ! means "not"
       dlightAddress = DLIGHT_OTHER_ADDRESS;
@@ -82,14 +102,21 @@ void startLightSensor() {
     delay(3);                               // wait 3 ms for it to wake
     writeColorRegister(COLOR_ENABLE, 0x03); // start measuring
   }
+  if (sensorKind == DISTANCE_UNIT) {
+    tof.setBus(&Wire1);                     // talk on the sensor ports' line (&: "this one")
+    tof.setTimeout(100);                    // wait at most 100 ms for an answer
+    tof.init();                             // send it all its settings
+    tof.startContinuous();                  // measure again and again, about 30 times a second
+  }
 }
 
 // Which sensor is Val using? Ask for its reading in the way that sensor
 // understands. "return" hands the reading back and ends the function at once, so
 // as soon as one kind matches, the checks below it are skipped. No sensor found:
 // the reading is 0.
-// The reading is in the sensor's own units: bigger means brighter.
-long readLight() {
+// The reading is in the sensor's own units: for light, bigger means brighter; for
+// distance, bigger means further away.
+long readSensor() {
   if (sensorKind == DLIGHT_UNIT) {
     return readDLight();
   }
@@ -99,6 +126,9 @@ long readLight() {
   if (sensorKind == LIGHT_UNIT) {
     return analogRead(LIGHT_UNIT_PIN);     // the pin's voltage, as 0 to 4095
   }
+  if (sensorKind == DISTANCE_UNIT) {
+    return readDistance();
+  }
   return 0;
 }
 
@@ -106,7 +136,7 @@ long readLight() {
 // as two bytes), the high one first. Together, divided by 1.2, they are the light
 // in lux. If the DLight doesn't answer, the reading is 0.
 long readDLight() {
-  if (Wire1.requestFrom(dlightAddress, 2) != 2) {   // != means "is not"
+  if (Wire1.requestFrom(dlightAddress, 2) != 2) {
     return 0;
   }
   int high = Wire1.read();
@@ -131,17 +161,34 @@ long readColorLight() {
   return high * 256 + low;
 }
 
-// How much light Val feels, from 0 to 1. Each sensor counts in its own units, and
-// every room and lamp is different, so this uses the two readings from setup: the
-// moon screen's dark reading counts as 0 and the sun screen's bright reading as 1,
-// with a straight line in between. Darker than dark stays 0; brighter than bright
-// stays 1. This is why the same PROCESS steps work with any of the three sensors.
-float howMuchLight(long reading) {
-  float span = brightReading - darkReading;
-  if (span > -1 && span < 1) {             // && means "and"
-    return 0;                              // dark and bright the same: nothing to feel
+// ToF: how far away the nearest thing is, in millimetres. It times light: the
+// sensor sends out a flash of invisible light and measures how long it takes to
+// bounce back (ToF stands for "time of flight"). Nothing seen, or no answer, counts
+// as as far as it can see.
+long readDistance() {
+  long mm = tof.readRangeContinuousMillimeters();
+  if (tof.timeoutOccurred()) {
+    return TOF_FARTHEST_MM;
   }
-  float felt = (reading - darkReading) / span;
+  if (mm > TOF_FARTHEST_MM) {
+    mm = TOF_FARTHEST_MM;
+  }
+  return mm;
+}
+
+// How much Val feels, from 0 to 1. Each sensor counts in its own units, and every
+// room and lamp is different, so this uses the two readings from setup: the reading
+// that counts as feeling nothing (the moon screen, or the small square) is 0, and the
+// reading that counts as feeling it fully (the sun, or the big square) is 1, with a
+// straight line in between. Less than nothing stays 0; more than full stays 1.
+// This works even when full is the smaller number, as it is for distance (near is
+// full). It is why the same PROCESS steps work with any of the sensors.
+float howMuchFelt(long reading) {
+  float span = fullReading - noneReading;
+  if (span > -1 && span < 1) {             // && means "and"
+    return 0;                              // nothing and full the same: nothing to feel
+  }
+  float felt = (reading - noneReading) / span;
   if (felt < 0) {
     felt = 0;
   }

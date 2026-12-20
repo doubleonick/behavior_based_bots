@@ -54,7 +54,8 @@ char portInUse = PORT_B;
 bool setUpBefore = false;              // the setup was done (this time on, or remembered)
 
 // ---- The setup screens ----
-enum Screen { OFF, ENTER, MOUNT, NO_SENSOR, SIGN, DARK, BRIGHT, DONE };
+// NOTHING: the moon (light) or small square (distance); FULL: the sun or big square
+enum Screen { OFF, ENTER, MOUNT, NO_SENSOR, SIGN, NOTHING, FULL, DONE };
 Screen screen = OFF;
 uint32_t screenMs = 0;
 FrameTimer timer;
@@ -84,8 +85,8 @@ void saveSetup() {
   saved.begin("valbox", false);
   saved.putUChar("kind", (uint8_t)kindInUse);
   saved.putLong("sign", wireSign);
-  saved.putLong("dark", darkReading);
-  saved.putLong("bright", brightReading);
+  saved.putLong("none", noneReading);
+  saved.putLong("full", fullReading);
   saved.putLong("dir", wheelDirection);
   saved.end();
 }
@@ -100,8 +101,8 @@ void loadSetup() {
   if (saved.isKey("kind")) {
     savedKind = saved.getUChar("kind", NOTHING_FOUND);
     wireSign = saved.getLong("sign", wireSign);
-    darkReading = saved.getLong("dark", darkReading);
-    brightReading = saved.getLong("bright", brightReading);
+    noneReading = saved.getLong("none", noneReading);
+    fullReading = saved.getLong("full", fullReading);
     wheelDirection = saved.getLong("dir", wheelDirection);
   }
   saved.end();
@@ -140,8 +141,8 @@ void finishSetup() {
   if (servoOnLeft()) {
     side = "left";
   }
-  Serial.printf("Setup done: servo on the %s, wire %+d, dark %ld, bright %ld\n", side, wireSign,
-                darkReading, brightReading);
+  Serial.printf("Setup done: servo on the %s, wire %+d, nothing %ld, full %ld\n", side, wireSign,
+                noneReading, fullReading);
   face.tuneIn(Face::HAPPY);
   lastActivityMs = millis();
 }
@@ -171,17 +172,17 @@ void handleSetupPress(int press, long reading) {
       if (wireSign == 0) {
         goTo(DONE);                      // not connected: nothing to calibrate
       } else {
-        goTo(DARK);
+        goTo(NOTHING);
       }
     }
-  } else if (screen == DARK) {
+  } else if (screen == NOTHING) {
     if (press == LONG_PRESS) {
-      darkReading = reading;
-      goTo(BRIGHT);
+      noneReading = reading;
+      goTo(FULL);
     }
-  } else if (screen == BRIGHT) {
+  } else if (screen == FULL) {
     if (press == LONG_PRESS) {
-      brightReading = reading;
+      fullReading = reading;
       goTo(DONE);
     }
   }
@@ -197,7 +198,8 @@ const Canvas::Color& colorForSign(int sign) {
   return Palette::GREY;
 }
 
-// 0..1 for the setup's meter: scaled so a dark room, a room and a lamp all show
+// 0..1 for the setup's meter: scaled so a dark room, a room and a lamp all show;
+// for distance, a hand close fills it
 float meterLevel(long reading) {
   float level = 0;
   if (kindInUse == DLIGHT_UNIT) {
@@ -206,6 +208,8 @@ float meterLevel(long reading) {
     level = sqrtf(constrain((float)reading / 65535.0f, 0.0f, 1.0f));
   } else if (kindInUse == LIGHT_UNIT) {
     level = (float)reading / 4095.0f;
+  } else if (kindInUse == DISTANCE_UNIT) {
+    level = 1.0f - (float)reading / 1200.0f;   // nearer = fuller, as in Val_Vehicle
   }
   return constrain(level, 0.0f, 1.0f);
 }
@@ -251,7 +255,13 @@ void drawSetup(long reading) {
       } else {
         canvas.putRows(Icons::CROSS, '#', Palette::GREY, pulse);
       }
-    } else if (screen == DARK) {
+    } else if (kindInUse == DISTANCE_UNIT) {
+      if (screen == NOTHING) {
+        canvas.putRows(Icons::FAR, '#', Palette::TEAL, pulse * 0.7f);
+      } else {
+        canvas.putRows(Icons::NEAR, '#', Palette::TEAL, pulse);
+      }
+    } else if (screen == NOTHING) {
       canvas.putRows(Icons::MOON, '#', Palette::MOON, pulse);
     } else {
       canvas.putRows(Icons::SUN, '#', Palette::SUN, pulse);
@@ -437,7 +447,7 @@ void useSensor(int kind, char port) {
   if (kind != NOTHING_FOUND) {
     Serial.printf("%s in Port %c\n", sensorName(kind), port);
   } else {
-    Serial.println("No light sensor found. Is it plugged in? (A Light Unit can't say what it is: see LIGHT_UNIT_IN_PORT_A.)");
+    Serial.println("No sensor found. Is it plugged in? (A Light Unit can't say what it is: see LIGHT_UNIT_IN_PORT_A.)");
   }
   if (kind != NOTHING_FOUND && kind == savedKind) {
     setUpBefore = true;                // the same kind of sensor as last time: keep its setup

@@ -8,14 +8,15 @@
 
   Everything else is in this box:
     - the face, and the spikes while Val drives
-    - the setup screens (hold the button 2 s): the wire's sign, dark and bright
+    - the setup screens (hold the button 2 s): the wire's sign, and what counts as
+      feeling nothing and feeling it fully
     - the button: short press, long press, hold
     - finding which sensor is in which port
     - remembering the setup when Val is switched off
 
   The box never reads a sensor for the sketch and never moves the wheel itself.
   It is handed numbers, and it fills in the setup's choices in the sketch's own
-  variables (wireSign, darkReading, brightReading, wheelDirection).
+  variables (wireSign, noneReading, fullReading, wheelDirection).
 
   You don't need to read this box to understand what Val decides. You can, though:
   it is all in the sketch's src/ValBox folder. The Arduino IDE compiles everything in
@@ -33,8 +34,8 @@
 //  the setup screens change them, and the box remembers them.
 // ---------------------------------------------------------------------
 extern int  wireSign;         // +1 excitatory, -1 inhibitory, 0 not connected
-extern long darkReading;      // the sensor's reading that counts as "no light"
-extern long brightReading;    // the sensor's reading that counts as "full light"
+extern long noneReading;      // the sensor's reading that counts as feeling nothing (dark; far)
+extern long fullReading;      // the sensor's reading that counts as feeling it fully (bright; near)
 extern int  wheelDirection;   // +1: forward is towards angle 180; -1: towards 0
 
 // ---------------------------------------------------------------------
@@ -76,7 +77,7 @@ int readButton();
 // Val's own business: saying hello, and the setup screens. Returns true while it is
 // busy; the sketch then leaves the matrix alone and drives the wheel at
 // setupWheelSpeed() (the mount screen turns it slowly, to show which way is forward).
-// reading = the sensor's own number now, for the setup's dark and bright points.
+// reading = the sensor's own number now, for the setup's nothing and full points.
 bool valIsBusy(int press, long reading);
 float setupWheelSpeed();
 

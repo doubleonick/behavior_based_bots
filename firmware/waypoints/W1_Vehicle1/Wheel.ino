@@ -1,5 +1,5 @@
 // =====================================================================
-//  Wheel: the jelly's pushes, and turning the wheel
+//  Wheel: turning the wheel (and the jelly's pushes, if switched on)
 // =====================================================================
 // Val's wheel is driven by a continuous servo: a motor that turns to an angle,
 // where a continuous one turns the angle into a speed. 90 means stop; the further
@@ -8,6 +8,9 @@
 // The Atom can't drive the servo by itself. The Atom Motion's own chip does, and the
 // Atom tells it what to do over I2C (see the Senses tab), on its other I2C line,
 // "Wire": "servo 1, go to this angle".
+//
+// This tab is the same in every waypoint sketch: each half of Val turns its wheel
+// the same way. Its original is in firmware/waypoints/common/.
 
 // =====================================================================
 //  THESE MUST MATCH THE HARDWARE
@@ -23,8 +26,8 @@ const int SERVO_1_REGISTER = 0;      // registers 0, 1, 2, 3 = servos S1, S2, S3
 // =====================================================================
 //  CHANGE THESE AND SEE
 // =====================================================================
-// How many pushes a second when the wire asks for full speed.
-// Try 3: what will Val do under the lamp? Predict, then try.
+// The jelly's pushes (waypoint 1), used only when PULSE_DRIVE is true:
+// how many pushes a second when the wire asks for full speed.
 const float PUSHES_A_SECOND_AT_FULL = 1.6;
 
 // ---- Remembered while Val runs ----

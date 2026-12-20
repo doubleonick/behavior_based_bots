@@ -11,6 +11,11 @@ the originals: edit those, then run this script.
 
 A sketch gets a shared file only if it already has a copy, so a sketch that
 doesn't need (say) DistanceSensor isn't given one.
+
+The waypoint sketches (firmware/waypoints/) also share whole tabs: the originals of
+Senses.ino, Wheel.ino and the libraries in src/ are in waypoints/common/, copied into
+every waypoint sketch that has a copy (a sketch with its own Senses, say, keeps it
+under another name). Their ValBox comes from shared/, into src/ValBox.
 """
 import filecmp
 import shutil
@@ -19,37 +24,47 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SHARED = ROOT / "shared"
-SKETCHES = ["Val_Vehicle", "Val_Field", "Val_Brooks",
-            # the waypoint sketches (code-simplification trial): their ValBox lives in src/ValBox,
-            # where the Arduino IDE compiles it without showing it as tabs
-            "waypoints/W1_Vehicle1/src/ValBox",
-            "waypoints/W2_Vehicle2/src/ValBox"]
+# the waypoint sketches, in route order (code-simplification trial)
+WAYPOINTS = ROOT / "waypoints"
+WAYPOINT_COMMON = WAYPOINTS / "common"
+WAYPOINT_SKETCHES = ["W1_Vehicle1", "W2_Vehicle2a", "W2_Vehicle2b", "W3_Vehicle3a", "W3_Vehicle3b"]
+
+SKETCHES = ["Val_Vehicle", "Val_Field", "Val_Brooks"]
+# a waypoint sketch's ValBox lives in src/ValBox, where the Arduino IDE compiles it
+# without showing it as tabs
+SKETCHES += [f"waypoints/{name}/src/ValBox" for name in WAYPOINT_SKETCHES]
 
 
 def main():
     check_only = "--check" in sys.argv
     drift = 0
+    pairs = []                       # (original, copy, what to call it)
     for sketch in SKETCHES:
         folder = ROOT / sketch
         if not folder.is_dir():
             continue
         for original in sorted(SHARED.iterdir()):
-            copy = folder / original.name
-            if not copy.exists():
-                continue
-            if filecmp.cmp(original, copy, shallow=False):
-                continue
-            drift += 1
-            if check_only:
-                print(f"DRIFT  {sketch}/{original.name}")
-            else:
-                shutil.copy2(original, copy)
-                print(f"synced {sketch}/{original.name}")
+            pairs.append((original, folder / original.name, f"{sketch}/{original.name}"))
+    for name in WAYPOINT_SKETCHES:
+        for original in sorted(p for p in WAYPOINT_COMMON.rglob("*") if p.is_file()):
+            relative = original.relative_to(WAYPOINT_COMMON)
+            pairs.append((original, WAYPOINTS / name / relative, f"waypoints/{name}/{relative}"))
+    for original, copy, label in pairs:
+        if not copy.exists():
+            continue
+        if filecmp.cmp(original, copy, shallow=False):
+            continue
+        drift += 1
+        if check_only:
+            print(f"DRIFT  {label}")
+        else:
+            shutil.copy2(original, copy)
+            print(f"synced {label}")
     if check_only:
         if drift:
-            print(f"{drift} file(s) differ from shared/")
+            print(f"{drift} file(s) differ from their originals")
             sys.exit(1)
-        print("all copies match shared/")
+        print("all copies match their originals")
 
 
 if __name__ == "__main__":

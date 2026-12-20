@@ -29,7 +29,8 @@ TESTS = {"vehicle": "Val_Vehicle", "vehicle_emotions": "Val_Vehicle", "vehicle_u
          "field": "Val_Field",
          "field_hub": "Val_Field", "field_color": "Val_Field", "brooks": "Val_Brooks", "brooks_keys": "Val_Brooks", "unit_tester": "tools/Unit_Tester",
          "w1_vehicle1": "waypoints/W1_Vehicle1",
-         "w2_vehicle2": "waypoints/W2_Vehicle2"}
+         "w2_vehicle2a": "waypoints/W2_Vehicle2a",
+         "w3_vehicle3a": "waypoints/W3_Vehicle3a"}
 
 
 def normalise(text):
@@ -89,7 +90,12 @@ def join_tabs(sketch_dir, out_dir):
     prototypes = [m.group(1) + ";" for m in signature.finditer(text)
                   if not re.match(r"^(if|for|while|switch|else|return)\b", m.group(1))]
     lines = text.split("\n")
-    last_include = max([n for n, line in enumerate(lines) if line.startswith("#include")], default=-1)
+    # (as the IDE does: after the #includes that come before the first function, so a
+    # library #included further down, in another tab, doesn't push them past their use)
+    first = signature.search(text)
+    first_line = text[:first.start()].count("\n") if first else len(lines)
+    last_include = max([n for n, line in enumerate(lines[:first_line]) if line.startswith("#include")],
+                       default=-1)
     lines.insert(last_include + 1, "\n".join(prototypes))
     (out_dir / "sketch_tabs.cpp").write_text("\n".join(lines))
 
@@ -105,9 +111,17 @@ def run(test, sketch, update):
         return False
     sources = [str(p) for p in sorted(sketch_dir.glob("*.cpp"))]
     includes = ["-I", str(folder / "stub"), "-I", str(sketch_dir)]
-    # The IDE also compiles everything in the sketch's src/ folder (not shown as tabs)
-    sources += [str(p) for p in sorted((sketch_dir / "src").rglob("*.cpp"))]
     with tempfile.TemporaryDirectory() as tmp:
+        # The IDE also compiles everything in the sketch's src/ folder (not shown as tabs).
+        # A library there that the test fakes (stub/<Name>.h, for src/<Name>/) is left out,
+        # and the sketch's #include "src/<Name>/<Name>.h" is pointed at the fake.
+        for library in sorted(p for p in (sketch_dir / "src").glob("*") if p.is_dir()):
+            if (folder / "stub" / (library.name + ".h")).exists():
+                fake = Path(tmp) / "src" / library.name / (library.name + ".h")
+                fake.parent.mkdir(parents=True, exist_ok=True)
+                fake.write_text(f"#pragma once\n#include <{library.name}.h>   // the test's fake\n")
+                continue
+            sources += [str(p) for p in sorted(library.rglob("*.cpp"))]
         exe = Path(tmp) / "test"
         if len(list(sketch_dir.glob("*.ino"))) > 1:
             join_tabs(sketch_dir, Path(tmp))
