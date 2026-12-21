@@ -221,7 +221,7 @@ window.GUIDE.waypoints = [
         answer: 'Cautious fits best: at first it pulls right in, then less each time, and after many drips hardly at all. That is getting used to something. Afraid fits somewhat, at first. Restless and Lazy don’t fit: they are about how strong the source is, not how often it comes.'
       },
       canVal: {
-        text: 'Every wire so far did the same thing every time. This one would get weaker each time it is used.',
+        text: 'Every wire so far did the same thing every time. This one has a supply: carrying a signal uses some up, and resting fills it up again.',
         ask: 'Could Val get used to something, like the sea hare?',
         wireAsk: 'What should the wire do each time the source comes back?',
         wires: ['the same every time', 'a little less each time', 'I’m not sure'],
@@ -230,14 +230,14 @@ window.GUIDE.waypoints = [
       trials: {
         text: 'Put a box in Val’s way. Val swerves wide and drives on, so pick the box up and put it in Val’s way again, and again. Predict first, then mark what Val did the fifth time.',
         where: ['swerved as wide', 'swerved less: nearly in line with the box', 'didn’t swerve'],
-        list: [{ id: 'd1', what: 'the same box, five times', why: 'a wire that tires' }],
-        valWindow: 'Val, a wire that tires (simulated): each pencil mark is one swerve'
+        list: [{ id: 'd1', what: 'the same box, five times', why: 'a wire with a supply' }],
+        valWindow: 'Val, a wire with a supply (simulated): each pencil mark is one swerve'
       },
       inside: {
         cards: ['cautious', 'afraid'],
         ask: 'So: can Val do what the sea hare does?',
-        reveal: ['A wire that weakens each time it carries a signal, and slowly recovers when left alone.', 'In the sea hare, the nerve cell runs short of the chemical it passes on: nothing inside decides to ignore the drip.'],
-        moral: 'Getting used to something can be as simple as a tired wire.',
+        reveal: ['Each wire has a supply. What reaches the wheel is what the sensor feels times the supply. Carrying a signal uses supply up; resting slowly fills it again.', 'The sea hare works the same way: its nerve cell runs short of the chemical it passes on, and makes more while resting. Nothing inside decides to ignore the drip.'],
+        moral: 'Getting used to something can be as simple as a wire running low on its supply.',
         jargon: 'This is habituation.',
         grownUp: '[For the grown-up: habituation of the Aplysia gill-withdrawal reflex (Kandel) is short-term depression at the sensory-motor synapse (high confidence). Val’s version: a wire with a supply, spent by carrying a signal and refilled by rest (the trial sketch W4_Habituation).]'
       }

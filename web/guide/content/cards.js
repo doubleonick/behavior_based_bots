@@ -31,7 +31,7 @@ window.GUIDE.cards = {
     picky: { word: 'Picky', q: 'about the source', run: 'picky', wire: 'level',
       does: 'Likes one level best: drawn in from far, pushed off when too close, so it circles.', how: 'a nerve cell with a favourite level' },
     cautious: { word: 'Cautious', q: 'of a new source', run: 'cautious', wire: 'tires',
-      does: 'Gives a new source a wide berth. Each time it meets it again, less so, until it goes almost straight past.', how: 'a wire that weakens with use' },
+      does: 'Gives a new source a wide berth. Each time it meets it again, less so, until it goes almost straight past.', how: 'a wire whose supply runs low with use' },
     attracted: { word: 'Attracted', q: 'to the source', run: 'attracted', wire: 'pull',
       does: 'Pulled toward the source, the way a field of arrows points to it.', how: 'a pull toward the source' },
     repulsed: { word: 'Repulsed', q: 'by the source', run: 'repulsed', wire: 'push',
