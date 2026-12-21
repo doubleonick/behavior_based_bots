@@ -23,8 +23,9 @@
                  when a shadow passes over
    Val (Try it), from above, the two modules, each side's push from its own sensors:
      val-damp    3c: light + (same side, so it turns away), damp − (slow on blue tape)
-     val-habit   4:  a box in its way, the same box each run; a ToF wire that weakens each
-                 time it is used, so each swerve is smaller (pencil marks again)
+     val-habit   4:  a box in its way, the same box each run; crossed − ToF wires, each with
+                 a supply that carrying spends and rest refills (as W4_Habituation), so
+                 each swerve is smaller (pencil marks again)
      val-orbit   5a: a lamp; crossed wires, each against-the-wire neuron (a favourite
                  level); it circles
      val-thresh  5b: a lamp brought slowly closer; crossed wires through an all-or-none
@@ -636,31 +637,39 @@
     }
   };
 
-  // ---------- 4 · a wire that weakens each time: the same box, run after run ----------
+  // ---------- 4 · a wire with a supply: the same box, run after run ----------
+  // As firmware/waypoints/W4_Habituation: each half's ToF on a crossed − wire, and each
+  // wire has a supply (0 to 1). What reaches the wheel is what is felt × the supply;
+  // carrying a signal spends it, resting refills it. Val cruises at full speed (the
+  // lone − wire's head start) and the far wheel slows as a box nears, so it swerves
+  // away; as the supply runs down, it swerves less.
+  const HAB_SPENT_PER_SECOND = 0.3, HAB_REFILL_SECONDS = 60, HAB_CARRY_SECONDS = 4;   // the sketch's settings
+  const spendAndRefill = (sup, carried, dt) => clamp(sup - HAB_SPENT_PER_SECOND * carried * dt + (1 - sup) * dt / HAB_REFILL_SECONDS, 0, 1);
   S['val-habit'] = {
     trail: false,
     kinds: ['box'],
     sources: () => ({ box: [[C + 26, C - 10, 18]] }),
-    init(s) { s.gain = 1; s.marks = []; this.start(s); },
+    init(s) { s.supL = 1; s.supR = 1; s.marks = []; this.start(s); },   // a fresh start: full supplies
     start(s) {
-      valAt(s, C + (rnd() - 0.5) * 8, 300, -Math.PI / 2); s.wide = 0; s.used = false;
+      valAt(s, C + (rnd() - 0.5) * 8, 300, -Math.PI / 2); s.wide = 0;
       s.from = [s.x, s.y, s.h];          // each run is measured from where it starts, along its heading
     },
     step(s, dt) {
-      // same side +, so the side nearer the box pushes harder: Val swerves off; how hard is
-      // the wire's strength, which drops each time it is used and creeps back resting
-      s.gain += (1 - s.gain) * dt / 60;
       const [nL, nR] = eyes(s, boxesNear(s, 70), 18, 10);
-      if (nL + nR > 0.05) { s.used = true; }
-      const [nx, ny] = wheels(s, 0.6 + 1.2 * s.gain * nL, 0.6 + 1.2 * s.gain * nR, dt, 55, 22, 0.02);
+      const cL = nL * s.supL, cR = nR * s.supR;               // what each wire carries
+      s.supL = spendAndRefill(s.supL, cL, dt); s.supR = spendAndRefill(s.supR, cR, dt);
+      // crossed −: each eye slows the wheel on the other side
+      const [nx, ny] = wheels(s, 1 - cR, 1 - cL, dt, 55, 22, 0.02);
       // how far along its first heading, and how far off to the side of it
       const fx = Math.cos(s.from[2]), fy = Math.sin(s.from[2]), dx = s.x - s.from[0], dy = s.y - s.from[1];
       const along = dx * fx + dy * fy;
       s.wide = Math.max(s.wide, Math.abs(dx * fy - dy * fx));
       if (atBox(s, nx, ny, -4)) { s.stuck = true; }
       if (move(s, nx, ny, dt, 0.6) || along > 180 || s.wide > 100) {
-        // the run is over: mark how wide it swerved, weaken the wire, put Val back
-        s.marks.push(Math.min(1, s.wide / 100)); if (s.used) { s.gain *= 0.55; }
+        // the run is over: mark how wide it swerved; carrying Val back takes a few seconds,
+        // which refills the supplies a little; then put it back in front of the box
+        s.marks.push(Math.min(1, s.wide / 100));
+        s.supL = spendAndRefill(s.supL, 0, HAB_CARRY_SECONDS); s.supR = spendAndRefill(s.supR, 0, HAB_CARRY_SECONDS);
         if (s.marks.length >= 6) { this.init(s); } else { this.start(s); }
       }
     },

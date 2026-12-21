@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-21** · Guide's Try-it scene `val-habit` now mirrors `W4_Habituation` (crossed - wires, a supply per side). Simulation only. See *Simpler code*.
 - **2026-12-21** · Waypoint 4 sketch (`W4_Habituation`, the sea hare): the wire has a supply, spent by carrying a signal and refilled by rest; a ToF on a crossed − wire swerves less each meeting. Placed before Vehicle 4 as the connection changing, not a neuron. Notes on making such parallels: `web/parallels.md`. Untested on Val. See *Simpler code*.
 - **2026-12-20** · Waypoint 3c sketch (`W3_Vehicle3c`, the earthworm): + light and - damp (how blue the ground looks), summed into one wheel, no head start; ValBox handles a second sense. Untested on Val. See *Simpler code*.
 - **2026-12-20** · Waypoint sketches: one per creature (`W2_Vehicle2a`/`2b`, `W3_Vehicle3a`/`3b`), all Vehicle 1's code with the changes marked; `Senses` and `Wheel` identical everywhere (originals in `waypoints/common/`), `Senses` reads a ToF too (Pololu's library in `src/`). 3c to come. Untested on Val. See *Simpler code*.
@@ -885,9 +886,13 @@ A web interface that carries the instructions, with a game/story layer:
   Host test `w4_habituation`: slowest wheel angle per meeting 70, 45, 32, 25, 22, then 50
   after a minute's rest (90 = stopped). **The owner found this presentation is what made it
   make sense**; how to make such parallels elsewhere: `web/parallels.md`.
-  **Next:** the guide's Try-it scene `val-habit` still uses same-side + with a base speed
-  and drops the wire's strength 45% per run; to follow W4 (crossed -, a supply per side,
-  spent continuously). The drip scene already was the supply model (comment updated).
+  **Done 2026-12-21:** the guide's Try-it scene `val-habit` now follows W4: crossed - wires,
+  a supply per side spent continuously (0.3 a second at full signal) and refilled over
+  60 s, plus 4 s of refill while Val is carried back. It replaced same-side + with a base
+  speed and a flat 45% drop per run. Simulated swerve over 8 cycles, runs 1 to 5: about
+  100 / 55-100 / 2-53 / 3-28 / 1-19 % (old scene: 100 / 91 / 54 / 44 / 34). Faster and
+  noisier late on than the firmware test's 70, 45, 32, 25, 22; longer carries (6-10 s)
+  changed little. Tuned in simulation only. The drip scene already was the supply model.
   Unverified on Val: whether the defaults habituate over a sensible number of meetings.
 
 - **Measuring the real Val (2026-12-15).** Stage 1 of `docs/reality-gap-plan.md`; how-to in
