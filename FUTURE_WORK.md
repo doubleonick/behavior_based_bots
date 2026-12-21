@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-21** · Guide: `index.html?test` shows every place on the map and a "jump to" list of every page, for checking any waypoint out of order. See `web/guide/README.md`.
 - **2026-12-21** · Guide, waypoint 4: the Try-it scene `val-habit` now mirrors `W4_Habituation` (crossed - wires, a supply per side; simulation only), and the words say "a wire with a supply" in place of "a wire that tires" (Can Val, Try it, Look inside, the Cautious card). See *Simpler code*.
 - **2026-12-21** · Waypoint 4 sketch (`W4_Habituation`, the sea hare): the wire has a supply, spent by carrying a signal and refilled by rest; a ToF on a crossed − wire swerves less each meeting. Placed before Vehicle 4 as the connection changing, not a neuron. Notes on making such parallels: `web/parallels.md`. Untested on Val. See *Simpler code*.
 - **2026-12-20** · Waypoint 3c sketch (`W3_Vehicle3c`, the earthworm): + light and - damp (how blue the ground looks), summed into one wheel, no head start; ValBox handles a second sense. Untested on Val. See *Simpler code*.

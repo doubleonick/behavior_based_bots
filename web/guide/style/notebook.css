@@ -629,3 +629,9 @@ button.sticker-spot{background:none;cursor:pointer}
 .lookcards.three{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px}
 .lookcards.three .bcard{zoom:.5}
 .ethogram + .write{margin-top:14px}
+
+/* ?test only: the list that jumps to any page (2026-12-21) */
+.jumplist{position:fixed;right:8px;bottom:8px;z-index:50;max-width:min(520px,calc(100vw - 16px));max-height:70vh;overflow:auto;background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:6px 10px;font:13px/1.5 system-ui,sans-serif;color:var(--ink)}
+.jumplist summary{cursor:pointer;font-weight:bold}
+.jumplist p{margin:6px 0}
+.jumplist a{color:var(--pen);margin-right:6px;white-space:nowrap}

@@ -52,6 +52,10 @@ linked to.
 - **Remembered in this browser only:** the explorer's name, the day it was begun, the
   cover colour, the prediction on Meet Val, and whether Val has been met. Add
   `?reset` to the address to start again.
+- **For testing (2026-12-21):** add `?test` to the address (`index.html?test`) and every
+  place on the map shows its pin, and a "jump to (testing)" list in the bottom corner
+  opens any page, grouped by waypoint. Any page also opens from its name after `#`
+  (`index.html#w4a-try`). Both together: `index.html?reset&test#map`.
 
 **Since 2026-11-30:** every spread is one size (the map's shape, 1040 wide, shrunk whole
 on a smaller screen; `app.js` puts each page's writing in a `.pagebody` that scrolls if it

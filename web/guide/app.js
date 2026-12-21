@@ -30,6 +30,9 @@
     return new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
   }
   const params = new URLSearchParams(location.search);
+  // ?test in the address: for checking the guide, not for explorers. Every place on the
+  // map shows its pin, and a list in the corner jumps to any page (2026-12-21).
+  const TESTING = params.has('test');
 
   // ---------- what this browser remembers (it may forget: private windows, cleared data) ----------
   const KEY = 'val-guide';
@@ -201,7 +204,7 @@
     // the name is a discovery. Val is drawn in the form it had at the end of the last
     // waypoint finished, so the map shows Val growing.
     const seen = saved.seen || {};
-    const visited = (s) => !!seen['stop' + s.n] || stage >= s.n;
+    const visited = (s) => TESTING || !!seen['stop' + s.n] || stage >= s.n;
     const placeOf = (s) => M.places.find((q) => q.id === s.place);
     const pos = (x, y) => `left:${(x * 100 / mapW()).toFixed(2)}%;top:${(y * 100 / mapH()).toFixed(2)}%`;
     const pin = '<svg class="pin" viewBox="0 0 20 30" aria-hidden="true"><path d="M10 29 C10 29 1 16 1 10 A9 9 0 0 1 19 10 C19 16 10 29 10 29 Z"/><circle cx="10" cy="10" r="3.4"/></svg>';
@@ -563,4 +566,16 @@
   document.documentElement.dataset.cover = coverColour();
   window.addEventListener('hashchange', show);
   show();
+  if (TESTING) { jumpList(); }
+
+  // the testing list: every page, grouped by waypoint in reading order; the opening pages
+  // (in no waypoint) first
+  function jumpList() {
+    const groups = (window.GuideWaypoint ? window.GuideWaypoint.order : []);
+    const inWaypoint = new Set([].concat(...groups));
+    const links = (ids) => ids.filter((v) => VIEWS.includes(v)).map((v) => `<a href="#${esc(v)}">${esc(v)}</a>`).join(' ');
+    const rows = [`<p><b>${esc(G.nav.opening)}</b> ${links(VIEWS.filter((v) => !inWaypoint.has(v)))}</p>`]
+      .concat(groups.map((ids, i) => `<p><b>${esc(G.nav.waypoint)} ${i + 1}</b> ${links(ids)}</p>`));
+    document.body.insertAdjacentHTML('beforeend', `<details class="jumplist"><summary>${esc(G.nav.jump)}</summary>${rows.join('')}</details>`);
+  }
 })();

@@ -208,7 +208,9 @@ window.GUIDE = {
     notTallied: 'These runs are yours: not counted in the tally.'
   },
 
-  nav: { back: 'back', turn: 'turn the page', page: 'page', skip: 'next section', skipTitle: 'Skip the pages of this section you have already seen', broken: 'Something went wrong drawing this page. Please tell us what it says:' },
+  nav: { back: 'back', turn: 'turn the page', page: 'page', skip: 'next section', skipTitle: 'Skip the pages of this section you have already seen', broken: 'Something went wrong drawing this page. Please tell us what it says:',
+    // only with ?test in the address (for checking the guide)
+    jump: 'jump to (testing)', opening: 'Opening', waypoint: 'Waypoint' },
   // the ribbon bookmark (2026-12-01): one ribbon, as in a real notebook. It starts at the
   // inside cover; tap the ribbon at the top of a page to move it there (as in Kindle),
   // tap it again to take it out (it goes back to the inside cover); tap the ribbon on
