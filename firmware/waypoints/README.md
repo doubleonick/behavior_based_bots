@@ -3,6 +3,9 @@
 One sketch per creature in the notebook, written so a student can follow what Val
 senses, decides and does without meeting a class, a pointer or a virtual function.
 
+**Names:** `W<n>_Vehicle<n><letter>` for a Braitenberg vehicle; a waypoint with no
+vehicle is named for its mechanism (`W4_Habituation`).
+
 **The lesson in the layout (owner, 2026-12-20):** every sketch is Vehicle 1's program.
 Vehicle 2 is two Vehicle 1 halves, each running the same code on its own Atom: the new
 behaviour comes from the body (two halves, wires straight or crossed), not the program.
@@ -18,6 +21,7 @@ their header and the lines marked `NEW AT WAYPOINT n`.
 | `W3_Vehicle3a/` | 3a, the roundworm | the wire's sign starts at - (`wireSign = -1`); two ToF distance sensors, same side |
 | `W3_Vehicle3b/` | 3b, the hummingbird | only the body: two light sensors, crossed; the code is 3a's |
 | `W3_Vehicle3c/` | 3c, the earthworm | two senses on each half (+ light, - damp: a Color Unit looking down, damp = how blue the ground looks), two wires summed into one wheel; its own `Senses` tab; no head start (in the dark it rests) |
+| `W4_Habituation/` | 4, the sea hare | the wire changes with use: a **supply** (0 to 1) multiplies what is felt; carrying a signal spends it, resting refills it (`SPENT_PER_SECOND`, `REFILL_SECONDS`); a ToF on a crossed − wire, so Val swerves less each time a box is put in its way; the first PROCESS step with state |
 
 Each half is set up on its own Atom (the arrow screen picks the side; + - x the sign).
 
@@ -80,7 +84,8 @@ Host tests run the sketches against fake hardware: `w1_vehicle1`, `w2_vehicle2a`
 (the right half, a steady speed), `w3_vehicle3a` (a ToF and a - wire: Val slows as the
 box nears and stops at the distance the big square set) and `w3_vehicle3c` (a DLight and
 a Color Unit, two wires set up in turn: full speed in the light, stopped over the tape,
-resting in the dark). 2b and 3b are 2a's and 3a's
+resting in the dark) and `w4_habituation` (the box put in Val's way five times: the
+swerve narrows each time, then mostly returns after a minute's rest). 2b and 3b are 2a's and 3a's
 code. The tests fake the ToF library; the real one is only checked to compile. With the
 same story as Val_Vehicle (pulse drive on), W1's wheel matches within about a degree.
 **None is yet built for the robot.**

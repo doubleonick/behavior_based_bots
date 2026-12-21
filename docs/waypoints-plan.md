@@ -31,7 +31,7 @@ the mock-up. Digital Val is in three separate places that don't share code:
 | 1 | Vehicle 1: jellies, woodlouse | one module, a light sensor; pulse and regular drive | ready | tray.js (pulse, too fast); mock-up (regular, measured) |
 | 2 | 2a flatworm, 2b hatchling | two modules joined, two DLights | ready (the join is designed: the owner's CAD, not yet in the repo) | tray.js |
 | 3 | 3a roundworm, 3b hummingbird, 3c earthworm | two ToF / two DLights / DLight + Color Unit down | ready; setups unverified | scenes.js |
-| 4 | sea hare: habituation | two modules, a habituating wire | **not in the firmware**; behaviour undecided | scenes.js |
+| 4 | sea hare: habituation | two modules, a ToF on a crossed − wire with a supply | trial sketch `waypoints/W4_Habituation` (2026-12-21), not yet run on Val | scenes.js |
 | 5 | toad, tick: Vehicle 4 | two modules, a nerve cell on the wire | ready (`Neuron`, `NEURONS_IN_SETUP`) | scenes.js |
 | 6 | desert ants: potential field | one Atom, two wheels (Val_Field) | ready | scenes.js |
 | 7 | roundworm: memory | a nerve cell that holds; **an off switch** | holding is ready; **the off switch isn't** | scenes.js |

@@ -10,9 +10,10 @@
 
   WHAT IS NEW AT THIS WAYPOINT
     Only the wiring of the body. This sketch is the flatworm's (2a), word for word,
-    apart from this header and the name it sends to the computer. To cross the wires, take the two sensors off and swap
-    them between the halves: each half's sensor now looks out from the other side
-    of Val. Then set both halves up again (hold the screen 2 s).
+    apart from this header and the name it sends to the computer. To cross the
+    wires, take the two sensors off and swap them between the halves: each half's
+    sensor now looks out from the other side of Val. Then set both halves up again
+    (hold the screen 2 s).
 
   HOW THE CODE IS ARRANGED
     Every time round, each half of Val does what an animal does:

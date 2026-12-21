@@ -125,6 +125,7 @@ meaning). Add to this table rather than inventing a new explanation.
 | servo | a motor that turns to an angle; a *continuous* servo turns that into a speed |
 | `constrain(x, low, high)` | keeps `x` between `low` and `high` |
 | library | code someone else wrote and shared, for a job many sketches need |
+| state | a variable kept from one time round `loop()` to the next, so what Val does can depend on what happened before |
 | object, `tof.init()` | a variable that also has its own functions; a dot asks it to do one of its jobs |
 
 ## Checklist for a sketch

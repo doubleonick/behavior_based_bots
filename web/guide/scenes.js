@@ -247,7 +247,8 @@
   S.seahare = {
     init(s) { s.drop = null; s.next = 1.5; s.hab = 1; s.pull = 0; s.marks = []; s.ripple = -1; },
     step(s, dt) {
-      // habituation: each drip's pull is smaller; resting, it slowly comes back
+      // habituation: s.hab is the wire's supply (as in firmware/waypoints/W4_Habituation):
+      // each drip's pull is the supply; the drip spends 30% of it; resting refills it
       s.hab += (1 - s.hab) * dt / 150;
       s.pull *= Math.exp(-dt / 1.2);
       s.next -= dt;

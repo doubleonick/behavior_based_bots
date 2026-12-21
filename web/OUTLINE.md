@@ -732,7 +732,7 @@ notebook is what gets saved (see *Progress* below).
 | 1 | Vehicle 1 | one module, one wheel, one sensor | `Val_Vehicle`, exists; lesson filmed |
 | 2 | Vehicles 2a / 2b | two modules joined, one wheel each | `Val_Vehicle` on each half; confirmed convincing on the robot by the owner |
 | 3 | Vehicles 3a / 3b, ending on 3c (several senses, mixed wires) | as 2 | as 2 |
-| 4 | Habituation | to decide | not built; maybe the same neuron with a slow negative echo |
+| 4 | Habituation | two modules, a ToF on a crossed − wire with a supply | the trial sketch `firmware/waypoints/W4_Habituation` (2026-12-21): the wire's supply is spent by carrying a signal and refilled by rest; not yet run on Val |
 | 5 | Vehicle 4 (4a a favourite level, 4b a threshold) | one module; the orbit needs two | `Neuron` in `Val_Vehicle` (branch `expanded_vehicles`); first run on the robot recognisable |
 | 6 | Potential field | one module, two wheels, up to 3 sensors | `Val_Field`, exists |
 | 7 | Vehicle 5 (holding a state: memory) | one module | `Neuron` listening to itself; first run recognisable; its off switch designed, not built |
@@ -786,7 +786,7 @@ As far as the current proposals go; firmness as in the section below.
 | 1 | Vehicle 1 | one sensor, one wheel, no sides; pulse drive | jellies (pulse drive), the ancient stage; woodlouse (smooth drive), the living cousin; roundworm on a food patch, a floor-colour variant | jellies decided; pulse drive accepted 2026-11-24; pairing of drives decided 2026-11-25 |
 | 2 | Vehicles 2a / 2b | two joined modules, uncrossed / crossed + wires: turns away or towards | **2a: flatworm** (planarian, an invertebrate: turns away from light); **2b: sea turtle hatchling** (a vertebrate: crawls towards the bright horizon); also ants on a scent trail, crickets to song if Val gets microphones | **decided 2026-11-29** (2a, 2b); others recorded ideas |
 | 3 | Vehicles 3a / 3b / 3c | − wires: slows near and stays (love) or turns away (explorer); 3c mixes senses | **3a: roundworm** (*C. elegans*, a bilateral invertebrate: moves up the smell of its food, slows and stays; Val on **two ToF**, approaching a box and stopping at the distance the child set); **3b: hummingbird** (a vertebrate: visits a flower, lingers, moves on; Val on **two DLights**, several lamps as flowers); **3c: earthworm** (avoids light, seeks damp; Val on a **DLight and a Color Unit pointing down** each side, cyan or blue tape as damp ground) | **decided 2026-11-29** |
-| 4 | Habituation | a wire whose response fades with repetition (to design) | sea hare (*Aplysia*) | placeholder |
+| 4 | Habituation | a wire with a supply: carrying a signal spends it, resting refills it (decided 2026-12-21; the connection changes, before a cell appears on it at Vehicle 4) | sea hare (*Aplysia*) | placeholder |
 | 5 | Vehicle 4 | a nerve cell on the wire: threshold (4b), favourite level (4a) | 5a toad (favourite size; Picky), 5b tick (threshold; Patient) | decided 2026-12-03 |
 | 6 | Potential field | two wheels, pushes and pulls summed; perhaps a literal hill via the IMU | desert ants (Wehner: a weighted sum of cues); 6a round a rock (Attracted, Repulsed), 6b between two cues (Equally attracted) | decided 2026-12-03 |
 | 7 | Vehicle 5 (memory) | a nerve cell that holds its state; another wire switches it off | roundworm: lasting dwell / roam states | recorded idea |
@@ -807,6 +807,14 @@ As far as the current proposals go; firmness as in the section below.
   visit-linger-move-on by simple wiring (3b); at Vehicle 7 (waypoint 9) the bee
   learning which flowers pay. The same behaviour, explained two ways, by two animals.
   *Dropped:* the bee at 3b (it would break the contrast).
+
+**Waypoint 4 (decided 2026-12-21):** habituation stays before Vehicle 4, as *the
+connection changing over time*, not as a neuron: the wire has a supply (0 to 1); what
+reaches the wheel is what is felt times the supply; carrying a signal spends it and
+resting refills it. That is the sea hare's mechanism, simplified (synaptic depression),
+and single cells habituate without nerves, so it belongs before the cell on the wire
+(Vehicle 4) and memory (Vehicle 5). How this was placed, and how to make the same kind
+of parallel elsewhere in the notebook: `web/parallels.md`.
 
 **Waypoint 3 (decided 2026-11-29):** 3a the roundworm smells its food, Val measures
 distance: different senses, the same wiring and the same "love", so it is the wiring,

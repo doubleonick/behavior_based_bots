@@ -225,7 +225,7 @@ window.GUIDE.waypoints = [
         ask: 'Could Val get used to something, like the sea hare?',
         wireAsk: 'What should the wire do each time the source comes back?',
         wires: ['the same every time', 'a little less each time', 'I’m not sure'],
-        then: '[A wire that tires is not in Val’s firmware yet.]', toBuild: 'build Val'
+        then: '[A wire with a supply: the trial sketch firmware/waypoints/W4_Habituation, not yet run on Val.]', toBuild: 'build Val'
       },
       trials: {
         text: 'Put a box in Val’s way. Val swerves wide and drives on, so pick the box up and put it in Val’s way again, and again. Predict first, then mark what Val did the fifth time.',
@@ -239,7 +239,7 @@ window.GUIDE.waypoints = [
         reveal: ['A wire that weakens each time it carries a signal, and slowly recovers when left alone.', 'In the sea hare, the nerve cell runs short of the chemical it passes on: nothing inside decides to ignore the drip.'],
         moral: 'Getting used to something can be as simple as a tired wire.',
         jargon: 'This is habituation.',
-        grownUp: '[For the grown-up: habituation of the Aplysia gill-withdrawal reflex (Kandel) is short-term depression at the sensory-motor synapse (high confidence). Val’s firmware has no habituating wire yet: a design question.]'
+        grownUp: '[For the grown-up: habituation of the Aplysia gill-withdrawal reflex (Kandel) is short-term depression at the sensory-motor synapse (high confidence). Val’s version: a wire with a supply, spent by carrying a signal and refilled by rest (the trial sketch W4_Habituation).]'
       }
     }],
     report: {

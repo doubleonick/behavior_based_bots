@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-21** · Waypoint 4 sketch (`W4_Habituation`, the sea hare): the wire has a supply, spent by carrying a signal and refilled by rest; a ToF on a crossed − wire swerves less each meeting. Placed before Vehicle 4 as the connection changing, not a neuron. Notes on making such parallels: `web/parallels.md`. Untested on Val. See *Simpler code*.
 - **2026-12-20** · Waypoint 3c sketch (`W3_Vehicle3c`, the earthworm): + light and - damp (how blue the ground looks), summed into one wheel, no head start; ValBox handles a second sense. Untested on Val. See *Simpler code*.
 - **2026-12-20** · Waypoint sketches: one per creature (`W2_Vehicle2a`/`2b`, `W3_Vehicle3a`/`3b`), all Vehicle 1's code with the changes marked; `Senses` and `Wheel` identical everywhere (originals in `waypoints/common/`), `Senses` reads a ToF too (Pololu's library in `src/`). 3c to come. Untested on Val. See *Simpler code*.
 - **2026-12-18** · Waypoint 2 sketch (`W2_Vehicle2`): W1's code for each half of Val, a steady speed; 2a/2b by swapping cables. Untested on Val. See *Simpler code*.
@@ -871,6 +872,23 @@ A web interface that carries the instructions, with a game/story layer:
   sketch's `wireSign2` / `noneReading2` / `fullReading2` (weak defaults in ValBox for one-sense
   sketches, whose output and LED frames are unchanged). Host test `w3_vehicle3c`. Unverified:
   whether blue / clear tells the tape from the floor at Val's height (medium confidence).
+  **4, habituation (2026-12-21):** `W4_Habituation/` (named for its mechanism: no Braitenberg
+  vehicle here). Discussed with the owner: "a tired wire" was too vague, and building it as
+  Val_Vehicle's `Neuron` ("a slow negative echo", the earlier idea) would bring neurons in
+  before Vehicle 4. Decided: the wire has a **supply** (0 to 1); carried = felt x supply;
+  `supply -= SPENT_PER_SECOND * carried * seconds; supply += (1 - supply) * seconds /
+  REFILL_SECONDS` (0.3 and 60 s). It is the sea hare's synaptic depression, simplified, and it
+  stays at waypoint 4 as the connection changing over time, before a cell appears on the
+  wire (Vehicle 4) and memory (Vehicle 5); single cells habituate too. Wiring: a ToF on a
+  crossed - wire (cruises, swerves from a box; the swerve narrows as the supply runs down).
+  Setting up refills the supply. The spikes show what the wire carries, so they fade too.
+  Host test `w4_habituation`: slowest wheel angle per meeting 70, 45, 32, 25, 22, then 50
+  after a minute's rest (90 = stopped). **The owner found this presentation is what made it
+  make sense**; how to make such parallels elsewhere: `web/parallels.md`.
+  **Next:** the guide's Try-it scene `val-habit` still uses same-side + with a base speed
+  and drops the wire's strength 45% per run; to follow W4 (crossed -, a supply per side,
+  spent continuously). The drip scene already was the supply model (comment updated).
+  Unverified on Val: whether the defaults habituate over a sensible number of meetings.
 
 - **Measuring the real Val (2026-12-15).** Stage 1 of `docs/reality-gap-plan.md`; how-to in
   `docs/measuring-val.md`. New: `SPEED_STEPS 1` in Val_Vehicle, a measuring mode. After the hello,

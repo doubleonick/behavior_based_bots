@@ -11,10 +11,10 @@
 
   WHAT IS NEW AT THIS WAYPOINT
     The wire's sign, as for the roundworm (3a): this sketch is 3a's, word for word,
-    apart from this header and the name it sends to the computer. The body changes: light sensors instead of distance,
-    and crossed, as for the hatchling (2b): take the two sensors off and swap them
-    between the halves, so each half's sensor looks out from the other side of Val.
-    Then set both halves up again.
+    apart from this header and the name it sends to the computer. The body changes:
+    light sensors instead of distance, and crossed, as for the hatchling (2b): take
+    the two sensors off and swap them between the halves, so each half's sensor
+    looks out from the other side of Val. Then set both halves up again.
 
   HOW THE CODE IS ARRANGED
     Every time round, each half of Val does what an animal does:

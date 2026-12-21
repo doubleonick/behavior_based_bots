@@ -1,0 +1,232 @@
+[  0.00s] ToF (distance) in Port B
+[  0.00s] [  0.00s] Waypoint 4: habituation, the sea hare (one half of Val)
+[  3.49s] Setup: ToF (distance)
+[ 13.10s] Setup done: servo on the left, wire -1, nothing 1200, full 150
+[ 13.10s] [ 13.10s] Matrix: spikes
+[ 13.10s] Reading: 2000  Felt: 0.00  Supply: 1.00  Speed: 1.00  Push: 1.00
+[ 13.60s] Reading: 2000  Felt: 0.00  Supply: 1.00  Speed: 1.00  Push: 1.00
+[ 14.10s] Reading: 1129  Felt: 0.07  Supply: 1.00  Speed: 0.93  Push: 0.93
+[ 14.60s] Reading: 779  Felt: 0.40  Supply: 0.96  Speed: 0.61  Push: 0.61
+[ 15.10s] Reading: 429  Felt: 0.73  Supply: 0.89  Speed: 0.35  Push: 0.35
+[ 15.60s] Reading: 150  Felt: 1.00  Supply: 0.78  Speed: 0.22  Push: 0.22
+[ 16.10s] Reading: 150  Felt: 1.00  Supply: 0.67  Speed: 0.33  Push: 0.33
+[ 16.50s] Matrix: face (Curious, during the run)
+[ 16.60s] Reading: 2000  Felt: 0.00  Supply: 0.60  Speed: 1.00  Push: 1.00
+[ 17.10s] Reading: 2000  Felt: 0.00  Supply: 0.60  Speed: 1.00  Push: 1.00
+[ 17.60s] Reading: 2000  Felt: 0.00  Supply: 0.60  Speed: 1.00  Push: 1.00
+   >> meeting 1: slowest the wheel went: angle 70 (90 = stopped, 0 = full); supply 0.61
+[ 18.10s] Reading: 2000  Felt: 0.00  Supply: 0.61  Speed: 1.00  Push: 1.00
+[ 18.60s] Reading: 2000  Felt: 0.00  Supply: 0.61  Speed: 1.00  Push: 1.00
+[ 19.10s] Reading: 2000  Felt: 0.00  Supply: 0.61  Speed: 1.00  Push: 1.00
+[ 19.50s] [ 19.50s] Matrix: spikes
+[ 19.60s] Reading: 2000  Felt: 0.00  Supply: 0.62  Speed: 1.00  Push: 1.00
+[ 20.10s] Reading: 2000  Felt: 0.00  Supply: 0.62  Speed: 1.00  Push: 1.00
+[ 20.60s] Reading: 2000  Felt: 0.00  Supply: 0.62  Speed: 1.00  Push: 1.00
+[ 21.10s] Reading: 2000  Felt: 0.00  Supply: 0.63  Speed: 1.00  Push: 1.00
+[ 21.60s] Reading: 2000  Felt: 0.00  Supply: 0.63  Speed: 1.00  Push: 1.00
+[ 22.10s] Reading: 1129  Felt: 0.07  Supply: 0.63  Speed: 0.96  Push: 0.96
+[ 22.60s] Reading: 779  Felt: 0.40  Supply: 0.61  Speed: 0.75  Push: 0.75
+[ 23.10s] Reading: 429  Felt: 0.73  Supply: 0.57  Speed: 0.58  Push: 0.58
+[ 23.60s] Reading: 150  Felt: 1.00  Supply: 0.50  Speed: 0.50  Push: 0.50
+[ 24.10s] Reading: 150  Felt: 1.00  Supply: 0.43  Speed: 0.57  Push: 0.57
+[ 24.60s] Reading: 2000  Felt: 0.00  Supply: 0.39  Speed: 1.00  Push: 1.00
+[ 25.10s] Reading: 2000  Felt: 0.00  Supply: 0.39  Speed: 1.00  Push: 1.00
+[ 25.60s] Reading: 2000  Felt: 0.00  Supply: 0.40  Speed: 1.00  Push: 1.00
+   >> meeting 2: slowest the wheel went: angle 45 (90 = stopped, 0 = full); supply 0.40
+[ 26.10s] Reading: 2000  Felt: 0.00  Supply: 0.40  Speed: 1.00  Push: 1.00
+[ 26.60s] Reading: 2000  Felt: 0.00  Supply: 0.41  Speed: 1.00  Push: 1.00
+[ 27.10s] Reading: 2000  Felt: 0.00  Supply: 0.41  Speed: 1.00  Push: 1.00
+[ 27.60s] Reading: 2000  Felt: 0.00  Supply: 0.42  Speed: 1.00  Push: 1.00
+[ 28.10s] Reading: 2000  Felt: 0.00  Supply: 0.42  Speed: 1.00  Push: 1.00
+[ 28.60s] Reading: 2000  Felt: 0.00  Supply: 0.43  Speed: 1.00  Push: 1.00
+[ 29.10s] Reading: 2000  Felt: 0.00  Supply: 0.43  Speed: 1.00  Push: 1.00
+[ 29.60s] Reading: 2000  Felt: 0.00  Supply: 0.44  Speed: 1.00  Push: 1.00
+[ 30.10s] Reading: 1129  Felt: 0.07  Supply: 0.44  Speed: 0.97  Push: 0.97
+[ 30.60s] Reading: 779  Felt: 0.40  Supply: 0.43  Speed: 0.83  Push: 0.83
+[ 31.10s] Reading: 429  Felt: 0.73  Supply: 0.40  Speed: 0.70  Push: 0.70
+[ 31.60s] Reading: 150  Felt: 1.00  Supply: 0.36  Speed: 0.64  Push: 0.64
+[ 32.10s] Reading: 150  Felt: 1.00  Supply: 0.31  Speed: 0.69  Push: 0.69
+[ 32.60s] Reading: 2000  Felt: 0.00  Supply: 0.28  Speed: 1.00  Push: 1.00
+[ 33.10s] Reading: 2000  Felt: 0.00  Supply: 0.29  Speed: 1.00  Push: 1.00
+[ 33.60s] Reading: 2000  Felt: 0.00  Supply: 0.29  Speed: 1.00  Push: 1.00
+   >> meeting 3: slowest the wheel went: angle 32 (90 = stopped, 0 = full); supply 0.30
+[ 34.10s] Reading: 2000  Felt: 0.00  Supply: 0.30  Speed: 1.00  Push: 1.00
+[ 34.60s] Reading: 2000  Felt: 0.00  Supply: 0.31  Speed: 1.00  Push: 1.00
+[ 35.10s] Reading: 2000  Felt: 0.00  Supply: 0.31  Speed: 1.00  Push: 1.00
+[ 35.60s] Reading: 2000  Felt: 0.00  Supply: 0.32  Speed: 1.00  Push: 1.00
+[ 36.10s] Reading: 2000  Felt: 0.00  Supply: 0.32  Speed: 1.00  Push: 1.00
+[ 36.60s] Reading: 2000  Felt: 0.00  Supply: 0.33  Speed: 1.00  Push: 1.00
+[ 37.10s] Reading: 2000  Felt: 0.00  Supply: 0.33  Speed: 1.00  Push: 1.00
+[ 37.60s] Reading: 2000  Felt: 0.00  Supply: 0.34  Speed: 1.00  Push: 1.00
+[ 38.10s] Reading: 1130  Felt: 0.07  Supply: 0.34  Speed: 0.98  Push: 0.98
+[ 38.60s] Reading: 780  Felt: 0.40  Supply: 0.34  Speed: 0.86  Push: 0.86
+[ 39.10s] Reading: 430  Felt: 0.73  Supply: 0.32  Speed: 0.77  Push: 0.77
+[ 39.60s] Reading: 150  Felt: 1.00  Supply: 0.28  Speed: 0.72  Push: 0.72
+[ 40.10s] Reading: 150  Felt: 1.00  Supply: 0.25  Speed: 0.75  Push: 0.75
+[ 40.60s] Reading: 2000  Felt: 0.00  Supply: 0.23  Speed: 1.00  Push: 1.00
+[ 41.10s] Reading: 2000  Felt: 0.00  Supply: 0.23  Speed: 1.00  Push: 1.00
+[ 41.60s] Reading: 2000  Felt: 0.00  Supply: 0.24  Speed: 1.00  Push: 1.00
+   >> meeting 4: slowest the wheel went: angle 25 (90 = stopped, 0 = full); supply 0.24
+[ 42.10s] Reading: 2000  Felt: 0.00  Supply: 0.25  Speed: 1.00  Push: 1.00
+[ 42.60s] Reading: 2000  Felt: 0.00  Supply: 0.25  Speed: 1.00  Push: 1.00
+[ 43.10s] Reading: 2000  Felt: 0.00  Supply: 0.26  Speed: 1.00  Push: 1.00
+[ 43.60s] Reading: 2000  Felt: 0.00  Supply: 0.26  Speed: 1.00  Push: 1.00
+[ 44.10s] Reading: 2000  Felt: 0.00  Supply: 0.27  Speed: 1.00  Push: 1.00
+[ 44.60s] Reading: 2000  Felt: 0.00  Supply: 0.28  Speed: 1.00  Push: 1.00
+[ 45.10s] Reading: 2000  Felt: 0.00  Supply: 0.28  Speed: 1.00  Push: 1.00
+[ 45.60s] Reading: 2000  Felt: 0.00  Supply: 0.29  Speed: 1.00  Push: 1.00
+[ 46.10s] Reading: 1130  Felt: 0.07  Supply: 0.29  Speed: 0.98  Push: 0.98
+[ 46.60s] Reading: 780  Felt: 0.40  Supply: 0.29  Speed: 0.88  Push: 0.88
+[ 47.10s] Reading: 430  Felt: 0.73  Supply: 0.27  Speed: 0.80  Push: 0.80
+[ 47.60s] Reading: 150  Felt: 1.00  Supply: 0.24  Speed: 0.76  Push: 0.76
+[ 48.10s] Reading: 150  Felt: 1.00  Supply: 0.22  Speed: 0.78  Push: 0.78
+[ 48.60s] Reading: 2000  Felt: 0.00  Supply: 0.20  Speed: 1.00  Push: 1.00
+[ 49.10s] Reading: 2000  Felt: 0.00  Supply: 0.20  Speed: 1.00  Push: 1.00
+[ 49.60s] Reading: 2000  Felt: 0.00  Supply: 0.21  Speed: 1.00  Push: 1.00
+   >> meeting 5: slowest the wheel went: angle 22 (90 = stopped, 0 = full); supply 0.22
+[ 50.10s] Reading: 2000  Felt: 0.00  Supply: 0.22  Speed: 1.00  Push: 1.00
+[ 50.60s] Reading: 2000  Felt: 0.00  Supply: 0.22  Speed: 1.00  Push: 1.00
+[ 51.10s] Reading: 2000  Felt: 0.00  Supply: 0.23  Speed: 1.00  Push: 1.00
+[ 51.60s] Reading: 2000  Felt: 0.00  Supply: 0.24  Speed: 1.00  Push: 1.00
+[ 52.10s] Reading: 2000  Felt: 0.00  Supply: 0.24  Speed: 1.00  Push: 1.00
+[ 52.60s] Reading: 2000  Felt: 0.00  Supply: 0.25  Speed: 1.00  Push: 1.00
+[ 53.10s] Reading: 2000  Felt: 0.00  Supply: 0.26  Speed: 1.00  Push: 1.00
+[ 53.60s] Reading: 2000  Felt: 0.00  Supply: 0.26  Speed: 1.00  Push: 1.00
+[ 54.10s] Reading: 2000  Felt: 0.00  Supply: 0.27  Speed: 1.00  Push: 1.00
+[ 54.60s] Reading: 2000  Felt: 0.00  Supply: 0.27  Speed: 1.00  Push: 1.00
+[ 55.10s] Reading: 2000  Felt: 0.00  Supply: 0.28  Speed: 1.00  Push: 1.00
+[ 55.60s] Reading: 2000  Felt: 0.00  Supply: 0.29  Speed: 1.00  Push: 1.00
+[ 56.10s] Reading: 2000  Felt: 0.00  Supply: 0.29  Speed: 1.00  Push: 1.00
+[ 56.60s] Reading: 2000  Felt: 0.00  Supply: 0.30  Speed: 1.00  Push: 1.00
+[ 57.10s] Reading: 2000  Felt: 0.00  Supply: 0.30  Speed: 1.00  Push: 1.00
+[ 57.60s] Reading: 2000  Felt: 0.00  Supply: 0.31  Speed: 1.00  Push: 1.00
+[ 58.10s] Reading: 2000  Felt: 0.00  Supply: 0.31  Speed: 1.00  Push: 1.00
+[ 58.60s] Reading: 2000  Felt: 0.00  Supply: 0.32  Speed: 1.00  Push: 1.00
+[ 59.10s] Reading: 2000  Felt: 0.00  Supply: 0.33  Speed: 1.00  Push: 1.00
+[ 59.60s] Reading: 2000  Felt: 0.00  Supply: 0.33  Speed: 1.00  Push: 1.00
+[ 60.10s] Reading: 2000  Felt: 0.00  Supply: 0.34  Speed: 1.00  Push: 1.00
+[ 60.60s] Reading: 2000  Felt: 0.00  Supply: 0.34  Speed: 1.00  Push: 1.00
+[ 61.10s] Reading: 2000  Felt: 0.00  Supply: 0.35  Speed: 1.00  Push: 1.00
+[ 61.60s] Reading: 2000  Felt: 0.00  Supply: 0.35  Speed: 1.00  Push: 1.00
+[ 62.10s] Reading: 2000  Felt: 0.00  Supply: 0.36  Speed: 1.00  Push: 1.00
+[ 62.60s] Reading: 2000  Felt: 0.00  Supply: 0.36  Speed: 1.00  Push: 1.00
+[ 63.10s] Reading: 2000  Felt: 0.00  Supply: 0.37  Speed: 1.00  Push: 1.00
+[ 63.60s] Reading: 2000  Felt: 0.00  Supply: 0.37  Speed: 1.00  Push: 1.00
+[ 64.10s] Reading: 2000  Felt: 0.00  Supply: 0.38  Speed: 1.00  Push: 1.00
+[ 64.60s] Reading: 2000  Felt: 0.00  Supply: 0.39  Speed: 1.00  Push: 1.00
+[ 65.10s] Reading: 2000  Felt: 0.00  Supply: 0.39  Speed: 1.00  Push: 1.00
+[ 65.60s] Reading: 2000  Felt: 0.00  Supply: 0.40  Speed: 1.00  Push: 1.00
+[ 66.10s] Reading: 2000  Felt: 0.00  Supply: 0.40  Speed: 1.00  Push: 1.00
+[ 66.60s] Reading: 2000  Felt: 0.00  Supply: 0.41  Speed: 1.00  Push: 1.00
+[ 67.10s] Reading: 2000  Felt: 0.00  Supply: 0.41  Speed: 1.00  Push: 1.00
+[ 67.60s] Reading: 2000  Felt: 0.00  Supply: 0.42  Speed: 1.00  Push: 1.00
+[ 68.10s] Reading: 2000  Felt: 0.00  Supply: 0.42  Speed: 1.00  Push: 1.00
+[ 68.60s] Reading: 2000  Felt: 0.00  Supply: 0.42  Speed: 1.00  Push: 1.00
+[ 69.10s] Reading: 2000  Felt: 0.00  Supply: 0.43  Speed: 1.00  Push: 1.00
+[ 69.60s] Reading: 2000  Felt: 0.00  Supply: 0.43  Speed: 1.00  Push: 1.00
+[ 70.10s] Reading: 2000  Felt: 0.00  Supply: 0.44  Speed: 1.00  Push: 1.00
+[ 70.60s] Reading: 2000  Felt: 0.00  Supply: 0.44  Speed: 1.00  Push: 1.00
+[ 71.10s] Reading: 2000  Felt: 0.00  Supply: 0.45  Speed: 1.00  Push: 1.00
+[ 71.60s] Reading: 2000  Felt: 0.00  Supply: 0.45  Speed: 1.00  Push: 1.00
+[ 72.10s] Reading: 2000  Felt: 0.00  Supply: 0.46  Speed: 1.00  Push: 1.00
+[ 72.60s] Reading: 2000  Felt: 0.00  Supply: 0.46  Speed: 1.00  Push: 1.00
+[ 73.10s] Reading: 2000  Felt: 0.00  Supply: 0.47  Speed: 1.00  Push: 1.00
+[ 73.60s] Reading: 2000  Felt: 0.00  Supply: 0.47  Speed: 1.00  Push: 1.00
+[ 74.10s] Reading: 2000  Felt: 0.00  Supply: 0.48  Speed: 1.00  Push: 1.00
+[ 74.60s] Reading: 2000  Felt: 0.00  Supply: 0.48  Speed: 1.00  Push: 1.00
+[ 75.10s] Reading: 2000  Felt: 0.00  Supply: 0.48  Speed: 1.00  Push: 1.00
+[ 75.60s] Reading: 2000  Felt: 0.00  Supply: 0.49  Speed: 1.00  Push: 1.00
+[ 76.10s] Reading: 2000  Felt: 0.00  Supply: 0.49  Speed: 1.00  Push: 1.00
+[ 76.60s] Reading: 2000  Felt: 0.00  Supply: 0.50  Speed: 1.00  Push: 1.00
+[ 77.10s] Reading: 2000  Felt: 0.00  Supply: 0.50  Speed: 1.00  Push: 1.00
+[ 77.60s] Reading: 2000  Felt: 0.00  Supply: 0.51  Speed: 1.00  Push: 1.00
+[ 78.10s] Reading: 2000  Felt: 0.00  Supply: 0.51  Speed: 1.00  Push: 1.00
+[ 78.60s] Reading: 2000  Felt: 0.00  Supply: 0.51  Speed: 1.00  Push: 1.00
+[ 79.10s] Reading: 2000  Felt: 0.00  Supply: 0.52  Speed: 1.00  Push: 1.00
+[ 79.60s] Reading: 2000  Felt: 0.00  Supply: 0.52  Speed: 1.00  Push: 1.00
+[ 80.10s] Reading: 2000  Felt: 0.00  Supply: 0.53  Speed: 1.00  Push: 1.00
+[ 80.60s] Reading: 2000  Felt: 0.00  Supply: 0.53  Speed: 1.00  Push: 1.00
+[ 81.10s] Reading: 2000  Felt: 0.00  Supply: 0.53  Speed: 1.00  Push: 1.00
+[ 81.60s] Reading: 2000  Felt: 0.00  Supply: 0.54  Speed: 1.00  Push: 1.00
+[ 82.10s] Reading: 2000  Felt: 0.00  Supply: 0.54  Speed: 1.00  Push: 1.00
+[ 82.60s] Reading: 2000  Felt: 0.00  Supply: 0.54  Speed: 1.00  Push: 1.00
+[ 83.10s] Reading: 2000  Felt: 0.00  Supply: 0.55  Speed: 1.00  Push: 1.00
+[ 83.60s] Reading: 2000  Felt: 0.00  Supply: 0.55  Speed: 1.00  Push: 1.00
+[ 84.10s] Reading: 2000  Felt: 0.00  Supply: 0.56  Speed: 1.00  Push: 1.00
+[ 84.60s] Reading: 2000  Felt: 0.00  Supply: 0.56  Speed: 1.00  Push: 1.00
+[ 85.10s] Reading: 2000  Felt: 0.00  Supply: 0.56  Speed: 1.00  Push: 1.00
+[ 85.60s] Reading: 2000  Felt: 0.00  Supply: 0.57  Speed: 1.00  Push: 1.00
+[ 86.10s] Reading: 2000  Felt: 0.00  Supply: 0.57  Speed: 1.00  Push: 1.00
+[ 86.60s] Reading: 2000  Felt: 0.00  Supply: 0.57  Speed: 1.00  Push: 1.00
+[ 87.10s] Reading: 2000  Felt: 0.00  Supply: 0.58  Speed: 1.00  Push: 1.00
+[ 87.60s] Reading: 2000  Felt: 0.00  Supply: 0.58  Speed: 1.00  Push: 1.00
+[ 88.10s] Reading: 2000  Felt: 0.00  Supply: 0.58  Speed: 1.00  Push: 1.00
+[ 88.60s] Reading: 2000  Felt: 0.00  Supply: 0.59  Speed: 1.00  Push: 1.00
+[ 89.10s] Reading: 2000  Felt: 0.00  Supply: 0.59  Speed: 1.00  Push: 1.00
+[ 89.60s] Reading: 2000  Felt: 0.00  Supply: 0.59  Speed: 1.00  Push: 1.00
+[ 90.10s] Reading: 2000  Felt: 0.00  Supply: 0.60  Speed: 1.00  Push: 1.00
+[ 90.60s] Reading: 2000  Felt: 0.00  Supply: 0.60  Speed: 1.00  Push: 1.00
+[ 91.10s] Reading: 2000  Felt: 0.00  Supply: 0.60  Speed: 1.00  Push: 1.00
+[ 91.60s] Reading: 2000  Felt: 0.00  Supply: 0.61  Speed: 1.00  Push: 1.00
+[ 92.10s] Reading: 2000  Felt: 0.00  Supply: 0.61  Speed: 1.00  Push: 1.00
+[ 92.60s] Reading: 2000  Felt: 0.00  Supply: 0.61  Speed: 1.00  Push: 1.00
+[ 93.10s] Reading: 2000  Felt: 0.00  Supply: 0.62  Speed: 1.00  Push: 1.00
+[ 93.60s] Reading: 2000  Felt: 0.00  Supply: 0.62  Speed: 1.00  Push: 1.00
+[ 94.10s] Reading: 2000  Felt: 0.00  Supply: 0.62  Speed: 1.00  Push: 1.00
+[ 94.60s] Reading: 2000  Felt: 0.00  Supply: 0.63  Speed: 1.00  Push: 1.00
+[ 95.10s] Reading: 2000  Felt: 0.00  Supply: 0.63  Speed: 1.00  Push: 1.00
+[ 95.60s] Reading: 2000  Felt: 0.00  Supply: 0.63  Speed: 1.00  Push: 1.00
+[ 96.10s] Reading: 2000  Felt: 0.00  Supply: 0.64  Speed: 1.00  Push: 1.00
+[ 96.60s] Reading: 2000  Felt: 0.00  Supply: 0.64  Speed: 1.00  Push: 1.00
+[ 97.10s] Reading: 2000  Felt: 0.00  Supply: 0.64  Speed: 1.00  Push: 1.00
+[ 97.60s] Reading: 2000  Felt: 0.00  Supply: 0.65  Speed: 1.00  Push: 1.00
+[ 98.10s] Reading: 2000  Felt: 0.00  Supply: 0.65  Speed: 1.00  Push: 1.00
+[ 98.60s] Reading: 2000  Felt: 0.00  Supply: 0.65  Speed: 1.00  Push: 1.00
+[ 99.10s] Reading: 2000  Felt: 0.00  Supply: 0.65  Speed: 1.00  Push: 1.00
+[ 99.60s] Reading: 2000  Felt: 0.00  Supply: 0.66  Speed: 1.00  Push: 1.00
+[100.10s] Reading: 2000  Felt: 0.00  Supply: 0.66  Speed: 1.00  Push: 1.00
+[100.60s] Reading: 2000  Felt: 0.00  Supply: 0.66  Speed: 1.00  Push: 1.00
+[101.10s] Reading: 2000  Felt: 0.00  Supply: 0.67  Speed: 1.00  Push: 1.00
+[101.60s] Reading: 2000  Felt: 0.00  Supply: 0.67  Speed: 1.00  Push: 1.00
+[102.10s] Reading: 2000  Felt: 0.00  Supply: 0.67  Speed: 1.00  Push: 1.00
+[102.60s] Reading: 2000  Felt: 0.00  Supply: 0.67  Speed: 1.00  Push: 1.00
+[103.10s] Reading: 2000  Felt: 0.00  Supply: 0.68  Speed: 1.00  Push: 1.00
+[103.60s] Reading: 2000  Felt: 0.00  Supply: 0.68  Speed: 1.00  Push: 1.00
+[104.10s] Reading: 2000  Felt: 0.00  Supply: 0.68  Speed: 1.00  Push: 1.00
+[104.60s] Reading: 2000  Felt: 0.00  Supply: 0.68  Speed: 1.00  Push: 1.00
+[105.10s] Reading: 2000  Felt: 0.00  Supply: 0.69  Speed: 1.00  Push: 1.00
+[105.60s] Reading: 2000  Felt: 0.00  Supply: 0.69  Speed: 1.00  Push: 1.00
+[106.10s] Reading: 2000  Felt: 0.00  Supply: 0.69  Speed: 1.00  Push: 1.00
+[106.60s] Reading: 2000  Felt: 0.00  Supply: 0.69  Speed: 1.00  Push: 1.00
+[107.10s] Reading: 2000  Felt: 0.00  Supply: 0.70  Speed: 1.00  Push: 1.00
+[107.60s] Reading: 2000  Felt: 0.00  Supply: 0.70  Speed: 1.00  Push: 1.00
+[108.10s] Reading: 2000  Felt: 0.00  Supply: 0.70  Speed: 1.00  Push: 1.00
+[108.60s] Reading: 2000  Felt: 0.00  Supply: 0.70  Speed: 1.00  Push: 1.00
+[109.10s] Reading: 2000  Felt: 0.00  Supply: 0.71  Speed: 1.00  Push: 1.00
+[109.60s] Reading: 2000  Felt: 0.00  Supply: 0.71  Speed: 1.00  Push: 1.00
+[110.10s] Reading: 1130  Felt: 0.07  Supply: 0.71  Speed: 0.95  Push: 0.95
+[110.60s] Reading: 780  Felt: 0.40  Supply: 0.69  Speed: 0.72  Push: 0.72
+[111.10s] Reading: 430  Felt: 0.73  Supply: 0.64  Speed: 0.53  Push: 0.53
+[111.60s] Reading: 150  Felt: 1.00  Supply: 0.56  Speed: 0.44  Push: 0.44
+[112.10s] Reading: 150  Felt: 1.00  Supply: 0.48  Speed: 0.51  Push: 0.51
+[112.60s] Reading: 2000  Felt: 0.00  Supply: 0.43  Speed: 1.00  Push: 1.00
+[113.10s] Reading: 2000  Felt: 0.00  Supply: 0.44  Speed: 1.00  Push: 1.00
+[113.60s] Reading: 2000  Felt: 0.00  Supply: 0.44  Speed: 1.00  Push: 1.00
+   >> meeting 6: slowest the wheel went: angle 50 (90 = stopped, 0 = full); supply 0.45
+[114.10s] Reading: 2000  Felt: 0.00  Supply: 0.45  Speed: 1.00  Push: 1.00
+[114.60s] Reading: 2000  Felt: 0.00  Supply: 0.45  Speed: 1.00  Push: 1.00
+[115.10s] Reading: 2000  Felt: 0.00  Supply: 0.46  Speed: 1.00  Push: 1.00
+[115.60s] Reading: 2000  Felt: 0.00  Supply: 0.46  Speed: 1.00  Push: 1.00
+[116.10s] Reading: 2000  Felt: 0.00  Supply: 0.47  Speed: 1.00  Push: 1.00
+[116.60s] Reading: 2000  Felt: 0.00  Supply: 0.47  Speed: 1.00  Push: 1.00
+[117.10s] Reading: 2000  Felt: 0.00  Supply: 0.48  Speed: 1.00  Push: 1.00
+[117.60s] Reading: 2000  Felt: 0.00  Supply: 0.48  Speed: 1.00  Push: 1.00
+[118.10s] Reading: 2000  Felt: 0.00  Supply: 0.48  Speed: 1.00  Push: 1.00
+[118.60s] Reading: 2000  Felt: 0.00  Supply: 0.49  Speed: 1.00  Push: 1.00
+[119.10s] Reading: 2000  Felt: 0.00  Supply: 0.49  Speed: 1.00  Push: 1.00
+[119.60s] Reading: 2000  Felt: 0.00  Supply: 0.50  Speed: 1.00  Push: 1.00
+[120.10s] Reading: 2000  Felt: 0.00  Supply: 0.50  Speed: 1.00  Push: 1.00
+[120.60s] Reading: 2000  Felt: 0.00  Supply: 0.51  Speed: 1.00  Push: 1.00
+[121.10s] Reading: 2000  Felt: 0.00  Supply: 0.51  Speed: 1.00  Push: 1.00
+[121.60s] Reading: 2000  Felt: 0.00  Supply: 0.51  Speed: 1.00  Push: 1.00
+LED frames shown: 3055, checksum 5e7545ed
