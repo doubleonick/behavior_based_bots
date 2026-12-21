@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-21** · Guide, waypoint 4 Try it: Val stops at the box instead of overlapping it, and drives slower; the scene spends supply at 0.13 a second (the sketch: 0.3) to suit. See *Simpler code*.
 - **2026-12-21** · Guide: `index.html?test` shows every place on the map and a "jump to" list of every page, for checking any waypoint out of order. See `web/guide/README.md`.
 - **2026-12-21** · Guide, waypoint 4: the Try-it scene `val-habit` now mirrors `W4_Habituation` (crossed - wires, a supply per side; simulation only), and the words say "a wire with a supply" in place of "a wire that tires" (Can Val, Try it, Look inside, the Cautious card). See *Simpler code*.
 - **2026-12-21** · Waypoint 4 sketch (`W4_Habituation`, the sea hare): the wire has a supply, spent by carrying a signal and refilled by rest; a ToF on a crossed − wire swerves less each meeting. Placed before Vehicle 4 as the connection changing, not a neuron. Notes on making such parallels: `web/parallels.md`. Untested on Val. See *Simpler code*.
@@ -894,6 +895,15 @@ A web interface that carries the instructions, with a game/story layer:
   100 / 55-100 / 2-53 / 3-28 / 1-19 % (old scene: 100 / 91 / 54 / 44 / 34). Faster and
   noisier late on than the firmware test's 70, 45, 32, 25, 22; longer carries (6-10 s)
   changed little. Tuned in simulation only. The drip scene already was the supply model.
+  **Later the same day (owner):** Val overlapped up to half the box when too used to it to
+  swerve, and read better slower. Now Val's front edge stops at the box (a bump ends the
+  run), and it drives at 32 rather than 55. Slower means longer near the box each meeting,
+  so at the sketch's 0.3 a second it got used to the box in one pass; the scene spends
+  0.13 a second instead. Swerve over 8 cycles, runs 1 to 5: about 100 / 100 / 22-81 /
+  11-51 / 2-28 %, most fifth runs a bump. **The scene and the sketch now differ** in that
+  one number; which is right waits on Val's real speed and the ToF's real reach.
+  The owner's idea of moving the box in real time was left for now: five resets are
+  easier to judge.
   Unverified on Val: whether the defaults habituate over a sensible number of meetings.
 
 - **Measuring the real Val (2026-12-15).** Stage 1 of `docs/reality-gap-plan.md`; how-to in

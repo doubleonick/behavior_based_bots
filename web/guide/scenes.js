@@ -643,7 +643,18 @@
   // carrying a signal spends it, resting refills it. Val cruises at full speed (the
   // lone − wire's head start) and the far wheel slows as a box nears, so it swerves
   // away; as the supply runs down, it swerves less.
-  const HAB_SPENT_PER_SECOND = 0.3, HAB_REFILL_SECONDS = 60, HAB_CARRY_SECONDS = 4;   // the sketch's settings
+  // the sketch's refill time; spending is slower than the sketch's 0.3 a second because this
+  // Val drives slower and so spends longer near the box each meeting (2026-12-21: tuned here
+  // only; the sketch's number waits on Val's real speed and the ToF's real reach)
+  const HAB_SPENT_PER_SECOND = 0.13, HAB_REFILL_SECONDS = 60, HAB_CARRY_SECONDS = 4;
+  const HAB_SPEED = 32;   // slower than the other Val windows, so each swerve can be followed (owner, 2026-12-21)
+  // Val's front edge (five points across it, Val drawn 44 across) inside the box, drawn
+  // 34 square: so Val stops at the box instead of overlapping it
+  const HAB_BOX_HALF = 17;
+  function frontTouches(s, x, y) {
+    const fx = Math.cos(s.h), fy = Math.sin(s.h);
+    return [-20, -10, 0, 10, 20].some((a) => boxes(s).some((b) => Math.abs(x + 20 * fx - a * fy - b[0]) < HAB_BOX_HALF && Math.abs(y + 20 * fy + a * fx - b[1]) < HAB_BOX_HALF));
+  }
   const spendAndRefill = (sup, carried, dt) => clamp(sup - HAB_SPENT_PER_SECOND * carried * dt + (1 - sup) * dt / HAB_REFILL_SECONDS, 0, 1);
   S['val-habit'] = {
     trail: false,
@@ -659,12 +670,14 @@
       const cL = nL * s.supL, cR = nR * s.supR;               // what each wire carries
       s.supL = spendAndRefill(s.supL, cL, dt); s.supR = spendAndRefill(s.supR, cR, dt);
       // crossed −: each eye slows the wheel on the other side
-      const [nx, ny] = wheels(s, 1 - cR, 1 - cL, dt, 55, 22, 0.02);
+      const [nx, ny] = wheels(s, 1 - cR, 1 - cL, dt, HAB_SPEED, 22, 0.02);
       // how far along its first heading, and how far off to the side of it
       const fx = Math.cos(s.from[2]), fy = Math.sin(s.from[2]), dx = s.x - s.from[0], dy = s.y - s.from[1];
       const along = dx * fx + dy * fy;
       s.wide = Math.max(s.wide, Math.abs(dx * fy - dy * fx));
-      if (atBox(s, nx, ny, -4)) { s.stuck = true; }
+      // Val's front edge touching the box: it bumps and stops there (a Val too used to the
+      // box to swerve runs into it), and the run ends
+      if (frontTouches(s, nx, ny)) { s.stuck = true; }
       if (move(s, nx, ny, dt, 0.6) || along > 180 || s.wide > 100) {
         // the run is over: mark how wide it swerved; carrying Val back takes a few seconds,
         // which refills the supplies a little; then put it back in front of the box
