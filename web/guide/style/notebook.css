@@ -494,6 +494,18 @@ textarea.notes{width:100%;min-height:96px;font:20px/1.5 var(--hand);color:var(--
 .trial .pick{font:400 15px var(--hand);background:none;border:1.2px solid #b9a982;border-radius:12px;padding:0 8px;cursor:pointer;color:var(--ink)}
 .trial .pick.picked{background:var(--hilite);border-color:var(--ink)}
 .trial .marks{color:var(--pen);letter-spacing:1px}
+/* trials as a table of runs (waypoint 4, 2026-12-21): run number, then two scales of bubbles */
+.trial.runs .runrow{display:grid;grid-template-columns:40px 1fr 1fr;align-items:center;gap:0 12px;margin:1px 0}
+.trial.runs .runrow.head{font:13px var(--print-sc);letter-spacing:.06em;color:var(--pencil);margin-top:6px}
+.trial.runs .runrow.nums .scale span{width:22px;text-align:center;font:12px var(--print);color:var(--pencil)}
+.trial.runs .scale{display:flex;gap:4px}
+.trial.runs .runno{font:400 18px var(--hand);text-align:center;color:var(--ink)}
+.trial.runs .runrow.head .runno{font:13px var(--print-sc)}
+.trial.runs .bubble{width:22px;height:22px;border-radius:50%;border:1.4px solid #9c8c68;background:none;padding:0;cursor:pointer}
+.trial.runs .bubble.on{background:var(--pen);border-color:var(--pen)}
+.trial.runs .bubble:hover:not([disabled]){background:var(--hilite)}
+.trial.runs .bubble.on:hover{background:var(--pen)}
+.trial.runs .bubble[disabled]{opacity:.3;cursor:default}
 .small-window .window{max-width:none}
 .small-window .window canvas{max-width:220px;margin:0 auto}
 /* a Try window being set up (setup.js, 2026-12-08): the tags small, so they fit under the window */

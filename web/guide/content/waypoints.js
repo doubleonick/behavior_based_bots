@@ -228,10 +228,17 @@ window.GUIDE.waypoints = [
         then: '[A wire with a supply: the trial sketch firmware/waypoints/W4_Habituation, not yet run on Val.]', toBuild: 'build Val'
       },
       trials: {
-        text: 'Put a box in Val’s way. Val swerves wide and drives on, so pick the box up and put it in Val’s way again, and again. Predict first, then mark what Val did the fifth time.',
-        where: ['swerved as wide', 'swerved less: nearly in line with the box', 'didn’t swerve'],
-        list: [{ id: 'd1', what: 'the same box, five times', why: 'a wire with a supply' }],
-        valWindow: 'Val, a wire with a supply (simulated): each pencil mark is one swerve'
+        text: 'Put a box in Val’s way. After each run, set Val back at the start: five runs, one straight after another. Predict every run first, then mark what Val did.',
+        // a table of runs, not three ticks (owner, 2026-12-21)
+        list: [{ id: 'w4runs', what: 'the same box, five times', why: 'a wire with a supply', runs: 5 }],
+        runs: {
+          scale: [0, 1, 2, 3, 4], key: 'how much Val swerves: 0 none, 2 a little, 4 sharply',
+          cols: ['run', 'I predict', 'Val swerved'], runWord: 'run',
+          close: 'Your prediction was within one of what Val did on {n} of {of} runs.',
+          less: 'Val swerved less as the runs went on, the way the sea hare pulls its gill in less each drip.',
+          notLess: 'Val didn’t swerve less by the last run. Were the runs far apart? A rest undoes it: try them one straight after another.'
+        },
+        valWindow: 'Val, a wire with a supply (simulated): each pencil mark is one run, as high as the swerve, 0 to 4'
       },
       inside: {
         cards: ['cautious', 'afraid'],

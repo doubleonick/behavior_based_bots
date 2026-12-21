@@ -307,6 +307,50 @@
     });
   };
 
+  // ---------- trials as a table of runs: predict each run, then mark what Val did ----------
+  // (owner, 2026-12-21, for waypoint 4's five meetings with one box) A row per run; in each
+  // row a scale of bubbles to predict and the same scale to observe. A run's observation
+  // opens once it has a prediction. With every run observed, a few words compare the two.
+  // Kept under 'trials' by trial id as { pred: { run: value }, obs: { run: value } }.
+  W.runsHTML = function (t, T) {
+    const e = K().esc, R = T.runs, r = (K().saved().trials || {})[t.id] || {};
+    const pred = r.pred || {}, obs = r.obs || {};
+    const nums = R.scale.map((v) => `<span>${v}</span>`).join('');
+    const bubbles = (run, side, now, off) => R.scale.map((v) => {
+      const on = now === v;
+      return `<button type="button" class="bubble${on ? ' on' : ''}" data-runs="${t.id}" data-run="${run}" data-side="${side}" data-v="${v}"
+        aria-pressed="${on}" aria-label="${e(R.cols[side === 'pred' ? 1 : 2])} ${e(R.runWord)} ${run}: ${v}"${off ? ' disabled' : ''}></button>`;
+    }).join('');
+    const rows = Array.from({ length: t.runs }, (_, i) => i + 1).map((run) => `<div class="runrow">
+        <span class="runno">${run}</span>
+        <span class="scale">${bubbles(run, 'pred', pred[run])}</span>
+        <span class="scale">${bubbles(run, 'obs', obs[run], pred[run] === undefined)}</span></div>`).join('');
+    const all = Array.from({ length: t.runs }, (_, i) => i + 1);
+    let said = '';
+    if (all.every((n) => obs[n] !== undefined)) {
+      const close = all.filter((n) => Math.abs(pred[n] - obs[n]) <= 1).length;
+      const less = obs[t.runs] < obs[1];
+      said = `<p class="write pen">${e(R.close.replace('{n}', close).replace('{of}', t.runs))}</p>
+        <p class="write">${e(less ? R.less : R.notLess)}</p>`;
+    }
+    return `<div class="trial runs"><p class="write"><b>${e(t.what)}</b> <span class="pencilnote">${e(R.key)}</span></p>
+      <div class="runrow head"><span class="runno">${e(R.cols[0])}</span><span class="scale">${e(R.cols[1])}</span><span class="scale">${e(R.cols[2])}</span></div>
+      <div class="runrow nums"><span class="runno"></span><span class="scale">${nums}</span><span class="scale">${nums}</span></div>
+      ${rows}${said}</div>`;
+  };
+  W.onRuns = function (view) {
+    K().$(view).querySelectorAll('[data-runs]').forEach((b) => {
+      b.onclick = () => {
+        const all = K().saved().trials || {};
+        const r = all[b.dataset.runs] || {};
+        const side = b.dataset.side;
+        r[side] = r[side] || {};
+        r[side][b.dataset.run] = Number(b.dataset.v);
+        all[b.dataset.runs] = r; K().save({ trials: all }); K().redraw(view);
+      };
+    });
+  };
+
   // ---------- 4 · Try it: the main experiment, on the real Val (and a simulated one) ----------
   W.tryPage = function (o) {
     const T = o.T, e = K().esc, id = o.view + '-val';
@@ -315,7 +359,7 @@
         ${o.bar}
         ${W.head(T.heading)}
         <p class="write">${e(T.text)}</p>
-        ${T.list.map((t) => W.trialHTML(t, T)).join('')}
+        ${T.list.map((t) => (t.runs ? W.runsHTML(t, T) : W.trialHTML(t, T))).join('')}
         ${back(o.back)}
         <span class="pageno"></span>
       </div>
@@ -335,7 +379,7 @@
       // after the first run, the child can set the window up (setup.js, 2026-12-08)
       if (window.SetupWindow) { window.SetupWindow.attach(sim, id, o.view); }
     } else { W.stopTrays(); }
-    W.onTrials(o.view);
+    W.onTrials(o.view); W.onRuns(o.view);
   };
 
   // ---------- Look inside: flip the cards; finish answering "Can Val do that?" ----------

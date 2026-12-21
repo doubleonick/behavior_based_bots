@@ -660,12 +660,14 @@
     trail: false,
     kinds: ['box'],
     sources: () => ({ box: [[C + 26, C - 10, 18]] }),
-    init(s) { s.supL = 1; s.supR = 1; s.marks = []; this.start(s); },   // a fresh start: full supplies
+    init(s) { s.supL = 1; s.supR = 1; s.marks = []; s.hold = 0; this.start(s); },   // a fresh start: full supplies
     start(s) {
       valAt(s, C + (rnd() - 0.5) * 8, 300, -Math.PI / 2); s.wide = 0;
       s.from = [s.x, s.y, s.h];          // each run is measured from where it starts, along its heading
     },
     step(s, dt) {
+      // five runs, as the table has; then the chart stays a while before a fresh start
+      if (s.hold > 0) { s.hold -= dt; if (s.hold <= 0) { this.init(s); } return; }
       const [nL, nR] = eyes(s, boxesNear(s, 70), 18, 10);
       const cL = nL * s.supL, cR = nR * s.supR;               // what each wire carries
       s.supL = spendAndRefill(s.supL, cL, dt); s.supR = spendAndRefill(s.supR, cR, dt);
@@ -683,7 +685,7 @@
         // which refills the supplies a little; then put it back in front of the box
         s.marks.push(Math.min(1, s.wide / 100));
         s.supL = spendAndRefill(s.supL, 0, HAB_CARRY_SECONDS); s.supR = spendAndRefill(s.supR, 0, HAB_CARRY_SECONDS);
-        if (s.marks.length >= 6) { this.init(s); } else { this.start(s); }
+        if (s.marks.length >= 5) { s.hold = 10; } else { this.start(s); }
       }
     },
     draw(s, g) {
@@ -694,9 +696,26 @@
       g.strokeStyle = 'rgba(255,246,207,.35)'; g.setLineDash([4, 5]); g.lineWidth = 1.2;
       g.beginPath(); g.moveTo(f[0], f[1]); g.lineTo(f[0] + Math.cos(f[2]) * 240, f[1] + Math.sin(f[2]) * 240); g.stroke(); g.setLineDash([]);
       drawVal(s, g);
-      tally(g, s.marks, C - 120, C + 120, 34, s.col.lit);
+      // each run's swerve on the table's scale, 0 to 4, numbered by run (2026-12-21)
+      runChart(g, s.marks, C + 32, C + 104, s.col.lit);
     }
   };
+  // a pencil mark per run, as high as its swerve on the 0 to 4 scale, with faint lines at
+  // 2 and 4 and the run's number under it
+  function runChart(g, list, x, y, col) {
+    const step = 9, gap = 17;
+    g.strokeStyle = col; g.fillStyle = col; g.lineCap = 'round';
+    g.lineWidth = 1; g.globalAlpha = 0.35;
+    [0, 2, 4].forEach((v) => { g.beginPath(); g.moveTo(x - 2, y - v * step); g.lineTo(x + 5 * gap, y - v * step); g.stroke(); });
+    g.globalAlpha = 0.8; g.font = '11px sans-serif'; g.textAlign = 'right';
+    [0, 2, 4].forEach((v) => g.fillText(String(v), x - 6, y - v * step + 4));
+    g.globalAlpha = 1; g.lineWidth = 4; g.textAlign = 'center';
+    list.forEach((a, i) => {
+      const cx = x + 8 + i * gap;
+      g.beginPath(); g.moveTo(cx, y); g.lineTo(cx, y - Math.max(1.5, a * 4 * step)); g.stroke();
+      g.fillText(String(i + 1), cx, y + 14);
+    });
+  }
 
   // ---------- 5a · a favourite level: crossed wires, each against-the-wire ----------
   // Connection.h AGAINST_THE_WIRE: the wire, less `against` x a neuron firing above the level
