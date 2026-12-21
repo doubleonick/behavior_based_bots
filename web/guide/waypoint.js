@@ -55,11 +55,16 @@
   W.playTag = function (id, T) {
     const btn = K().$(id);
     if (!btn) { return; }
+    const show = (on, word) => { btn.textContent = word; btn.setAttribute('aria-pressed', on); };
+    // a window run by runs stops itself at each run's end: the button then says Next, and
+    // after the last run Play, for a fresh start (owner, 2026-12-21)
+    trays.forEach((t) => { t.onWait = (w) => show(false, w === 'last' ? T.play : (T.nextRun || T.play)); });
     btn.onclick = () => {
-      const on = !(trays[0] && trays[0].playing);
+      const t0 = trays[0];
+      if (t0 && t0.waiting) { trays.forEach((t) => t.next()); show(true, T.pause); return; }
+      const on = !(t0 && t0.playing);
       trays.forEach((t) => (on ? t.play() : t.pause()));
-      btn.textContent = on ? T.pause : T.play;
-      btn.setAttribute('aria-pressed', on);
+      show(on, on ? T.pause : T.play);
     };
   };
 

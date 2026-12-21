@@ -21,7 +21,7 @@ window.GUIDE.waypointShared = {
   toReport: 'next: the Field Entry',
   toWatch: 'go and watch',
   kicker: 'The question',
-  play: 'Play', pause: 'Pause',
+  play: 'Play', pause: 'Pause', nextRun: 'Next',
   stillNote: '[The moving window comes later: for now, a drawing.]',
   watchNote: 'The orange shows where it has been.',
   answers: ['yes', 'no', 'not sure'],
@@ -239,7 +239,7 @@ window.GUIDE.waypoints = [
           less: 'Val swerved less as the runs went on, the way the sea hare pulls its gill in less each touch.',
           notLess: 'Val didn’t swerve less by the last run. Were the runs far apart? A rest undoes it: try them one straight after another.'
         },
-        valWindow: 'Val, a wire with a supply (simulated): each pencil mark is one run, as high as the swerve, 0 to 4'
+        valWindow: 'Val, a wire with a supply (simulated): after each run Val stops where it ended. Mark the table, then press Next.'
       },
       inside: {
         cards: ['cautious', 'afraid'],

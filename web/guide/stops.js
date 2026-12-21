@@ -124,7 +124,7 @@
       if (flow.includes('try')) {
         const id = v(part, 'try');
         P[id] = () => W().tryPage({ view: id, bar: bar('try'), back: prev(id), next: after(id), sim,
-          T: Object.assign({}, S.trials, { heading: heading('try'), play: S.play, pause: S.pause, next: nextLabel(id), valWindow: '' }, part.trials) });
+          T: Object.assign({}, S.trials, { heading: heading('try'), play: S.play, pause: S.pause, nextRun: S.nextRun, next: nextLabel(id), valWindow: '' }, part.trials) });
       }
       // Look inside: flip the cards; finish answering
       if (flow.includes('look')) {

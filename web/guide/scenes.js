@@ -690,14 +690,12 @@
     trail: false,
     kinds: ['box'],
     sources: () => ({ box: [[C + 26, C - 10, 18]] }),
-    init(s) { s.supL = 1; s.supR = 1; s.marks = []; s.hold = 0; this.start(s); },   // a fresh start: full supplies
+    init(s) { s.supL = 1; s.supR = 1; s.marks = []; this.start(s); },   // a fresh start: full supplies
     start(s) {
       valAt(s, C + (rnd() - 0.5) * 8, 300, -Math.PI / 2); s.wide = 0;
       s.from = [s.x, s.y, s.h];          // each run is measured from where it starts, along its heading
     },
     step(s, dt) {
-      // five runs, as the table has; then the chart stays a while before a fresh start
-      if (s.hold > 0) { s.hold -= dt; if (s.hold <= 0) { this.init(s); } return; }
       const [nL, nR] = eyes(s, boxesNear(s, 70), 18, 10);
       const cL = nL * s.supL, cR = nR * s.supR;               // what each wire carries
       s.supL = spendAndRefill(s.supL, cL, dt); s.supR = spendAndRefill(s.supR, cR, dt);
@@ -711,11 +709,13 @@
       // box to swerve runs into it), and the run ends
       if (frontTouches(s, nx, ny)) { s.stuck = true; }
       if (move(s, nx, ny, dt, 0.6) || along > 180 || s.wide > 100) {
-        // the run is over: mark how wide it swerved; carrying Val back takes a few seconds,
-        // which refills the supplies a little; then put it back in front of the box
+        // the run is over: Val stays where it ended while the explorer marks the table, and
+        // Next carries it back (owner, 2026-12-21: no chart in the window, so the explorer's
+        // own marks are the record). Carrying it back takes a few seconds, which refills the
+        // supplies a little; the time spent marking does not count (the sim is stopped).
         s.marks.push(Math.min(1, s.wide / 100));
         s.supL = spendAndRefill(s.supL, 0, HAB_CARRY_SECONDS); s.supR = spendAndRefill(s.supR, 0, HAB_CARRY_SECONDS);
-        if (s.marks.length >= 5) { s.hold = 10; } else { this.start(s); }
+        s.waiting = s.marks.length >= 5 ? 'last' : 'next';
       }
     },
     draw(s, g) {
@@ -726,8 +726,9 @@
       g.strokeStyle = 'rgba(255,246,207,.35)'; g.setLineDash([4, 5]); g.lineWidth = 1.2;
       g.beginPath(); g.moveTo(f[0], f[1]); g.lineTo(f[0] + Math.cos(f[2]) * 240, f[1] + Math.sin(f[2]) * 240); g.stroke(); g.setLineDash([]);
       drawVal(s, g);
-      // each run's swerve on the table's scale, 0 to 4, numbered by run (2026-12-21)
-      runChart(g, s.marks, C + 32, C + 104, s.col.lit);
+      // which run this is, to match the table's row
+      g.fillStyle = s.col.lit; g.font = '24px Georgia, serif'; g.textAlign = 'center';
+      g.fillText(`run ${Math.min(5, s.marks.length + (s.waiting ? 0 : 1))} of 5`, C, C - 118);
     }
   };
   // a pencil mark per run, as high as its swerve on the 0 to 4 scale, with faint lines at
@@ -926,6 +927,7 @@
     kinds() { return this.def.kinds || null; }
     defaults() { return this.def.sources ? this.def.sources() : {}; }
     reset() {
+      this.waiting = null;
       this.t = 0; this.heat = new Float32Array(900); this.heatMax = 1; this.body = [];
       this.def.init.call(this.def, this);
     }
@@ -933,9 +935,19 @@
     init() { this.def.init.call(this.def, this); }
     play() { if (!this.playing) { this.playing = true; this.last = performance.now(); requestAnimationFrame((t) => this.tick(t)); } }
     pause() { this.playing = false; }
+    // the Next button: the next run, or after the last, a fresh start with the first
+    next() {
+      if (this.waiting === 'last') { this.waiting = null; this.reset(); }
+      else if (this.waiting) { this.waiting = null; if (this.def.start) { this.def.start.call(this.def, this); } }
+      this.play();
+    }
     step(dt) {
+      if (this.waiting) { return; }
       this.t += dt;
       this.def.step.call(this.def, this, dt);
+      // a scene run by runs (val-habit, 2026-12-21) stops itself at the end of each run, with
+      // Val where it ended: s.waiting = 'next', or 'last' after the last run
+      if (this.waiting) { this.playing = false; if (this.onWait) { this.onWait(this.waiting); } }
       if (this.def.trail) {
         const i = clamp(Math.floor(this.x / 12), 0, 29) + 30 * clamp(Math.floor(this.y / 12), 0, 29);
         this.heat[i] += dt; this.heatMax = Math.max(this.heatMax, this.heat[i]);
