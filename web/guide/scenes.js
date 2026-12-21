@@ -8,8 +8,8 @@
      hummingbird 3b: a meadow, three flowers; it flies to one, hovers, moves on
      earthworm   3c: a bright dry side and a dark damp one; fast and turning away in the
                  light, slow on the damp
-     seahare     4:  a rock pool from the side; a drip every few seconds; the gill pulls in
-                 less each time (a row of pencil marks shows how far, drip by drip)
+     seahare     4:  the sea hare close up; a brush touches beside its gill five times; the
+                 gill pulls in less each time (a 0 to 4 chart, as Val's Try it window)
      toad        5a: things of four sizes go past; it snaps at the middle sizes, ignores
                  the smallest, backs off from the biggest
      tick        5b: a grass stem from the side; a deer comes near (the first time not near
@@ -243,54 +243,84 @@
     }
   };
 
-  // ================= 4 · the sea hare: a drip, again and again =================
-  const SURF4 = 64, ROCK_Y = 272, DRIP = [C + 6, 48];
+  // ================= 4 · the sea hare: touched beside its gill, again and again =================
+  // (2026-12-21, owner: the drip read as falling rocks and the gill as a separate shell) Close
+  // up and side on: the gill a frilly plume from a slit in its back, between two flaps. A
+  // paintbrush touches the water beside the gill five times, one straight after another;
+  // each time the gill pulls in (the flaps close over it), a little less each time. In the
+  // window, the same 0 to 4 chart as Val's Try it window, so the two can be compared.
+  const HARE_GILL = [185, 186], HARE_BRUSH_X = 232, HARE_EVERY = 3.4, HARE_TOUCHES = 5;
   S.seahare = {
-    init(s) { s.drop = null; s.next = 1.5; s.hab = 1; s.pull = 0; s.marks = []; s.ripple = -1; },
+    init(s) { s.hab = 1; s.pull = 0; s.want = 0; s.marks = []; s.next = 1.2; s.brush = -1; s.hold = 0; },
     step(s, dt) {
-      // habituation: s.hab is the wire's supply (as in firmware/waypoints/W4_Habituation):
-      // each drip's pull is the supply; the drip spends 30% of it; resting refills it
+      // s.hab is the supply (as in firmware/waypoints/W4_Habituation): each touch's pull is
+      // the supply; a touch spends 30% of it; resting refills it, slowly
       s.hab += (1 - s.hab) * dt / 150;
-      s.pull *= Math.exp(-dt / 1.2);
-      s.next -= dt;
-      if (s.next <= 0 && !s.drop) { s.drop = { y: DRIP[1], v: 0 }; s.next = 3.2; }
-      if (s.drop) {
-        s.drop.v += 300 * dt; s.drop.y += s.drop.v * dt;
-        if (s.drop.y >= ROCK_Y - 30) {
-          s.drop = null; s.ripple = 0;
-          s.pull = Math.max(s.pull, s.hab); s.marks.push(s.hab); s.hab *= 0.7;
+      s.want *= Math.exp(-dt / 1.1);                   // after a pull, the gill creeps back out
+      s.pull += (s.want - s.pull) * Math.min(1, dt * 9);
+      if (s.hold > 0) { s.hold -= dt; if (s.hold <= 0) { this.init(s); } return; }
+      if (s.brush >= 0) {
+        const was = s.brush; s.brush += dt;
+        if (was < 0.5 && s.brush >= 0.5) {             // the brush tip touches the water
+          s.want = Math.max(s.want, s.hab); s.marks.push(s.hab); s.hab *= 0.7;
         }
+        if (s.brush > 1.4) { s.brush = -1; if (s.marks.length >= HARE_TOUCHES) { s.hold = 7; } }
+        return;
       }
-      if (s.ripple >= 0) { s.ripple += dt; if (s.ripple > 0.8) { s.ripple = -1; } }
-      if (s.marks.length >= 10 && s.next < 0.5) { s.reset(); }
+      s.next -= dt;
+      if (s.next <= 0) { s.brush = 0; s.next = HARE_EVERY - 1.4; }
     },
     draw(s, g) {
-      const sky = g.createLinearGradient(0, 0, 0, SURF4); sky.addColorStop(0, '#f4ead2'); sky.addColorStop(1, '#fbf3df');
-      g.fillStyle = sky; g.fillRect(0, 0, SIZE, SURF4);
-      const sea = g.createLinearGradient(0, SURF4, 0, SIZE); sea.addColorStop(0, '#cfe6e4'); sea.addColorStop(1, '#6f97a3');
-      g.fillStyle = sea; g.fillRect(0, SURF4, SIZE, SIZE);
-      // the rock overhead the drip falls from, and the rock the sea hare sits on
-      g.fillStyle = '#8b8174'; g.beginPath(); g.moveTo(0, 0); g.lineTo(DRIP[0] + 30, 0); g.lineTo(DRIP[0] + 10, DRIP[1] - 6); g.lineTo(DRIP[0] - 30, DRIP[1] - 2); g.lineTo(0, 60); g.fill();
-      g.strokeStyle = s.col.rim; g.lineWidth = 1.8; g.beginPath();
-      for (let x = DRIP[0] + 20; x <= SIZE; x += 4) { const y = SURF4 + 2.2 * Math.sin(x / 12); if (x > DRIP[0] + 20) { g.lineTo(x, y); } else { g.moveTo(x, y); } }
-      g.stroke();
-      g.fillStyle = '#9d907d'; g.beginPath(); g.moveTo(0, ROCK_Y + 8);
-      for (let x = 0; x <= SIZE; x += 12) { g.lineTo(x, ROCK_Y + 6 * Math.sin(x / 30) - (Math.abs(x - C) < 70 ? 6 : 0)); }
+      const sea = g.createLinearGradient(0, 0, 0, SIZE); sea.addColorStop(0, '#d7ebe8'); sea.addColorStop(1, '#7fa3ad');
+      g.fillStyle = sea; g.fillRect(0, 0, SIZE, SIZE);
+      // the rock it sits on, and seaweed
+      g.fillStyle = '#9d907d'; g.beginPath(); g.moveTo(0, 270);
+      for (let x = 0; x <= SIZE; x += 12) { g.lineTo(x, 262 + 6 * Math.sin(x / 30)); }
       g.lineTo(SIZE, SIZE); g.lineTo(0, SIZE); g.fill();
-      if (s.drop) { g.fillStyle = '#e8f4f6'; g.strokeStyle = s.col.rim; g.lineWidth = 1; g.beginPath(); g.ellipse(DRIP[0], s.drop.y, 3, 5, 0, 0, TAU); g.fill(); g.stroke(); }
-      if (s.ripple >= 0) { g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(DRIP[0], ROCK_Y - 34, 6 + 30 * s.ripple, 3 + 6 * s.ripple, 0, 0, TAU); g.stroke(); }
-      // the sea hare, side on, and its gill: open, or pulled in by the last drip
-      const im = s.img.seahare, gx = C + 4, gy = ROCK_Y - 34, open = 1 - 0.85 * s.pull;
-      g.fillStyle = '#c99a82'; g.strokeStyle = s.col.rim; g.lineWidth = 1.4;
-      for (let k = -2; k <= 2; k++) {
-        g.beginPath(); g.ellipse(gx + k * 5, gy - 3 - 8 * open, 3, 2 + 9 * open, k * 0.25, 0, TAU); g.fill(); g.stroke();
+      g.strokeStyle = '#5e8a5a'; g.lineWidth = 5; g.lineCap = 'round';
+      [[40, 262, -1], [60, 264, 1], [320, 262, 1]].forEach(([x, y, d]) => { g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + 12, y - 40, x - 12, y - 70, x + 6 * d, y - 110); g.stroke(); });
+      const ink = s.col.rim, body = '#8a6f86', bodyL = '#a88ba3';
+      // the body: a big soft slug, head to the right
+      g.lineWidth = 3; g.strokeStyle = ink; g.fillStyle = body;
+      g.beginPath(); g.moveTo(60, 258); g.bezierCurveTo(60, 210, 120, 180, 180, 182); g.bezierCurveTo(240, 170, 280, 175, 300, 200);
+      g.bezierCurveTo(318, 220, 312, 250, 296, 258); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = '#e9e1cf';
+      [[110, 230], [150, 215], [200, 222], [250, 210], [230, 240], [130, 245], [280, 232]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 3, 0, TAU); g.fill(); });
+      // the two "ears" that smell, and the feelers in front
+      g.fillStyle = bodyL;
+      [[282, 184, 292, 140], [270, 180, 268, 138]].forEach(([x, y, tx, ty]) => { g.beginPath(); g.moveTo(x - 6, y); g.quadraticCurveTo(tx - 8, ty + 20, tx, ty); g.quadraticCurveTo(tx + 6, ty + 22, x + 6, y); g.closePath(); g.fill(); g.stroke(); });
+      g.beginPath(); g.moveTo(306, 236); g.lineTo(330, 240); g.moveTo(304, 248); g.lineTo(326, 258); g.stroke();
+      // the gill: open, or pulled in
+      const open = 1 - s.pull, [gx, gy] = HARE_GILL;
+      g.fillStyle = '#e48f7a'; g.lineWidth = 2;
+      for (let k = -3; k <= 3; k++) {
+        const len = 8 + 46 * open;
+        g.save(); g.translate(gx + k * 5, gy); g.rotate(k * 0.22 * open);
+        g.beginPath(); g.ellipse(0, -len / 2, 5, len / 2, 0, 0, TAU); g.fill(); g.stroke();
+        g.lineWidth = 1;
+        for (let j = 1; j < 4; j++) { g.beginPath(); g.moveTo(-4, -len * j / 4); g.lineTo(4, -len * j / 4 - 2); g.stroke(); }
+        g.lineWidth = 2; g.restore();
       }
-      if (im && im.complete && im.naturalWidth) {
-        const h = 56, w = h * im.naturalWidth / im.naturalHeight;
-        g.save(); g.shadowColor = 'rgba(255,250,235,.9)'; g.shadowBlur = 6; g.drawImage(im, C - w / 2, ROCK_Y - h + 4, w, h); g.restore();
+      // the flaps either side of the slit: open wide, or folded up over the gill
+      g.fillStyle = body; g.lineWidth = 3;
+      const lift = 18 + 26 * s.pull;
+      g.beginPath(); g.moveTo(130, 200); g.quadraticCurveTo(150, 186 - lift * 0.6, 178, 190 - lift * 0.3); g.lineTo(180, 198); g.closePath(); g.fill(); g.stroke();
+      g.beginPath(); g.moveTo(240, 198); g.quadraticCurveTo(220, 184 - lift * 0.6, 192, 190 - lift * 0.3); g.lineTo(190, 198); g.closePath(); g.fill(); g.stroke();
+      // the brush: down, a touch beside the gill (a ripple), and up again
+      if (s.brush >= 0) {
+        const t = s.brush, down = t < 0.5 ? t / 0.5 : t < 0.8 ? 1 : Math.max(0, 1 - (t - 0.8) / 0.6);
+        const tx = HARE_BRUSH_X, tipY = 60 + 118 * down;
+        g.strokeStyle = '#7a5a2e'; g.lineWidth = 6; g.beginPath(); g.moveTo(tx + 40 + 30 * (1 - down), tipY - 150); g.lineTo(tx + 4, tipY - 18); g.stroke();
+        g.fillStyle = '#c9b48a'; g.strokeStyle = ink; g.lineWidth = 1.5;
+        g.beginPath(); g.moveTo(tx + 8, tipY - 22); g.quadraticCurveTo(tx + 6, tipY - 4, tx - 2, tipY); g.quadraticCurveTo(tx - 2, tipY - 10, tx - 2, tipY - 20); g.closePath(); g.fill(); g.stroke();
+        if (t >= 0.5 && t < 1.0) {
+          const r = (t - 0.5) * 2;
+          g.strokeStyle = `rgba(255,255,255,${0.9 * (1 - r)})`; g.lineWidth = 1.5;
+          [8, 16].forEach((q) => { g.beginPath(); g.arc(tx - 2, tipY, q + 14 * r, 0, TAU); g.stroke(); });
+        }
       }
-      // how far it pulled in, drip by drip
-      tally(g, s.marks, C - 46, ROCK_Y + 52, 30, s.col.rim);
+      // how far it pulled in, touch by touch, on the same 0 to 4 scale as Val's swerves
+      runChart(g, s.marks, C - 42, C + 128, ink);
     }
   };
 

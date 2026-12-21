@@ -209,16 +209,17 @@ window.GUIDE.waypoints = [
         sketch: { art: 'creatures/seahare.svg', alt: 'A sea hare: a soft slug with two ear-like feelers', cls: 'creaturesketch',
           labels: [['a', ['two “ears” that smell', '']], ['b', ['a soft body', '']], ['c', ['a gill on its back', '']]] },
         question: 'When something touches it, the sea hare’s nerves pull its gill in. The touch comes again, and again, and again.',
-        ask: 'What happens the tenth time?'
+        ask: 'What happens the fifth time?'
       },
-      watch: { text: 'A rock pool. Every few seconds a drip from the rock above lands on the sea hare. Watch its gill each time: does it pull in as far?', window: 'the sea hare' },
+      watch: { text: 'A rock pool. An explorer touches the water beside the sea hare’s gill with a paintbrush: five times, one straight after another. Watch the gill each time: does it pull in as far?', window: 'the sea hare: each pencil mark is one touch, as high as the gill pulled in, 0 to 4',
+        note: 'The gill is the frilly plume on its back. When it pulls in, the two flaps beside it close over it.' },
       describe: {
         hand: ['cautious', 'afraid', 'restless', 'lazy'], best: 'cautious',
-        nudge: { cautious: 'You may be onto something. Watch again: is the tenth drip the same as the first?', afraid: 'Afraid turns away every time. Does the sea hare pull in just as much each time?', restless: 'Restless hurries when the source is strong. Does the sea hare move faster?', lazy: 'Lazy slows near the source. Is that what changes?', none: 'Nothing is in Well suited yet. Watch again: is any card close?' },
+        nudge: { cautious: 'You may be onto something. Watch again: is the fifth touch the same as the first?', afraid: 'Afraid turns away every time. Does the sea hare pull in just as much each time?', restless: 'Restless hurries when the source is strong. Does the sea hare move faster?', lazy: 'Lazy slows near the source. Is that what changes?', none: 'Nothing is in Well suited yet. Watch again: is any card close?' },
         nudgeOrder: ['cautious', 'afraid', 'restless', 'lazy'],
-        because: { cautious: 'it pulls in less each time, until it hardly notices', afraid: 'it pulls away from the drip', restless: 'it moves when the drip lands', lazy: 'it slows down', none: 'none of the cards seemed quite right' },
+        because: { cautious: 'it pulls in less each time, until it hardly notices', afraid: 'it pulls away from the touch', restless: 'it moves when it is touched', lazy: 'it slows down', none: 'none of the cards seemed quite right' },
         said: 'Here is what scientists who study sea hares say:',
-        answer: 'Cautious fits best: at first it pulls right in, then less each time, and after many drips hardly at all. That is getting used to something. Afraid fits somewhat, at first. Restless and Lazy don’t fit: they are about how strong the source is, not how often it comes.'
+        answer: 'Cautious fits best: at first it pulls right in, then less each time, and by the fifth touch hardly at all. That is getting used to something. Afraid fits somewhat, at first. Restless and Lazy don’t fit: they are about how strong the source is, not how often it comes.'
       },
       canVal: {
         text: 'Every wire so far did the same thing every time. This one has a supply: carrying a signal uses some up, and resting fills it up again.',
@@ -235,7 +236,7 @@ window.GUIDE.waypoints = [
           scale: [0, 1, 2, 3, 4], key: 'how much Val swerves: 0 none, 2 a little, 4 sharply',
           cols: ['run', 'I predict', 'Val swerved'], runWord: 'run',
           close: 'Your prediction was within one of what Val did on {n} of {of} runs.',
-          less: 'Val swerved less as the runs went on, the way the sea hare pulls its gill in less each drip.',
+          less: 'Val swerved less as the runs went on, the way the sea hare pulls its gill in less each touch.',
           notLess: 'Val didn’t swerve less by the last run. Were the runs far apart? A rest undoes it: try them one straight after another.'
         },
         valWindow: 'Val, a wire with a supply (simulated): each pencil mark is one run, as high as the swerve, 0 to 4'
@@ -243,10 +244,10 @@ window.GUIDE.waypoints = [
       inside: {
         cards: ['cautious', 'afraid'],
         ask: 'So: can Val do what the sea hare does?',
-        reveal: ['Each wire has a supply. What reaches the wheel is what the sensor feels times the supply. Carrying a signal uses supply up; resting slowly fills it again.', 'The sea hare works the same way: its nerve cell runs short of the chemical it passes on, and makes more while resting. Nothing inside decides to ignore the drip.'],
+        reveal: ['Each wire has a supply. What reaches the wheel is what the sensor feels times the supply. Carrying a signal uses supply up; resting slowly fills it again.', 'The sea hare works the same way: its nerve cell runs short of the chemical it passes on, and makes more while resting. Nothing inside decides to ignore the touch.'],
         moral: 'Getting used to something can be as simple as a wire running low on its supply.',
         jargon: 'This is habituation.',
-        grownUp: '[For the grown-up: habituation of the Aplysia gill-withdrawal reflex (Kandel) is short-term depression at the sensory-motor synapse (high confidence). Val’s version: a wire with a supply, spent by carrying a signal and refilled by rest (the trial sketch W4_Habituation).]'
+        grownUp: '[For the grown-up: habituation of the Aplysia gill-withdrawal reflex (Kandel) is short-term depression at the sensory-motor synapse (high confidence). In the lab the touch is to the siphon, a spout beside the gill, often a jet of water; “beside the gill” is that, simplified. Val’s version: a wire with a supply, spent by carrying a signal and refilled by rest (the trial sketch W4_Habituation).]'
       }
     }],
     report: {

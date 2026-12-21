@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-21** · Guide, waypoint 4 Watch: the sea hare redrawn close up, its gill a plume between two flaps on its back; a paintbrush touches beside the gill five times (was: a drip, which read as falling rocks, and a gill that looked like a separate shell), with the same 0-to-4 chart as Val's Try it window. Words changed from drip to touch to match.
 - **2026-12-21** · Guide, waypoint 4 Try it: a table of five runs (predict and observe each, 0 to 4 bubbles), a line comparing the two when done, and a 0-to-4 chart in the simulated window, which now does five runs. Owner's design; the bubble count (five or three) awaits the owner's word.
 - **2026-12-21** · Guide: every observation window's caption is now above the window, at reading size (17 px, not small capitals), lined up with the page's writing, so the window sits by its Play button (owner's choice, option E of four mock-ups). Watch, Try it and What if pages, all waypoints.
 - **2026-12-21** · Guide, waypoint 4 Try it: Val stops at the box instead of overlapping it, and drives slower; the scene spends supply at 0.13 a second (the sketch: 0.3) to suit. See *Simpler code*.
