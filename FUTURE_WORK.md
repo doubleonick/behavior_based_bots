@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-21** · Guide: every observation window's caption is now above the window, at reading size (17 px, not small capitals), lined up with the page's writing, so the window sits by its Play button (owner's choice, option E of four mock-ups). Watch, Try it and What if pages, all waypoints.
 - **2026-12-21** · Guide, waypoint 4 Try it: Val stops at the box instead of overlapping it, and drives slower; the scene spends supply at 0.13 a second (the sketch: 0.3) to suit. See *Simpler code*.
 - **2026-12-21** · Guide: `index.html?test` shows every place on the map and a "jump to" list of every page, for checking any waypoint out of order. See `web/guide/README.md`.
 - **2026-12-21** · Guide, waypoint 4: the Try-it scene `val-habit` now mirrors `W4_Habituation` (crossed - wires, a supply per side; simulation only), and the words say "a wire with a supply" in place of "a wire that tires" (Can Val, Try it, Look inside, the Cautious card). See *Simpler code*.

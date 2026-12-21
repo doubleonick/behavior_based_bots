@@ -335,7 +335,10 @@ button{font:inherit}
 /* the round observation windows */
 .window{margin:8px auto 4px;max-width:300px;text-align:center}
 .window canvas{width:100%;height:auto;aspect-ratio:1;display:block}
-.window figcaption{font:13px var(--print-sc);letter-spacing:.12em;color:var(--pencil);margin-top:2px}
+/* the caption above the window, at reading size, lined up with the page's writing
+   (owner, 2026-12-21); a pair's captions are centred over their own windows */
+.window figcaption{font:17px/1.35 var(--print);color:var(--ink);text-align:left;margin:0 0 8px}
+.pair .window figcaption{text-align:center}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pair .window{max-width:220px}
 /* choices: written answers to tick */
@@ -491,7 +494,8 @@ textarea.notes{width:100%;min-height:96px;font:20px/1.5 var(--hand);color:var(--
 .trial .pick{font:400 15px var(--hand);background:none;border:1.2px solid #b9a982;border-radius:12px;padding:0 8px;cursor:pointer;color:var(--ink)}
 .trial .pick.picked{background:var(--hilite);border-color:var(--ink)}
 .trial .marks{color:var(--pen);letter-spacing:1px}
-.small-window .window{max-width:220px}
+.small-window .window{max-width:none}
+.small-window .window canvas{max-width:220px;margin:0 auto}
 /* a Try window being set up (setup.js, 2026-12-08): the tags small, so they fit under the window */
 .setup .pencilnote{font-size:14px;line-height:1.3;margin:2px 0 4px}
 .setup .tagrow{gap:6px 10px;margin:2px 0 4px}
@@ -519,7 +523,9 @@ textarea.notes{width:100%;min-height:96px;font:20px/1.5 var(--hand);color:var(--
 /* ---------- waypoint structure (2026-12-02): habitats, the cards, ranking, the checklist ---------- */
 .center{text-align:center}
 .right-al{text-align:right;margin:8px 4px 0}
-.habitat .window{max-width:300px;margin-top:18px}
+.habitat .window{max-width:none;margin-top:12px}
+.habitat .window canvas{max-width:300px;margin:0 auto}
+.habitat .window.still{max-width:300px;margin-top:18px}
 .linkish{font:400 20px var(--hand);color:var(--pen);background:none;border:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px 6px}
 /* the behaviour cards: two-sided, landscape (5:3), one ink, one pip in two corners */
 .bcard{display:block;width:330px;height:198px;perspective:900px;cursor:pointer;background:none;border:none;padding:0;font:inherit;color:inherit;margin:0 auto}

@@ -75,13 +75,15 @@
   };
   W.slip = (text) => `<div class="slip">${K().esc(text)}</div>`;
   W.windowHTML = function (id, label) {
-    return `<figure class="window"><canvas id="${id}" aria-label="${K().esc(label)}"></canvas><figcaption>${K().esc(label)}</figcaption></figure>`;
+    // the caption above the window, at reading size (owner, 2026-12-21: below it, small
+    // capitals on the dot grid were hard to read; the window then sits by its Play button)
+    return `<figure class="window"><figcaption>${K().esc(label)}</figcaption><canvas id="${id}" aria-label="${K().esc(label)}"></canvas></figure>`;
   };
   // a window with a drawing in it, for a waypoint whose moving window is not made yet
   // (2026-12-03: waypoints 3 to 8 in their basic form)
   W.stillHTML = function (art, label, note) {
     const e = K().esc;
-    return `<figure class="window still">${art ? `<img src="${K().art(art)}" alt="${e(label)}">` : ''}<figcaption>${e(label)}</figcaption></figure>${note ? `<p class="pencilnote center">${e(note)}</p>` : ''}`;
+    return `<figure class="window still"><figcaption>${e(label)}</figcaption>${art ? `<img src="${K().art(art)}" alt="${e(label)}">` : ''}</figure>${note ? `<p class="pencilnote center">${e(note)}</p>` : ''}`;
   };
   // a row of answers to tick, kept in the notebook under `key`
   W.ticks = function (key, answers, now) {
