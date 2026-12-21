@@ -7,7 +7,7 @@
     again, and it pulls in less each time, until it hardly bothers: it has got used
     to the touch. Leave it alone for a while and the full pull comes back.
     Val does the same with a box. Each half has a ToF distance sensor and a - wire,
-    CROSSED, as the hummingbird's were: Val cruises at full speed, and as a box comes
+    CROSSED, as the hummingbird's were: Val cruises at a steady speed, and as a box comes
     near, the far wheel slows, so Val swerves away from it. Put the box back in Val's
     way, and again, and again: each time, Val swerves less.
 
@@ -16,6 +16,7 @@
     What reaches the wheel is what the sensor feels times the supply. Carrying a
     signal spends some of the supply; resting slowly refills it. This is the first
     PROCESS step that keeps something from one time round loop() to the next.
+    Val also drives slower (TOP_SPEED), so there is time to see each swerve.
     The new lines are marked NEW AT WAYPOINT 4; the rest is 3a's and 3b's code.
     In the sea hare, the supply is real: the nerve cell runs short of the chemical
     it passes on to the next cell, and makes more while it rests. Scientists call
@@ -95,6 +96,11 @@ const float SPENT_PER_SECOND = 0.3;
 // About how long resting takes to refill the supply, in seconds (it refills fast
 // when nearly empty, then slower and slower). Try 10: will Val ever get used to it?
 const float REFILL_SECONDS = 60;
+
+// NEW AT WAYPOINT 4: the fastest Val goes, from 0 to 1 (until now it was 1, as fast
+// as the wheel can). Slower gives you time to put the box in Val's way and watch
+// each swerve. Try 1: is it harder to see what Val does?
+const float TOP_SPEED = 0.6;
 
 // How often to send what Val feels to the computer, in milliseconds (1000 ms = 1 s).
 // "unsigned long" is a whole number that can't go below 0, big enough for times.
@@ -185,10 +191,10 @@ void loop() {
   // (NEW AT WAYPOINT 4: "carried" where waypoint 3 had "felt".)
   float speed = 0;
   if (wireSign > 0) {
-    speed = carried;            // + wire: feel more, go faster
+    speed = TOP_SPEED * carried;          // + wire: feel more, go faster (NEW AT WAYPOINT 4: TOP_SPEED *)
   }
   if (wireSign < 0) {
-    speed = 1 - carried;        // - wire: feel more, go slower (full speed when it feels nothing)
+    speed = TOP_SPEED * (1 - carried);    // - wire: feel more, go slower (top speed when it feels nothing)
   }
 
   // ---- ACT: turn the wheel, then show Val's face ----

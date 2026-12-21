@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-21** · W4_Habituation, first run on Val (owner, two Atoms as 3b): sped off, veered once from a hand, then no response at all; no felt way to reset between trials; doubtful about two Atoms each tiring separately (suggests one Atom, ToFs in A and B or on a PaHub). First step, the owner's: `TOP_SPEED` 0.6 (was full speed) so each swerve can be seen and the spike display has room. Not yet run on Val. Still open: why it stops responding (suspected: a little background felt, e.g. the floor or a wall, drains the supply faster than 60 s refills it; Serial's Felt with nothing in front would show it), a reset, and one brain or two. See *Simpler code*.
 - **2026-12-21** · Guide, waypoint 4 Try it: the simulated Val stops where each run ends and the button says Next, so the explorer marks the table between runs; after run 5 it says Play for a fresh start. The chart in the window is gone (it read as the true answer, making the explorer's marks pointless); a "run n of 5" label matches the table's row. Owner's design.
 - **2026-12-21** · Guide, waypoint 4 Watch: the sea hare redrawn close up, its gill a plume between two flaps on its back; a paintbrush touches beside the gill five times (was: a drip, which read as falling rocks, and a gill that looked like a separate shell), with the same 0-to-4 chart as Val's Try it window. Words changed from drip to touch to match.
 - **2026-12-21** · Guide, waypoint 4 Try it: a table of five runs (predict and observe each, 0 to 4 bubbles), a line comparing the two when done, and a 0-to-4 chart in the simulated window, which now does five runs. Owner's design; the bubble count (five or three) awaits the owner's word.
@@ -908,6 +909,19 @@ A web interface that carries the instructions, with a game/story layer:
   one number; which is right waits on Val's real speed and the ToF's real reach.
   The owner's idea of moving the box in real time was left for now: five resets are
   easier to judge.
+  **First run on Val (owner, 2026-12-21, two Atoms as 3b, wheels and ToFs calibrated):**
+  it sped off, veered quickly away from a hand on one side, then responded no more. So:
+  habituation far too fast, no felt way to reset between trials, and the owner doubts
+  two Atoms each tiring on their own suits the lesson (suggests one Atom driving both
+  wheels, ToFs in Ports A and B or on a PaHub). **Suspected cause (medium confidence,
+  not checked on Val):** any steady background felt (the floor, a wall, within the
+  "nothing" distance set up) keeps spending the supply, and at 60 s refill the supply
+  settles near empty: with 0.3 felt, about 0.16. Serial prints Felt and Supply; Felt
+  well above 0 with nothing in front would confirm it. **First step (owner's):**
+  `TOP_SPEED` 0.6 in W4 (was full speed), marked NEW AT WAYPOINT 4, so there is time to
+  see each swerve and the spike display's wheel has room; host test outputs scaled by
+  0.6, supplies unchanged. Open: the background drain, a reset (proposed: a short press
+  while driving refills the supply; or a faster refill), and one brain or two.
   Unverified on Val: whether the defaults habituate over a sensible number of meetings.
 
 - **Measuring the real Val (2026-12-15).** Stage 1 of `docs/reality-gap-plan.md`; how-to in
