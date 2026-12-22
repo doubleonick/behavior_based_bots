@@ -90,9 +90,11 @@ const bool PULSE_DRIVE = false;
 const bool LIGHT_UNIT_IN_PORT_A = false;
 
 // NEW AT WAYPOINT 4: the wire's supply.
-// How much of the supply carrying a full signal spends each second. Try 0.1: will
-// Val take longer to get used to the box? Predict, then try.
-const float SPENT_PER_SECOND = 0.3;
+// How much of the supply carrying a full signal spends each second. Try 0.3: will
+// Val get used to the box sooner? Predict, then try. (On Val, 2026-12-22: at 0.3 it
+// stopped swerving after about three meetings on one side and two on the other; 0.1
+// gave a slower, clearer change.)
+const float SPENT_PER_SECOND = 0.1;
 
 // About how long resting takes to refill the supply, in seconds (it refills fast
 // when nearly empty, then slower and slower). Try 10: will Val ever get used to it?
