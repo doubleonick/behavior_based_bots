@@ -8,8 +8,12 @@
     to the touch. Leave it alone for a while and the full pull comes back.
     Val does the same with a box. Each half has a ToF distance sensor and a - wire,
     CROSSED, as the hummingbird's were: Val cruises at a steady speed, and as a box comes
-    near, the far wheel slows, so Val swerves away from it. Put the box back in Val's
-    way, and again, and again: each time, Val swerves less.
+    near, the far wheel slows, so Val swerves away from it. Val keeps driving, so
+    catch it after each swerve and set it back at the start, facing the box: again,
+    and again. Each time, Val swerves less. Each half has its own supply, so one
+    side can run low first; then the other side does more of the turning.
+    If Val stops swerving before you have seen any change, its supply has run down:
+    leave it alone for a minute to fill up, then start again.
 
   WHAT IS NEW AT THIS WAYPOINT
     The wire itself changes, over time. It has a supply, a number from 0 to 1.

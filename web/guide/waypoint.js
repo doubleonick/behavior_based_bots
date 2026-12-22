@@ -374,6 +374,7 @@
         <p class="center"><button class="tag" type="button" id="${id}-play" aria-pressed="false">${e(T.play)}</button></p>
         <div class="setup" id="${id}-setup" hidden></div>`
           : (T.noSim ? `<p class="pencilnote">${e(T.noSim)}</p>` : '')}
+        ${T.realNote ? `<p class="pencilnote">${e(T.realNote)}</p>` : ''}
         ${next(o.next, T.next)}
         <span class="pageno"></span>
       </div>

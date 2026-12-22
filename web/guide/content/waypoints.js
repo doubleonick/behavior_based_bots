@@ -229,7 +229,8 @@ window.GUIDE.waypoints = [
         then: '[A wire with a supply: the trial sketch firmware/waypoints/W4_Habituation, not yet run on Val.]', toBuild: 'build Val'
       },
       trials: {
-        text: 'Put a box in Val’s way. After each run, set Val back at the start: five runs, one straight after another. Predict every run first, then mark what Val did.',
+        text: 'Put a box in Val’s way. Val keeps driving, so after each run catch it and set it back at the start: five runs, one straight after another. Predict every run first, then mark what Val did.',
+        realNote: 'With the real Val: if it stops swerving before you have seen any change, its supply has run down. Leave it alone for a minute to fill up, then start again.',
         // a table of runs, not three ticks (owner, 2026-12-21)
         list: [{ id: 'w4runs', what: 'the same box, five times', why: 'a wire with a supply', runs: 5 }],
         runs: {
