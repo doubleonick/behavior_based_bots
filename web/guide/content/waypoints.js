@@ -305,7 +305,7 @@ window.GUIDE.waypoints = [
         reveal: ['A favourite level: the nerve cell gives most at one brightness. Far off, Val is drawn in; too close, pushed off; so it circles.', 'In the toad, nerve cells behind the eyes answer most to things of one size moving one way.'],
         moral: 'One nerve cell on a wire, and Val seems to have tastes.',
         jargon: 'Braitenberg’s Vehicle 4a: a wire that isn’t a straight line.',
-        grownUp: '[For the grown-up: Ewert’s studies of prey and predator recognition in toads (worm vs anti-worm stimuli; tuning to size) are well documented (high confidence on the behaviour; the single-cell story is simplified). Val_Vehicle’s Neuron has a favourite-level setting; the orbit on the robot is recognisable, not measured (medium-low confidence).]'
+        grownUp: '[For the grown-up: Ewert’s studies of prey and predator recognition in toads (worm vs anti-worm stimuli; tuning to size) are well documented (high confidence on the behaviour; the single-cell story is simplified). Val’s version is the trial sketch W5_Vehicle4a: a nerve cell beside the wire holds it back twice as hard as it fires. Val_Vehicle’s same arithmetic gave a recognisable orbit on the robot, not measured (medium-low confidence).]'
       }
     }, {
       k: 'b', who: 'tick', valScene: 'val-thresh', still: 'creatures/tick.svg', val: null, build: null,
@@ -346,7 +346,7 @@ window.GUIDE.waypoints = [
         reveal: ['A threshold: below it the nerve cell gives nothing, so Val waits. Above it, everything at once.', 'The tick’s nerve cells for that smell work the same way: a little smell does nothing; enough, and it drops.'],
         moral: 'A threshold turns a little more into all or nothing.',
         jargon: 'Braitenberg’s Vehicle 4b: a wire with a threshold.',
-        grownUp: '[For the grown-up: von Uexküll’s tick (1934), dropping at the smell of butyric acid, is the classic example of an Umwelt (well known; the single-cue story is simplified: warmth and carbon dioxide matter too). Val_Vehicle’s Neuron has a threshold setting; unmeasured on the robot.]'
+        grownUp: '[For the grown-up: von Uexküll’s tick (1934), dropping at the smell of butyric acid, is the classic example of an Umwelt (well known; the single-cue story is simplified: warmth and carbon dioxide matter too). Val’s version is the trial sketch W5_Vehicle4b: a nerve cell on the wire, all or none; unmeasured on the robot.]'
       }
     }],
     report: {

@@ -8,15 +8,15 @@
 
   Everything else is in this box:
     - the face, and the spikes while Val drives
-    - the setup screens (hold the button 2 s): the wire's sign, and what counts as
-      feeling nothing and feeling it fully
+    - the setup screens (hold the button 2 s): the wire's sign, what counts as
+      feeling nothing and feeling it fully, and (waypoint 5) the nerve cell's level
     - the button: short press, long press, hold
     - finding which sensor is in which port
     - remembering the setup when Val is switched off
 
   The box never reads a sensor for the sketch and never moves the wheel itself.
   It is handed numbers, and it fills in the setup's choices in the sketch's own
-  variables (wireSign, noneReading, fullReading, wheelDirection).
+  variables (wireSign, noneReading, fullReading, wheelDirection, cellLevel).
 
   You don't need to read this box to understand what Val decides. You can, though:
   it is all in the sketch's src/ValBox folder. The Arduino IDE compiles everything in
@@ -43,6 +43,11 @@ extern int  wheelDirection;   // +1: forward is towards angle 180; -1: towards 0
 extern int  wireSign2;
 extern long noneReading2;
 extern long fullReading2;
+
+// A nerve cell on the wire (waypoint 5): the level it answers to, 0..1 of what the
+// sensor feels. A sketch with a cell makes this variable and calls useCell() in
+// setup(); the setup screens then end with one more screen, to set the level.
+extern float cellLevel;
 
 // ---------------------------------------------------------------------
 //  Ports and the kinds of sensor the box can find
@@ -80,6 +85,9 @@ void useSensor(int kind, char port);
 
 // A second sense (Vehicle 3c): its kind and port, for the setup screens' second wire
 void useSecondSensor(int kind, char port);
+
+// The sketch has a nerve cell on its wire: add the cell's screen to setup
+void useCell();
 
 // Two sensors in two ports share the Atom's one sensor line, Wire1: point it at a
 // port before reading the sensor there. (findSensor() remembers each port's wire order.)

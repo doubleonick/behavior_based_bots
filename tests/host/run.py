@@ -32,7 +32,9 @@ TESTS = {"vehicle": "Val_Vehicle", "vehicle_emotions": "Val_Vehicle", "vehicle_u
          "w2_vehicle2a": "waypoints/W2_Vehicle2a",
          "w3_vehicle3a": "waypoints/W3_Vehicle3a",
          "w3_vehicle3c": "waypoints/W3_Vehicle3c",
-         "w4_habituation": "waypoints/W4_Habituation"}
+         "w4_habituation": "waypoints/W4_Habituation",
+         "w5_vehicle4a": "waypoints/W5_Vehicle4a",
+         "w5_vehicle4b": "waypoints/W5_Vehicle4b"}
 
 
 def normalise(text):

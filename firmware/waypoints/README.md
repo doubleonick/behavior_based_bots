@@ -22,6 +22,8 @@ their header and the lines marked `NEW AT WAYPOINT n`.
 | `W3_Vehicle3b/` | 3b, the hummingbird | only the body: two light sensors, crossed; the code is 3a's |
 | `W3_Vehicle3c/` | 3c, the earthworm | two senses on each half (+ light, - damp: a Color Unit looking down, damp = how blue the ground looks), two wires summed into one wheel; its own `Senses` tab; no head start (in the dark it rests) |
 | `W4_Habituation/` | 4, the sea hare | the wire changes with use: a **supply** (0 to 1) multiplies what is felt; carrying a signal spends it, resting refills it (`SPENT_PER_SECOND`, `REFILL_SECONDS`); a ToF on a crossed − wire, so Val swerves less each time a box is put in its way; the first PROCESS step with state |
+| `W5_Vehicle4a/` | 5a, the toad | built on waypoint 3's plain wire (no supply): a **nerve cell** (`Cell` tab, `nerveCell()`) BESIDE a + wire, holding it back (`HOLD_BACK` 2, `CELL_STRENGTH` 1), so the most gets through at the cell's level: a favourite brightness; light sensors, crossed (the hatchling's body); setup's last screen sets the cell's level (`cellLevel`) |
+| `W5_Vehicle4b/` | 5b, the tick | the same cell ON the wire, all or none (`CELL_STRENGTH` 20): nothing reaches the wheel below the cell's threshold, then full speed; light sensors, crossed |
 
 Each half is set up on its own Atom (the arrow screen picks the side; + - x the sign).
 
@@ -32,6 +34,7 @@ firmware/waypoints/
   common/                 the originals of the shared tabs (edit these)
     Senses.ino
     Wheel.ino
+    Cell.ino              the nerve cell (waypoint 5 on; only sketches that have a copy)
     src/VL53L0X/          Pololu's ToF library (MIT, with ST's BSD notice: LICENSE.txt)
   W1_Vehicle1/
     W1_Vehicle1.ino       the main tab: this creature's own

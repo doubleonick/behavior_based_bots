@@ -57,6 +57,7 @@ int  wireCount = 1;                    // 2 once the sketch uses a second sense
 int  wireNow = 0;                      // the wire the setup screens are on (0 or 1)
 long readingNow[2] = {0, 0};           // each sense's reading now, for the setup
 bool setUpBefore = false;              // the setup was done (this time on, or remembered)
+bool cellInUse = false;                // the sketch has a nerve cell (useCell())
 
 // Each port's wire order, as findSensor() found it (for talkToPort())
 int foundSda[3] = {-1, -1, -1};
@@ -89,8 +90,9 @@ int kindOf(int w) {
 }
 
 // ---- The setup screens ----
-// NOTHING: the moon (light) or small square (distance); FULL: the sun or big square
-enum Screen { OFF, ENTER, MOUNT, NO_SENSOR, SIGN, NOTHING, FULL, DONE };
+// NOTHING: the moon (light) or small square (distance); FULL: the sun or big square;
+// CELL, CELL_TRY: the nerve cell's level, set and then tried (waypoint 5)
+enum Screen { OFF, ENTER, MOUNT, NO_SENSOR, SIGN, NOTHING, FULL, CELL, CELL_TRY, DONE };
 Screen screen = OFF;
 uint32_t screenMs = 0;
 FrameTimer timer;
@@ -127,6 +129,7 @@ void saveSetup() {
   saved.putLong("sign2", wireSign2);
   saved.putLong("none2", noneReading2);
   saved.putLong("full2", fullReading2);
+  saved.putFloat("cell", cellLevel);
   saved.end();
 }
 
@@ -148,6 +151,7 @@ void loadSetup() {
     wireSign2 = saved.getLong("sign2", wireSign2);
     noneReading2 = saved.getLong("none2", noneReading2);
     fullReading2 = saved.getLong("full2", fullReading2);
+    cellLevel = saved.getFloat("cell", cellLevel);
   }
   saved.end();
 }
@@ -189,12 +193,25 @@ void finishSetup() {
     Serial.printf("Setup done: servo on the %s, wire %+d, nothing %ld, full %ld; "
                   "wire 2 %+d, nothing %ld, full %ld\n", side, wireSign, noneReading, fullReading,
                   wireSign2, noneReading2, fullReading2);
+  } else if (cellInUse) {
+    Serial.printf("Setup done: servo on the %s, wire %+d, nothing %ld, full %ld, cell level %.2f\n",
+                  side, wireSign, noneReading, fullReading, cellLevel);
   } else {
     Serial.printf("Setup done: servo on the %s, wire %+d, nothing %ld, full %ld\n", side, wireSign,
                   noneReading, fullReading);
   }
   face.tuneIn(Face::HAPPY);
   lastActivityMs = millis();
+}
+
+// What wire w's sensor feels now, 0..1, between its nothing and full points (the
+// same sum as the sketch's howMuchFelt())
+float feltNow(int w) {
+  float span = (float)(fullOf(w) - noneOf(w));
+  if (span > -1 && span < 1) {
+    return 0;
+  }
+  return constrain((readingNow[w] - noneOf(w)) / span, 0.0f, 1.0f);
 }
 
 // Set up wire w, or the next one with a sensor; after the last, done
@@ -248,7 +265,22 @@ void handleSetupPress(int press) {
   } else if (screen == FULL) {
     if (press == LONG_PRESS) {
       fullOf(wireNow) = reading;
-      startWire(wireNow + 1);
+      if (cellInUse && wireNow == 0) {
+        goTo(CELL);                      // the nerve cell's level next
+      } else {
+        startWire(wireNow + 1);
+      }
+    }
+  } else if (screen == CELL) {
+    if (press == LONG_PRESS) {
+      cellLevel = feltNow(wireNow);      // the cell answers to what the sensor feels now
+      goTo(CELL_TRY);
+    }
+  } else if (screen == CELL_TRY) {
+    if (press == SHORT_PRESS) {
+      goTo(CELL);                        // set it again
+    } else if (press == LONG_PRESS) {
+      startWire(wireNow + 1);            // keep it
     }
   }
 }
@@ -328,6 +360,34 @@ void drawSetup() {
     canvas.putRows(Icons::CHECK, '#', Palette::GREEN, 0.9f);
   } else {
     drawDots(t);                       // the wire's dot blinks while it is being set up
+    if (screen == CELL || screen == CELL_TRY) {
+      // the nerve cell, a cyan block: asleep (slowly pulsing) while its level is set;
+      // on trying, awake whenever the sensor feels its level or more. The right-hand
+      // column is what the sensor feels, in the wire's colour: its top cyan while
+      // setting, then a cyan mark at the cell's level.
+      float felt = feltNow(wireNow);
+      float cell = 0.1f + 0.2f * (0.5f + 0.5f * sinf(t * PI));
+      if (screen == CELL_TRY && felt >= cellLevel) {
+        cell = 1.0f;
+      }
+      for (int row = 1; row <= 3; row++) {
+        for (int col = 0; col <= 2; col++) {
+          canvas.put(row, col, Palette::CYAN, cell);
+        }
+      }
+      for (int k = 0; k < 4; k++) {
+        float fill = constrain(felt * 4 - k, 0.0f, 1.0f);
+        canvas.put(4 - k, 4, colorForSign(signOf(wireNow)), 0.12f + 0.78f * fill);
+      }
+      float markAt = felt;
+      if (screen == CELL_TRY) {
+        markAt = cellLevel;
+      }
+      int mark = constrain((int)ceilf(markAt * 4) - 1, 0, 3);
+      canvas.put(4 - mark, 4, Palette::CYAN, 0.95f);
+      canvas.push(leds);
+      return;
+    }
     if (screen == SIGN) {
       if (signOf(wireNow) > 0) {
         canvas.putRows(Icons::PLUS, '#', Palette::GREEN, pulse);
@@ -602,6 +662,7 @@ bool busy(int press) {
 __attribute__((weak)) int  wireSign2 = 0;
 __attribute__((weak)) long noneReading2 = 0;
 __attribute__((weak)) long fullReading2 = 1000;
+__attribute__((weak)) float cellLevel = 0.5f;   // a sketch without a nerve cell
 
 // ---------------------------------------------------------------------
 //  What the sketch calls
@@ -662,6 +723,11 @@ void useSensor(int kind, char port) {
   if (kind != NOTHING_FOUND && kind == savedKind) {
     setUpBefore = true;                // the same kind of sensor as last time: keep its setup
   }
+}
+
+// The sketch has a nerve cell on its wire: setup ends with the cell's screen
+void useCell() {
+  cellInUse = true;
 }
 
 void useSecondSensor(int kind, char port) {
