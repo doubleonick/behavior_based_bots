@@ -19,8 +19,9 @@
     Val also drives slower (TOP_SPEED), so there is time to see each swerve.
     The new lines are marked NEW AT WAYPOINT 4; the rest is 3a's and 3b's code.
     In the sea hare, the supply is real: the nerve cell runs short of the chemical
-    it passes on to the next cell, and makes more while it rests. Scientists call
-    this synaptic depression, and the getting used to it habituation.
+    it passes on to the next cell, and makes more while it rests. A supply that has
+    run low is "depleted" (used up). Scientists call this synaptic depression, and
+    the getting used to it habituation.
 
   HOW THE CODE IS ARRANGED
     Every time round, each half of Val does what an animal does:

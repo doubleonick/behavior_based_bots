@@ -247,7 +247,7 @@ window.GUIDE.waypoints = [
         reveal: ['Each wire has a supply. What reaches the wheel is what the sensor feels times the supply. Carrying a signal uses supply up; resting slowly fills it again.', 'The sea hare works the same way: its nerve cell runs short of the chemical it passes on, and makes more while resting. Nothing inside decides to ignore the touch.'],
         moral: 'Getting used to something can be as simple as a wire running low on its supply.',
         jargon: 'This is habituation.',
-        grownUp: '[For the grown-up: habituation of the Aplysia gill-withdrawal reflex (Kandel) is short-term depression at the sensory-motor synapse (high confidence). In the lab the touch is to the siphon, a spout beside the gill, often a jet of water; “beside the gill” is that, simplified. Val’s version: a wire with a supply, spent by carrying a signal and refilled by rest (the trial sketch W4_Habituation).]'
+        grownUp: '[For the grown-up: the sea hare’s (Aplysia’s) gill-withdrawal reflex habituates by short-term synaptic depression (Kandel; high confidence): the sensory cell’s supply of the chemical it releases is depleted by repeated use, much of the effect though not all (medium-high confidence). In the lab the touch is to the siphon, beside the gill. Val’s version: a wire with a supply (the trial sketch W4_Habituation).]'
       }
     }],
     report: {

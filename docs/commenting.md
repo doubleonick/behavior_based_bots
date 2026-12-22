@@ -126,6 +126,7 @@ meaning). Add to this table rather than inventing a new explanation.
 | `constrain(x, low, high)` | keeps `x` between `low` and `high` |
 | library | code someone else wrote and shared, for a job many sketches need |
 | state | a variable kept from one time round `loop()` to the next, so what Val does can depend on what happened before |
+| depleted | used up, run low: a supply that has been spent faster than it refills (waypoint 4's wire; in the sea hare, the chemical a nerve cell passes on). Not "tired", which names no quantity (`web/parallels.md`) |
 | object, `tof.init()` | a variable that also has its own functions; a dot asks it to do one of its jobs |
 
 ## Checklist for a sketch
