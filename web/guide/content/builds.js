@@ -14,6 +14,12 @@
        { cards: [ { photo, press: [...] }, ... ] }   setup cards: photos of Val's screen,
            and the press that answers each ('short', 'long', 'hand', 'lamp')
        { title: 'Build Val', small: 'Vehicle 1' }, { art, w }, { placeholder: '...' }
+       { screens: [ { s, alt, press }, ... ], small, text }   setup cards DRAWN, not
+           photographed (waypoint 5 on, 2026-12-23): Val's screen as the firmware draws it,
+           live; s is 'mount', 'plus', 'moon', 'sun', 'cell' or 'check'
+       { cellKey: true }, { cellStep: 'words' }, { lampDemo: true }, { pencil: 'words' }
+           the nerve cell's screen: what its colours mean; the big screen with the lamp
+           and the long press; a lamp coming nearer, the bar following it; a pencil note
    - BUILDS: a build is its drawings folder, a title, a list of modules and (optionally)
      a page of every part laid out. The pages pair into spreads in order; a builds can
      follow another (waypoint 2 builds on waypoint 1's).
@@ -32,6 +38,9 @@ window.GUIDE.build = {
   runheadSetup: 'Set Val up',
   turnLabel: 'Turn Val over',
   press: { short: 'short press', long: 'long press', hand: 'cover the sensor with your hand', lamp: 'shine the lamp on it' },
+  // the nerve cell's screen (waypoint 5): its key, and the lamp drawing's words
+  cellKey: { cell: 'the nerve cell', felt: 'how much light Val feels' },
+  lampDemo: { val: 'Val', lamp: 'lamp', here: 'here: long press' },
 
   parts: {
     pin: 'a black pin', motion: 'the Atom Motion', battery: 'the battery', matrix: 'the Atom Matrix',
@@ -115,6 +124,36 @@ window.GUIDE.build = {
                  { photo: 'v1/06_check', alt: 'Done: a check mark' }], top: 30 },
        { label: 'Then the same again on the other Atom.' }]
     ],
+    // waypoint 5 (owner, 2026-12-23): the screens known from before, then the nerve cell's,
+    // set by one long press; drawn, not photographed ("use the stylized drawings")
+    'setup-cell-toad': [
+      [{ title: 'setup' }, { legend: true },
+       { label: 'On each Atom, the screens you know:' },
+       { small: true, screens: [{ s: 'mount', alt: 'Which side is the servo on: a blue arrow, an amber dot', press: ['short', 'long'] },
+                                { s: 'plus', alt: 'The wire: a green plus', press: ['short', 'long'] },
+                                { s: 'moon', alt: 'Dark: the moon, with the meter', press: ['hand', 'long'] },
+                                { s: 'sun', alt: 'Bright: the sun, with the meter', press: ['lamp', 'long'] }] },
+       { label: 'Then one new screen: the nerve cell.' },
+       { cellKey: true }],
+      [{ cellStep: 'Where should Val like the lamp best? Not touching, not far. Hold the lamp there: about half way up the green bar is a good start.' },
+       { lampDemo: true },
+       { screens: [{ s: 'check', alt: 'Done: a check mark' }], text: 'A green check: done. Then the same on the other Atom.' },
+       { pencil: 'Val crawls? Hold the screen 2 seconds and set it again, the lamp a little nearer. Runs into the lamp? A little farther.' }]
+    ],
+    'setup-cell-tick': [
+      [{ title: 'setup' }, { legend: true },
+       { label: 'On each Atom, the screens you know:' },
+       { small: true, screens: [{ s: 'mount', alt: 'Which side is the servo on: a blue arrow, an amber dot', press: ['short', 'long'] },
+                                { s: 'plus', alt: 'The wire: a green plus', press: ['short', 'long'] },
+                                { s: 'moon', alt: 'Dark: the moon, with the meter', press: ['hand', 'long'] },
+                                { s: 'sun', alt: 'Bright: the sun, with the meter', press: ['lamp', 'long'] }] },
+       { label: 'Then one new screen: the nerve cell.' },
+       { cellKey: true }],
+      [{ cellStep: 'How strong should the light be before Val goes? Hold the lamp there: Val waits until the light is that strong. About half way up the green bar is a good start.' },
+       { lampDemo: true },
+       { screens: [{ s: 'check', alt: 'Done: a check mark' }], text: 'A green check: done. Then the same on the other Atom.' },
+       { pencil: 'Val goes too soon? Hold the screen 2 seconds and set it again, the lamp a little nearer. Never goes? A little farther.' }]
+    ],
     // 2b: the DLights stay in Port B (owner, 2026-12-02), so the wires are crossed by
     // swapping the two DLight cables across, each to the other module's Port B
     'v2b-cross': [
@@ -132,6 +171,9 @@ window.GUIDE.build = {
     // Vehicles 2a and 2b (waypoint 2): the left side, the right side, the join, setup x2
     v2: { art: 'v2', title: 'Vehicles 2a and 2b', modules: ['v2-two', 'v2-join', 'setup-v2'] },
     // Vehicle 2b: the DLight cables crossed, then setup x2 again
-    v2b: { art: 'v2', title: 'Vehicle 2b: crossed', modules: ['v2b-cross'] }
+    v2b: { art: 'v2', title: 'Vehicle 2b: crossed', modules: ['v2b-cross'] },
+    // waypoint 5: setting the nerve cell (no new parts); shown on the waypoint's build page
+    v5: { art: 'v5', title: 'Vehicle 4a', modules: ['setup-cell-toad'] },
+    v5b: { art: 'v5', title: 'Vehicle 4b', modules: ['setup-cell-tick'] }
   }
 };

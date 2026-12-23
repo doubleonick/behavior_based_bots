@@ -91,8 +91,8 @@ int kindOf(int w) {
 
 // ---- The setup screens ----
 // NOTHING: the moon (light) or small square (distance); FULL: the sun or big square;
-// CELL, CELL_TRY: the nerve cell's level, set and then tried (waypoint 5)
-enum Screen { OFF, ENTER, MOUNT, NO_SENSOR, SIGN, NOTHING, FULL, CELL, CELL_TRY, DONE };
+// CELL: the nerve cell's level (waypoint 5), one long press
+enum Screen { OFF, ENTER, MOUNT, NO_SENSOR, SIGN, NOTHING, FULL, CELL, DONE };
 Screen screen = OFF;
 uint32_t screenMs = 0;
 FrameTimer timer;
@@ -274,13 +274,7 @@ void handleSetupPress(int press) {
   } else if (screen == CELL) {
     if (press == LONG_PRESS) {
       cellLevel = feltNow(wireNow);      // the cell answers to what the sensor feels now
-      goTo(CELL_TRY);
-    }
-  } else if (screen == CELL_TRY) {
-    if (press == SHORT_PRESS) {
-      goTo(CELL);                        // set it again
-    } else if (press == LONG_PRESS) {
-      startWire(wireNow + 1);            // keep it
+      startWire(wireNow + 1);            // one press: set and kept (owner, 2026-12-23)
     }
   }
 }
@@ -360,16 +354,12 @@ void drawSetup() {
     canvas.putRows(Icons::CHECK, '#', Palette::GREEN, 0.9f);
   } else {
     drawDots(t);                       // the wire's dot blinks while it is being set up
-    if (screen == CELL || screen == CELL_TRY) {
-      // the nerve cell, a cyan block: asleep (slowly pulsing) while its level is set;
-      // on trying, awake whenever the sensor feels its level or more. The right-hand
-      // column is what the sensor feels, in the wire's colour: its top cyan while
-      // setting, then a cyan mark at the cell's level.
+    if (screen == CELL) {
+      // the nerve cell, a cyan block, asleep (slowly pulsing) while its level is set.
+      // The right-hand column is what the sensor feels, in the wire's colour, its top
+      // light cyan: where the cell's level will be.
       float felt = feltNow(wireNow);
       float cell = 0.1f + 0.2f * (0.5f + 0.5f * sinf(t * PI));
-      if (screen == CELL_TRY && felt >= cellLevel) {
-        cell = 1.0f;
-      }
       for (int row = 1; row <= 3; row++) {
         for (int col = 0; col <= 2; col++) {
           canvas.put(row, col, Palette::CYAN, cell);
@@ -379,11 +369,7 @@ void drawSetup() {
         float fill = constrain(felt * 4 - k, 0.0f, 1.0f);
         canvas.put(4 - k, 4, colorForSign(signOf(wireNow)), 0.12f + 0.78f * fill);
       }
-      float markAt = felt;
-      if (screen == CELL_TRY) {
-        markAt = cellLevel;
-      }
-      int mark = constrain((int)ceilf(markAt * 4) - 1, 0, 3);
+      int mark = constrain((int)ceilf(felt * 4) - 1, 0, 3);
       canvas.put(4 - mark, 4, Palette::CYAN, 0.95f);
       canvas.push(leds);
       return;

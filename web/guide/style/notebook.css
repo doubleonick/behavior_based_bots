@@ -443,6 +443,30 @@ button{font:inherit}
 .build .prs{display:inline-flex;align-items:center;gap:6px;height:22px;font-size:18px}
 .build .dot{width:14px;height:14px;border-radius:50%;background:var(--pen)}
 .build .bar{width:44px;height:14px;border-radius:7px;background:var(--pen)}
+/* drawn setup cards (waypoint 5 on): Val's screen as the firmware draws it, framed like the photos */
+.build .screen{display:block;width:118px;height:118px;border-radius:12px;background:#e9e6df;border:3px solid #fbf8f0;
+  box-shadow:0 1px 3px rgba(0,0,0,.35);padding:12px;transform:rotate(-1.2deg)}
+.build .card:nth-child(even) .screen{transform:rotate(1deg)}
+.build .screen.big{width:172px;height:172px;padding:17px;border-radius:18px;transform:rotate(-1deg)}
+.build .screen canvas{width:100%;height:100%;display:block;border-radius:6px;background:#121212}
+.build .cards.four{grid-template-columns:repeat(4,1fr);gap:8px}
+.build .cards.four .screen{width:96px;height:96px;padding:10px}
+.build .cards.withtext{grid-template-columns:auto 1fr;align-items:center;margin:4px 0}
+.build .cards.withtext .screen{width:78px;height:78px;padding:8px}
+.build .cellkey,.build .cellstep{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;margin:8px 0 6px}
+.build .cellstep{margin-top:14px}
+.build .cellstep .write{margin:0 0 6px}
+.build .key{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}
+.build .key .write{margin:0}
+.build .sw{display:inline-block;width:18px;height:18px;border-radius:4px}
+.build .sw.cyan{background:#00dcff;opacity:.45}.build .sw.green{background:#00ff3c}
+.lampdemo{display:block;width:100%;max-width:380px;margin:-4px 0 0}
+.lampdemo text{font:16px var(--hand);fill:var(--pencil)}
+.lampdemo .ld-val{fill:#fbf8f0;stroke:var(--ink);stroke-width:2}.lampdemo .ld-ink{fill:var(--ink)}
+.lampdemo .ld-dist{stroke:#c0392b;stroke-width:2;stroke-dasharray:6 5}
+.lampdemo .ld-rays line{stroke:#e3b23c;stroke-width:2.4;stroke-linecap:round;opacity:.8}
+.lampdemo .ld-bulb{fill:#fff6cf;stroke:var(--ink);stroke-width:2}
+@media (prefers-reduced-motion:reduce){.build .screen{transform:none}}
 .build .legend{display:flex;gap:18px;align-items:center;justify-content:center;margin:2px 0 10px}
 
 

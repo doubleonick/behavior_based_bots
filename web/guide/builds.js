@@ -84,8 +84,119 @@
       return `<div class="lg"><div class="num">${counter.n}</div><div>${callout(build, b.parts)}${b.chip ? `<span class="chip">${e(b.chip)}</span>` : ''}</div>
         <img class="bigart" src="${K().art('build/' + build + '/' + b.step + '.webp')}" alt="" style="width:${b.w}px"></div>`;
     }
+    // drawn setup cards (waypoint 5 on): Val's screen as the firmware draws it, live
+    if (b.screens) {
+      return `<div class="cards drawn${b.small ? ' four' : ''}${b.text ? ' withtext' : ''}">${b.screens.map((c) => `<div class="card">
+        ${screen(c.s, false, c.alt)}${c.press ? `<div>${c.press.map(press).join(' ')}</div>` : ''}</div>`).join('')}
+        ${b.text ? `<p class="write">${e(b.text)}</p>` : ''}</div>`;
+    }
+    if (b.cellKey) {
+      const k = B().cellKey;
+      return `<div class="cellkey">${screen('cell', false, '')}<div class="key">
+        <span class="sw cyan"></span><span class="write">${e(k.cell)}</span>
+        <span class="sw green"></span><span class="write">${e(k.felt)}</span></div></div>`;
+    }
+    if (b.cellStep) {
+      return `<div class="cellstep">${screen('cell', true, B().cellKey.cell)}<div><p class="write">${e(b.cellStep)}</p>
+        <div>${press('lamp')} ${press('long')}</div></div></div>`;
+    }
+    if (b.lampDemo) {
+      const w = B().lampDemo;
+      return `<svg class="lampdemo" viewBox="0 0 380 100" aria-hidden="true">
+        <rect x="14" y="30" width="48" height="34" rx="5" class="ld-val"/><rect x="62" y="40" width="8" height="14" class="ld-ink"/>
+        <text x="12" y="84">${e(w.val)}</text><text class="ld-here" x="150" y="20"></text>
+        <line class="ld-dist" x1="74" y1="47" x2="240" y2="47"/>
+        <g class="ld-lamp"><g class="ld-rays"><line x1="-24" y1="0" x2="-32" y2="0"/><line x1="-18" y1="-18" x2="-24" y2="-24"/><line x1="-18" y1="18" x2="-24" y2="24"/>
+          <line x1="0" y1="-26" x2="0" y2="-34"/><line x1="0" y1="26" x2="0" y2="34"/></g>
+          <circle r="16" class="ld-bulb"/><text x="-14" y="50">${e(w.lamp)}</text></g></svg>`;
+    }
+    if (b.pencil) { return `<p class="pencilnote">${e(b.pencil)}</p>`; }
     if (b.art) { return `<img class="overview" src="${K().art('build/' + build + '/' + b.art + '.webp')}" alt="Every part, laid out" style="width:${b.w}px">`; }
     return '';
+  }
+
+  // ---------- Val's screen, drawn (waypoint 5 on) ----------
+  // Colours from firmware/shared/Palette.h, pictures from Icons.h, and what each screen
+  // shows from ValBox's drawSetup(): the top-middle dot blinks for the wire being set up;
+  // the moon and sun have a white meter on the right; the nerve cell's screen a dim cyan
+  // block (the cell, asleep) and the meter in the wire's colour, its top light cyan.
+  const PAL = { white: [180, 180, 200], green: [0, 255, 60], blue: [0, 150, 255], amber: [255, 110, 0],
+    moon: [40, 60, 255], sun: [255, 160, 0], cyan: [0, 220, 255] };
+  const ICON = { plus: ['.....', '.....', '..#..', '.###.', '..#..'], moon: ['.....', '.##..', '#....', '#....', '.##..'],
+    sun: ['.....', '#..#.', '.##..', '.##..', '#..#.'], check: ['.....', '....#', '...#.', '#.#..', '.#...'] };
+  const ARROW = [[0, 2], [1, 1], [1, 2], [1, 3], [2, 0], [2, 2], [2, 4], [3, 2], [4, 2]];
+  function screen(kind, big, alt) {
+    return `<span class="screen${big ? ' big' : ''}"><canvas width="200" height="200" data-screen="${kind}" role="img" aria-label="${K().esc(alt || '')}"></canvas></span>`;
+  }
+  function led(g, r, c, col, b) {
+    const s = 40, x = c * s + s / 2, y = r * s + s / 2;
+    g.fillStyle = '#1e1e1e'; g.beginPath(); g.arc(x, y, s * 0.34, 0, Math.PI * 2); g.fill();
+    if (!col || b <= 0) { return; }
+    const glow = g.createRadialGradient(x, y, 1, x, y, s * 0.55), rgb = col.join(',');
+    glow.addColorStop(0, `rgba(${rgb},${b})`); glow.addColorStop(0.55, `rgba(${rgb},${b * 0.55})`); glow.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = glow; g.beginPath(); g.arc(x, y, s * 0.55, 0, Math.PI * 2); g.fill();
+  }
+  // the lamp comes nearer, waits about half way (the long press), comes nearer still, goes away
+  function lampFar(t) {
+    const p = (t % 12) / 12;
+    if (p < 0.4) { return 1 - p / 0.4 * 0.5; }
+    if (p < 0.6) { return 0.5; }
+    if (p < 0.8) { return 0.5 - (p - 0.6) / 0.2 * 0.35; }
+    return 0.15 + (p - 0.8) / 0.2 * 0.85;
+  }
+  function drawScreen(cv, kind, t) {
+    const g = cv.getContext('2d'), pulse = 0.6 + 0.3 * Math.sin(t * Math.PI * 2);
+    const buf = {};
+    const put = (r, c, col, b) => { buf[r * 5 + c] = [col, b]; };
+    const icon = (rows, col) => rows.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === '#') { put(r, c, col, pulse); } }));
+    const meter = (level, col) => { for (let k = 0; k < 4; k++) { put(4 - k, 4, col, (col === PAL.white ? 0.15 : 0.12) + (col === PAL.white ? 0.75 : 0.78) * Math.max(0, Math.min(1, level * 4 - k))); } };
+    const dot = (col) => put(0, 2, col || PAL.white, col ? 0.7 : (Math.sin(t * Math.PI * 3) > -0.3 ? 0.9 : 0.15));
+    if (kind === 'mount') { ARROW.forEach(([r, c]) => put(r, c, PAL.blue, 0.35 + 0.55 * (0.5 + 0.5 * Math.sin((r + t * 4) * 1.6)))); put(4, 0, PAL.amber, 0.9); }
+    if (kind === 'plus') { dot(); icon(ICON.plus, PAL.green); }
+    if (kind === 'moon') { dot(); icon(ICON.moon, PAL.moon); meter(0.08 + 0.06 * Math.sin(t * 2), PAL.white); }
+    if (kind === 'sun') { dot(); icon(ICON.sun, PAL.sun); meter(0.92 + 0.06 * Math.sin(t * 2), PAL.white); }
+    if (kind === 'check') { dot(PAL.green); icon(ICON.check, PAL.green); for (const k in buf) { buf[k][1] = 0.9; } }
+    if (kind === 'cell') {
+      dot();
+      const cell = 0.1 + 0.2 * (0.5 + 0.5 * Math.sin(t * Math.PI));
+      for (let r = 1; r <= 3; r++) { for (let c = 0; c <= 2; c++) { put(r, c, PAL.cyan, cell); } }
+      const felt = 1 - lampFar(t);
+      meter(felt, PAL.green);
+      put(4 - Math.max(0, Math.min(3, Math.ceil(felt * 4) - 1)), 4, PAL.cyan, 0.95);
+    }
+    g.clearRect(0, 0, 200, 200);
+    for (let i = 0; i < 25; i++) { const v = buf[i]; led(g, Math.floor(i / 5), i % 5, v && v[0], v ? v[1] : 0); }
+  }
+  function drawLamp(svg, t) {
+    const far = lampFar(t), p = (t % 12) / 12;
+    svg.querySelector('.ld-lamp').setAttribute('transform', `translate(${100 + far * 260} 47)`);
+    svg.querySelector('.ld-dist').setAttribute('x2', 84 + far * 260);
+    svg.querySelector('.ld-here').textContent = p >= 0.4 && p < 0.6 ? B().lampDemo.here : '';
+  }
+  // one loop for every drawn screen on the page being shown
+  let looping = false;
+  function loop(now) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const t = still ? 5.5 : now / 1000;
+    const view = document.querySelector('main > .view:not([hidden])');
+    if (view) {
+      view.querySelectorAll('canvas[data-screen]').forEach((cv) => drawScreen(cv, cv.dataset.screen, t));
+      view.querySelectorAll('.lampdemo').forEach((svg) => drawLamp(svg, t));
+    }
+    requestAnimationFrame(loop);
+  }
+  function startScreens() { if (!looping) { looping = true; requestAnimationFrame(loop); } }
+
+  // a build's own pages as one spread's left and right page (waypoint 5's setting-up pages,
+  // shown on the waypoint's build page); null if the build has no pages yet
+  function spread(name) {
+    const b = B().builds && B().builds[name];
+    if (!b) { return null; }
+    const pages = [];
+    b.modules.forEach((m) => { B().modules[m].forEach((pg) => pages.push(pg)); });
+    const counter = { n: 0 };
+    startScreens();
+    return [0, 1].map((k) => (pages[k] || []).map((x) => block(b.art, x, counter)).join(''));
   }
 
   // ---------- the spreads ----------
@@ -124,5 +235,5 @@
     return ids;
   }
 
-  window.GuideBuild = { views, register };
+  window.GuideBuild = { views, register, spread };
 })();

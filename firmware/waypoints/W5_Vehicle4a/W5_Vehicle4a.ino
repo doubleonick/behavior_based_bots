@@ -52,9 +52,8 @@
               light sensor, or hold something close to a distance sensor. Long press.
       cell    a cyan block, the nerve cell, asleep; the right-hand column is what
               the sensor feels. Hold the lamp at the distance Val should like best:
-              the cell's level. Long press. Then try it: the cell lights up whenever
-              the sensor feels that much. Long press keeps it, short press sets it
-              again.
+              the cell's level. Long press. (To set it again, hold the
+              screen 2 s and go through setup again.)
 
   WHAT IS KEPT OUT OF SIGHT
     Val's face, the setup screens, the button, and finding which sensor is plugged in

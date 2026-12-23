@@ -308,7 +308,7 @@ window.GUIDE.waypoints = [
         grownUp: '[For the grown-up: Ewert’s studies of prey and predator recognition in toads (worm vs anti-worm stimuli; tuning to size) are well documented (high confidence on the behaviour; the single-cell story is simplified). Val’s version is the trial sketch W5_Vehicle4a: a nerve cell beside the wire holds it back twice as hard as it fires. Val_Vehicle’s same arithmetic gave a recognisable orbit on the robot, not measured (medium-low confidence).]'
       }
     }, {
-      k: 'b', who: 'tick', valScene: 'val-thresh', still: 'creatures/tick.svg', val: null, build: null,
+      k: 'b', who: 'tick', valScene: 'val-thresh', still: 'creatures/tick.svg', val: null, build: 'v5b',
       intro: {
         heading: '[The Ridge]', sub: 'Waypoint 5 · 5b · the tick',
         story: '[A tick on a grass stem by the path. The owner writes it.]',

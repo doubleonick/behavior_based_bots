@@ -141,9 +141,20 @@
       T: Object.assign({}, SH().report, { answers: SH().answers }, wp.report) });
   });
 
-  // ---------- the build, until its steps are drawn ----------
+  // ---------- the build: its own pages, or a placeholder until its steps are drawn ----------
   function buildPage(id, runhead, part, back, next, label) {
     const e = K().esc, B = window.GUIDE.build || {};
+    // a build with its own pages (waypoint 5: setting the nerve cell) shows them here
+    const own = window.GuideBuild && window.GuideBuild.spread(part.build);
+    if (own) {
+      K().$(id).innerHTML = `<div class="spread build">
+        <div class="leaf left"><p class="runhead">${e(runhead)} · ${e(B.runheadSetup || 'Set Val up')}</p>${own[0]}
+          ${W().back(back)}<span class="pageno"></span></div>
+        <div class="leaf right">${own[1]}
+          ${W().next(next, label)}<span class="pageno"></span></div>
+      </div>`;
+      return;
+    }
     K().$(id).innerHTML = `<div class="spread build">
       <div class="leaf left">
         <p class="runhead">${e(runhead)} · ${e(B.runhead || 'Build Val')}</p>

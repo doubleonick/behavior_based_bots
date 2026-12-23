@@ -1,7 +1,10 @@
 [  0.00s] DLight in Port B
 [  0.00s] [  0.00s] Waypoint 5: Vehicle 4a, the toad (one half of Val)
 [  3.49s] Setup: DLight
-[ 16.10s] Setup done: servo on the left, wire +1, nothing 5, full 1000, cell level 0.50
+[ 14.60s] Setup done: servo on the left, wire +1, nothing 5, full 1000, cell level 0.50
+[ 14.60s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
+[ 15.10s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
+[ 15.60s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
 [ 16.10s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
 [ 16.60s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
 [ 17.10s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
@@ -102,4 +105,4 @@
 [ 58.60s] Reading: 1000  Felt: 1.00  Signal: 0.00  Speed: 0.00
 [ 59.10s] Reading: 1000  Felt: 1.00  Signal: 0.00  Speed: 0.00
 [ 59.60s] Reading: 1000  Felt: 1.00  Signal: 0.00  Speed: 0.00
-LED frames shown: 1506, checksum 025d3f95
+LED frames shown: 1506, checksum f4d579dd

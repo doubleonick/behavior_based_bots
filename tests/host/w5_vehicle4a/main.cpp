@@ -1,7 +1,7 @@
 // Host test for the Waypoint 5a sketch (Vehicle 4a, the toad: a nerve cell BESIDE a + wire,
 // holding it back: a favourite level). Story: a DLight in Port B. Setup: mount; + wire
 // (long press); dark (5 lux); bright (1000 lux); the cell's screen: the lamp at 500 lux
-// (felt 0.50; long press), then long press keeps it. Then a lamp brought slowly closer:
+// (felt 0.50), one long press. Then a lamp brought slowly closer:
 // 5 lux to 1000 over 40 s. The wheel should speed up until 500 lux, then slow again.
 #include <Arduino.h>
 #include <Wire.h>
@@ -13,8 +13,8 @@ TwoWire& TwoWire::wireMain(){ return Wire; }
 #include "sketch_tabs.cpp"
 struct Press { float at, len; };
 int main(){
-  // mount, +, dark, bright, cell (500), keep
-  Press presses[] = {{6.0,1.0},{7.5,1.0},{9.0,1.0},{10.5,1.0},{12.0,1.0},{13.5,1.0}};
+  // mount, +, dark, bright, cell (500)
+  Press presses[] = {{6.0,1.0},{7.5,1.0},{9.0,1.0},{10.5,1.0},{12.0,1.0}};
   setup();
   for(fakeMillis=5; fakeMillis<60000; fakeMillis+=5){
     float t=fakeMillis/1000.0f; fakeButtonDown=false;

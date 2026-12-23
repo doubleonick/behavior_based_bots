@@ -32,7 +32,15 @@
    >> t=7.28s lux 5 servo 88
    >> t=7.34s lux 5 servo 89
    >> t=7.48s lux 5 servo 90
-[ 18.60s] Setup done: servo on the left, wire +1, nothing 5, full 1000, cell level 0.40
+[ 14.60s] Setup done: servo on the left, wire +1, nothing 5, full 1000, cell level 0.40
+[ 14.60s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
+[ 15.10s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
+[ 15.60s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
+[ 16.10s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
+[ 16.60s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
+[ 17.10s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
+[ 17.60s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
+[ 18.10s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
 [ 18.60s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
 [ 19.10s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
 [ 19.60s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
@@ -181,4 +189,4 @@
 [ 50.60s] Reading: 1000  Felt: 1.00  Signal: 1.00  Speed: 1.00
 [ 51.10s] Reading: 1000  Felt: 1.00  Signal: 1.00  Speed: 1.00
 [ 51.60s] Reading: 1000  Felt: 1.00  Signal: 1.00  Speed: 1.00
-LED frames shown: 1307, checksum 423ce96b
+LED frames shown: 1306, checksum fd41d7a3
