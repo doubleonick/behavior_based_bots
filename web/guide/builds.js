@@ -102,10 +102,10 @@
     }
     if (b.lampDemo) {
       const w = B().lampDemo;
-      return `<svg class="lampdemo" viewBox="0 0 380 100" aria-hidden="true">
-        <rect x="14" y="30" width="48" height="34" rx="5" class="ld-val"/><rect x="62" y="40" width="8" height="14" class="ld-ink"/>
-        <text x="12" y="84">${e(w.val)}</text><text class="ld-here" x="150" y="20"></text>
-        <line class="ld-dist" x1="74" y1="47" x2="240" y2="47"/>
+      return `<svg class="lampdemo" viewBox="0 0 380 110" aria-hidden="true">
+        <image href="${K().art('build/v2/top2.webp')}" width="86" height="66" transform="translate(84 4) rotate(90)"/>
+        <text x="40" y="106">${e(w.val)}</text><text class="ld-here" x="150" y="20"></text>
+        <line class="ld-dist" x1="90" y1="47" x2="240" y2="47"/>
         <g class="ld-lamp"><g class="ld-rays"><line x1="-24" y1="0" x2="-32" y2="0"/><line x1="-18" y1="-18" x2="-24" y2="-24"/><line x1="-18" y1="18" x2="-24" y2="24"/>
           <line x1="0" y1="-26" x2="0" y2="-34"/><line x1="0" y1="26" x2="0" y2="34"/></g>
           <circle r="16" class="ld-bulb"/><text x="-14" y="50">${e(w.lamp)}</text></g></svg>`;

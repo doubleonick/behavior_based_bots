@@ -250,11 +250,14 @@ Both answer at I2C address **0x29**, so the firmware asks each chip for its ID:
 
 DFRobot's SEN0245 is the same VL53L0X chip, so it is recognised too.
 
-**Pointing the Color Unit for light vehicles:** for V1 under a light shining down on
-the floor (a flashlight on a stand), the Color Unit worked best **pointing up**, at
-the light, not forward. *(tested, owner's filming, 2026-11)* Facing forward it sees
-mostly the floor and the far wall, so the reading changes little as Val drives
-through the pool of light.
+**Pointing light sensors for light vehicles: up.** In the owner's early light tests,
+light sensors worked best **facing upward** *(owner, 2026-12-23: "upward facing light
+sensors work best")*. For V1 under a light shining down on the floor (a flashlight on
+a stand), the Color Unit worked best pointing up, at the light, not forward.
+*(tested, owner's filming, 2026-11)* Facing forward it sees mostly the floor and the far
+wall, so the reading changes little as Val drives through the pool of light. So a lamp
+for a light vehicle should shine down onto the floor (on a stand, or angled down), not
+lie on the floor shining sideways.
 
 Every sensor turns its raw reading into a 0..1 stimulus, a straight line between
 two calibration points taken during setup: "low" (no stimulus) and "high" (full
