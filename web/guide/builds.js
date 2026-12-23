@@ -128,13 +128,17 @@
   function screen(kind, big, alt) {
     return `<span class="screen${big ? ' big' : ''}"><canvas width="200" height="200" data-screen="${kind}" role="img" aria-label="${K().esc(alt || '')}"></canvas></span>`;
   }
+  // one LED: a solid, hard-edged dot (dark when off), and when lit a thin halo round it
+  // (owner, 2026-12-23: a light glow, so each LED can be counted)
   function led(g, r, c, col, b) {
-    const s = 40, x = c * s + s / 2, y = r * s + s / 2;
-    g.fillStyle = '#1e1e1e'; g.beginPath(); g.arc(x, y, s * 0.34, 0, Math.PI * 2); g.fill();
+    const s = 40, x = c * s + s / 2, y = r * s + s / 2, core = s * 0.3;
+    g.fillStyle = '#262626'; g.beginPath(); g.arc(x, y, core, 0, Math.PI * 2); g.fill();
     if (!col || b <= 0) { return; }
-    const glow = g.createRadialGradient(x, y, 1, x, y, s * 0.55), rgb = col.join(',');
-    glow.addColorStop(0, `rgba(${rgb},${b})`); glow.addColorStop(0.55, `rgba(${rgb},${b * 0.55})`); glow.addColorStop(1, `rgba(${rgb},0)`);
-    g.fillStyle = glow; g.beginPath(); g.arc(x, y, s * 0.55, 0, Math.PI * 2); g.fill();
+    const rgb = col.join(',');
+    const halo = g.createRadialGradient(x, y, core, x, y, s * 0.46);
+    halo.addColorStop(0, `rgba(${rgb},${0.45 * b})`); halo.addColorStop(1, `rgba(${rgb},0)`);
+    g.fillStyle = halo; g.beginPath(); g.arc(x, y, s * 0.46, 0, Math.PI * 2); g.fill();
+    g.fillStyle = `rgba(${rgb},${Math.min(1, 0.15 + b)})`; g.beginPath(); g.arc(x, y, core, 0, Math.PI * 2); g.fill();
   }
   // the lamp comes nearer, waits about half way (the long press), comes nearer still, goes away
   function lampFar(t) {
