@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map trip mock-up</title>
+<!--
+  Map trip (mock-up, 2026-12-23, owner's idea): when a waypoint is finished, the map
+  tilts and zooms in, and the explorer and Val walk the next leg, followed by the camera,
+  to the next pin; the new creature's Watch window opens there as a preview.
+  One leg only: waypoint 4 (the Tide Pools) to waypoint 5 (the Ridge), on the owner's map
+  and route from web/guide/content/opening.js. Owner's answers (2026-12-23): plays once on
+  finishing a waypoint, skippable; avatars 16-bit to stand out; the explorer is designed
+  by the kid at the start (here: a few choices on the right), with a satchel carrying THE
+  notebook, in the cover the kid chose; the preview is the Watch window for now, a
+  purpose-made vignette later.
+  Plain CSS 3D: the map is a plane tilted with rotateX and zoomed; the sprites stand up
+  off it (each turned back by the same angle). No 3D engine.
+-->
+<style>
+:root{--desk:#5a3e2b;--paper:#f3ecdc;--ink:#2b2622;--blue:#1f5fa8;--red:#c0392b;--wash:#e8dfc8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--desk:#3b281b}}
+:root[data-theme="dark"]{--desk:#3b281b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.45 Georgia,serif;min-height:100vh}
+.wrap{display:grid;grid-template-columns:1fr 250px;gap:18px;max-width:1240px;margin:0 auto;padding:18px 16px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}}
+.stage{position:relative;width:100%;aspect-ratio:917/632;overflow:hidden;border-radius:10px;
+  background:var(--paper);perspective:900px;perspective-origin:50% 50%;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.plane{position:absolute;left:0;top:0;width:917px;height:632px;transform-style:preserve-3d;will-change:transform}
+.plane::before{content:"";position:absolute;inset:-700px;background:var(--paper)}
+.plane img.geo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.plane svg.route{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.route path{fill:none;stroke:var(--red);stroke-width:3;stroke-dasharray:7 6;stroke-linecap:round}
+.up{position:absolute;transform-origin:50% 100%;transform-style:preserve-3d}
+.pin{width:20px;height:30px}
+.pin path{fill:var(--red);stroke:#7a1f16;stroke-width:1.2}.pin circle{fill:#fff}
+.pin.drop{animation:drop .5s cubic-bezier(.3,1.6,.6,1) both}
+@keyframes drop{from{translate:0 -40px;opacity:0}to{translate:0 0;opacity:1}}
+.pname{position:absolute;left:50%;bottom:33px;translate:-50% 0;white-space:nowrap;font:italic 13px Georgia,serif;color:var(--ink);
+  background:rgba(243,236,220,.85);padding:0 4px;border-radius:3px}
+.pname.inking{animation:ink 1.2s steps(16) both}
+@keyframes ink{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.sprite{image-rendering:pixelated;display:block}
+.shadow{position:absolute;left:50%;bottom:-2px;width:70%;height:4px;translate:-50% 0;border-radius:50%;background:rgba(0,0,0,.28)}
+.hud{position:absolute;left:12px;bottom:12px;display:flex;gap:8px}
+button{font:inherit;cursor:pointer;border:1.5px solid var(--ink);background:#fbf6ea;color:var(--ink);border-radius:8px;padding:5px 12px}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.skip{position:absolute;right:12px;top:12px}
+.banner{position:absolute;left:50%;top:14px;translate:-50% 0;font:italic 20px Georgia,serif;background:rgba(243,236,220,.92);
+  padding:4px 14px;border-radius:6px;opacity:0;transition:opacity .6s}
+.banner.on{opacity:1}
+.preview{position:absolute;right:5%;top:50%;translate:0 -50%;width:min(42%,320px);text-align:center;opacity:0;scale:.6;
+  transition:opacity .5s, scale .5s cubic-bezier(.3,1.4,.6,1);pointer-events:none}
+.preview.on{opacity:1;scale:1;pointer-events:auto}
+.preview canvas{width:100%;aspect-ratio:1;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.preview .cap{font:italic 15px Georgia,serif;background:rgba(243,236,220,.95);border-radius:6px;padding:3px 8px;margin-top:4px}
+.preview .go{margin-top:6px}
+aside{background:var(--paper);border-radius:10px;padding:14px 16px;align-self:start}
+aside h2{font-size:17px;margin:0 0 4px}
+aside p{margin:0 0 10px;font-size:14px}
+.choice{margin:0 0 10px}
+.choice b{display:block;font-size:13px;font-weight:normal;font-style:italic;margin-bottom:3px}
+.sw{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid #0003;margin:0 4px 0 0;padding:0}
+.sw[aria-pressed="true"]{border:3px solid var(--ink)}
+.portrait{display:flex;gap:14px;align-items:flex-end;justify-content:center;background:var(--wash);border-radius:8px;padding:10px;margin-bottom:12px}
+.portrait canvas{width:64px;image-rendering:pixelated}
+.note{font-size:13px;color:#5b5147}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <div class="stage" id="stage">
+      <div class="plane" id="plane">
+        <img class="geo" src="../../guide/art/notebook/map-owner.jpg" alt="The owner's hand-drawn map: sea, shore, ridge, grassland, a river and lake.">
+        <svg class="route" viewBox="0 0 917 632" aria-hidden="true">
+          <path id="legDone" d=""/>
+          <path id="legPath" d="" style="stroke:none"/>
+        </svg>
+      </div>
+      <div class="banner" id="banner">Waypoint 4 done. On to waypoint 5…</div>
+      <div class="preview" id="preview">
+        <canvas id="watch"></canvas>
+        <div class="cap"><b>The Ridge</b> · waypoint 5 · the toad</div>
+        <button class="go" type="button" id="open">Open waypoint 5 →</button>
+      </div>
+      <button class="skip" type="button" id="skip">Skip ›</button>
+      <div class="hud"><button type="button" id="play">▶ Play the trip</button></div>
+    </div>
+    <p class="note" style="color:#efe6d2">Mock-up: one leg (the Tide Pools to the Ridge) on your map and route. Plain browser 3D (a tilted, zoomed plane; the sprites stand up off it). In the guide it would play once, after waypoint 4's Field Entry, with Skip.</p>
+  </div>
+  <aside>
+    <h2>The explorer</h2>
+    <p>Chosen at the start, before the notebook is handed over (a sketch of the idea: the real choices are yours to decide).</p>
+    <div class="portrait"><canvas id="me" width="64" height="72"></canvas><canvas id="meSide" width="64" height="72"></canvas></div>
+    <div id="choices"></div>
+    <p class="note">The satchel carries THE notebook, in the cover the explorer picks. Val walks behind in the form it has now.</p>
+  </aside>
+</div>
+<script src="../../guide/scenes.js"></script>
+<script>
+(function () {
+  'use strict';
+  const W = 917, H = 632;
+  // the leg to waypoint 5, from web/guide/content/opening.js (v5's route)
+  const ROUTE = [[225, 570], [255, 500], [250, 430], [235, 350], [265, 265], [305, 200], [330, 165]];
+  const FROM = [205, 575], TO = [330, 150];   // the Tide Pools' pin, the Ridge's pin
+
+  // ---------- the explorer: 16-bit sprites from the kid's choices ----------
+  // K outline, H hair, S skin, E eyes, T top, P trousers, B boots, G satchel strap,
+  // A satchel, N notebook cover, W notebook pages
+  const LEGS = {
+    a: ['...KPPPKPPPK....', '...KPPK.KPPK....', '...KBBK.KBBK....', '....KK...KK.....'],
+    b: ['...KPPPKPPPK....', '...KPPK.KPPK....', '...KBBK.KBBK....', '....KK...KK.....'.replace('KK...KK', 'KK.....')],
+    c: ['...KPPPKPPPK....', '...KPPK.KPPK....', '...KBBK.KBBK....', '....KK...KK.....'.replace('KK...KK', '.....KK')]
+  };
+  LEGS.b[2] = '...KBBK..KK.....'; LEGS.c[2] = '....KK..KBBK....';
+  const FRONT = ['......KKKK......', '....KKHHHHKK....', '...KHHHHHHHHK...', '...KHHHHHHHHK...', '...KHSSSSSSHK...',
+    '...KSSESSESSK...', '...KSSSSSSSSK...', '....KSSSSSSK....', '...KTTGTTTTTK...', '..KTTTTGTTTTTK..',
+    '..KSTTTTGTTTSK..', '..KSTTTTTGANNK..', '...KTTTTTKANWK..', '...KPPPPPPKKKK..'];
+  const BACK = ['......KKKK......', '....KKHHHHKK....', '...KHHHHHHHHK...', '...KHHHHHHHHK...', '...KHHHHHHHHK...',
+    '...KHHHHHHHHK...', '...KSHHHHHHSK...', '....KSSSSSSK....', '...KTTTTTGTTK...', '..KTTTTTGTTTTK..',
+    '..KSTTTGTTTTSK..', '..KNNAGTTTTTSK..', '..KWNAKTTTTK....', '...KKKPPPPPPK...'];
+  const SIDE = ['.....KKKK.......', '....KHHHHKK.....', '...KHHHHHHHK....', '...KHHHHSSSK....', '...KHHHSSESK....',
+    '...KHHSSSSSK....', '....KHSSSSK.....', '.....KSSSK......', '....KTTTTTK.....', '...KGTTTTTTK....',
+    '..KANGTTSTTK....', '..KNWKTTSTTK....', '..KNWKTTTTK.....', '...KKKPPPPK.....'];
+  const SIDELEGS = {
+    a: ['.....KPPPPK.....', '.....KPKPPK.....', '....KBBKBBK.....', '.....KK.KK......'],
+    b: ['....KPPKPPK.....', '...KPPK..KPK....', '...KBBK..KBBK...', '....KK....KK....'],
+    c: ['.....KPPPPK.....', '.....KPPKPK.....', '.....KBBKBK.....', '......KK.K......']
+  };
+  const CHOICES = {
+    skin: { label: 'skin', opts: ['#f2c9a0', '#d9a273', '#a86b43', '#6e4529'] },
+    hair: { label: 'hair', opts: ['#2b1d14', '#7a4a22', '#d8a64a', '#b8452c', '#3d6fb8'] },
+    top: { label: 'top', opts: ['#2f7d5b', '#c0392b', '#e3b23c', '#4a5fb0'] },
+    cover: { label: 'the notebook’s cover', opts: ['#1f5fa8', '#7a3b8f', '#c46a1f', '#2e6b3a', '#a0262e'] }
+  };
+  const me = { skin: 0, hair: 1, top: 0, cover: 0 };
+  function palette() {
+    return { K: '#1c1612', H: CHOICES.hair.opts[me.hair], S: CHOICES.skin.opts[me.skin], E: '#1c1612',
+      T: CHOICES.top.opts[me.top], P: '#3b4a6b', B: '#4a2f1d', G: '#6b4a2a', A: '#8a6236',
+      N: CHOICES.cover.opts[me.cover], W: '#fbf6ea' };
+  }
+  const PX = 4;   // each sprite pixel is 4 canvas pixels: crisp when the map zooms
+  function sprite(rows, flip) {
+    const c = document.createElement('canvas'); c.width = 16 * PX; c.height = rows.length * PX;
+    const g = c.getContext('2d'), pal = palette();
+    rows.forEach((r, y) => { for (let x = 0; x < 16; x++) { const ch = r[x] || '.'; if (ch !== '.') { g.fillStyle = pal[ch]; g.fillRect((flip ? 15 - x : x) * PX, y * PX, PX, PX); } } });
+    return c;
+  }
+  let frames = {};
+  function buildFrames() {
+    frames = {};
+    for (const k of ['a', 'b', 'c']) {
+      frames['down' + k] = sprite(FRONT.concat(LEGS[k]));
+      frames['up' + k] = sprite(BACK.concat(LEGS[k]));
+      frames['right' + k] = sprite(SIDE.concat(SIDELEGS[k]));
+      frames['left' + k] = sprite(SIDE.concat(SIDELEGS[k]), true);
+    }
+    for (const [id, f] of [['me', 'downa'], ['meSide', 'righta']]) {
+      const c = document.getElementById(id), g = c.getContext('2d');
+      g.clearRect(0, 0, c.width, c.height); g.drawImage(frames[f], 0, 0);
+    }
+  }
+
+  // the choices panel
+  const panel = document.getElementById('choices');
+  for (const [key, ch] of Object.entries(CHOICES)) {
+    const div = document.createElement('div'); div.className = 'choice';
+    div.innerHTML = `<b>${ch.label}</b>` + ch.opts.map((c, i) => `<button class="sw" type="button" data-k="${key}" data-i="${i}" style="background:${c}" aria-label="${ch.label} ${i + 1}" aria-pressed="${me[key] === i}"></button>`).join('');
+    panel.appendChild(div);
+  }
+  panel.addEventListener('click', (e) => {
+    const b = e.target.closest('.sw'); if (!b) { return; }
+    me[b.dataset.k] = +b.dataset.i;
+    panel.querySelectorAll(`.sw[data-k="${b.dataset.k}"]`).forEach((s) => s.setAttribute('aria-pressed', s === b));
+    buildFrames(); paint();
+  });
+
+  // ---------- the map plane, its pins and walkers ----------
+  const stage = document.getElementById('stage'), plane = document.getElementById('plane');
+  const legPath = document.getElementById('legPath'), legDone = document.getElementById('legDone');
+  const d = 'M' + ROUTE.map((p) => p.join(' ')).join(' L');
+  legPath.setAttribute('d', d); legDone.setAttribute('d', d);
+  const LEN = legPath.getTotalLength();
+
+  function upright(x, y, w, h, html) {
+    const el = document.createElement('div'); el.className = 'up';
+    el.style.left = (x - w / 2) + 'px'; el.style.top = (y - h) + 'px'; el.style.width = w + 'px'; el.style.height = h + 'px';
+    el.innerHTML = html || ''; plane.appendChild(el); return el;
+  }
+  const PIN = '<svg class="pin" viewBox="0 0 20 30"><path d="M10 29 C10 29 1 16 1 10 A9 9 0 0 1 19 10 C19 16 10 29 10 29 Z"/><circle cx="10" cy="10" r="3.4"/></svg>';
+  // places already visited (as the guide's map shows them)
+  const visitedPins = [[95, 250, 'The Jelly Shallows'], [215, 175, '[Hatchling Beach]'], [540, 525, '[The Lake Meadow]'], [205, 575, '[The Tide Pools]']]
+    .map(([x, y, n]) => upright(x, y, 20, 30, PIN + `<span class="pname">${n}</span>`));
+  let ridge = null;
+
+  const ex = upright(0, 0, 26, 29, '<div class="shadow"></div>');
+  const exCv = document.createElement('canvas'); exCv.className = 'sprite'; exCv.style.width = '26px'; exCv.style.height = '29px';
+  exCv.width = 16 * PX; exCv.height = 18 * PX; ex.appendChild(exCv);
+  const val = upright(0, 0, 13, 32, '<div class="shadow"></div><img class="sprite" src="../../guide/art/val/v1-above-rear.png" alt="Val" style="width:13px;height:32px;position:absolute;left:0;bottom:0">');
+
+  // the camera: where it looks (in map pixels), how far it zooms, how far it tilts
+  const cam = { x: W / 2, y: H / 2, zoom: 1, tilt: 0 };
+  const walkers = { ex: { d: 0, dir: 'up', step: 0 }, val: { d: 0 } };
+  let fit = 1;
+  function resize() { fit = stage.clientWidth / W; paint(); }
+  addEventListener('resize', resize);
+
+  function at(dist) {
+    const t = Math.max(0, Math.min(LEN, dist));
+    const a = legPath.getPointAtLength(t), b = legPath.getPointAtLength(Math.min(LEN, t + 3)), c = legPath.getPointAtLength(Math.max(0, t - 3));
+    return [a.x, a.y, Math.atan2(b.y - c.y, b.x - c.x)];
+  }
+  function dirOf(h) {
+    const deg = h * 180 / Math.PI;
+    if (deg > -135 && deg < -45) { return 'up'; }
+    if (deg >= 45 && deg <= 135) { return 'down'; }
+    return Math.abs(deg) < 90 ? 'right' : 'left';
+  }
+  function place(el, x, y) { el.style.left = (x - parseFloat(el.style.width) / 2) + 'px'; el.style.top = (y - parseFloat(el.style.height)) + 'px'; }
+
+  function paint() {
+    const sw = stage.clientWidth, sh = stage.clientHeight, z = cam.zoom * fit;
+    plane.style.transformOrigin = `${cam.x}px ${cam.y}px`;
+    plane.style.transform = `translate(${sw / 2 - cam.x}px, ${sh / 2 - cam.y}px) rotateX(${cam.tilt}deg) scale(${z})`;
+    // every upright thing turns back by the tilt, so it stands up off the map
+    plane.querySelectorAll('.up').forEach((el) => { el.style.transform = `rotateX(${-cam.tilt}deg)`; });
+    const [x, y] = at(walkers.ex.d), [vx, vy] = at(walkers.val.d);
+    const [, , vh] = at(walkers.val.d);
+    place(ex, x, y); place(val, vx - Math.sin(vh) * SIDE_STEP, vy + Math.cos(vh) * SIDE_STEP);
+    const k = ['a', 'b', 'a', 'c'][walkers.ex.step % 4];
+    const f = frames[walkers.ex.dir + k] || frames.upa;
+    const g = exCv.getContext('2d'); g.clearRect(0, 0, exCv.width, exCv.height); g.drawImage(f, 0, 0);
+    legDone.style.strokeDasharray = `${walkers.ex.d} ${LEN}`;
+  }
+
+  // ---------- the trip ----------
+  const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const banner = document.getElementById('banner'), preview = document.getElementById('preview');
+  let run = 0, scene = null;
+  const toadImg = new Image(); toadImg.src = '../../guide/art/notebook/creatures/toad.svg';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const VAL_BEHIND = 40;
+  const SIDE_STEP = 16;   // and a little to one side
+  const STOP_SHORT = 20;   // the explorer stops a little before the pin, so both stay in view   // map pixels Val walks behind the explorer
+
+  function tween(ms, fn) {
+    const id = run;
+    return new Promise((done) => {
+      const t0 = performance.now();
+      const frame = (now) => {
+        if (id !== run) { return; }
+        const t = Math.min(1, (now - t0) / ms); fn(t); paint();
+        if (t < 1) { requestAnimationFrame(frame); } else { done(); }
+      };
+      requestAnimationFrame(frame);
+    });
+  }
+  function reset() {
+    run += 1;
+    Object.assign(cam, { x: W / 2, y: H / 2, zoom: 1, tilt: 0 });
+    walkers.ex.d = 0; walkers.val.d = 0; walkers.ex.dir = 'up'; walkers.ex.step = 0;
+    if (ridge) { ridge.remove(); ridge = null; }
+    banner.classList.remove('on'); preview.classList.remove('on');
+    if (scene) { scene.pause(); }
+    paint();
+  }
+  function arrive() {
+    ridge = upright(TO[0], TO[1], 20, 30, PIN.replace('class="pin"', 'class="pin drop"') + '<span class="pname inking">[The Ridge]</span>');
+    paint();
+    setTimeout(() => {
+      if (!scene && window.Scene) { scene = new Scene(document.getElementById('watch'), 'toad', { toad: toadImg }); }
+      if (scene) { scene.reset(); scene.play(); }
+      preview.classList.add('on');
+    }, reduce ? 0 : 900);
+  }
+  async function trip() {
+    reset(); const id = run;
+    const [sx, sy] = at(0);
+    banner.classList.add('on');
+    // 1. lean in: tilt and zoom toward the explorer, standing at the Tide Pools
+    await tween(reduce ? 1 : 1600, (t) => { const e = ease(t);
+      cam.x = lerp(W / 2, sx, e); cam.y = lerp(H / 2, sy, e); cam.zoom = lerp(1, 2.8, e); cam.tilt = lerp(0, 50, e); });
+    if (id !== run) { return; }
+    banner.classList.remove('on');
+    // 2. walk the leg: the camera follows the explorer; Val follows a little behind
+    const ms = reduce ? 1 : 1400 + LEN * 22;
+    await tween(ms, (t) => {
+      const dist = t * (LEN - STOP_SHORT + VAL_BEHIND);
+      walkers.ex.d = Math.min(LEN - STOP_SHORT, dist); walkers.val.d = Math.max(0, dist - VAL_BEHIND);
+      const [x, y, h] = at(walkers.ex.d);
+      if (walkers.ex.d < LEN - STOP_SHORT) { walkers.ex.dir = dirOf(h); walkers.ex.step = Math.floor(t * ms / 160); }
+      else { walkers.ex.dir = 'down'; walkers.ex.step = 0; }
+      cam.x = x; cam.y = y - 10;
+    });
+    if (id !== run) { return; }
+    // 3. settle: lift the tilt a little at the Ridge, drop the pin, open the preview
+    await tween(reduce ? 1 : 1100, (t) => { const e = ease(t);
+      cam.tilt = lerp(50, 28, e); cam.zoom = lerp(2.8, 2.4, e); cam.y = lerp(TO[1] - 10, TO[1] + 10, e); cam.x = lerp(TO[0], TO[0] + 95, e); });
+    if (id !== run) { return; }
+    arrive();
+  }
+  document.getElementById('play').onclick = trip;
+  document.getElementById('skip').onclick = () => {
+    reset(); const id = run;
+    walkers.ex.d = LEN - STOP_SHORT; walkers.val.d = LEN - STOP_SHORT - VAL_BEHIND; walkers.ex.dir = 'down';
+    Object.assign(cam, { x: TO[0] + 95, y: TO[1] + 10, zoom: 2.4, tilt: 28 });
+    if (id === run) { arrive(); }
+  };
+  document.getElementById('open').onclick = () => { reset(); };
+  buildFrames(); resize();
+})();
+</script>
+</body>
+</html>
