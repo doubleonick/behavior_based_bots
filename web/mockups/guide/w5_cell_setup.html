@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting the nerve cell</title>
+<!--
+  Mock-up (2026-12-23): waypoint 5's "Set Val up" pages, with the nerve cell set by ONE long
+  press (owner: "If the guide makes it clear with illustrations, one press will do"; the
+  try-it screen goes). Built with the guide's own style (web/guide/style/notebook.css) and
+  its setup photos, so it reads as the real page would. The cell screen has no photo yet:
+  it is drawn here as Val's matrix (colours from Palette.h), live, beside a lamp that comes
+  nearer and goes away, so the bar can be seen to follow the light.
+  Val's screen, as ValBox draws it: the top-middle dot blinks (the wire being set up); a
+  3x3 cyan block, the nerve cell, asleep (dim, breathing); the right-hand column, what the
+  sensor feels, in the wire's colour (green for +), its top light cyan.
+-->
+<link rel="stylesheet" href="../../guide/style/notebook.css">
+<style>
+  /* the drawn screen, sized and framed like the setup photos */
+  .screen{width:118px;height:118px;border-radius:12px;background:#e9e6df;border:3px solid #fbf8f0;
+    box-shadow:0 1px 3px rgba(0,0,0,.35);padding:12px;transform:rotate(-1.2deg)}
+  .screen.big{width:172px;height:172px;padding:17px;border-radius:18px;transform:rotate(-1deg)}
+  .screen canvas{width:100%;height:100%;display:block;border-radius:6px;background:#121212}
+  .cellcard{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;margin:8px 0 6px}
+  .cellcard .write{margin:0}
+  .lampdemo{display:block;width:100%;max-width:380px;margin:6px 0 0}
+  .lampdemo text{font:16px var(--hand);fill:var(--pencil)}
+  .key{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;margin:6px 0 4px}
+  .sw{display:inline-block;width:18px;height:18px;border-radius:4px}
+  .presses{display:flex;gap:8px;align-items:center;margin-top:4px}
+  .build .cards.four{grid-template-columns:repeat(4,1fr);gap:8px}
+  .build .cards.four .card img{width:96px;height:96px}
+  @media (prefers-reduced-motion: reduce){.screen{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="view" aria-label="Vehicles 4a and 4b: Set Val up">
+  <div class="spread build">
+    <div class="leaf left"><div class="pagebody">
+      <p class="runhead">Waypoint 5 · Set Val up</p>
+      <h2 class="head"><span>Set Val up</span></h2><span class="uline" aria-hidden="true"></span>
+      <div class="legend"><span class="prs" role="img" aria-label="short press" title="short press"><span class="dot"></span></span><span class="pencilnote">·</span><span class="prs" role="img" aria-label="long press" title="long press"><span class="bar"></span></span></div>
+      <p class="write buildlabel">On each Atom, the screens you know:</p>
+      <div class="cards four">
+        <div class="card"><img src="../../guide/art/notebook/setup/v1/02_mount_servo_left.webp" alt="Which side is the servo on"></div>
+        <div class="card"><img src="../../guide/art/notebook/setup/v1/03_wire_plus.webp" alt="The wire: a green plus"></div>
+        <div class="card"><img src="../../guide/art/notebook/setup/v1/04_dark_point_moon.webp" alt="Dark: the moon"></div>
+        <div class="card"><img src="../../guide/art/notebook/setup/v1/05_bright_point_sun.webp" alt="Bright: the sun"></div>
+      </div>
+      <p class="write buildlabel">Then one new screen: the nerve cell.</p>
+      <div class="cellcard">
+        <div class="screen"><canvas id="small" width="200" height="200" aria-label="The nerve cell's screen: a cyan block, and a green bar on the right"></canvas></div>
+        <div class="key">
+          <span class="sw" style="background:#00dcff;opacity:.45"></span><span class="write">the nerve cell</span>
+          <span class="sw" style="background:#00ff3c"></span><span class="write">how much light Val feels</span>
+        </div>
+      </div>
+    </div><span class="pageno">139</span></div>
+
+    <div class="leaf right"><div class="pagebody">
+      <div class="cellcard" style="margin-top:14px">
+        <div class="screen big"><canvas id="big" width="200" height="200" aria-label="Val's screen: the green bar rises as the lamp comes nearer"></canvas></div>
+        <div>
+          <p class="write">Where should Val like the lamp best? Not touching, not far. Hold the lamp there: about half way up the green bar is a good start.</p>
+          <div class="presses"><span class="prs" role="img" aria-label="hold the lamp there" title="hold the lamp there">💡</span><span class="prs" role="img" aria-label="long press" title="long press"><span class="bar"></span></span></div>
+        </div>
+      </div>
+      <svg class="lampdemo" viewBox="0 0 380 92" aria-hidden="true" style="margin-top:-4px">
+        <!-- Val from above (the sensor at the front, on the right), the lamp, the distance -->
+        <g stroke="#2b2622" stroke-width="2" fill="none">
+          <rect x="14" y="30" width="48" height="34" rx="5" fill="#fbf8f0"/>
+          <rect x="62" y="40" width="8" height="14" fill="#2b2622"/>
+        </g>
+        <text x="12" y="84">Val</text>
+        <text id="saying" x="150" y="20"></text>
+        <line id="dist" x1="74" y1="47" x2="240" y2="47" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 5"/>
+        <g id="lamp">
+          <g stroke="#e3b23c" stroke-width="2.4" stroke-linecap="round" opacity=".8">
+            <line x1="-24" y1="0" x2="-32" y2="0"/><line x1="-18" y1="-18" x2="-24" y2="-24"/><line x1="-18" y1="18" x2="-24" y2="24"/>
+            <line x1="0" y1="-26" x2="0" y2="-34"/><line x1="0" y1="26" x2="0" y2="34"/>
+          </g>
+          <circle r="16" fill="#fff6cf" stroke="#2b2622" stroke-width="2"/>
+          <text x="-14" y="56">lamp</text>
+        </g>
+      </svg>
+      <div class="cellcard">
+        <div class="card"><img src="../../guide/art/notebook/setup/v1/06_check.webp" alt="Done: a check mark" style="width:78px;height:78px;object-fit:cover;border-radius:4px;transform:rotate(-1.2deg);box-shadow:0 1px 3px rgba(0,0,0,.35);border:3px solid #fbf8f0"></div>
+        <p class="write">A green check: done. Then the same on the other Atom.</p>
+      </div>
+      <p class="pencilnote">Val crawls? Hold the screen 2 seconds and set it again, the lamp a little nearer. Runs into the lamp? A little farther.</p>
+    </div><span class="pageno">140</span></div>
+  </div>
+</section>
+</main>
+<script>
+(function () {
+  'use strict';
+  // colours from firmware/shared/Palette.h
+  const CYAN = [0, 220, 255], GREEN = [0, 255, 60], WHITE = [180, 180, 200];
+  const cvs = [document.getElementById('small'), document.getElementById('big')];
+  const lamp = document.getElementById('lamp'), dist = document.getElementById('dist'), saying = document.getElementById('saying');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function led(g, r, c, col, b) {
+    const s = 200 / 5, x = c * s + s / 2, y = r * s + s / 2;
+    g.fillStyle = '#1e1e1e'; g.beginPath(); g.arc(x, y, s * 0.34, 0, Math.PI * 2); g.fill();
+    if (b <= 0) { return; }
+    const [R, G, B] = col;
+    const glow = g.createRadialGradient(x, y, 1, x, y, s * 0.55);
+    glow.addColorStop(0, `rgba(${R},${G},${B},${b})`); glow.addColorStop(0.55, `rgba(${R},${G},${B},${b * 0.55})`); glow.addColorStop(1, `rgba(${R},${G},${B},0)`);
+    g.fillStyle = glow; g.beginPath(); g.arc(x, y, s * 0.55, 0, Math.PI * 2); g.fill();
+  }
+  // the lamp comes nearer, waits about half way, then goes away again (12 s round)
+  function lampAt(t) {
+    const p = (t % 12) / 12;
+    if (p < 0.4) { return 1 - p / 0.4 * 0.5; }      // far -> half way
+    if (p < 0.6) { return 0.5; }                     // held there: the long press
+    if (p < 0.8) { return 0.5 - (p - 0.6) / 0.2 * 0.35; }   // nearer still
+    return 0.15 + (p - 0.8) / 0.2 * 0.85;            // and away
+  }
+  function draw(now) {
+    const t = reduce ? 6 : now / 1000;
+    const far = lampAt(t);                           // 1 = far away, 0 = touching
+    const felt = Math.max(0, Math.min(1, 1 - far));  // what the sensor feels
+    lamp.setAttribute('transform', `translate(${100 + far * 260} 47)`);
+    dist.setAttribute('x2', 84 + far * 260);
+    const p = (t % 12) / 12;
+    saying.textContent = p >= 0.4 && p < 0.6 ? 'here: long press' : '';
+    cvs.forEach((cv) => {
+      const g = cv.getContext('2d'); g.clearRect(0, 0, 200, 200);
+      for (let r = 0; r < 5; r++) { for (let c = 0; c < 5; c++) { led(g, r, c, WHITE, 0); } }
+      led(g, 0, 2, WHITE, Math.sin(t * Math.PI * 3) > -0.3 ? 0.9 : 0.15);   // the wire being set up
+      const cell = 0.1 + 0.2 * (0.5 + 0.5 * Math.sin(t * Math.PI));          // the cell, asleep
+      for (let r = 1; r <= 3; r++) { for (let c = 0; c <= 2; c++) { led(g, r, c, CYAN, cell); } }
+      for (let k = 0; k < 4; k++) {
+        const fill = Math.max(0, Math.min(1, felt * 4 - k));
+        led(g, 4 - k, 4, GREEN, 0.12 + 0.78 * fill);
+      }
+      const top = Math.max(0, Math.min(3, Math.ceil(felt * 4) - 1));
+      led(g, 4 - top, 4, CYAN, 0.95);
+    });
+    if (!reduce) { requestAnimationFrame(draw); }
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
