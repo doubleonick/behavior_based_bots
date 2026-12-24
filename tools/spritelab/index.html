@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprite lab (development tool)</title>
+<!--
+  Sprite lab (2026-12-24): a development tool, not part of the guide. Open this file in a
+  browser. It draws 16-bit sprites (the explorer, and anything else), tries every colour
+  the kid could choose, plays the walk, and puts the sprites on the map under a camera
+  you can tilt and zoom, to find settings for the map trip.
+
+  Your work is kept in this browser as you go; "Save project" downloads it as JSON, and
+  "Export sheet" downloads the sprite sheet (PNG) and its frame list (JSON) for the guide.
+  Reads the guide's map and Val's picture from web/guide/; see README.md.
+-->
+<style>
+:root{--bg:#2a2420;--panel:#f3ecdc;--ink:#2b2622;--muted:#6b6058;--line:#d6cbb3;--blue:#1f5fa8;--sel:#e3b23c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,Segoe UI,Arial,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:#1c1714;color:#efe6d2}
+header h1{font:600 16px system-ui;margin:0 10px 0 0}
+header .sp{flex:1}
+button,select,input[type=text],input[type=number]{font:inherit;border:1px solid #8a7d6c;border-radius:6px;background:#fbf6ea;color:var(--ink);padding:3px 8px}
+button{cursor:pointer}button:hover{background:#fff}
+button[aria-pressed=true]{background:var(--sel);border-color:var(--ink)}
+input[type=number]{width:60px}
+.tabs{display:flex;gap:4px;padding:8px 12px 0}
+.tabs button{border-radius:8px 8px 0 0;border-bottom:none;background:#cfc3aa}
+.tabs button[aria-selected=true]{background:var(--panel)}
+main{background:var(--panel);margin:0 12px 12px;border-radius:0 10px 10px 10px;padding:12px;min-height:70vh}
+.view[hidden]{display:none}
+.cols{display:grid;grid-template-columns:200px 1fr 300px;gap:14px;align-items:start}
+@media (max-width:1100px){.cols{grid-template-columns:1fr}}
+.box{background:#fbf6ea;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:10px}
+.box h2{font:600 13px system-ui;margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0}
+.hint{color:var(--muted);font-size:12px;margin:4px 0}
+#frames{list-style:none;margin:0;padding:0;max-height:52vh;overflow:auto}
+#frames li{display:flex;align-items:center;gap:6px;padding:3px 4px;border-radius:6px;cursor:pointer}
+#frames li[aria-selected=true]{background:var(--sel)}
+#frames canvas{image-rendering:pixelated;background:#e9e2d0;border-radius:3px}
+#frames .m{font-size:11px;color:var(--muted)}
+.editorWrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+#ed{image-rendering:pixelated;cursor:crosshair;box-shadow:0 2px 8px rgba(0,0,0,.25);touch-action:none}
+.slot{display:grid;grid-template-columns:26px 1fr;gap:4px 6px;align-items:center;padding:4px;border-radius:6px;border:2px solid transparent}
+.slot[aria-selected=true]{border-color:var(--ink);background:#fff}
+.slot .key{font:700 13px ui-monospace,monospace;text-align:center;cursor:pointer;border-radius:4px;padding:2px 0}
+.slot input[type=text]{width:100%;padding:1px 5px}
+.chips{grid-column:2;display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.chip{width:20px;height:20px;border-radius:50%;border:2px solid #0003;padding:0;cursor:pointer}
+.chip[aria-pressed=true]{border:3px solid var(--ink)}
+.chips input[type=color]{width:26px;height:22px;padding:0;border:none;background:none}
+.anims .a{display:grid;grid-template-columns:52px 1fr;gap:4px;margin:3px 0}
+.anims input{width:100%;font:12px ui-monospace,monospace}
+#walk{image-rendering:pixelated;width:100%;border-radius:6px}
+#variants{display:grid;gap:6px;justify-content:start;margin-top:8px}
+#variants canvas{image-rendering:pixelated;background:#e9e2d0;border-radius:4px}
+#variants .h{font-size:12px;color:var(--muted);align-self:center}
+/* the camera stage (as the map trip mock-up) */
+.camcols{display:grid;grid-template-columns:1fr 290px;gap:14px;align-items:start}
+@media (max-width:1100px){.camcols{grid-template-columns:1fr}}
+.stage{position:relative;width:100%;aspect-ratio:917/632;overflow:hidden;border-radius:10px;background:#f3ecdc;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.plane{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
+.plane::before{content:"";position:absolute;inset:-900px;background:#f3ecdc}
+.plane img.geo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.plane svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plane path{fill:none;stroke:#c0392b;stroke-width:3;stroke-dasharray:7 6;stroke-linecap:round}
+.up{position:absolute;transform-origin:50% 100%}
+.up canvas,.up img{image-rendering:pixelated;position:absolute;left:0;bottom:0;width:100%;height:100%}
+.shadow{position:absolute;left:50%;bottom:-2px;width:70%;height:4px;translate:-50% 0;border-radius:50%;background:rgba(0,0,0,.28)}
+.slider{display:grid;grid-template-columns:110px 1fr 46px;gap:6px;align-items:center;margin:3px 0}
+.slider input{width:100%}
+.slider output{font:12px ui-monospace,monospace;text-align:right}
+textarea{width:100%;font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;padding:6px;background:#fff}
+</style>
+</head>
+<body>
+<header>
+  <h1>Sprite lab</h1>
+  <label>sprite <select id="spriteSel"></select></label>
+  <button id="newSprite" type="button">New sprite</button>
+  <button id="renameSprite" type="button">Rename</button>
+  <label>size <input id="sw" type="number" min="4" max="64"> × <input id="sh" type="number" min="4" max="64"></label>
+  <span class="sp"></span>
+  <button id="save" type="button">Save project</button>
+  <label><button id="loadBtn" type="button">Load project</button><input id="load" type="file" accept=".json,application/json" hidden></label>
+  <button id="exportSheet" type="button">Export sheet</button>
+  <button id="reset" type="button">Start over</button>
+</header>
+<div class="tabs" role="tablist">
+  <button type="button" role="tab" aria-selected="true" data-tab="draw">Draw</button>
+  <button type="button" role="tab" aria-selected="false" data-tab="choices">Every choice</button>
+  <button type="button" role="tab" aria-selected="false" data-tab="camera">Camera</button>
+</div>
+<main>
+  <!-- ===================== DRAW ===================== -->
+  <section class="view" id="v-draw">
+    <div class="cols">
+      <div>
+        <div class="box"><h2>Frames</h2>
+          <ul id="frames" role="listbox" aria-label="Frames"></ul>
+          <div class="row"><button id="fAdd" type="button">New</button><button id="fDup" type="button">Copy</button>
+            <button id="fDel" type="button">Delete</button><button id="fRen" type="button">Rename</button></div>
+          <div class="row"><button id="fUp" type="button" title="Move up the list">▲</button><button id="fDown" type="button" title="Move down the list">▼</button>
+            <button id="fMirror" type="button" title="Make this frame a mirror of another">Mirror of…</button></div>
+          <p class="hint">[ and ] step through frames.</p>
+        </div>
+      </div>
+      <div class="editorWrap">
+        <div class="row">
+          <button type="button" data-tool="pen" aria-pressed="true" title="B">Pen</button>
+          <button type="button" data-tool="erase" aria-pressed="false" title="E (or right-click)">Eraser</button>
+          <button type="button" data-tool="fill" aria-pressed="false" title="G">Fill</button>
+          <button type="button" data-tool="pick" aria-pressed="false" title="I">Pick colour</button>
+          <span style="width:12px"></span>
+          <button id="undo" type="button" title="Ctrl+Z">Undo</button><button id="redo" type="button" title="Ctrl+Y">Redo</button>
+        </div>
+        <canvas id="ed" width="400" height="450" aria-label="The frame being drawn: click to paint"></canvas>
+        <div class="row">
+          <label><input id="onion" type="checkbox"> onion skin:</label> <select id="onionOf"></select>
+          <label><input id="grid" type="checkbox" checked> grid</label>
+          <span style="width:12px"></span>
+          shift <button type="button" data-shift="-1,0">←</button><button type="button" data-shift="1,0">→</button>
+          <button type="button" data-shift="0,-1">↑</button><button type="button" data-shift="0,1">↓</button>
+          <button id="flip" type="button">Flip</button><button id="clear" type="button">Clear</button>
+        </div>
+        <p class="hint" id="edNote"></p>
+      </div>
+      <div>
+        <div class="box"><h2>Colours</h2>
+          <p class="hint">Each slot is one letter in the drawing. Click a letter to paint with it; a slot with more than one colour is a choice the kid makes (click a colour to preview it).</p>
+          <div id="slots"></div>
+          <div class="row"><button id="slotAdd" type="button">New slot</button><button id="slotDel" type="button">Delete slot</button></div>
+        </div>
+        <div class="box anims"><h2>Walk</h2>
+          <canvas id="walk" width="280" height="120"></canvas>
+          <div class="slider"><span>frames a second</span><input id="fps" type="range" min="1" max="16" value="6"><output id="fpsOut"></output></div>
+          <div class="slider"><span>size</span><input id="wscale" type="range" min="1" max="6" value="3"><output id="wscaleOut"></output></div>
+          <div class="row"><label>background <select id="wbg"><option value="paper">paper</option><option value="check">see-through</option><option value="dark">dark</option></select></label></div>
+          <div id="anims"></div>
+          <div class="row"><button id="animAdd" type="button">New walk</button></div>
+          <p class="hint">Frame names in order, separated by commas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EVERY CHOICE ===================== -->
+  <section class="view" id="v-choices" hidden>
+    <div class="row">
+      <label>frame <select id="vFrame"></select></label>
+      <label>down the side <select id="vRows"></select></label>
+      <label>across the top <select id="vCols"></select></label>
+      <label>size <input id="vScale" type="number" min="1" max="8" value="4"></label>
+    </div>
+    <p class="hint">Every combination of two choices; the others stay as picked on the Draw tab. Check that each one reads: hair against skin, the notebook against the top.</p>
+    <div id="variants"></div>
+  </section>
+
+  <!-- ===================== CAMERA ===================== -->
+  <section class="view" id="v-camera" hidden>
+    <div class="camcols">
+      <div>
+        <div class="stage" id="stage"><div class="plane" id="plane">
+          <img class="geo" id="geo" src="../../web/guide/art/notebook/map-owner.jpg" alt="The map">
+          <svg id="routeSvg"><path id="routePath"/></svg>
+        </div></div>
+        <div class="row" style="margin-top:8px">
+          <button id="play" type="button" aria-pressed="true">Walking</button>
+          <label>leg <select id="leg"></select></label>
+          <label>where on the leg <input id="scrub" type="range" min="0" max="1000" value="0" style="width:220px"></label>
+          <label><input id="follow" type="checkbox" checked> camera follows</label>
+        </div>
+      </div>
+      <div>
+        <div class="box"><h2>Camera</h2><div id="camSliders"></div></div>
+        <div class="box"><h2>Val</h2>
+          <div class="row"><label>picture <input id="valFile" type="file" accept="image/*"></label></div>
+          <p class="hint">Default: web/guide/art/val/v1-above-rear.png.</p>
+        </div>
+        <div class="box"><h2>Preset</h2>
+          <textarea id="preset" rows="9" readonly></textarea>
+          <div class="row"><button id="copyPreset" type="button">Copy</button><button id="camReset" type="button">Defaults</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../../web/guide/content/opening.js"></script>
+<script src="default_project.js"></script>
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const STORE = 'spritelab-project';
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+
+  // ---------- the project ----------
+  let project = null;
+  try { project = JSON.parse(localStorage.getItem(STORE)); } catch (e) { project = null; }
+  if (!project || !project.sprites || !project.sprites.length) { project = clone(window.SPRITELAB_DEFAULT); }
+  let si = 0, fi = 0, slotSel = 'K', tool = 'pen';
+  const S = () => project.sprites[si];
+  const F = () => S().frames[fi];
+  function save() { localStorage.setItem(STORE, JSON.stringify(project)); }
+
+  // ---------- drawing a frame to pixels ----------
+  function paletteOf(sp) {
+    const p = {};
+    sp.slots.forEach((s) => { p[s.key] = s.colors[Math.min(s.pick || 0, s.colors.length - 1)]; });
+    return p;
+  }
+  function frameByName(sp, name) { return sp.frames.find((f) => f.name === name); }
+  // the rows a frame shows (a mirror shows its source flipped)
+  function rowsOf(sp, f, depth) {
+    if (!f) { return []; }
+    if (f.mirrorOf) {
+      if ((depth || 0) > 4) { return []; }
+      const src = rowsOf(sp, frameByName(sp, f.mirrorOf), (depth || 0) + 1);
+      return src.map((r) => r.padEnd(sp.w, '.').split('').reverse().join(''));
+    }
+    return f.rows;
+  }
+  function render(sp, f, px, pal) {
+    const c = document.createElement('canvas'); c.width = sp.w * px; c.height = sp.h * px;
+    drawInto(c.getContext('2d'), sp, f, px, pal || paletteOf(sp), 0, 0);
+    return c;
+  }
+  function drawInto(g, sp, f, px, pal, ox, oy) {
+    rowsOf(sp, f).forEach((r, y) => {
+      for (let x = 0; x < sp.w; x++) {
+        const ch = r[x] || '.';
+        if (ch !== '.' && pal[ch]) { g.fillStyle = pal[ch]; g.fillRect(ox + x * px, oy + y * px, px, px); }
+      }
+    });
+  }
+
+  // ---------- header: sprites ----------
+  function fillSprites() {
+    $('spriteSel').innerHTML = project.sprites.map((s, i) => `<option value="${i}"${i === si ? ' selected' : ''}>${s.name}</option>`).join('');
+    $('sw').value = S().w; $('sh').value = S().h;
+  }
+  $('spriteSel').onchange = () => { si = +$('spriteSel').value; fi = 0; slotSel = (S().slots[0] || {}).key; refresh(); };
+  $('newSprite').onclick = () => {
+    const name = prompt('Name of the new sprite?', 'creature'); if (!name) { return; }
+    project.sprites.push({ name, w: 16, h: 16, slots: [{ key: 'K', name: 'outline', colors: ['#1c1612'], pick: 0 }],
+      frames: [{ name: 'down-a', rows: Array(16).fill('.'.repeat(16)) }], anims: { down: ['down-a'] } });
+    si = project.sprites.length - 1; fi = 0; slotSel = 'K'; changed();
+  };
+  $('renameSprite').onclick = () => { const n = prompt('New name?', S().name); if (n) { S().name = n; changed(); } };
+  function resize() {
+    const w = Math.max(4, Math.min(64, +$('sw').value || S().w)), h = Math.max(4, Math.min(64, +$('sh').value || S().h));
+    S().frames.forEach((f) => {
+      if (f.rows) {
+        f.rows = f.rows.slice(0, h).map((r) => r.padEnd(w, '.').slice(0, w));
+        while (f.rows.length < h) { f.rows.push('.'.repeat(w)); }
+      }
+    });
+    S().w = w; S().h = h; changed();
+  }
+  $('sw').onchange = resize; $('sh').onchange = resize;
+
+  // save, load, export
+  function download(name, data, type) {
+    const a = document.createElement('a');
+    a.href = data instanceof Blob ? URL.createObjectURL(data) : URL.createObjectURL(new Blob([data], { type }));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+  $('save').onclick = () => download('spritelab_project.json', JSON.stringify(project, null, 1), 'application/json');
+  $('loadBtn').onclick = () => $('load').click();
+  $('load').onchange = async () => {
+    const file = $('load').files[0]; if (!file) { return; }
+    try {
+      const p = JSON.parse(await file.text());
+      if (!p.sprites || !p.sprites.length) { throw new Error('no sprites'); }
+      project = p; si = 0; fi = 0; slotSel = (S().slots[0] || {}).key; undoStack.length = 0; redoStack.length = 0; changed(); loadCamera();
+    } catch (e) { alert('That file is not a sprite lab project: ' + e.message); }
+    $('load').value = '';
+  };
+  $('reset').onclick = () => {
+    if (!confirm('Start over from the mock-up\'s explorer? Your work in this browser is replaced (save it first if you want it).')) { return; }
+    project = clone(window.SPRITELAB_DEFAULT); si = 0; fi = 0; slotSel = 'K'; changed(); loadCamera();
+  };
+  // the sheet: every frame of the sprite, as picked, in one PNG; the frame list beside it
+  $('exportSheet').onclick = () => {
+    const sp = S(), pxs = prompt('Pixels per sprite pixel in the sheet? (1 = actual size)', '1');
+    const px = Math.max(1, Math.min(16, parseInt(pxs, 10) || 1));
+    const cols = Math.min(sp.frames.length, 6), rows = Math.ceil(sp.frames.length / cols);
+    const c = document.createElement('canvas'); c.width = cols * sp.w * px; c.height = rows * sp.h * px;
+    const g = c.getContext('2d'), pal = paletteOf(sp), meta = { image: sp.name + '_sheet.png', frameW: sp.w * px, frameH: sp.h * px, scale: px, frames: {}, anims: sp.anims, colors: {} };
+    sp.slots.forEach((s) => { meta.colors[s.name] = pal[s.key]; });
+    sp.frames.forEach((f, i) => {
+      const x = (i % cols) * sp.w * px, y = Math.floor(i / cols) * sp.h * px;
+      drawInto(g, sp, f, px, pal, x, y); meta.frames[f.name] = { x, y, w: sp.w * px, h: sp.h * px };
+    });
+    c.toBlob((b) => { download(sp.name + '_sheet.png', b); download(sp.name + '_sheet.json', JSON.stringify(meta, null, 1), 'application/json'); });
+  };
+
+  // ---------- tabs ----------
+  document.querySelectorAll('[data-tab]').forEach((b) => {
+    b.onclick = () => {
+      document.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-selected', x === b));
+      document.querySelectorAll('.view').forEach((v) => { v.hidden = v.id !== 'v-' + b.dataset.tab; });
+      if (b.dataset.tab === 'choices') { fillVariants(); }
+      if (b.dataset.tab === 'camera') { camLayout(); }
+    };
+  });
+
+  // ---------- frames list ----------
+  function fillFrames() {
+    const sp = S(), ul = $('frames');
+    ul.innerHTML = '';
+    sp.frames.forEach((f, i) => {
+      const li = document.createElement('li'); li.setAttribute('role', 'option'); li.setAttribute('aria-selected', i === fi);
+      const cv = render(sp, f, 2); cv.style.width = sp.w * 2 + 'px';
+      li.appendChild(cv);
+      const span = document.createElement('span'); span.innerHTML = f.name + (f.mirrorOf ? `<br><span class="m">mirror of ${f.mirrorOf}</span>` : '');
+      li.appendChild(span);
+      li.onclick = () => { fi = i; refreshDraw(); };
+      ul.appendChild(li);
+    });
+    const opts = sp.frames.map((f) => `<option>${f.name}</option>`).join('');
+    const keep = $('onionOf').value;
+    $('onionOf').innerHTML = '<option value="">(the one above)</option>' + opts;
+    $('onionOf').value = keep && frameByName(sp, keep) ? keep : '';
+  }
+  function uniqueName(base) {
+    let n = base, k = 2;
+    while (frameByName(S(), n)) { n = base + '-' + k++; }
+    return n;
+  }
+  $('fAdd').onclick = () => { S().frames.splice(fi + 1, 0, { name: uniqueName('new'), rows: Array(S().h).fill('.'.repeat(S().w)) }); fi++; changed(); };
+  $('fDup').onclick = () => { const f = F(); S().frames.splice(fi + 1, 0, { name: uniqueName(f.name + '-copy'), rows: rowsOf(S(), f).slice() }); fi++; changed(); };
+  $('fDel').onclick = () => {
+    if (S().frames.length < 2) { return; }
+    const name = F().name;
+    if (!confirm('Delete frame ' + name + '?')) { return; }
+    S().frames.splice(fi, 1); fi = Math.max(0, fi - 1);
+    S().frames.forEach((f) => { if (f.mirrorOf === name) { f.rows = []; delete f.mirrorOf; f.rows = Array(S().h).fill('.'.repeat(S().w)); } });
+    changed();
+  };
+  $('fRen').onclick = () => {
+    const old = F().name, n = prompt('New name for ' + old + '?', old);
+    if (!n || n === old) { return; }
+    if (frameByName(S(), n)) { alert('There is already a frame called ' + n); return; }
+    F().name = n;
+    S().frames.forEach((f) => { if (f.mirrorOf === old) { f.mirrorOf = n; } });
+    Object.values(S().anims).forEach((a) => a.forEach((x, i) => { if (x === old) { a[i] = n; } }));
+    changed();
+  };
+  function move(d) { const j = fi + d, fr = S().frames; if (j < 0 || j >= fr.length) { return; } [fr[fi], fr[j]] = [fr[j], fr[fi]]; fi = j; changed(); }
+  $('fUp').onclick = () => move(-1); $('fDown').onclick = () => move(1);
+  $('fMirror').onclick = () => {
+    const n = prompt('Make ' + F().name + ' a mirror of which frame? (empty: stop mirroring and draw it yourself)', F().mirrorOf || '');
+    if (n === null) { return; }
+    if (n === '') { if (F().mirrorOf) { F().rows = rowsOf(S(), F()).slice(); delete F().mirrorOf; changed(); } return; }
+    if (!frameByName(S(), n) || n === F().name) { alert('No frame called ' + n); return; }
+    F().mirrorOf = n; delete F().rows; changed();
+  };
+
+  // ---------- the editor ----------
+  const ed = $('ed'), eg = ed.getContext('2d');
+  let cell = 24;
+  const undoStack = [], redoStack = [];
+  function snapshot() { return JSON.stringify({ si, fi, rows: F().rows }); }
+  function pushUndo() { undoStack.push(snapshot()); if (undoStack.length > 200) { undoStack.shift(); } redoStack.length = 0; }
+  function restore(from, to) {
+    const s = from.pop(); if (!s) { return; }
+    const o = JSON.parse(s); si = o.si; fi = o.fi;
+    to.push(snapshot()); F().rows = o.rows; changed();
+  }
+  $('undo').onclick = () => restore(undoStack, redoStack);
+  $('redo').onclick = () => restore(redoStack, undoStack);
+
+  function drawEditor() {
+    const sp = S(), f = F();
+    cell = Math.max(6, Math.floor(Math.min(460 / sp.w, 520 / sp.h)));
+    ed.width = sp.w * cell; ed.height = sp.h * cell;
+    for (let y = 0; y < sp.h; y++) {
+      for (let x = 0; x < sp.w; x++) { eg.fillStyle = (x + y) % 2 ? '#e4dccb' : '#ece5d6'; eg.fillRect(x * cell, y * cell, cell, cell); }
+    }
+    if ($('onion').checked) {
+      const of = $('onionOf').value ? frameByName(sp, $('onionOf').value) : sp.frames[fi - 1];
+      if (of && of !== f) { eg.globalAlpha = 0.28; drawInto(eg, sp, of, cell, paletteOf(sp), 0, 0); eg.globalAlpha = 1; }
+    }
+    drawInto(eg, sp, f, cell, paletteOf(sp), 0, 0);
+    if (f.mirrorOf) { eg.fillStyle = 'rgba(243,236,220,.35)'; eg.fillRect(0, 0, ed.width, ed.height); }
+    if ($('grid').checked) {
+      eg.strokeStyle = 'rgba(0,0,0,.12)'; eg.lineWidth = 1; eg.beginPath();
+      for (let x = 1; x < sp.w; x++) { eg.moveTo(x * cell + 0.5, 0); eg.lineTo(x * cell + 0.5, ed.height); }
+      for (let y = 1; y < sp.h; y++) { eg.moveTo(0, y * cell + 0.5); eg.lineTo(ed.width, y * cell + 0.5); }
+      eg.stroke();
+      eg.strokeStyle = 'rgba(31,95,168,.35)'; eg.beginPath(); eg.moveTo(ed.width / 2 + 0.5, 0); eg.lineTo(ed.width / 2 + 0.5, ed.height); eg.stroke();
+    }
+    $('edNote').textContent = f.mirrorOf ? `${f.name} is drawn as ${f.mirrorOf} flipped. To draw it yourself, use "Mirror of…" and leave it empty.`
+      : `${f.name}: ${sp.w} × ${sp.h}. Right-click erases. Painting with: ${slotSel} (${(sp.slots.find((s) => s.key === slotSel) || {}).name || '?'}).`;
+  }
+  function setPx(x, y, ch) {
+    const r = F().rows[y]; if (r === undefined || x < 0 || x >= S().w) { return false; }
+    const row = r.padEnd(S().w, '.');
+    if (row[x] === ch) { return false; }
+    F().rows[y] = row.slice(0, x) + ch + row.slice(x + 1); return true;
+  }
+  function fill(x, y, ch) {
+    const sp = S(), rows = F().rows.map((r) => r.padEnd(sp.w, '.').split('')), from = rows[y][x];
+    if (from === ch) { return; }
+    const todo = [[x, y]];
+    while (todo.length) {
+      const [a, b] = todo.pop();
+      if (a < 0 || b < 0 || a >= sp.w || b >= sp.h || rows[b][a] !== from) { continue; }
+      rows[b][a] = ch; todo.push([a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]);
+    }
+    F().rows = rows.map((r) => r.join(''));
+  }
+  let painting = null;
+  function cellAt(e) {
+    const r = ed.getBoundingClientRect();
+    return [Math.floor((e.clientX - r.left) / r.width * S().w), Math.floor((e.clientY - r.top) / r.height * S().h)];
+  }
+  ed.addEventListener('contextmenu', (e) => e.preventDefault());
+  ed.addEventListener('pointerdown', (e) => {
+    if (F().mirrorOf) { return; }
+    const [x, y] = cellAt(e), t = e.button === 2 ? 'erase' : tool;
+    if (t === 'pick') {
+      const ch = (F().rows[y] || '')[x];
+      if (ch && ch !== '.') { slotSel = ch; refreshDraw(); }
+      return;
+    }
+    pushUndo();
+    if (t === 'fill') { fill(x, y, slotSel); changed(); return; }
+    painting = t === 'erase' ? '.' : slotSel;
+    ed.setPointerCapture(e.pointerId);
+    if (setPx(x, y, painting)) { drawEditor(); }
+  });
+  ed.addEventListener('pointermove', (e) => {
+    if (painting === null) { return; }
+    const [x, y] = cellAt(e);
+    if (setPx(x, y, painting)) { drawEditor(); }
+  });
+  ed.addEventListener('pointerup', () => { if (painting !== null) { painting = null; changed(); } });
+  document.querySelectorAll('[data-tool]').forEach((b) => { b.onclick = () => setTool(b.dataset.tool); });
+  function setTool(t) { tool = t; document.querySelectorAll('[data-tool]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tool === t)); }
+  document.querySelectorAll('[data-shift]').forEach((b) => {
+    b.onclick = () => {
+      if (F().mirrorOf) { return; }
+      const [dx, dy] = b.dataset.shift.split(',').map(Number), sp = S(), old = F().rows.map((r) => r.padEnd(sp.w, '.'));
+      pushUndo();
+      F().rows = old.map((r, y) => {
+        const src = old[y - dy] || '.'.repeat(sp.w);
+        let out = '';
+        for (let x = 0; x < sp.w; x++) { out += src[x - dx] || '.'; }
+        return out;
+      });
+      changed();
+    };
+  });
+  $('flip').onclick = () => { if (F().mirrorOf) { return; } pushUndo(); F().rows = F().rows.map((r) => r.padEnd(S().w, '.').split('').reverse().join('')); changed(); };
+  $('clear').onclick = () => { if (F().mirrorOf) { return; } pushUndo(); F().rows = Array(S().h).fill('.'.repeat(S().w)); changed(); };
+  $('onion').onchange = drawEditor; $('onionOf').onchange = drawEditor; $('grid').onchange = drawEditor;
+  addEventListener('keydown', (e) => {
+    if (e.target.matches('input,textarea,select')) { return; }
+    const k = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); restore(undoStack, redoStack); return; }
+    if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); restore(redoStack, undoStack); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) { return; }
+    if (k === 'b') { setTool('pen'); } else if (k === 'e') { setTool('erase'); } else if (k === 'g') { setTool('fill'); } else if (k === 'i') { setTool('pick'); }
+    else if (k === '[') { fi = Math.max(0, fi - 1); refreshDraw(); } else if (k === ']') { fi = Math.min(S().frames.length - 1, fi + 1); refreshDraw(); }
+  });
+
+  // ---------- colour slots ----------
+  function fillSlots() {
+    const box = $('slots'); box.innerHTML = '';
+    S().slots.forEach((s) => {
+      const d = document.createElement('div'); d.className = 'slot'; d.setAttribute('aria-selected', s.key === slotSel);
+      const key = document.createElement('span'); key.className = 'key'; key.textContent = s.key; key.title = 'Paint with this';
+      key.style.background = s.colors[s.pick || 0]; key.style.color = lum(s.colors[s.pick || 0]) > 0.5 ? '#000' : '#fff';
+      key.onclick = () => { slotSel = s.key; refreshDraw(); };
+      const name = document.createElement('input'); name.type = 'text'; name.value = s.name; name.setAttribute('aria-label', 'Name of slot ' + s.key);
+      name.onchange = () => { s.name = name.value; changed(); };
+      const chips = document.createElement('div'); chips.className = 'chips';
+      s.colors.forEach((c, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.style.background = c;
+        b.setAttribute('aria-pressed', (s.pick || 0) === i); b.title = 'Preview ' + c + ' (double-click to remove)';
+        b.onclick = () => { s.pick = i; slotSel = s.key; changed(); };
+        b.ondblclick = () => { if (s.colors.length > 1) { s.colors.splice(i, 1); s.pick = 0; changed(); } };
+        chips.appendChild(b);
+      });
+      const edit = document.createElement('input'); edit.type = 'color'; edit.value = s.colors[s.pick || 0]; edit.title = 'Change this colour';
+      edit.oninput = () => { s.colors[s.pick || 0] = edit.value; refreshLight(); };
+      edit.onchange = () => changed();
+      const add = document.createElement('button'); add.type = 'button'; add.textContent = '+'; add.title = 'Add a colour (makes this slot a choice)';
+      add.onclick = () => { s.colors.push(s.colors[s.pick || 0]); s.pick = s.colors.length - 1; changed(); };
+      chips.append(edit, add);
+      d.append(key, name, chips); box.appendChild(d);
+    });
+  }
+  function lum(hex) { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11) / 255; }
+  $('slotAdd').onclick = () => {
+    const k = (prompt('Letter for the new slot? (one letter or digit, not ".")', '') || '').trim().slice(0, 1);
+    if (!k || k === '.') { return; }
+    if (S().slots.some((s) => s.key === k)) { alert('Slot ' + k + ' already exists'); return; }
+    S().slots.push({ key: k, name: 'new colour', colors: ['#888888'], pick: 0 }); slotSel = k; changed();
+  };
+  $('slotDel').onclick = () => {
+    const s = S().slots.find((x) => x.key === slotSel); if (!s) { return; }
+    if (!confirm(`Delete slot ${s.key} (${s.name})? Pixels painted with it stay in the drawing but show see-through.`)) { return; }
+    S().slots = S().slots.filter((x) => x !== s); slotSel = (S().slots[0] || {}).key; changed();
+  };
+
+  // ---------- walk preview ----------
+  function fillAnims() {
+    const box = $('anims'); box.innerHTML = '';
+    Object.entries(S().anims).forEach(([name, list]) => {
+      const d = document.createElement('div'); d.className = 'a';
+      d.innerHTML = `<span>${name}</span>`;
+      const inp = document.createElement('input'); inp.type = 'text'; inp.value = list.join(', '); inp.setAttribute('aria-label', 'Frames of ' + name);
+      inp.onchange = () => {
+        const v = inp.value.split(',').map((x) => x.trim()).filter(Boolean);
+        if (!v.length) { delete S().anims[name]; } else { S().anims[name] = v; }
+        changed();
+      };
+      d.appendChild(inp); box.appendChild(d);
+    });
+  }
+  $('animAdd').onclick = () => { const n = prompt('Name of the walk (down, up, left, right are used by the camera)?', ''); if (n) { S().anims[n] = [F().name]; changed(); } };
+  let walkCache = {};
+  function buildWalkCache() { walkCache = {}; const sp = S(), pal = paletteOf(sp); sp.frames.forEach((f) => { walkCache[f.name] = render(sp, f, 1, pal); }); }
+  function drawWalk(t) {
+    const cv = $('walk'), g = cv.getContext('2d'), sp = S(), sc = +$('wscale').value, fps = +$('fps').value;
+    const names = Object.keys(sp.anims), gap = 8;
+    cv.width = Math.max(280, names.length * (sp.w * sc + gap) + gap); cv.height = sp.h * sc + 24;
+    const bg = $('wbg').value;
+    if (bg === 'check') {
+      for (let y = 0; y < cv.height; y += 8) { for (let x = 0; x < cv.width; x += 8) { g.fillStyle = ((x + y) / 8) % 2 ? '#ddd' : '#fff'; g.fillRect(x, y, 8, 8); } }
+    } else { g.fillStyle = bg === 'dark' ? '#2a2420' : '#efe6d2'; g.fillRect(0, 0, cv.width, cv.height); }
+    g.imageSmoothingEnabled = false;
+    names.forEach((n, i) => {
+      const list = sp.anims[n], f = walkCache[list[Math.floor(t * fps) % list.length]];
+      const x = gap + i * (sp.w * sc + gap);
+      if (f) { g.drawImage(f, x, 4, sp.w * sc, sp.h * sc); }
+      g.fillStyle = bg === 'dark' ? '#efe6d2' : '#6b6058'; g.font = '11px system-ui'; g.fillText(n, x, cv.height - 5);
+    });
+    $('fpsOut').textContent = fps; $('wscaleOut').textContent = sc + '×';
+  }
+
+  // ---------- every choice ----------
+  function choiceSlots() { return S().slots.filter((s) => s.colors.length > 1); }
+  function fillVariantControls() {
+    const sp = S(), ch = choiceSlots();
+    const keepF = $('vFrame').value, keepR = $('vRows').value, keepC = $('vCols').value;
+    $('vFrame').innerHTML = sp.frames.map((f) => `<option>${f.name}</option>`).join('');
+    const opt = '<option value="">(none)</option>' + ch.map((s) => `<option value="${s.key}">${s.name}</option>`).join('');
+    $('vRows').innerHTML = opt; $('vCols').innerHTML = opt;
+    $('vFrame').value = frameByName(sp, keepF) ? keepF : F().name;
+    $('vRows').value = ch.some((s) => s.key === keepR) ? keepR : ((ch[0] || {}).key || '');
+    $('vCols').value = ch.some((s) => s.key === keepC) ? keepC : ((ch[1] || {}).key || '');
+  }
+  function fillVariants() {
+    fillVariantControls();
+    const sp = S(), f = frameByName(sp, $('vFrame').value) || F(), sc = Math.max(1, Math.min(8, +$('vScale').value || 4));
+    const rs = sp.slots.find((s) => s.key === $('vRows').value), cs = sp.slots.find((s) => s.key === $('vCols').value);
+    const rowsC = rs ? rs.colors : [null], colsC = cs ? cs.colors : [null];
+    const box = $('variants'); box.innerHTML = '';
+    box.style.gridTemplateColumns = `90px repeat(${colsC.length}, ${sp.w * sc}px)`;
+    const head = (t) => { const s = document.createElement('span'); s.className = 'h'; s.textContent = t; return s; };
+    box.appendChild(head(''));
+    colsC.forEach((c, j) => box.appendChild(head(cs ? `${cs.name} ${j + 1}` : '')));
+    rowsC.forEach((rc, i) => {
+      box.appendChild(head(rs ? `${rs.name} ${i + 1}` : ''));
+      colsC.forEach((cc) => {
+        const pal = paletteOf(sp);
+        if (rs) { pal[rs.key] = rc; }
+        if (cs) { pal[cs.key] = cc; }
+        const cv = render(sp, f, sc, pal); box.appendChild(cv);
+      });
+    });
+  }
+  ['vFrame', 'vRows', 'vCols', 'vScale'].forEach((id) => { $(id).onchange = fillVariants; });
+
+  // ---------- the camera stage ----------
+  const CAMERA_DEFAULTS = { tilt: 50, zoom: 2.8, perspective: 900, exH: 29, valW: 13, valH: 32, behind: 40, side: 16, speed: 60, offsetX: 0, offsetY: 0 };
+  const CAM_SLIDERS = [
+    ['tilt', 'tilt (deg)', 0, 75, 1], ['zoom', 'zoom', 0.5, 6, 0.1], ['perspective', 'perspective (px)', 300, 2500, 50],
+    ['exH', 'explorer height', 8, 80, 1], ['valW', 'Val width', 4, 60, 1], ['valH', 'Val height', 8, 100, 1],
+    ['behind', 'Val behind', 0, 120, 1], ['side', 'Val to the side', -40, 40, 1], ['speed', 'walk (map px/s)', 5, 200, 5],
+    ['offsetX', 'look ahead x', -300, 300, 5], ['offsetY', 'look ahead y', -300, 300, 5]
+  ];
+  let cam = {};
+  function loadCamera() { cam = Object.assign({}, CAMERA_DEFAULTS, project.camera || {}); fillCamSliders(); }
+  function fillCamSliders() {
+    const box = $('camSliders'); box.innerHTML = '';
+    CAM_SLIDERS.forEach(([k, label, lo, hi, step]) => {
+      const d = document.createElement('div'); d.className = 'slider';
+      d.innerHTML = `<span>${label}</span><input type="range" min="${lo}" max="${hi}" step="${step}" value="${cam[k]}" aria-label="${label}"><output>${cam[k]}</output>`;
+      const inp = d.querySelector('input'), out = d.querySelector('output');
+      inp.oninput = () => { cam[k] = +inp.value; out.textContent = cam[k]; project.camera = Object.assign({}, cam); save(); showPreset(); };
+      box.appendChild(d);
+    });
+    showPreset();
+  }
+  function showPreset() { $('preset').value = JSON.stringify(Object.assign({ leg: $('leg').value }, cam), null, 1); }
+  $('copyPreset').onclick = async () => { try { await navigator.clipboard.writeText($('preset').value); } catch (e) { $('preset').select(); document.execCommand('copy'); } };
+  $('camReset').onclick = () => { project.camera = null; save(); loadCamera(); };
+
+  const stops = ((window.GUIDE || {}).map || {}).stops || [];
+  const legs = stops.filter((s) => s.route);
+  $('leg').innerHTML = legs.map((s) => `<option value="${s.id}">to ${s.n}: ${s.name}</option>`).join('');
+  $('leg').value = legs.some((s) => s.id === 'v5') ? 'v5' : (legs[0] || {}).id;
+  const plane = $('plane'), stage = $('stage'), geo = $('geo'), path = $('routePath');
+  let MW = 917, MH = 632, LEN = 1, dist = 0;
+  function setLeg() {
+    const leg = legs.find((s) => s.id === $('leg').value);
+    path.setAttribute('d', leg ? 'M' + leg.route.map((p) => p.join(' ')).join(' L') : 'M0 0');
+    LEN = Math.max(1, path.getTotalLength()); dist = 0; showPreset();
+  }
+  $('leg').onchange = setLeg;
+  geo.onload = () => { MW = geo.naturalWidth; MH = geo.naturalHeight; plane.style.width = MW + 'px'; plane.style.height = MH + 'px'; stage.style.aspectRatio = MW + '/' + MH; };
+  if (geo.complete && geo.naturalWidth) { geo.onload(); }
+  function upright(html) { const el = document.createElement('div'); el.className = 'up'; el.innerHTML = '<div class="shadow"></div>' + html; plane.appendChild(el); return el; }
+  const exEl = upright('<canvas></canvas>'), exCv = exEl.querySelector('canvas');
+  const valEl = upright('<img alt="Val" src="../../web/guide/art/val/v1-above-rear.png">');
+  $('valFile').onchange = () => { const f = $('valFile').files[0]; if (f) { valEl.querySelector('img').src = URL.createObjectURL(f); } };
+  let playing = true;
+  $('play').onclick = () => { playing = !playing; $('play').setAttribute('aria-pressed', playing); $('play').textContent = playing ? 'Walking' : 'Stopped'; };
+  $('scrub').oninput = () => { dist = +$('scrub').value / 1000 * LEN; };
+  function at(d) {
+    const t = Math.max(0, Math.min(LEN, d));
+    const a = path.getPointAtLength(t), b = path.getPointAtLength(Math.min(LEN, t + 3)), c = path.getPointAtLength(Math.max(0, t - 3));
+    return [a.x, a.y, Math.atan2(b.y - c.y, b.x - c.x)];
+  }
+  function dirOf(h) {
+    const deg = h * 180 / Math.PI;
+    if (deg > -135 && deg < -45) { return 'up'; }
+    if (deg >= 45 && deg <= 135) { return 'down'; }
+    return Math.abs(deg) < 90 ? 'right' : 'left';
+  }
+  function camLayout() { /* sizes are read each frame */ }
+  function drawCamera(t, dt) {
+    if ($('v-camera').hidden) { return; }
+    if (playing) { dist += cam.speed * dt; if (dist > LEN + 60) { dist = 0; } $('scrub').value = Math.round(Math.min(1, dist / LEN) * 1000); }
+    const sp = S(), [x, y, h] = at(dist), [vx, vy, vh] = at(dist - cam.behind);
+    const sw = stage.clientWidth, z = cam.zoom * sw / MW, sh = stage.clientHeight;
+    const lookX = $('follow').checked ? x + cam.offsetX : MW / 2, lookY = $('follow').checked ? y + cam.offsetY : MH / 2;
+    stage.style.perspective = cam.perspective + 'px';
+    plane.style.transformOrigin = `${lookX}px ${lookY}px`;
+    plane.style.transform = `translate(${sw / 2 - lookX}px, ${sh / 2 - lookY}px) rotateX(${cam.tilt}deg) scale3d(${z}, ${z}, ${z})`;
+    // the explorer, at its own pixel ratio
+    const exW = cam.exH * sp.w / sp.h;
+    Object.assign(exEl.style, { width: exW + 'px', height: cam.exH + 'px', left: (x - exW / 2) + 'px', top: (y - cam.exH) + 'px', transform: `rotateX(${-cam.tilt}deg)` });
+    const anim = sp.anims[dirOf(h)] || sp.anims.down || Object.values(sp.anims)[0] || [sp.frames[0].name];
+    const moving = playing && dist < LEN;
+    const fr = walkCache[anim[moving ? Math.floor(t * +$('fps').value) % anim.length : 0]];
+    if (fr) { exCv.width = fr.width; exCv.height = fr.height; exCv.getContext('2d').drawImage(fr, 0, 0); }
+    const px = vx - Math.sin(vh) * cam.side, py = vy + Math.cos(vh) * cam.side;
+    Object.assign(valEl.style, { width: cam.valW + 'px', height: cam.valH + 'px', left: (px - cam.valW / 2) + 'px', top: (py - cam.valH) + 'px', transform: `rotateX(${-cam.tilt}deg)` });
+    // nearer the viewer (lower on the map) draws in front
+    exEl.style.zIndex = Math.round(y); valEl.style.zIndex = Math.round(py);
+  }
+
+  // ---------- refresh ----------
+  function refreshLight() { buildWalkCache(); drawEditor(); }
+  function refreshDraw() { fillFrames(); fillSlots(); drawEditor(); }
+  function refresh() { fillSprites(); fillFrames(); fillSlots(); fillAnims(); buildWalkCache(); drawEditor(); if (!$('v-choices').hidden) { fillVariants(); } }
+  function changed() { save(); refresh(); }
+
+  let last = performance.now();
+  function loop(now) {
+    const t = now / 1000, dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (!$('v-draw').hidden) { drawWalk(t); }
+    drawCamera(t, dt);
+    requestAnimationFrame(loop);
+  }
+  fillSprites(); refresh(); loadCamera(); setLeg();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

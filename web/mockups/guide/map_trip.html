@@ -224,7 +224,7 @@ aside p{margin:0 0 10px;font-size:14px}
   function paint() {
     const sw = stage.clientWidth, sh = stage.clientHeight, z = cam.zoom * fit;
     plane.style.transformOrigin = `${cam.x}px ${cam.y}px`;
-    plane.style.transform = `translate(${sw / 2 - cam.x}px, ${sh / 2 - cam.y}px) rotateX(${cam.tilt}deg) scale(${z})`;
+    plane.style.transform = `translate(${sw / 2 - cam.x}px, ${sh / 2 - cam.y}px) rotateX(${cam.tilt}deg) scale3d(${z}, ${z}, ${z})`;
     // every upright thing turns back by the tilt, so it stands up off the map
     plane.querySelectorAll('.up').forEach((el) => { el.style.transform = `rotateX(${-cam.tilt}deg)`; });
     const [x, y] = at(walkers.ex.d), [vx, vy] = at(walkers.val.d);
