@@ -26,6 +26,26 @@ it), **Load project** opens one again, **Start over** goes back to the mock-up's
   side by side. The camera uses the walks named `down`, `up`, `left` and `right`.
 - **Size** (top bar) crops or pads every frame. **New sprite** starts another (a creature, Val).
 
+## Parts: hair styles (and later hats, glasses)
+
+The explorer's body is drawn once without hair; each **hair style** is drawn over it, once for
+each way the explorer faces (front, back, side; facing left is the right-facing drawing
+flipped), whatever the legs are doing. A style can have a part **in front** of the body and a
+part **behind** it: a ponytail seen from the front peeks out behind the head.
+
+- **Parts** (left, under Frames): click a style to show it everywhere (walk, camera, export).
+  New / Copy / Delete / Rename styles; **New part** starts another layer (a hat, glasses).
+- **Drawing on** (over the drawing): the body, or the picked style in front or behind. While
+  drawing a style the rest shows faintly; what you draw shows on every frame facing that way.
+- Starting styles, named by how they look so any kid can choose any of them: short, cropped,
+  long, ponytail, bunches, braids, bun, curly, headscarf. Hair bands (`R`) and the headscarf
+  (`F`) are colour choices of their own; the hair colour (`H`) goes with every style.
+- **Every choice** can put the styles down the side or across the top (say styles across,
+  hair colours down). **Export every style** writes one sheet: a row per style, a column per frame.
+
+Work saved in a browser before hair styles keeps its old explorer (a note says so):
+**Save project**, then **Start over**, to get the new one.
+
 ## Every choice
 
 Every combination of two choices (say skin down the side, hair across the top) for one frame,
@@ -40,6 +60,7 @@ anywhere. **Preset** is the settings as JSON, to copy into the map trip.
 
 ## Export sheet
 
-Downloads `<sprite>_sheet.png` (every frame, with the colours as picked, at the size you ask)
-and `<sprite>_sheet.json` (where each frame is in the sheet, the walks, the colours). To make
-one sheet per choice, pick the colours and export again.
+Downloads `<sprite>_sheet.png` (every frame, with the colours and styles as picked, at the size
+you ask) and `<sprite>_sheet.json` (where each frame is in the sheet, the walks, the colours,
+the styles). To make one sheet per colour choice, pick the colours and export again.
+**Export every style** does every style of the part shown in Parts, in one sheet.

@@ -41,6 +41,11 @@ main{background:var(--panel);margin:0 12px 12px;border-radius:0 10px 10px 10px;p
 #frames li[aria-selected=true]{background:var(--sel)}
 #frames canvas{image-rendering:pixelated;background:#e9e2d0;border-radius:3px}
 #frames .m{font-size:11px;color:var(--muted)}
+#styles{list-style:none;margin:4px 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#styles li{display:flex;flex-direction:column;align-items:center;font-size:11px;padding:3px;border-radius:6px;cursor:pointer}
+#styles li[aria-selected=true]{background:var(--sel)}
+#styles canvas{image-rendering:pixelated;background:#e9e2d0;border-radius:3px}
+.notice{background:var(--sel);color:var(--ink);border-radius:6px;padding:3px 8px;font-size:13px}
 .editorWrap{display:flex;flex-direction:column;align-items:center;gap:6px}
 #ed{image-rendering:pixelated;cursor:crosshair;box-shadow:0 2px 8px rgba(0,0,0,.25);touch-action:none}
 .slot{display:grid;grid-template-columns:26px 1fr;gap:4px 6px;align-items:center;padding:4px;border-radius:6px;border:2px solid transparent}
@@ -86,6 +91,7 @@ textarea{width:100%;font:12px ui-monospace,monospace;border:1px solid var(--line
   <button id="save" type="button">Save project</button>
   <label><button id="loadBtn" type="button">Load project</button><input id="load" type="file" accept=".json,application/json" hidden></label>
   <button id="exportSheet" type="button">Export sheet</button>
+  <button id="exportStyles" type="button">Export every style</button>
   <button id="reset" type="button">Start over</button>
 </header>
 <div class="tabs" role="tablist">
@@ -106,6 +112,13 @@ textarea{width:100%;font:12px ui-monospace,monospace;border:1px solid var(--line
             <button id="fMirror" type="button" title="Make this frame a mirror of another">Mirror of…</button></div>
           <p class="hint">[ and ] step through frames.</p>
         </div>
+        <div class="box"><h2>Parts</h2>
+          <p class="hint">Drawn over (or behind) the body, one drawing for each way the sprite faces. Click a style to show it; "drawing on" above picks what the pen draws.</p>
+          <div class="row"><select id="partSel" aria-label="Part"></select><button id="partAdd" type="button">New part</button></div>
+          <ul id="styles" role="listbox" aria-label="Styles"></ul>
+          <div class="row"><button id="stAdd" type="button">New</button><button id="stDup" type="button">Copy</button>
+            <button id="stDel" type="button">Delete</button><button id="stRen" type="button">Rename</button></div>
+        </div>
       </div>
       <div class="editorWrap">
         <div class="row">
@@ -116,6 +129,7 @@ textarea{width:100%;font:12px ui-monospace,monospace;border:1px solid var(--line
           <span style="width:12px"></span>
           <button id="undo" type="button" title="Ctrl+Z">Undo</button><button id="redo" type="button" title="Ctrl+Y">Redo</button>
         </div>
+        <div class="row"><label>drawing on <select id="target"></select></label></div>
         <canvas id="ed" width="400" height="450" aria-label="The frame being drawn: click to paint"></canvas>
         <div class="row">
           <label><input id="onion" type="checkbox"> onion skin:</label> <select id="onionOf"></select>
@@ -154,7 +168,7 @@ textarea{width:100%;font:12px ui-monospace,monospace;border:1px solid var(--line
       <label>across the top <select id="vCols"></select></label>
       <label>size <input id="vScale" type="number" min="1" max="8" value="4"></label>
     </div>
-    <p class="hint">Every combination of two choices; the others stay as picked on the Draw tab. Check that each one reads: hair against skin, the notebook against the top.</p>
+    <p class="hint">Every combination of two choices (a part's styles, or a slot's colours); the others stay as picked on the Draw tab. Check that each one reads: hair against skin, the notebook against the top. Try the frame facing up or right too.</p>
     <div id="variants"></div>
   </section>
 
@@ -201,6 +215,10 @@ textarea{width:100%;font:12px ui-monospace,monospace;border:1px solid var(--line
   let project = null;
   try { project = JSON.parse(localStorage.getItem(STORE)); } catch (e) { project = null; }
   if (!project || !project.sprites || !project.sprites.length) { project = clone(window.SPRITELAB_DEFAULT); }
+  // work kept from before hair styles: say a newer explorer is there, keep theirs
+  if ((project.version || 1) < window.SPRITELAB_DEFAULT.version) {
+    setTimeout(() => { const n = document.createElement('span'); n.className = 'notice'; n.textContent = 'Kept your work. The starting explorer now has hair styles: Save project, then Start over, to see them.'; document.querySelector('header .sp').before(n); }, 0);
+  }
   let si = 0, fi = 0, slotSel = 'K', tool = 'pen';
   const S = () => project.sprites[si];
   const F = () => S().frames[fi];
@@ -223,13 +241,42 @@ textarea{width:100%;font:12px ui-monospace,monospace;border:1px solid var(--line
     }
     return f.rows;
   }
-  function render(sp, f, px, pal) {
+  // a frame's view (which way it faces): its own, or the start of its name (down-a: down)
+  function viewOf(f) { return f.view || f.name.split('-')[0]; }
+  const flipRows = (rows) => rows.map((r) => r.split('').reverse().join(''));
+  // one layer ('front' or 'back') of a part's style for a view; left is right flipped
+  function layerOf(sp, style, view, layer) {
+    if (!style) { return null; }
+    if (view === 'left' && !(style.views.left && style.views.left[layer])) {
+      const r = style.views.right && style.views.right[layer];
+      return r ? flipRows(r.map((x) => x.padEnd(sp.w, '.'))) : null;
+    }
+    return (style.views[view] && style.views[view][layer]) || null;
+  }
+  // the picture a frame shows: each part's back layer, the body, each part's front layer
+  // (picks: { partIndex: styleIndex } to show other styles than the ones picked)
+  function compose(sp, f, picks, depth) {
+    if (!f) { return []; }
+    if (f.mirrorOf) {
+      if ((depth || 0) > 4) { return []; }
+      return flipRows(compose(sp, frameByName(sp, f.mirrorOf), picks, (depth || 0) + 1));
+    }
+    const grid = Array.from({ length: sp.h }, () => Array(sp.w).fill('.'));
+    const over = (rows) => { (rows || []).forEach((r, y) => { for (let x = 0; x < sp.w && y < sp.h; x++) { if (r[x] && r[x] !== '.') { grid[y][x] = r[x]; } } }); };
+    const styles = (sp.parts || []).map((pt, i) => pt.styles[picks && picks[i] !== undefined ? picks[i] : (pt.pick || 0)]);
+    styles.forEach((st) => over(layerOf(sp, st, viewOf(f), 'back')));
+    over(f.rows);
+    styles.forEach((st) => over(layerOf(sp, st, viewOf(f), 'front')));
+    return grid.map((r) => r.join(''));
+  }
+  function render(sp, f, px, pal, picks) {
     const c = document.createElement('canvas'); c.width = sp.w * px; c.height = sp.h * px;
-    drawInto(c.getContext('2d'), sp, f, px, pal || paletteOf(sp), 0, 0);
+    drawRows(c.getContext('2d'), sp, compose(sp, f, picks), px, pal || paletteOf(sp), 0, 0);
     return c;
   }
-  function drawInto(g, sp, f, px, pal, ox, oy) {
-    rowsOf(sp, f).forEach((r, y) => {
+  function drawInto(g, sp, f, px, pal, ox, oy, picks) { drawRows(g, sp, compose(sp, f, picks), px, pal, ox, oy); }
+  function drawRows(g, sp, rows, px, pal, ox, oy) {
+    rows.forEach((r, y) => {
       for (let x = 0; x < sp.w; x++) {
         const ch = r[x] || '.';
         if (ch !== '.' && pal[ch]) { g.fillStyle = pal[ch]; g.fillRect(ox + x * px, oy + y * px, px, px); }
@@ -258,6 +305,9 @@ textarea{width:100%;font:12px ui-monospace,monospace;border:1px solid var(--line
         while (f.rows.length < h) { f.rows.push('.'.repeat(w)); }
       }
     });
+    (S().parts || []).forEach((pt) => pt.styles.forEach((st) => Object.values(st.views).forEach((v) => {
+      Object.keys(v).forEach((k) => { v[k] = Array.from({ length: h }, (_, y) => (v[k][y] || '').padEnd(w, '.').slice(0, w)); });
+    })));
     S().w = w; S().h = h; changed();
   }
   $('sw').onchange = resize; $('sh').onchange = resize;
@@ -275,13 +325,14 @@ textarea{width:100%;font:12px ui-monospace,monospace;border:1px solid var(--line
     try {
       const p = JSON.parse(await file.text());
       if (!p.sprites || !p.sprites.length) { throw new Error('no sprites'); }
-      project = p; si = 0; fi = 0; slotSel = (S().slots[0] || {}).key; undoStack.length = 0; redoStack.length = 0; changed(); loadCamera();
+      project = p; si = 0; fi = 0; pi = 0; target = 'body'; slotSel = (S().slots[0] || {}).key; undoStack.length = 0; redoStack.length = 0; changed(); loadCamera();
     } catch (e) { alert('That file is not a sprite lab project: ' + e.message); }
     $('load').value = '';
   };
   $('reset').onclick = () => {
     if (!confirm('Start over from the mock-up\'s explorer? Your work in this browser is replaced (save it first if you want it).')) { return; }
-    project = clone(window.SPRITELAB_DEFAULT); si = 0; fi = 0; slotSel = 'K'; changed(); loadCamera();
+    project = clone(window.SPRITELAB_DEFAULT); si = 0; fi = 0; pi = 0; target = 'body'; slotSel = 'K'; changed(); loadCamera();
+    const n = document.querySelector('.notice'); if (n) { n.remove(); }
   };
   // the sheet: every frame of the sprite, as picked, in one PNG; the frame list beside it
   $('exportSheet').onclick = () => {
@@ -295,7 +346,22 @@ textarea{width:100%;font:12px ui-monospace,monospace;border:1px solid var(--line
       const x = (i % cols) * sp.w * px, y = Math.floor(i / cols) * sp.h * px;
       drawInto(g, sp, f, px, pal, x, y); meta.frames[f.name] = { x, y, w: sp.w * px, h: sp.h * px };
     });
+    sp.parts && sp.parts.forEach((pt) => { meta[pt.name] = pt.styles[pt.pick || 0].name; });
     c.toBlob((b) => { download(sp.name + '_sheet.png', b); download(sp.name + '_sheet.json', JSON.stringify(meta, null, 1), 'application/json'); });
+  };
+  // every style of the first part, each a row of the same frames: one sheet for the guide to pick from
+  $('exportStyles').onclick = () => {
+    const sp = S(), pt = (sp.parts || [])[pi];
+    if (!pt) { alert('This sprite has no parts.'); return; }
+    const px = Math.max(1, Math.min(16, parseInt(prompt('Pixels per sprite pixel? (1 = actual size)', '1'), 10) || 1));
+    const c = document.createElement('canvas'); c.width = sp.frames.length * sp.w * px; c.height = pt.styles.length * sp.h * px;
+    const g = c.getContext('2d'), pal = paletteOf(sp);
+    const meta = { image: `${sp.name}_${pt.name}_styles.png`, frameW: sp.w * px, frameH: sp.h * px, scale: px, part: pt.name,
+      styles: pt.styles.map((st) => st.name), frames: sp.frames.map((f) => f.name), anims: sp.anims, colors: {},
+      note: 'row = style, column = frame; colours as picked (other colour choices: export again)' };
+    sp.slots.forEach((s) => { meta.colors[s.name] = pal[s.key]; });
+    pt.styles.forEach((st, r) => sp.frames.forEach((f, k) => { const picks = {}; picks[pi] = r; drawInto(g, sp, f, px, pal, k * sp.w * px, r * sp.h * px, picks); }));
+    c.toBlob((b) => { download(meta.image, b); download(`${sp.name}_${pt.name}_styles.json`, JSON.stringify(meta, null, 1), 'application/json'); });
   };
 
   // ---------- tabs ----------
@@ -364,16 +430,45 @@ textarea{width:100%;font:12px ui-monospace,monospace;border:1px solid var(--line
   const ed = $('ed'), eg = ed.getContext('2d');
   let cell = 24;
   const undoStack = [], redoStack = [];
-  function snapshot() { return JSON.stringify({ si, fi, rows: F().rows }); }
+  function snapshot() { return JSON.stringify({ si, fi, sprite: S() }); }
   function pushUndo() { undoStack.push(snapshot()); if (undoStack.length > 200) { undoStack.shift(); } redoStack.length = 0; }
   function restore(from, to) {
     const s = from.pop(); if (!s) { return; }
     const o = JSON.parse(s); si = o.si; fi = o.fi;
-    to.push(snapshot()); F().rows = o.rows; changed();
+    to.push(snapshot()); project.sprites[si] = o.sprite; changed();
   }
   $('undo').onclick = () => restore(undoStack, redoStack);
   $('redo').onclick = () => restore(redoStack, undoStack);
 
+  // what the pen draws on: the body, or the picked style of a part, in front or behind
+  let target = 'body';
+  function partT() { const m = /^part:(\d+):(front|back)$/.exec(target); return m ? { pt: S().parts[+m[1]], layer: m[2] } : null; }
+  function locked() {
+    if (F().mirrorOf) { return `${F().name} is drawn as ${F().mirrorOf} flipped. To draw it yourself, use "Mirror of…" and leave it empty.`; }
+    const t = partT();
+    if (t && viewOf(F()) === 'left') { return `A ${t.pt.name} style facing left is its right-facing drawing flipped: draw it on a right frame.`; }
+    return '';
+  }
+  function tGet() {
+    const sp = S(), t = partT();
+    const rows = t ? (t.pt.styles[t.pt.pick || 0].views[viewOf(F())] || {})[t.layer] : F().rows;
+    return Array.from({ length: sp.h }, (_, y) => ((rows || [])[y] || '').padEnd(sp.w, '.').slice(0, sp.w));
+  }
+  function tSet(rows) {
+    const t = partT();
+    if (!t) { F().rows = rows; return; }
+    const st = t.pt.styles[t.pt.pick || 0], v = viewOf(F());
+    st.views[v] = st.views[v] || {};
+    if (rows.every((r) => /^\.*$/.test(r))) { delete st.views[v][t.layer]; } else { st.views[v][t.layer] = rows; }
+  }
+  function fillTargets() {
+    const keep = target, sel = $('target');
+    sel.innerHTML = '<option value="body">the body</option>' + (S().parts || []).map((pt, i) => {
+      const st = pt.styles[pt.pick || 0], n = st ? st.name : '';
+      return `<option value="part:${i}:front">${pt.name} (${n}): in front</option><option value="part:${i}:back">${pt.name} (${n}): behind the body</option>`;
+    }).join('');
+    target = [...sel.options].some((o) => o.value === keep) ? keep : 'body'; sel.value = target;
+  }
   function drawEditor() {
     const sp = S(), f = F();
     cell = Math.max(6, Math.floor(Math.min(460 / sp.w, 520 / sp.h)));
@@ -385,8 +480,14 @@ textarea{width:100%;font:12px ui-monospace,monospace;border:1px solid var(--line
       const of = $('onionOf').value ? frameByName(sp, $('onionOf').value) : sp.frames[fi - 1];
       if (of && of !== f) { eg.globalAlpha = 0.28; drawInto(eg, sp, of, cell, paletteOf(sp), 0, 0); eg.globalAlpha = 1; }
     }
-    drawInto(eg, sp, f, cell, paletteOf(sp), 0, 0);
-    if (f.mirrorOf) { eg.fillStyle = 'rgba(243,236,220,.35)'; eg.fillRect(0, 0, ed.width, ed.height); }
+    if (target === 'body' || locked()) {
+      drawInto(eg, sp, f, cell, paletteOf(sp), 0, 0);
+    } else {
+      // drawing a part: the whole picture faint, the layer being drawn at full strength
+      eg.globalAlpha = 0.35; drawInto(eg, sp, f, cell, paletteOf(sp), 0, 0); eg.globalAlpha = 1;
+      drawRows(eg, sp, tGet(), cell, paletteOf(sp), 0, 0);
+    }
+    if (locked()) { eg.fillStyle = 'rgba(243,236,220,.35)'; eg.fillRect(0, 0, ed.width, ed.height); }
     if ($('grid').checked) {
       eg.strokeStyle = 'rgba(0,0,0,.12)'; eg.lineWidth = 1; eg.beginPath();
       for (let x = 1; x < sp.w; x++) { eg.moveTo(x * cell + 0.5, 0); eg.lineTo(x * cell + 0.5, ed.height); }
@@ -394,17 +495,16 @@ textarea{width:100%;font:12px ui-monospace,monospace;border:1px solid var(--line
       eg.stroke();
       eg.strokeStyle = 'rgba(31,95,168,.35)'; eg.beginPath(); eg.moveTo(ed.width / 2 + 0.5, 0); eg.lineTo(ed.width / 2 + 0.5, ed.height); eg.stroke();
     }
-    $('edNote').textContent = f.mirrorOf ? `${f.name} is drawn as ${f.mirrorOf} flipped. To draw it yourself, use "Mirror of…" and leave it empty.`
-      : `${f.name}: ${sp.w} × ${sp.h}. Right-click erases. Painting with: ${slotSel} (${(sp.slots.find((s) => s.key === slotSel) || {}).name || '?'}).`;
+    const t = partT();
+    $('edNote').textContent = locked() || `${t ? `${t.pt.name} "${t.pt.styles[t.pt.pick || 0].name}", ${t.layer === 'back' ? 'behind the body' : 'in front'}, facing ${viewOf(f)} (every ${viewOf(f)} frame shows it)` : f.name}: ${sp.w} × ${sp.h}. Right-click erases. Painting with: ${slotSel} (${(sp.slots.find((s) => s.key === slotSel) || {}).name || '?'}).`;
   }
   function setPx(x, y, ch) {
-    const r = F().rows[y]; if (r === undefined || x < 0 || x >= S().w) { return false; }
-    const row = r.padEnd(S().w, '.');
-    if (row[x] === ch) { return false; }
-    F().rows[y] = row.slice(0, x) + ch + row.slice(x + 1); return true;
+    const rows = tGet(), r = rows[y]; if (r === undefined || x < 0 || x >= S().w) { return false; }
+    if (r[x] === ch) { return false; }
+    rows[y] = r.slice(0, x) + ch + r.slice(x + 1); tSet(rows); return true;
   }
   function fill(x, y, ch) {
-    const sp = S(), rows = F().rows.map((r) => r.padEnd(sp.w, '.').split('')), from = rows[y][x];
+    const sp = S(), rows = tGet().map((r) => r.split('')), from = rows[y][x];
     if (from === ch) { return; }
     const todo = [[x, y]];
     while (todo.length) {
@@ -412,7 +512,7 @@ textarea{width:100%;font:12px ui-monospace,monospace;border:1px solid var(--line
       if (a < 0 || b < 0 || a >= sp.w || b >= sp.h || rows[b][a] !== from) { continue; }
       rows[b][a] = ch; todo.push([a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]);
     }
-    F().rows = rows.map((r) => r.join(''));
+    tSet(rows.map((r) => r.join('')));
   }
   let painting = null;
   function cellAt(e) {
@@ -421,10 +521,10 @@ textarea{width:100%;font:12px ui-monospace,monospace;border:1px solid var(--line
   }
   ed.addEventListener('contextmenu', (e) => e.preventDefault());
   ed.addEventListener('pointerdown', (e) => {
-    if (F().mirrorOf) { return; }
+    if (locked()) { return; }
     const [x, y] = cellAt(e), t = e.button === 2 ? 'erase' : tool;
     if (t === 'pick') {
-      const ch = (F().rows[y] || '')[x];
+      const ch = (compose(S(), F())[y] || '')[x];
       if (ch && ch !== '.') { slotSel = ch; refreshDraw(); }
       return;
     }
@@ -444,20 +544,21 @@ textarea{width:100%;font:12px ui-monospace,monospace;border:1px solid var(--line
   function setTool(t) { tool = t; document.querySelectorAll('[data-tool]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tool === t)); }
   document.querySelectorAll('[data-shift]').forEach((b) => {
     b.onclick = () => {
-      if (F().mirrorOf) { return; }
-      const [dx, dy] = b.dataset.shift.split(',').map(Number), sp = S(), old = F().rows.map((r) => r.padEnd(sp.w, '.'));
+      if (locked()) { return; }
+      const [dx, dy] = b.dataset.shift.split(',').map(Number), sp = S(), old = tGet();
       pushUndo();
-      F().rows = old.map((r, y) => {
+      tSet(old.map((r, y) => {
         const src = old[y - dy] || '.'.repeat(sp.w);
         let out = '';
         for (let x = 0; x < sp.w; x++) { out += src[x - dx] || '.'; }
         return out;
-      });
+      }));
       changed();
     };
   });
-  $('flip').onclick = () => { if (F().mirrorOf) { return; } pushUndo(); F().rows = F().rows.map((r) => r.padEnd(S().w, '.').split('').reverse().join('')); changed(); };
-  $('clear').onclick = () => { if (F().mirrorOf) { return; } pushUndo(); F().rows = Array(S().h).fill('.'.repeat(S().w)); changed(); };
+  $('flip').onclick = () => { if (locked()) { return; } pushUndo(); tSet(flipRows(tGet())); changed(); };
+  $('clear').onclick = () => { if (locked()) { return; } pushUndo(); tSet(Array(S().h).fill('.'.repeat(S().w))); changed(); };
+  $('target').onchange = () => { target = $('target').value; drawEditor(); };
   $('onion').onchange = drawEditor; $('onionOf').onchange = drawEditor; $('grid').onchange = drawEditor;
   addEventListener('keydown', (e) => {
     if (e.target.matches('input,textarea,select')) { return; }
@@ -468,6 +569,41 @@ textarea{width:100%;font:12px ui-monospace,monospace;border:1px solid var(--line
     if (k === 'b') { setTool('pen'); } else if (k === 'e') { setTool('erase'); } else if (k === 'g') { setTool('fill'); } else if (k === 'i') { setTool('pick'); }
     else if (k === '[') { fi = Math.max(0, fi - 1); refreshDraw(); } else if (k === ']') { fi = Math.min(S().frames.length - 1, fi + 1); refreshDraw(); }
   });
+
+  // ---------- parts and their styles ----------
+  let pi = 0;
+  const P = () => (S().parts || [])[pi];
+  function fillParts() {
+    const parts = S().parts || [];
+    if (pi >= parts.length) { pi = 0; }
+    $('partSel').innerHTML = parts.map((pt, i) => `<option value="${i}"${i === pi ? ' selected' : ''}>${pt.name}</option>`).join('') || '<option>(none yet)</option>';
+    const ul = $('styles'); ul.innerHTML = '';
+    const pt = P(); if (!pt) { return; }
+    // each style shown on the frame being drawn
+    const show = F();
+    pt.styles.forEach((st, i) => {
+      const li = document.createElement('li'); li.setAttribute('role', 'option'); li.setAttribute('aria-selected', i === (pt.pick || 0));
+      const picks = {}; picks[pi] = i;
+      const cv = render(S(), show, 3, null, picks); cv.style.width = S().w * 3 + 'px';
+      li.appendChild(cv); li.appendChild(document.createTextNode(st.name));
+      li.onclick = () => { pt.pick = i; changed(); };
+      ul.appendChild(li);
+    });
+  }
+  $('partSel').onchange = () => { pi = +$('partSel').value; fillParts(); };
+  $('partAdd').onclick = () => {
+    const n = prompt('Name of the new part (hat, glasses...)?', ''); if (!n) { return; }
+    S().parts = S().parts || []; S().parts.push({ name: n, pick: 0, styles: [{ name: 'none', views: {} }] });
+    pi = S().parts.length - 1; target = `part:${pi}:front`; changed();
+  };
+  $('stAdd').onclick = () => { const pt = P(); if (!pt) { return; } const n = prompt('Name of the new style?', 'new'); if (!n) { return; } pt.styles.push({ name: n, views: {} }); pt.pick = pt.styles.length - 1; target = `part:${pi}:front`; changed(); };
+  $('stDup').onclick = () => { const pt = P(); if (!pt) { return; } const st = pt.styles[pt.pick || 0]; pt.styles.splice((pt.pick || 0) + 1, 0, clone(Object.assign({}, st, { name: st.name + ' copy' }))); pt.pick = (pt.pick || 0) + 1; changed(); };
+  $('stDel').onclick = () => {
+    const pt = P(); if (!pt || pt.styles.length < 2) { return; }
+    if (!confirm('Delete the ' + pt.name + ' style "' + pt.styles[pt.pick || 0].name + '"?')) { return; }
+    pushUndo(); pt.styles.splice(pt.pick || 0, 1); pt.pick = 0; changed();
+  };
+  $('stRen').onclick = () => { const pt = P(); if (!pt) { return; } const st = pt.styles[pt.pick || 0], n = prompt('New name?', st.name); if (n) { st.name = n; changed(); } };
 
   // ---------- colour slots ----------
   function fillSlots() {
@@ -547,33 +683,45 @@ textarea{width:100%;font:12px ui-monospace,monospace;border:1px solid var(--line
 
   // ---------- every choice ----------
   function choiceSlots() { return S().slots.filter((s) => s.colors.length > 1); }
+  // what can go down the side or across the top: a part's styles, or a slot's colours
+  function axis(v) {
+    const sp = S(), m = /^part:(\d+)$/.exec(v || '');
+    if (m && sp.parts && sp.parts[+m[1]]) {
+      const i = +m[1], pt = sp.parts[i];
+      return pt.styles.map((st, j) => ({ label: st.name, apply: (pal, picks) => { picks[i] = j; } }));
+    }
+    const s = sp.slots.find((x) => x.key === v);
+    if (s) { return s.colors.map((c, j) => ({ label: `${s.name} ${j + 1}`, apply: (pal) => { pal[s.key] = c; } })); }
+    return [{ label: '', apply: () => {} }];
+  }
   function fillVariantControls() {
     const sp = S(), ch = choiceSlots();
     const keepF = $('vFrame').value, keepR = $('vRows').value, keepC = $('vCols').value;
     $('vFrame').innerHTML = sp.frames.map((f) => `<option>${f.name}</option>`).join('');
-    const opt = '<option value="">(none)</option>' + ch.map((s) => `<option value="${s.key}">${s.name}</option>`).join('');
+    const parts = (sp.parts || []).map((pt, i) => ({ v: 'part:' + i, n: pt.name + ' style' }));
+    const all = parts.concat(ch.map((s) => ({ v: s.key, n: s.name })));
+    const opt = '<option value="">(none)</option>' + all.map((o) => `<option value="${o.v}">${o.n}</option>`).join('');
     $('vRows').innerHTML = opt; $('vCols').innerHTML = opt;
     $('vFrame').value = frameByName(sp, keepF) ? keepF : F().name;
-    $('vRows').value = ch.some((s) => s.key === keepR) ? keepR : ((ch[0] || {}).key || '');
-    $('vCols').value = ch.some((s) => s.key === keepC) ? keepC : ((ch[1] || {}).key || '');
+    const has = (v) => all.some((o) => o.v === v);
+    $('vRows').value = has(keepR) ? keepR : ((all.find((o) => o.n === 'hair') || all[1] || {}).v || '');
+    $('vCols').value = has(keepC) ? keepC : ((all[0] || {}).v || '');
   }
   function fillVariants() {
     fillVariantControls();
     const sp = S(), f = frameByName(sp, $('vFrame').value) || F(), sc = Math.max(1, Math.min(8, +$('vScale').value || 4));
-    const rs = sp.slots.find((s) => s.key === $('vRows').value), cs = sp.slots.find((s) => s.key === $('vCols').value);
-    const rowsC = rs ? rs.colors : [null], colsC = cs ? cs.colors : [null];
+    const rowsA = axis($('vRows').value), colsA = axis($('vCols').value);
     const box = $('variants'); box.innerHTML = '';
-    box.style.gridTemplateColumns = `90px repeat(${colsC.length}, ${sp.w * sc}px)`;
+    box.style.gridTemplateColumns = `90px repeat(${colsA.length}, ${sp.w * sc}px)`;
     const head = (t) => { const s = document.createElement('span'); s.className = 'h'; s.textContent = t; return s; };
     box.appendChild(head(''));
-    colsC.forEach((c, j) => box.appendChild(head(cs ? `${cs.name} ${j + 1}` : '')));
-    rowsC.forEach((rc, i) => {
-      box.appendChild(head(rs ? `${rs.name} ${i + 1}` : ''));
-      colsC.forEach((cc) => {
-        const pal = paletteOf(sp);
-        if (rs) { pal[rs.key] = rc; }
-        if (cs) { pal[cs.key] = cc; }
-        const cv = render(sp, f, sc, pal); box.appendChild(cv);
+    colsA.forEach((c) => box.appendChild(head(c.label)));
+    rowsA.forEach((r) => {
+      box.appendChild(head(r.label));
+      colsA.forEach((c) => {
+        const pal = paletteOf(sp), picks = {};
+        r.apply(pal, picks); c.apply(pal, picks);
+        box.appendChild(render(sp, f, sc, pal, picks));
       });
     });
   }
@@ -661,8 +809,8 @@ textarea{width:100%;font:12px ui-monospace,monospace;border:1px solid var(--line
 
   // ---------- refresh ----------
   function refreshLight() { buildWalkCache(); drawEditor(); }
-  function refreshDraw() { fillFrames(); fillSlots(); drawEditor(); }
-  function refresh() { fillSprites(); fillFrames(); fillSlots(); fillAnims(); buildWalkCache(); drawEditor(); if (!$('v-choices').hidden) { fillVariants(); } }
+  function refreshDraw() { fillFrames(); fillParts(); fillTargets(); fillSlots(); drawEditor(); }
+  function refresh() { fillSprites(); fillFrames(); fillParts(); fillTargets(); fillSlots(); fillAnims(); buildWalkCache(); drawEditor(); if (!$('v-choices').hidden) { fillVariants(); } }
   function changed() { save(); refresh(); }
 
   let last = performance.now();
