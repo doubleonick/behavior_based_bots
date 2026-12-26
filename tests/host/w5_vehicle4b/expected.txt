@@ -33,47 +33,47 @@
    >> t=7.34s lux 5 servo 89
    >> t=7.48s lux 5 servo 90
 [ 14.60s] Setup done: servo on the left, wire +1, nothing 5, full 1000, cell level 0.40
-[ 14.60s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
-[ 15.10s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
-[ 15.60s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
-[ 16.10s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
-[ 16.60s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
-[ 17.10s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
-[ 17.60s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
-[ 18.10s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
-[ 18.60s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
-[ 19.10s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
-[ 19.60s] Reading: 5  Felt: 0.00  Signal: 0.00  Speed: 0.00
-[ 20.10s] Reading: 8  Felt: 0.00  Signal: 0.00  Speed: 0.00
-[ 20.60s] Reading: 23  Felt: 0.02  Signal: 0.00  Speed: 0.00
-[ 21.10s] Reading: 41  Felt: 0.04  Signal: 0.00  Speed: 0.00
-[ 21.60s] Reading: 58  Felt: 0.05  Signal: 0.00  Speed: 0.00
-[ 22.10s] Reading: 73  Felt: 0.07  Signal: 0.00  Speed: 0.00
-[ 22.60s] Reading: 91  Felt: 0.09  Signal: 0.00  Speed: 0.00
-[ 23.10s] Reading: 107  Felt: 0.10  Signal: 0.00  Speed: 0.00
-[ 23.60s] Reading: 123  Felt: 0.12  Signal: 0.00  Speed: 0.00
-[ 24.10s] Reading: 140  Felt: 0.14  Signal: 0.00  Speed: 0.00
-[ 24.60s] Reading: 157  Felt: 0.15  Signal: 0.00  Speed: 0.00
-[ 25.10s] Reading: 173  Felt: 0.17  Signal: 0.00  Speed: 0.00
-[ 25.60s] Reading: 190  Felt: 0.19  Signal: 0.00  Speed: 0.00
-[ 26.10s] Reading: 207  Felt: 0.20  Signal: 0.00  Speed: 0.00
-[ 26.60s] Reading: 223  Felt: 0.22  Signal: 0.00  Speed: 0.00
-[ 27.10s] Reading: 240  Felt: 0.24  Signal: 0.00  Speed: 0.00
-[ 27.60s] Reading: 257  Felt: 0.25  Signal: 0.00  Speed: 0.00
-[ 28.10s] Reading: 273  Felt: 0.27  Signal: 0.00  Speed: 0.00
-[ 28.60s] Reading: 290  Felt: 0.29  Signal: 0.00  Speed: 0.00
-[ 29.10s] Reading: 306  Felt: 0.30  Signal: 0.00  Speed: 0.00
-[ 29.60s] Reading: 323  Felt: 0.32  Signal: 0.00  Speed: 0.00
-[ 30.10s] Reading: 338  Felt: 0.33  Signal: 0.00  Speed: 0.00
-[ 30.60s] Reading: 356  Felt: 0.35  Signal: 0.00  Speed: 0.00
-[ 31.10s] Reading: 373  Felt: 0.37  Signal: 0.00  Speed: 0.00
-[ 31.60s] Reading: 388  Felt: 0.38  Signal: 0.00  Speed: 0.00
+[ 14.60s] Reading: 5  Felt: 0.00  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 15.10s] Reading: 5  Felt: 0.00  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 15.60s] Reading: 5  Felt: 0.00  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 16.10s] Reading: 5  Felt: 0.00  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 16.60s] Reading: 5  Felt: 0.00  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 17.10s] Reading: 5  Felt: 0.00  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 17.60s] Reading: 5  Felt: 0.00  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 18.10s] Reading: 5  Felt: 0.00  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 18.60s] Reading: 5  Felt: 0.00  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 19.10s] Reading: 5  Felt: 0.00  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 19.60s] Reading: 5  Felt: 0.00  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 20.10s] Reading: 8  Felt: 0.00  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 20.60s] Reading: 23  Felt: 0.02  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 21.10s] Reading: 41  Felt: 0.04  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 21.60s] Reading: 58  Felt: 0.05  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 22.10s] Reading: 73  Felt: 0.07  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 22.60s] Reading: 91  Felt: 0.09  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 23.10s] Reading: 107  Felt: 0.10  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 23.60s] Reading: 123  Felt: 0.12  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 24.10s] Reading: 140  Felt: 0.14  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 24.60s] Reading: 157  Felt: 0.15  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 25.10s] Reading: 173  Felt: 0.17  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 25.60s] Reading: 190  Felt: 0.19  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 26.10s] Reading: 207  Felt: 0.20  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 26.60s] Reading: 223  Felt: 0.22  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 27.10s] Reading: 240  Felt: 0.24  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 27.60s] Reading: 257  Felt: 0.25  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 28.10s] Reading: 273  Felt: 0.27  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 28.60s] Reading: 290  Felt: 0.29  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 29.10s] Reading: 306  Felt: 0.30  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 29.60s] Reading: 323  Felt: 0.32  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 30.10s] Reading: 338  Felt: 0.33  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 30.60s] Reading: 356  Felt: 0.35  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 31.10s] Reading: 373  Felt: 0.37  Speed: 0.00  Push: 0.00  Signal: 0.00
+[ 31.60s] Reading: 388  Felt: 0.38  Speed: 0.00  Push: 0.00  Signal: 0.00
    >> t=31.96s lux 401 servo 89
 [ 32.00s] [ 32.00s] Matrix: spikes
    >> t=32.00s lux 403 servo 88
    >> t=32.04s lux 404 servo 87
    >> t=32.08s lux 405 servo 86
-[ 32.10s] Reading: 406  Felt: 0.40  Signal: 0.12  Speed: 0.12
+[ 32.10s] Reading: 406  Felt: 0.40  Speed: 0.12  Push: 0.12  Signal: 0.12
    >> t=32.10s lux 406 servo 85
    >> t=32.12s lux 406 servo 84
    >> t=32.14s lux 407 servo 83
@@ -99,7 +99,7 @@
    >> t=32.54s lux 420 servo 60
    >> t=32.56s lux 421 servo 59
    >> t=32.58s lux 422 servo 58
-[ 32.60s] Reading: 422  Felt: 0.42  Signal: 0.44  Speed: 0.44
+[ 32.60s] Reading: 422  Felt: 0.42  Speed: 0.44  Push: 0.44  Signal: 0.44
    >> t=32.60s lux 422 servo 57
    >> t=32.62s lux 423 servo 55
    >> t=32.64s lux 424 servo 54
@@ -125,7 +125,7 @@
    >> t=33.04s lux 437 servo 30
    >> t=33.06s lux 438 servo 29
    >> t=33.08s lux 438 servo 28
-[ 33.10s] Reading: 438  Felt: 0.44  Signal: 0.76  Speed: 0.76
+[ 33.10s] Reading: 438  Felt: 0.44  Speed: 0.76  Push: 0.76  Signal: 0.76
    >> t=33.10s lux 439 servo 27
    >> t=33.12s lux 440 servo 25
    >> t=33.14s lux 440 servo 24
@@ -148,45 +148,45 @@
    >> t=33.50s lux 452 servo 4
    >> t=33.52s lux 453 servo 3
    >> t=33.56s lux 454 servo 2
-[ 33.60s] Reading: 456  Felt: 0.45  Signal: 1.00  Speed: 1.00
+[ 33.60s] Reading: 456  Felt: 0.45  Speed: 1.00  Push: 1.00  Signal: 1.00
    >> t=33.62s lux 456 servo 1
    >> t=33.76s lux 461 servo 0
-[ 34.10s] Reading: 472  Felt: 0.47  Signal: 1.00  Speed: 1.00
-[ 34.60s] Reading: 488  Felt: 0.49  Signal: 1.00  Speed: 1.00
-[ 35.10s] Reading: 505  Felt: 0.50  Signal: 1.00  Speed: 1.00
-[ 35.60s] Reading: 522  Felt: 0.52  Signal: 1.00  Speed: 1.00
-[ 36.10s] Reading: 538  Felt: 0.54  Signal: 1.00  Speed: 1.00
-[ 36.60s] Reading: 555  Felt: 0.55  Signal: 1.00  Speed: 1.00
-[ 37.10s] Reading: 572  Felt: 0.57  Signal: 1.00  Speed: 1.00
-[ 37.60s] Reading: 588  Felt: 0.59  Signal: 1.00  Speed: 1.00
-[ 38.10s] Reading: 605  Felt: 0.60  Signal: 1.00  Speed: 1.00
-[ 38.60s] Reading: 621  Felt: 0.62  Signal: 1.00  Speed: 1.00
-[ 39.10s] Reading: 638  Felt: 0.64  Signal: 1.00  Speed: 1.00
-[ 39.60s] Reading: 655  Felt: 0.65  Signal: 1.00  Speed: 1.00
-[ 40.10s] Reading: 671  Felt: 0.67  Signal: 1.00  Speed: 1.00
-[ 40.60s] Reading: 688  Felt: 0.69  Signal: 1.00  Speed: 1.00
-[ 41.10s] Reading: 703  Felt: 0.70  Signal: 1.00  Speed: 1.00
-[ 41.60s] Reading: 721  Felt: 0.72  Signal: 1.00  Speed: 1.00
-[ 42.10s] Reading: 737  Felt: 0.74  Signal: 1.00  Speed: 1.00
-[ 42.60s] Reading: 753  Felt: 0.75  Signal: 1.00  Speed: 1.00
-[ 43.10s] Reading: 771  Felt: 0.77  Signal: 1.00  Speed: 1.00
-[ 43.60s] Reading: 787  Felt: 0.79  Signal: 1.00  Speed: 1.00
-[ 44.10s] Reading: 803  Felt: 0.80  Signal: 1.00  Speed: 1.00
-[ 44.60s] Reading: 820  Felt: 0.82  Signal: 1.00  Speed: 1.00
-[ 45.10s] Reading: 837  Felt: 0.84  Signal: 1.00  Speed: 1.00
-[ 45.60s] Reading: 853  Felt: 0.85  Signal: 1.00  Speed: 1.00
-[ 46.10s] Reading: 870  Felt: 0.87  Signal: 1.00  Speed: 1.00
+[ 34.10s] Reading: 472  Felt: 0.47  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 34.60s] Reading: 488  Felt: 0.49  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 35.10s] Reading: 505  Felt: 0.50  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 35.60s] Reading: 522  Felt: 0.52  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 36.10s] Reading: 538  Felt: 0.54  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 36.60s] Reading: 555  Felt: 0.55  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 37.10s] Reading: 572  Felt: 0.57  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 37.60s] Reading: 588  Felt: 0.59  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 38.10s] Reading: 605  Felt: 0.60  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 38.60s] Reading: 621  Felt: 0.62  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 39.10s] Reading: 638  Felt: 0.64  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 39.60s] Reading: 655  Felt: 0.65  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 40.10s] Reading: 671  Felt: 0.67  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 40.60s] Reading: 688  Felt: 0.69  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 41.10s] Reading: 703  Felt: 0.70  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 41.60s] Reading: 721  Felt: 0.72  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 42.10s] Reading: 737  Felt: 0.74  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 42.60s] Reading: 753  Felt: 0.75  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 43.10s] Reading: 771  Felt: 0.77  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 43.60s] Reading: 787  Felt: 0.79  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 44.10s] Reading: 803  Felt: 0.80  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 44.60s] Reading: 820  Felt: 0.82  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 45.10s] Reading: 837  Felt: 0.84  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 45.60s] Reading: 853  Felt: 0.85  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 46.10s] Reading: 870  Felt: 0.87  Speed: 1.00  Push: 1.00  Signal: 1.00
 [ 46.51s] Matrix: face (Angry, during the run)
-[ 46.60s] Reading: 887  Felt: 0.89  Signal: 1.00  Speed: 1.00
-[ 47.10s] Reading: 903  Felt: 0.90  Signal: 1.00  Speed: 1.00
-[ 47.60s] Reading: 920  Felt: 0.92  Signal: 1.00  Speed: 1.00
-[ 48.10s] Reading: 936  Felt: 0.94  Signal: 1.00  Speed: 1.00
-[ 48.60s] Reading: 953  Felt: 0.95  Signal: 1.00  Speed: 1.00
-[ 49.10s] Reading: 970  Felt: 0.97  Signal: 1.00  Speed: 1.00
+[ 46.60s] Reading: 887  Felt: 0.89  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 47.10s] Reading: 903  Felt: 0.90  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 47.60s] Reading: 920  Felt: 0.92  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 48.10s] Reading: 936  Felt: 0.94  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 48.60s] Reading: 953  Felt: 0.95  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 49.10s] Reading: 970  Felt: 0.97  Speed: 1.00  Push: 1.00  Signal: 1.00
 [ 49.51s] [ 49.51s] Matrix: spikes
-[ 49.60s] Reading: 986  Felt: 0.99  Signal: 1.00  Speed: 1.00
-[ 50.10s] Reading: 1000  Felt: 1.00  Signal: 1.00  Speed: 1.00
-[ 50.60s] Reading: 1000  Felt: 1.00  Signal: 1.00  Speed: 1.00
-[ 51.10s] Reading: 1000  Felt: 1.00  Signal: 1.00  Speed: 1.00
-[ 51.60s] Reading: 1000  Felt: 1.00  Signal: 1.00  Speed: 1.00
+[ 49.60s] Reading: 986  Felt: 0.99  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 50.10s] Reading: 1000  Felt: 1.00  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 50.60s] Reading: 1000  Felt: 1.00  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 51.10s] Reading: 1000  Felt: 1.00  Speed: 1.00  Push: 1.00  Signal: 1.00
+[ 51.60s] Reading: 1000  Felt: 1.00  Speed: 1.00  Push: 1.00  Signal: 1.00
 LED frames shown: 1306, checksum fd41d7a3

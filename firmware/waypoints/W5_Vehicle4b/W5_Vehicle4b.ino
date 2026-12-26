@@ -14,7 +14,7 @@
   WHAT IS NEW AT THIS WAYPOINT
     A nerve cell on the wire (the Cell tab). Nothing reaches the wheel until what
     the sensor feels reaches the cell's threshold. The body is the hatchling's (2b):
-    light sensors, crossed. The code is waypoint 3's, with the lines marked
+    light sensors, crossed, and so is the code, with the lines marked
     NEW AT WAYPOINT 5 added. Setup has one more screen, for the cell's threshold.
 
   HOW THE CODE IS ARRANGED
@@ -50,8 +50,8 @@
       sun     (light) or big square (distance): feeling it fully. Shine a light on a
               light sensor, or hold something close to a distance sensor. Long press.
       cell    a cyan block, the nerve cell, asleep; the right-hand column is what
-              the sensor feels. Hold the lamp where Val should go: the cell's
-              threshold. Long press. (To set it again, hold the
+              the sensor feels. Hold the lamp where the light is just strong
+              enough for Val to go: the cell's threshold. Long press. (To set it again, hold the
               screen 2 s and go through setup again.)
 
   WHAT IS KEPT OUT OF SIGHT
@@ -159,8 +159,6 @@ void loop() {
   }
 
   // ---- PROCESS: the wire, from what Val feels to how fast its wheel turns ----
-  // speed: 0 = stay still, 1 = as fast as the wheel can.
-  // Only one of these two tests can be true; with a 0 wire neither is, and speed stays 0.
   // NEW AT WAYPOINT 5: the nerve cell, ON the wire (Cell tab). What reaches the
   // wheel is what the cell fires, not what the sensor feels: nothing until the
   // sensor feels the cell's threshold.
@@ -183,19 +181,19 @@ void loop() {
   }
   turnWheel(push);              // Wheel tab
   showVal(felt, speed);         // ValBox: Val's face, or its spikes while it moves
-  printWhatValFeels(reading, felt, signal, speed);
+  printWhatValFeels(reading, felt, speed, push, signal);   // NEW AT WAYPOINT 5: and the signal
 }
 
 // Send what Val feels and does to the computer, twice a second. To see it, open the
 // Arduino IDE's Serial Monitor at 115200 baud.
 // The values in ( ) are what this function is handed when it is called.
-void printWhatValFeels(long reading, float felt, float signal, float speed) {
+void printWhatValFeels(long reading, float felt, float speed, float push, float signal) {
   // millis() is how many milliseconds since Val was switched on.
   // Not time yet? "return" ends the function here, and nothing is sent.
   if (millis() - lastPrintMs < PRINT_EVERY_MS) {
     return;
   }
   lastPrintMs = millis();
-  Serial.printf("Reading: %ld  Felt: %.2f  Signal: %.2f  Speed: %.2f\n",
-                reading, felt, signal, speed);
+  Serial.printf("Reading: %ld  Felt: %.2f  Speed: %.2f  Push: %.2f  Signal: %.2f\n",
+                reading, felt, speed, push, signal);
 }

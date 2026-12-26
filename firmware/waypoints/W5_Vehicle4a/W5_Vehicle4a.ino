@@ -164,8 +164,6 @@ void loop() {
   }
 
   // ---- PROCESS: the wire, from what Val feels to how fast its wheel turns ----
-  // speed: 0 = stay still, 1 = as fast as the wheel can.
-  // Only one of these two tests can be true; with a 0 wire neither is, and speed stays 0.
   // NEW AT WAYPOINT 5: the wire still goes straight to the wheel, and a nerve cell
   // BESIDE it (Cell tab) holds it back. Below the cell's level the cell is quiet,
   // and only the wire acts: feel more, more signal. Above it, the cell holds back
@@ -194,19 +192,19 @@ void loop() {
   }
   turnWheel(push);              // Wheel tab
   showVal(felt, speed);         // ValBox: Val's face, or its spikes while it moves
-  printWhatValFeels(reading, felt, signal, speed);
+  printWhatValFeels(reading, felt, speed, push, signal);   // NEW AT WAYPOINT 5: and the signal
 }
 
 // Send what Val feels and does to the computer, twice a second. To see it, open the
 // Arduino IDE's Serial Monitor at 115200 baud.
 // The values in ( ) are what this function is handed when it is called.
-void printWhatValFeels(long reading, float felt, float signal, float speed) {
+void printWhatValFeels(long reading, float felt, float speed, float push, float signal) {
   // millis() is how many milliseconds since Val was switched on.
   // Not time yet? "return" ends the function here, and nothing is sent.
   if (millis() - lastPrintMs < PRINT_EVERY_MS) {
     return;
   }
   lastPrintMs = millis();
-  Serial.printf("Reading: %ld  Felt: %.2f  Signal: %.2f  Speed: %.2f\n",
-                reading, felt, signal, speed);
+  Serial.printf("Reading: %ld  Felt: %.2f  Speed: %.2f  Push: %.2f  Signal: %.2f\n",
+                reading, felt, speed, push, signal);
 }
