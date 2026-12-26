@@ -36,3 +36,4 @@ story text and the title are placeholders.
 
 The "Learn Val's button" link in the opening points at the published setup cards.
 Decisions behind them are in `FUTURE_WORK.md` (the web guide section).
+- `setup_screen_styles.html` (2026-12-26): the drawn setup screens side by side, moon and sun: A the older drawings (grey case, crisp square pixels), B the guide's current (white frame, round dots, halo), C A with lit pixels brighter and a thin glow. For the owner to choose.

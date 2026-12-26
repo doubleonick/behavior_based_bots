@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup screens: old style beside current</title>
+<!--
+  Mock-up (2026-12-26): the owner found the guide's drawn setup screens washed out and dim.
+  Side by side, with the moon and sun screens as content (as ValBox draws them: the icon
+  pulsing, the top-middle dot blinking, the white meter on the right):
+    A  old style   web/mockups/guide/v1_setup_cards.html: a light grey Atom case with an ink
+                   border, a black matrix, solid rounded-square pixels, brightness as opacity
+    B  current     web/guide/builds.js (2026-12-23 "light glow"): a paper-white frame, round
+                   dots, a thin halo
+    C  old, brighter  A, lit pixels brighter (square root of the level) and a thin glow
+-->
+<link rel="stylesheet" href="../../guide/style/notebook.css">
+<style>
+body{margin:0;background:#5a3e2b;font:16px/1.4 Georgia,serif}
+.sheet{max-width:1180px;margin:24px auto;background:var(--paper,#f3ecdc);border-radius:10px;padding:22px 28px;
+  background-image:radial-gradient(#c9bfa6 1px,transparent 1.2px);background-size:22px 22px}
+h1{font:400 30px var(--hand,cursive);margin:0 0 4px}
+p.n{margin:0 0 16px;color:#5d5148;font-size:14px}
+table{border-collapse:collapse;width:100%}
+th{font:400 20px var(--hand,cursive);text-align:center;padding:4px 8px 10px}
+th small{display:block;font:13px Georgia,serif;color:#5d5148}
+td{text-align:center;vertical-align:middle;padding:10px 8px}
+td.k{font:400 18px var(--hand,cursive);text-align:right;width:90px}
+.cell{display:inline-flex;gap:10px;align-items:center}
+/* A: the old style (v1_setup_cards.html) */
+.oatom{background:#c9ced6;border:2px solid #2b2622;border-radius:12px;padding:8px;width:max-content;display:inline-block}
+.oatom{align-self:center}.omatrix{display:grid;grid-template-columns:repeat(5,var(--p));grid-template-rows:repeat(5,var(--p));gap:var(--g);background:#111;padding:var(--g);border-radius:6px}
+.px{border-radius:22%;background:#1c1c1c}
+.big .oatom{padding:13px;border-radius:16px}.big .omatrix{--p:19px;--g:5px}
+.small .omatrix{--p:12px;--g:3px}
+.glow .px.on{box-shadow:0 0 6px 1px var(--c)}
+.small.glow .px.on{box-shadow:0 0 3px 1px var(--c)}
+/* B: the current guide (builds.js + notebook.css .build .screen) */
+.screen{display:inline-block;border-radius:12px;background:#e9e6df;border:3px solid #fbf8f0;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.screen canvas{width:100%;height:100%;display:block;border-radius:6px;background:#121212}
+.big .screen{width:172px;height:172px;padding:17px;border-radius:18px}
+.small .screen{width:96px;height:96px;padding:10px}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>Setup screens: which style?</h1>
+  <p class="n">The moon (feeling nothing) and the sun (feeling it fully), live, at the guide's two sizes: big (the step pictures) and small (the rows of screens). A is the older drawings, B what the guide shows now, C the older drawings with lit pixels brighter (an LED looks brighter than its share of power) and a thin glow round them.</p>
+  <table>
+    <tr><th></th><th>A · old style<small>grey case, crisp square pixels</small></th><th>B · current<small>white frame, round dots, halo</small></th><th>C · old style, brighter<small>A, lit pixels brighter, a thin glow</small></th></tr>
+    <tr><td class="k">big</td><td class="big" data-s="A"></td><td class="big" data-s="B"></td><td class="big glow" data-s="C"></td></tr>
+    <tr><td class="k">small</td><td class="small" data-s="A"></td><td class="small" data-s="B"></td><td class="small glow" data-s="C"></td></tr>
+  </table>
+</div>
+<script>
+(function () {
+  'use strict';
+  // what ValBox draws (firmware/shared/ValBox.cpp drawSetup, Icons.h, Palette.h)
+  const PAL = { white: [180, 180, 200], moon: [40, 60, 255], sun: [255, 160, 0] };
+  const ICON = { moon: ['.....', '.##..', '#....', '#....', '.##..'], sun: ['.....', '#..#.', '.##..', '.##..', '#..#.'] };
+  function frame(kind, t) {
+    const buf = {}, pulse = 0.6 + 0.3 * Math.sin(t * Math.PI * 2);
+    const put = (r, c, col, b) => { buf[r * 5 + c] = [col, b]; };
+    put(0, 2, PAL.white, Math.sin(t * Math.PI * 3) > -0.3 ? 0.9 : 0.15);
+    ICON[kind].forEach((row, r) => [...row].forEach((ch, c) => { if (ch === '#') { put(r, c, PAL[kind], pulse); } }));
+    const level = (kind === 'sun' ? 0.92 : 0.08) + 0.06 * Math.sin(t * 2);
+    for (let k = 0; k < 4; k++) { put(4 - k, 4, PAL.white, 0.15 + 0.75 * Math.max(0, Math.min(1, level * 4 - k))); }
+    return buf;
+  }
+  // A and C: a grid of square pixels, brightness as opacity (as v1_setup_cards.html)
+  function makeA(td, bright) {
+    const a = document.createElement('div'); a.className = 'oatom';
+    const m = document.createElement('div'); m.className = 'omatrix';
+    for (let i = 0; i < 25; i++) { const d = document.createElement('div'); d.className = 'px'; m.appendChild(d); }
+    a.appendChild(m); td.appendChild(a);
+    return (buf) => { for (let i = 0; i < 25; i++) {
+      const p = m.children[i], v = buf[i];
+      if (v) { const [c, b0] = v, b = bright ? Math.sqrt(b0) : b0; p.style.background = `rgb(${c})`; p.style.opacity = Math.max(0.1, b); p.style.setProperty('--c', `rgba(${c},${b * 0.8})`); p.classList.toggle('on', b > 0.3); }
+      else { p.style.background = '#1c1c1c'; p.style.opacity = 1; p.classList.remove('on'); }
+    } };
+  }
+  // B: the current guide's drawing (builds.js led())
+  function makeB(td) {
+    const s = document.createElement('span'); s.className = 'screen';
+    const cv = document.createElement('canvas'); cv.width = 200; cv.height = 200; s.appendChild(cv); td.appendChild(s);
+    const g = cv.getContext('2d');
+    return (buf) => {
+      g.clearRect(0, 0, 200, 200);
+      for (let i = 0; i < 25; i++) {
+        const v = buf[i], r = Math.floor(i / 5), c = i % 5, S = 40, x = c * S + S / 2, y = r * S + S / 2, core = S * 0.3;
+        g.fillStyle = '#262626'; g.beginPath(); g.arc(x, y, core, 0, Math.PI * 2); g.fill();
+        if (!v || v[1] <= 0) { continue; }
+        const rgb = v[0].join(','), b = v[1];
+        const halo = g.createRadialGradient(x, y, core, x, y, S * 0.46);
+        halo.addColorStop(0, `rgba(${rgb},${0.45 * b})`); halo.addColorStop(1, `rgba(${rgb},0)`);
+        g.fillStyle = halo; g.beginPath(); g.arc(x, y, S * 0.46, 0, Math.PI * 2); g.fill();
+        g.fillStyle = `rgba(${rgb},${Math.min(1, 0.15 + b)})`; g.beginPath(); g.arc(x, y, core, 0, Math.PI * 2); g.fill();
+      }
+    };
+  }
+  const draws = [];
+  document.querySelectorAll('td[data-s]').forEach((td) => {
+    const box = document.createElement('div'); box.className = 'cell'; td.appendChild(box);
+    ['moon', 'sun'].forEach((kind) => { const d = td.dataset.s === 'B' ? makeB(box) : makeA(box, td.dataset.s === 'C'); draws.push([kind, d]); });
+  });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function loop(now) { const t = still ? 0.25 : now / 1000; draws.forEach(([k, d]) => d(frame(k, t))); requestAnimationFrame(loop); })(0);
+})();
+</script>
+</body>
+</html>
