@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-26** · **Waypoint 7 decided** (owner): the roundworm's memory **fades**: one new feature on waypoint 5's nerve cell (it listens to itself a little). Braitenberg's Vehicle 5 (a cell that holds, and another sense that switches it off) becomes an **optional** side trail beside the report. See *Waypoint 7: a fading memory, Vehicle 5 as a side trail*.
 - **2026-12-26** · **Waypoint 6 pinned** (owner): 6b's two cues might be two lamps with crossed polarising filters, each read by its own pair of outward-facing sensors behind matching filters; a bench test first, later. See *Waypoint 6: polarised cues*.
 - **2026-12-26** · Waypoint 6 stays the desert ant (owner), with disclaimers in 6a's Look inside and both grown-up boxes: Val imitates the ant's home arrow with a lamp; the ant computes it inside. A more faithful ant is noted for the future. See *Waypoint 6: a more faithful desert ant*.
 - **2026-12-26** · Firmware: **the tick's and toad's sketches tidied** (`W5_Vehicle4b`, `W5_Vehicle4a`): a comment that appeared twice in `loop()` removed; 4b's header said its code was waypoint 3's (it is the hatchling's, 2b's); the Serial line keeps 2b's Push and adds the Signal, marked NEW AT WAYPOINT 5, so only marked lines differ from 2b. No change to what Val does (host tests: same speeds and LED frames). Both logged in `docs/val-testing-log.md` to try on Val later.
@@ -1635,4 +1636,29 @@ high confidence), though they take a bearing from it rather than head toward a l
 
 Waypoint 6 otherwise waits: body decided (the same two-module frame, one Atom and Motion
 driving both servos); sensors, setup screens and the simple W6 sketch not decided.
+
+## Waypoint 7: a fading memory, Vehicle 5 as a side trail (decided 2026-12-26)
+
+**The main waypoint (owner, 2026-12-26):** the roundworm keeps dwelling for a while after
+the food has gone, then roams. Its "while" is mostly a memory that **fades** (local search
+after leaving food: turning stays frequent, then fades over about 15 minutes; Gray, Hill &
+Bargmann 2005; dwelling states set by serotonin, Flavell et al. 2013; medium-high confidence),
+not one that holds until something switches it off. So Val's version is **one new feature on
+waypoint 5's nerve cell: it listens to itself a little**, not quite enough to hold, so once
+on it stays on for a while and fades. The owner: "Fading memory is one new feature added to
+the recently introduced nerve cell."
+
+**Vehicle 5 as an optional side trail, beside the creature report** (owner's draft words):
+"The real roundworm works pretty similarly to the self-talking nerve cells we just saw.
+This pair of cells (one per side of Val) is close to Braitenberg's Vehicle 5, which has
+another sense that may interrupt the Persistent behavior. To see what Vehicle 5 looks like,
+[DO THIS]." An option, not a requirement: "Not everyone will explore it; some might." It
+reuses the 2026-11 design (*Memory's off switch*): the cell listens to itself enough to
+hold, and another wire switches it off. That fits the worm's occasional switch by a sense
+(oxygen, danger) rather than its main fading.
+
+Still to decide: what the "food" is for Val (a blue tape patch under a Color Unit looking
+down, or a lamp), and what dwelling looks like on two independent halves (each wheel
+stopping and starting on its own rhythm?). Then the W7 sketch (the W5 sketch plus the
+cell's self-listening, marked NEW AT WAYPOINT 7) and the guide's pages.
 
