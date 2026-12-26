@@ -33,7 +33,8 @@ window.GUIDE.prologue = {
         { p: 'In time, a thin wall, or __membrane__, wrapped around some of these self-replicating molecules and kept the rest of the ocean out. That wall turned those replicators into the first true living things: __cells__.' },
         // the words on the picture are lettered by the guide, not traced (owner, 2026-12-09:
         // the traced handwriting looked bad); x, y, w are percentages of the picture
-        { fig: 'prologue/cell.svg', ratio: 1.353, alt: 'The first cell: a wall of lipid membrane, two rows of lipids with their tails meeting in the middle, around a long, curvy strand of RNA',
+        { fig: 'prologue/cell.svg', ratio: 1.353, h: 230,   // h: smaller, so the page doesn't scroll (2026-12-26)
+          alt: 'The first cell: a wall of lipid membrane, two rows of lipids with their tails meeting in the middle, around a long, curvy strand of RNA',
           labels: [
             { t: "Hi! I'm alive! I am more active than a rock, but I cannot make my own choices, yet!", x: 75.7, y: 5.4, w: 22.9, say: true },
             { t: 'Lipid Membrane', x: 76.1, y: 66.6, w: 22 },

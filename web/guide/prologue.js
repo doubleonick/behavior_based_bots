@@ -18,7 +18,7 @@
     // a picture with words lettered on it (x, y, w: percentages of the picture). It is as
     // wide as the page, or as the tallest the page allows (ratio: width / height)
     if (b.fig) {
-      return `<figure class="pro-fig" style="--ratio:${b.ratio}"><img src="${K().art(b.fig)}" alt="${e(b.alt)}">${b.labels.map((l) =>
+      return `<figure class="pro-fig" style="--ratio:${b.ratio}${b.h ? `;--figh:${b.h}px` : ''}"><img src="${K().art(b.fig)}" alt="${e(b.alt)}">${b.labels.map((l) =>
         `<span class="pro-label${l.say ? ' say' : ''}" style="left:${l.x}%;top:${l.y}%;width:${l.w}%" aria-hidden="true">${e(l.t)}</span>`).join('')}</figure>`;
     }
     // CRASH!, in big letters of cracked rock, on a line of its own (owner, 2026-12-09)

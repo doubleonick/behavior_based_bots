@@ -1,0 +1,42 @@
+# Val firmware to test
+
+A running list of firmware that has been written or changed but **not yet run on the real Val**
+(started 2026-12-26, owner: "keep a log of Val firmware that needs testing"). The host tests
+(`tests/host/run.py`) check the logic against fake hardware; only Val can check the rest.
+
+How to use it: when something is tried on Val, move it to **Tried on Val** with the date and
+what happened (a line is enough), and say whether anything needs changing. Newest first in each
+section. Whoever changes firmware adds a line here.
+
+## Waiting: the waypoint sketches (`firmware/waypoints/`, branch `code-simplification`)
+
+| sketch | changed | what to check on Val | notes |
+|---|---|---|---|
+| `W5_Vehicle4a` (toad) | 2026-12-23 | **Reflash both Atoms** (setup changed). Sensors crossed and facing up, + wire. Setup: the cell's screen takes **one** long press and goes straight to the check. Then: drawn toward the lamp, slows near the level set, backs off when too close (circles or wavers at a distance?). Does top speed feel too slow (top speed = the level)? | Same-side wiring tried 2026-12-22: turned away, as expected. The guide's setup pages (5a) should match what Val's screen shows |
+| `W5_Vehicle4b` (tick) | 2026-12-23 | Setup as 4a. Val sits still until the light is as strong as the level set, then goes full speed. Does it chatter at the edge (no smoothing in the cell)? | |
+| `W3_Vehicle3c` (earthworm) | 2026-12-20 | Two senses on each Atom: a DLight looking up (+), a Color Unit looking down (−, blue tape as damp ground). Does blue / clear tell the tape from the floor at Val's height? Does the setup's second wire (a dot each on the top row) make sense? | Medium confidence on the colour reading |
+| `W3_Vehicle3a` (roundworm) | 2026-12-20 | Two ToF on − wires, same side: slows as a box nears and stops at it | |
+| `W3_Vehicle3b` (hummingbird) | 2026-12-20 | Two DLights, crossed − wires: slows in light, lingers at the lamp | Light sensors facing up |
+| `W2_Vehicle2a` / `W2_Vehicle2b` | 2026-12-20 | Two DLights, + wires: 2a same side (turns away from the lamp), 2b crossed (turns toward it). Swapping the cables for 2b, then setting both halves up again | |
+| `W1_Vehicle1` | 2026-12-16 | One module, a DLight looking up, + wire, push_glide: speeds up in the light. Setup screens as the guide's photos | Not recorded as run in its simplified form; Val_Vehicle's V1 was |
+| ValBox (all waypoint sketches) | 2026-12-23 | The face, setup screens, holding 2 s to set up again, setup remembered after switching off | Every waypoint sketch uses it |
+
+## Waiting: other firmware
+
+From `FUTURE_WORK.md` and `docs/hardware.md`; older, lower priority while the guide comes first.
+
+- **Unit_Tester with a Light Unit** in Port A, then Port A empty: G32 green/red (held) with it, grey (floating) without (daily reminder).
+- `SERVO_FACES_INWARD` fix for the v31 frame (the servo-side dot on the mount screen), `docs/hardware.md`.
+- Val_Vehicle: `NEURONS_IN_SETUP` (neurons on the setup screens; host test `vehicle_neuron_setup`); Vehicles 4a / 4b with `Neuron`.
+- Val_Field: potential fields (built 2026-11).
+- Val_Brooks extras (`docs/hardware.md`, *Val_Brooks extras*).
+- `MicSensor` / `Ex8` / `tools/Mic_Test` (the Mini PDM microphone).
+- `tools/Color_Test`, `tools/IMU_Test`.
+- Units that can't say what they are (Reflective IR, Light Unit, Key) in their settings' ports.
+
+## Tried on Val
+
+| sketch | date | what happened | follow-up |
+|---|---|---|---|
+| `W5_Vehicle4a` | 2026-12-22 | Two Atoms, Color Units in Port A, + wire. Setup bars reacted as expected. Same-side sensors: turned away from the lamp (expected; the sketch wants them crossed). The two long presses for the cell confused | Cell now one long press (2026-12-23): needs reflashing and trying crossed |
+| `W4_Habituation` | 2026-12-21 | `SPENT_PER_SECOND` 0.3 habituated too fast; 0.1 "works nicely" (about 3 swerves one side, 2 the other). Two Atoms work: one side depletes first and the other takes over | 0.1 is now the default. Catch Val and put it back after each swerve; rest a minute if the supply runs down |

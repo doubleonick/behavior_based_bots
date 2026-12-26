@@ -126,6 +126,15 @@ Mock-ups for the owner, then firmware with host tests, then the digital twin.
 **Phase 4: waypoint 6** (Val_Field: one Atom, two wheels). The field brain mirrored. Read
 PAW's Field Trip notes on push/pull maths before starting.
 
+**Second pass: teaching the code** (owner, 2026-12-26). The waypoint sketches
+(`firmware/waypoints/`) were simplified so a novice can read them, but the guide so far
+teaches only the logic, on the behaviour cards. Teaching the code itself (reading the
+sketch, the lines marked `NEW AT WAYPOINT n`, changing a setting and seeing what it does)
+is a **second pass over the waypoints**, once the first pass has the guide working well
+from start to finish. Until then: keep the sketches readable and commented
+(`docs/commenting.md`), and log firmware that needs trying on Val in
+`docs/val-testing-log.md`; the first pass checks the guide (`node tools/check_guide.js`).
+
 **Phase 5: finish.** Every waypoint at level 2 or above, the scorecard for each anchor
 trial, the whole notebook run through once with each Val.
 

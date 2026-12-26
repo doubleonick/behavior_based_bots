@@ -38,6 +38,7 @@ convention yet.
 | `tools/gen_config.py` | writes `config/robot_config.json` out as `firmware/shared/robot_config.h` (then syncs) and `robot_config.js` for the guide and the mock-up, with `Palette.h`'s colours; `--check` for drift |
 | `tests/host/` | runs the real sketches against fake hardware |
 | `tests/brain/` | one brain, written twice: `cases.json` (stories with expected wheel speeds) run through Val_Vehicle's `VehicleBrain.cpp` and its JS twin `web/brain/vehicleBrain.js`; `run.py` runs it |
+| `docs/val-testing-log.md` | firmware written or changed but not yet run on Val: what to check, and what happened when it was tried. **Add a line whenever firmware changes** |
 | `docs/hardware.md` | pins, Motion registers, sensor chip IDs, port limits, quirks |
 | `docs/commenting.md` | how comments are written in code students read: the expedition says what and why, plain words then the real term say how; three layers; standard explanations for each term; settings marked safe to change or hardware |
 | `docs/code-survey.md` | where the firmware's lines go, duplication, and a proposed tidy-up plan |
@@ -46,6 +47,7 @@ convention yet.
 | `docs/habitats-and-trials.md` | the habitat definition and the trial record, shared by both Vals (draft, 2026-12-15) |
 | `web/` | the web guide: `OUTLINE.md` (its structure and design principle); `parallels.md` (how to place a new mechanism so it makes sense: name the quantity, show the rule, check it is the biology, put it on the ladder of what changes and where it lives); `brain/` (digital Val's brain, the line-for-line twin of the firmware's); `guide/` (the guide itself: cover to waypoint 1, with its LEGO-style build made of reusable modules in `content/builds.js`; style in `style/`, words in `content/`, drawings in `art/`); `mockups/v1-lesson/` (design canvas source of the Vehicle 1 lesson mock-up); `mockups/setup/` (click-through mock-ups of setup screens and displays on the 5x5 matrix); `mockups/guide/` (the guide's opening sequence, the notebook cover and its restyle, the Ci icon and wordmark, the front and back covers, Vehicle 1's setup cards); `reference/notebook/` (photos of the owner's notebook, the look's reference); `media/v1/` (Val's V1 clips) |
 | `tools/video/` | phone clip to guide: `convert_clip.sh` (HDR to web MP4, trim, turn), `track_clip.py` (Val's path and the pool of light), `ruler_speed.py` (Val's speed from a clip beside a ruler, scaled by Val's own length: top speed, ramps, pushes a second) |
+| `tools/check_guide.js` | visits every page of the guide (`?test`) at three screen sizes: script errors, missing files, broken pictures, page-turn buttons to nowhere, pages too full (they'd scroll). `node tools/check_guide.js`; run it after changing the guide |
 | `tools/spritelab/` | the sprite lab, a development tool in the browser (open `index.html`): draws the 16-bit sprites, tries every colour choice, plays the walks, and puts them on the map under a camera to tilt and zoom; exports a sprite sheet (PNG + JSON) and camera presets. Not part of the guide |
 | `tools/measuring/` | `lamp_sheets.py`: the printed lamp card, record sheet and scale check for measuring the light round the lamp (PDFs in `docs/measuring/`) |
 | `docs/measuring-val.md` | how to measure the real Val for the digital one: speed steps, the light round the lamp, noise, straightness, the pulse drives |
@@ -174,7 +176,9 @@ Ethology correspond to Braitenberg vehicles (`Val_Vehicle`), potential fields
   (hardware behaviour, electrical safety, untested library behaviour).
 - **Say what is tested vs assumed.** Firmware can't be flashed from a sandbox. The
   host tests check logic only. Report hardware-dependent changes as unverified until
-  the owner has run them.
+  the owner has run them, and log them in `docs/val-testing-log.md`.
+- **Now (owner, 2026-12-26): the guide working well comes first.** Teaching the code is a
+  second pass over the waypoints, later (`docs/waypoints-plan.md`).
 - Record dropped ideas and corrections in `FUTURE_WORK.md`, not just new plans.
 - **Date what you write in full (YYYY-MM-DD)** in `FUTURE_WORK.md` and `web/OUTLINE.md`,
   and add a line to *Recent changes* at the top of `FUTURE_WORK.md` (newest first,

@@ -720,6 +720,12 @@ stop's page in *The Expedition Handbook*.
 Predict-before-try is the core habit. It is the lab-notebook part, and the
 notebook is what gets saved (see *Progress* below).
 
+**Teaching the code: a second pass (owner, 2026-12-26).** So far the guide teaches the
+logic only, on the behaviour cards. Reading and changing the waypoint sketches (each one
+Vehicle 1's program with a few lines marked `NEW AT WAYPOINT n`) gets its own pass over the
+waypoints after the first pass works well end to end. Where it goes in each chapter is
+undecided (likely after *Name it*, or in the grown-up notes first).
+
 ---
 
 ## The progression
