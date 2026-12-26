@@ -13,11 +13,14 @@
     B  current     web/guide/builds.js (2026-12-23 "light glow"): a paper-white frame, round
                    dots, a thin halo
     C  old, brighter  A, lit pixels brighter (square root of the level) and a thin glow
+  2026-12-26: B dropped from the table; A and C each shown flat and with Val's glow (a nearly
+  white centre, the colour stronger than set round it, fading to the edges), as the real
+  matrix looks
 -->
 <link rel="stylesheet" href="../../guide/style/notebook.css">
 <style>
 body{margin:0;background:#5a3e2b;font:16px/1.4 Georgia,serif}
-.sheet{max-width:1180px;margin:24px auto;background:var(--paper,#f3ecdc);border-radius:10px;padding:22px 28px;
+.sheet{max-width:900px;margin:24px auto;background:var(--paper,#f3ecdc);border-radius:10px;padding:22px 28px;
   background-image:radial-gradient(#c9bfa6 1px,transparent 1.2px);background-size:22px 22px}
 h1{font:400 30px var(--hand,cursive);margin:0 0 4px}
 p.n{margin:0 0 16px;color:#5d5148;font-size:14px}
@@ -45,11 +48,13 @@ td.k{font:400 18px var(--hand,cursive);text-align:right;width:90px}
 <body>
 <div class="sheet">
   <h1>Setup screens: which style?</h1>
-  <p class="n">The moon (feeling nothing) and the sun (feeling it fully), live, at the guide's two sizes: big (the step pictures) and small (the rows of screens). A is the older drawings, B what the guide shows now, C the older drawings with lit pixels brighter (an LED looks brighter than its share of power) and a thin glow round them.</p>
+  <p class="n">The moon (feeling nothing) and the sun (feeling it fully), live, at the guide's two sizes: big (the step pictures) and small (the rows of screens). A is the older drawings, C the older drawings with lit pixels brighter (an LED looks brighter than its share of power) and a thin glow round them. Each is shown flat, then with Val's glow: as on the real matrix, a lit LED has a bright, nearly white centre, its colour stronger than the code's setting round that, fading towards the pixel's edges.</p>
   <table>
-    <tr><th></th><th>A · old style<small>grey case, crisp square pixels</small></th><th>B · current<small>white frame, round dots, halo</small></th><th>C · old style, brighter<small>A, lit pixels brighter, a thin glow</small></th></tr>
-    <tr><td class="k">big</td><td class="big" data-s="A"></td><td class="big" data-s="B"></td><td class="big glow" data-s="C"></td></tr>
-    <tr><td class="k">small</td><td class="small" data-s="A"></td><td class="small" data-s="B"></td><td class="small glow" data-s="C"></td></tr>
+    <tr><th></th><th>A · old style<small>grey case, crisp square pixels</small></th><th>C · old style, brighter<small>A, lit pixels brighter, a thin glow</small></th></tr>
+    <tr><td class="k">big<br>flat</td><td class="big" data-s="A"></td><td class="big glow" data-s="C"></td></tr>
+    <tr><td class="k">big<br>Val's glow</td><td class="big" data-s="A" data-hot></td><td class="big glow" data-s="C" data-hot></td></tr>
+    <tr><td class="k">small<br>flat</td><td class="small" data-s="A"></td><td class="small glow" data-s="C"></td></tr>
+    <tr><td class="k">small<br>Val's glow</td><td class="small" data-s="A" data-hot></td><td class="small glow" data-s="C" data-hot></td></tr>
   </table>
 </div>
 <script>
@@ -68,14 +73,25 @@ td.k{font:400 18px var(--hand,cursive);text-align:right;width:90px}
     return buf;
   }
   // A and C: a grid of square pixels, brightness as opacity (as v1_setup_cards.html)
-  function makeA(td, bright) {
+  // Val's glow: a nearly white hot spot (bigger and whiter the brighter the LED), then the
+  // colour at full strength (scaled up until its biggest channel is 255), fading to a dim
+  // version of it at the pixel's edges
+  const mix = (a, b, k) => a.map((x, i) => Math.round(x + (b[i] - x) * k));
+  function hotPixel(c, b) {
+    const top = Math.max(...c), strong = c.map((x) => Math.round(x * 255 / top));
+    const core = mix(strong, [255, 255, 255], 0.35 + 0.5 * b);
+    const edge = c.map((x) => Math.round(x * (0.45 + 0.35 * b)));
+    const hot = 16 + 24 * b;   // how far (in %) the white centre reaches
+    return `radial-gradient(circle at 50% 50%, rgb(${core}) 0%, rgb(${strong}) ${hot}%, rgb(${mix(strong, edge, 0.5)}) ${hot + 25}%, rgb(${edge}) 80%)`;
+  }
+  function makeA(td, bright, hot) {
     const a = document.createElement('div'); a.className = 'oatom';
     const m = document.createElement('div'); m.className = 'omatrix';
     for (let i = 0; i < 25; i++) { const d = document.createElement('div'); d.className = 'px'; m.appendChild(d); }
     a.appendChild(m); td.appendChild(a);
     return (buf) => { for (let i = 0; i < 25; i++) {
       const p = m.children[i], v = buf[i];
-      if (v) { const [c, b0] = v, b = bright ? Math.sqrt(b0) : b0; p.style.background = `rgb(${c})`; p.style.opacity = Math.max(0.1, b); p.style.setProperty('--c', `rgba(${c},${b * 0.8})`); p.classList.toggle('on', b > 0.3); }
+      if (v) { const [c, b0] = v, b = bright ? Math.sqrt(b0) : b0; p.style.background = hot ? hotPixel(c, b) : `rgb(${c})`; p.style.opacity = hot ? Math.min(1, 0.3 + b) : Math.max(0.1, b); p.style.setProperty('--c', `rgba(${c},${b * 0.8})`); p.classList.toggle('on', b > 0.3); }
       else { p.style.background = '#1c1c1c'; p.style.opacity = 1; p.classList.remove('on'); }
     } };
   }
@@ -101,7 +117,7 @@ td.k{font:400 18px var(--hand,cursive);text-align:right;width:90px}
   const draws = [];
   document.querySelectorAll('td[data-s]').forEach((td) => {
     const box = document.createElement('div'); box.className = 'cell'; td.appendChild(box);
-    ['moon', 'sun'].forEach((kind) => { const d = td.dataset.s === 'B' ? makeB(box) : makeA(box, td.dataset.s === 'C'); draws.push([kind, d]); });
+    ['moon', 'sun'].forEach((kind) => { const d = td.dataset.s === 'B' ? makeB(box) : makeA(box, td.dataset.s === 'C', td.hasAttribute('data-hot')); draws.push([kind, d]); });
   });
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   (function loop(now) { const t = still ? 0.25 : now / 1000; draws.forEach(([k, d]) => d(frame(k, t))); requestAnimationFrame(loop); })(0);
