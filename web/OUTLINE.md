@@ -748,8 +748,8 @@ undecided (likely after *Name it*, or in the grown-up notes first).
 | 3 | Vehicles 3a / 3b, ending on 3c (several senses, mixed wires) | as 2 | as 2 |
 | 4 | Habituation | two modules, a ToF on a crossed − wire with a supply | the trial sketch `firmware/waypoints/W4_Habituation` (2026-12-21): the wire's supply is spent by carrying a signal and refilled by rest; not yet run on Val |
 | 5 | Vehicle 4 (4a a favourite level, 4b a threshold) | one module; the orbit needs two | `Neuron` in `Val_Vehicle` (branch `expanded_vehicles`); first run on the robot recognisable |
-| 6 | Potential field | one module, two wheels, up to 3 sensors | `Val_Field`, exists |
-| 7 | Vehicle 5 (holding a state: memory) | one module | `Neuron` listening to itself; first run recognisable; its off switch designed, not built |
+| 6 | A fading memory (Vehicle 5 an optional side trail) | two modules, a Color Unit looking down on each | `Neuron` listening to itself; first run recognisable; fading and the off switch not yet in a waypoint sketch (swapped with 7, 2026-12-26) |
+| 7 | Potential field | one module, two wheels, up to 3 sensors | `Val_Field`, exists (swapped with 6, 2026-12-26) |
 | 8 | Subsumption | one module, two wheels, PaHub | `Val_Brooks`, a test bench (hierarchy set in the sketch, not yet on the robot) |
 | 9 | Vehicle 7 (learning by association) | to decide | not built |
 | 10 | Vehicle 6 (selection) | probably a web game | not built |
@@ -802,8 +802,8 @@ As far as the current proposals go; firmness as in the section below.
 | 3 | Vehicles 3a / 3b / 3c | − wires: slows near and stays (love) or turns away (explorer); 3c mixes senses | **3a: roundworm** (*C. elegans*, a bilateral invertebrate: moves up the smell of its food, slows and stays; Val on **two ToF**, approaching a box and stopping at the distance the child set); **3b: hummingbird** (a vertebrate: visits a flower, lingers, moves on; Val on **two DLights**, several lamps as flowers); **3c: earthworm** (avoids light, seeks damp; Val on a **DLight and a Color Unit pointing down** each side, cyan or blue tape as damp ground) | **decided 2026-11-29** |
 | 4 | Habituation | a wire with a supply: carrying a signal spends it, resting refills it (decided 2026-12-21; the connection changes, before a cell appears on it at Vehicle 4) | sea hare (*Aplysia*) | placeholder |
 | 5 | Vehicle 4 | a nerve cell on the wire: threshold (4b), favourite level (4a) | 5a toad (favourite size; Picky), 5b tick (threshold; Patient) | decided 2026-12-03 |
-| 6 | Potential field | two wheels, pushes and pulls summed; perhaps a literal hill via the IMU | desert ants (Wehner: a weighted sum of cues); 6a round a rock (Attracted, Repulsed), 6b between two cues (Equally attracted) | decided 2026-12-03 |
-| 7 | Vehicle 5 (memory) | a nerve cell that holds its state; another wire switches it off | roundworm: lasting dwell / roam states | recorded idea |
+| 6 | A fading memory | the nerve cell listens to itself a little: on food (blue tape) it slows Val, and keeps slowing a while after; Vehicle 5 (a cell that holds, another sense switches it off) an optional side trail beside the report | roundworm: dwelling lingers after food, then roaming | decided 2026-12-26 (owner); moved from 7 to 6 the same day |
+| 7 | Potential field | two wheels, pushes and pulls summed; perhaps a literal hill via the IMU | desert ants (Wehner: a weighted sum of cues); 7a round a rock (Attracted, Repulsed), 7b between two cues (Equally attracted) | decided 2026-12-03; moved from 6 to 7 2026-12-26 (owner) |
 | 8 | Subsumption | behaviours in layers (`Val_Brooks`) | an early jawless fish (Long's fish robot) | proposed |
 | 9 | Vehicle 7 (association) | learns to link two sensors | **bee**, learning which flowers pay | **decided 2026-11-29**; no source yet in the owner's collection |
 | 10 | Vehicle 6 (selection) | probably a web game: wirings copied with mistakes | none yet | open |

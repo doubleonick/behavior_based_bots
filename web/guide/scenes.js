@@ -436,7 +436,7 @@
     }
   };
 
-  // ================= 6a · the ant: home pulls, the rock pushes =================
+  // ================= 7a · the ant: home pulls, the rock pushes =================
   const NEST = [C, 46], ROCK = [C + 4, C, 30];
   function rockPush(x, y, rock, reach, k) {
     const d = dist(x, y, rock), edge = d - rock[2];
@@ -481,7 +481,7 @@
     arrow(g, s.x, s.y, sx, sy, L * 1.2 * Math.min(1.4, Math.hypot(sx, sy)), '#2b6cb0', 2.8);
   }
 
-  // ================= 6b · the ant between two pulls, as strong as each other =================
+  // ================= 7b · the ant between two pulls, as strong as each other =================
   const BY_SUN = [C - 62, 52], BY_MARK = [C + 62, 52], BUSH = [C + 104, 92];
   S.ant2 = {
     trail: true,

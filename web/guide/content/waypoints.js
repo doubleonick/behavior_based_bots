@@ -359,15 +359,69 @@ window.GUIDE.waypoints = [
     }
   },
 
-  // ================= Waypoint 6: the potential field (the desert ant) =================
-  // 2026-12-03 (owner): one creature, two basic responses (6a Attracted and Repulsed),
-  // then one more complex (6b Equally attracted).
+  // ================= Waypoint 6: a fading memory (the roundworm again) =================
   {
-    n: 6, place: '[The Dry Plain]', runhead: 'Waypoint 6',
+    n: 6, place: '[The Forest Floor]', runhead: 'Waypoint 6',
     parts: [{
-      k: 'a', who: 'ant', valScene: 'val-field', still: 'creatures/ant.svg', val: null, build: 'v6',
+      k: 'a', who: 'roundworm2', valScene: 'val-memory', still: 'creatures/roundworm.svg', val: null, build: 'v6',
       intro: {
-        heading: '[The Dry Plain]', sub: 'Waypoint 6 · 6a · the desert ant',
+        heading: '[The Forest Floor]', sub: 'Waypoint 6 · the roundworm, again',
+        story: '[The story for this waypoint: into the forest, under the leaves. The owner writes it.]',
+        facts: ['The roundworm from the meadow, again.', 'On a rich patch of food it stays, turning often: it dwells. When food runs out it roams, in long straight runs.', 'It keeps dwelling for a while even after the food is gone.'],
+        sketch: { art: 'creatures/roundworm.svg', alt: 'A roundworm', cls: 'creaturesketch',
+          labels: [['a', ['dwelling: short turns', '']], ['b', ['roaming: long runs', '']], ['c', ['', '']]] },
+        question: 'The roundworm has two ways of moving, and switches between them. It doesn’t switch the moment the food changes.',
+        ask: 'What makes it switch?'
+      },
+      watch: { text: 'Leaf litter from above, a patch of food that runs out. Watch the roundworm before and after.', window: 'the roundworm' },
+      describe: {
+        hand: ['persistent', 'love', 'restless', 'explorer'], best: 'persistent',
+        nudge: { persistent: 'You may be onto something. Watch again: does it change the moment the food runs out?', love: 'In love stays at the source. What happens when the food is gone?', restless: 'Restless only depends on the source now. Does the worm?', explorer: 'Explorer leaves each source. Does the worm leave straight away?', none: 'Nothing is in Well suited yet. Watch again.' },
+        nudgeOrder: ['persistent', 'love', 'explorer', 'restless'],
+        because: { persistent: 'it keeps dwelling for a while, then switches to roaming', love: 'it stays on the food', explorer: 'it leaves the patch', restless: 'it moves more when there is less food', none: 'none of the cards seemed quite right' },
+        said: 'Here is what scientists who study roundworms say:',
+        answer: 'Persistent fits best: it keeps dwelling for a while after the food has gone, then roams; what it does depends on what happened before, not just now. The others only depend on now.'
+      },
+      canVal: {
+        text: 'A nerve cell that listens to itself: once on, it keeps itself on, until another wire switches it off.',
+        ask: 'Could Val remember, like the roundworm?',
+        wireAsk: 'What should switch Val back?',
+        wires: ['nothing: it stays on', 'another wire switches it off', 'I’m not sure'],
+        then: '[The off switch is designed, not built.]', toBuild: 'set Val up'
+      },
+      trials: {
+        text: 'Shine the lamp on Val for a moment, then take it away. Predict first, then run Val three times and mark what it did.',
+        where: ['kept going as if lit', 'stopped at once', 'something else'],
+        list: [{ id: 'g1', what: 'a flash of light', why: 'a nerve cell that holds' }],
+        valWindow: 'Val, a nerve cell that feeds itself (simulated)'
+      },
+      inside: {
+        cards: ['persistent', 'love'],
+        ask: 'So: can Val do what the roundworm does?',
+        reveal: ['The nerve cell’s output feeds back into itself, so once it is on it stays on: Val remembers the flash.', 'The worm’s dwelling and roaming are states that last, set by nerve cells and chemicals inside it.'],
+        moral: 'A loop in the wiring is a memory.',
+        jargon: 'Braitenberg’s Vehicle 5: a state held by feedback.',
+        grownUp: '[For the grown-up: dwelling and roaming in C. elegans are persistent states (serotonin and PDF signalling; medium-high confidence). Val_Vehicle’s self-listening Neuron runs recognisably; its off switch is not built.]'
+      }
+    }],
+    report: {
+      sub: 'Waypoint 6 · [The Forest Floor]',
+      questions: [{ id: 'roundworm', q: 'Is the roundworm an agent?' }, { id: 'canval', q: 'Can Val do what it does?' }, { id: 'val', q: 'Is Val an agent?' }],
+      rung: 'New on the checklist: remembers',
+      badges: [{ id: 'roundworm', sticker: 'Your roundworm badge (again): open the checklist' }],
+      footnote: '[Draft:] Do you keep feeling a little scared after a fright has passed? How long does it last?', footnoteArt: 'creatures/roundworm.svg', footnoteAlt: 'A roundworm'
+    }
+  },
+
+  // ================= Waypoint 7: the potential field (the desert ant) =================
+  // 2026-12-03 (owner): one creature, two basic responses (7a Attracted and Repulsed),
+  // then one more complex (7b Equally attracted).
+  {
+    n: 7, place: '[The Dry Plain]', runhead: 'Waypoint 7',
+    parts: [{
+      k: 'a', who: 'ant', valScene: 'val-field', still: 'creatures/ant.svg', val: null, build: 'v7',
+      intro: {
+        heading: '[The Dry Plain]', sub: 'Waypoint 7 · 7a · the desert ant',
         story: '[The story for this waypoint: out onto the hot dry plain. The owner writes it.]',
         facts: ['A desert ant forages alone on hot sand, far from its nest.', 'It knows which way home is, by the sun.', 'A rock in the way doesn’t stop it.'],
         sketch: { art: 'creatures/ant.svg', alt: 'An ant: head, middle, a big back end, six legs', cls: 'creaturesketch',
@@ -408,7 +462,7 @@ window.GUIDE.waypoints = [
     }, {
       k: 'b', who: 'ant2', valScene: 'val-two', still: 'creatures/ant.svg', val: null, build: null,
       intro: {
-        heading: '[The Dry Plain]', sub: 'Waypoint 6 · 6b · the ant, between two pulls',
+        heading: '[The Dry Plain]', sub: 'Waypoint 7 · 7b · the ant, between two pulls',
         story: '[The ant again, near home. The owner writes it.]',
         facts: ['Near the nest the ant also remembers landmarks: a bush, a stone.', 'Sometimes the sun says home is one way, and the landmarks say another.', 'The ant doesn’t pick one.'],
         sketch: { art: 'creatures/ant.svg', alt: 'An ant: head, middle, a big back end, six legs', cls: 'creaturesketch',
@@ -448,65 +502,11 @@ window.GUIDE.waypoints = [
       }
     }],
     report: {
-      sub: 'Waypoint 6 · [The Dry Plain]',
+      sub: 'Waypoint 7 · [The Dry Plain]',
       questions: [{ id: 'ant', q: 'Is the ant an agent?' }, { id: 'canval', q: 'Can Val do what it does?' }, { id: 'val', q: 'Is Val an agent?' }],
       rung: 'New on the checklist: is pulled and pushed, and balances the pulls',
       badges: [{ id: 'ant', sticker: 'Your ant badge: open the checklist' }],
       footnote: '[Draft:] Watch ants on a path: put a leaf in their way. Do they go round it, or over?', footnoteArt: 'creatures/ant.svg', footnoteAlt: 'An ant'
-    }
-  },
-
-  // ================= Waypoint 7: Vehicle 5, memory (the roundworm again) =================
-  {
-    n: 7, place: '[The Forest Floor]', runhead: 'Waypoint 7',
-    parts: [{
-      k: 'a', who: 'roundworm2', valScene: 'val-memory', still: 'creatures/roundworm.svg', val: null, build: 'v7',
-      intro: {
-        heading: '[The Forest Floor]', sub: 'Waypoint 7 · the roundworm, again',
-        story: '[The story for this waypoint: into the forest, under the leaves. The owner writes it.]',
-        facts: ['The roundworm from the meadow, again.', 'On a rich patch of food it stays, turning often: it dwells. When food runs out it roams, in long straight runs.', 'It keeps dwelling for a while even after the food is gone.'],
-        sketch: { art: 'creatures/roundworm.svg', alt: 'A roundworm', cls: 'creaturesketch',
-          labels: [['a', ['dwelling: short turns', '']], ['b', ['roaming: long runs', '']], ['c', ['', '']]] },
-        question: 'The roundworm has two ways of moving, and switches between them. It doesn’t switch the moment the food changes.',
-        ask: 'What makes it switch?'
-      },
-      watch: { text: 'Leaf litter from above, a patch of food that runs out. Watch the roundworm before and after.', window: 'the roundworm' },
-      describe: {
-        hand: ['persistent', 'love', 'restless', 'explorer'], best: 'persistent',
-        nudge: { persistent: 'You may be onto something. Watch again: does it change the moment the food runs out?', love: 'In love stays at the source. What happens when the food is gone?', restless: 'Restless only depends on the source now. Does the worm?', explorer: 'Explorer leaves each source. Does the worm leave straight away?', none: 'Nothing is in Well suited yet. Watch again.' },
-        nudgeOrder: ['persistent', 'love', 'explorer', 'restless'],
-        because: { persistent: 'it keeps dwelling for a while, then switches to roaming', love: 'it stays on the food', explorer: 'it leaves the patch', restless: 'it moves more when there is less food', none: 'none of the cards seemed quite right' },
-        said: 'Here is what scientists who study roundworms say:',
-        answer: 'Persistent fits best: it keeps dwelling for a while after the food has gone, then roams; what it does depends on what happened before, not just now. The others only depend on now.'
-      },
-      canVal: {
-        text: 'A nerve cell that listens to itself: once on, it keeps itself on, until another wire switches it off.',
-        ask: 'Could Val remember, like the roundworm?',
-        wireAsk: 'What should switch Val back?',
-        wires: ['nothing: it stays on', 'another wire switches it off', 'I’m not sure'],
-        then: '[The off switch is designed, not built.]', toBuild: 'set Val up'
-      },
-      trials: {
-        text: 'Shine the lamp on Val for a moment, then take it away. Predict first, then run Val three times and mark what it did.',
-        where: ['kept going as if lit', 'stopped at once', 'something else'],
-        list: [{ id: 'g1', what: 'a flash of light', why: 'a nerve cell that holds' }],
-        valWindow: 'Val, a nerve cell that feeds itself (simulated)'
-      },
-      inside: {
-        cards: ['persistent', 'love'],
-        ask: 'So: can Val do what the roundworm does?',
-        reveal: ['The nerve cell’s output feeds back into itself, so once it is on it stays on: Val remembers the flash.', 'The worm’s dwelling and roaming are states that last, set by nerve cells and chemicals inside it.'],
-        moral: 'A loop in the wiring is a memory.',
-        jargon: 'Braitenberg’s Vehicle 5: a state held by feedback.',
-        grownUp: '[For the grown-up: dwelling and roaming in C. elegans are persistent states (serotonin and PDF signalling; medium-high confidence). Val_Vehicle’s self-listening Neuron runs recognisably; its off switch is not built.]'
-      }
-    }],
-    report: {
-      sub: 'Waypoint 7 · [The Forest Floor]',
-      questions: [{ id: 'roundworm', q: 'Is the roundworm an agent?' }, { id: 'canval', q: 'Can Val do what it does?' }, { id: 'val', q: 'Is Val an agent?' }],
-      rung: 'New on the checklist: remembers',
-      badges: [{ id: 'roundworm', sticker: 'Your roundworm badge (again): open the checklist' }],
-      footnote: '[Draft:] Do you keep feeling a little scared after a fright has passed? How long does it last?', footnoteArt: 'creatures/roundworm.svg', footnoteAlt: 'A roundworm'
     }
   },
 

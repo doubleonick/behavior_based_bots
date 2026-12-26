@@ -112,12 +112,15 @@ window.GUIDE = {
         route: [[520, 505], [450, 525], [380, 555], [300, 580], [225, 580]] },
       { id: 'v5', n: 5, name: 'Vehicles 4a and 4b', place: 'ridge',
         route: [[225, 570], [255, 500], [250, 430], [235, 350], [265, 265], [305, 200], [330, 165]] },
-      { id: 'v6', n: 6, name: 'A potential field', place: 'dry-plain',
-        route: [[345, 165], [450, 220], [560, 300], [640, 440], [730, 500], [775, 515]] },
-      { id: 'v7', n: 7, name: 'Vehicle 5', place: 'forest-floor',
-        route: [[775, 505], [760, 420], [705, 345], [665, 310]] },
+      // Waypoints 6 and 7 swapped (owner, 2026-12-26): the roundworm's fading memory follows
+      // straight on from waypoint 5's nerve cell; the ant's field comes just before 8's layers.
+      // So the route now goes Ridge, Forest Floor, Dry Plain, then back west to the River Mouth.
+      { id: 'v6', n: 6, name: 'A fading memory', place: 'forest-floor',
+        route: [[345, 165], [450, 220], [545, 262], [605, 288], [640, 302]] },
+      { id: 'v7', n: 7, name: 'A potential field', place: 'dry-plain',
+        route: [[665, 312], [705, 348], [740, 420], [765, 490], [778, 510]] },
       { id: 'v8', n: 8, name: 'Subsumption', place: 'river-mouth',
-        route: [[645, 310], [600, 345], [570, 430], [480, 428], [400, 422], [275, 412]] }
+        route: [[770, 525], [700, 478], [625, 445], [560, 432], [480, 428], [400, 422], [275, 412]] }
     ],
     // Val on the map (2026-12-07): the form Val had at the end of the last waypoint
     // finished (after: that waypoint's number; 0 = once Val is met, before any build).

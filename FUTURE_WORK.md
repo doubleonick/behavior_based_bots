@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-26** · **Waypoints 6 and 7 swapped** (owner): 6 is now the roundworm's fading memory (it follows straight on from 5's nerve cell), 7 the desert ant's potential field (one Atom, two wheels, just before 8's layers). Map paths redrawn (Ridge → Forest Floor → Dry Plain → River Mouth), checklist rungs renumbered. Entries dated before this use the old numbers. See *Waypoints 6 and 7 swapped*.
 - **2026-12-26** · **Waypoint 7 decided** (owner): the roundworm's memory **fades**: one new feature on waypoint 5's nerve cell (it listens to itself a little). Braitenberg's Vehicle 5 (a cell that holds, and another sense that switches it off) becomes an **optional** side trail beside the report. See *Waypoint 7: a fading memory, Vehicle 5 as a side trail*.
 - **2026-12-26** · **Waypoint 6 pinned** (owner): 6b's two cues might be two lamps with crossed polarising filters, each read by its own pair of outward-facing sensors behind matching filters; a bench test first, later. See *Waypoint 6: polarised cues*.
 - **2026-12-26** · Waypoint 6 stays the desert ant (owner), with disclaimers in 6a's Look inside and both grown-up boxes: Val imitates the ant's home arrow with a lamp; the ant computes it inside. A more faithful ant is noted for the future. See *Waypoint 6: a more faithful desert ant*.
@@ -1664,4 +1665,19 @@ roundworm's at 3a), so on the tape and for a while after Val crawls, and when th
 faded it speeds up into long runs. Turning comes only from the two halves differing; no
 randomness in the student code. Then the W7 sketch (the W5 sketch plus the
 cell's self-listening, marked NEW AT WAYPOINT 7) and the guide's pages.
+
+## Waypoints 6 and 7 swapped (owner, 2026-12-26)
+
+The owner: the fading memory "might make a better W6, as it follows more directly". It is
+one new feature on waypoint 5's nerve cell, with the same two-module body; the potential
+field changes the body (one Atom, two wheels) and the whole way of steering, and sits better
+just before waypoint 8's layers, which reuse its Repulsed card. So: **6 is the roundworm**
+(the Forest Floor), **7 the desert ant** (the Dry Plain, its parts now 7a and 7b). The places
+stay where the owner drew them; the route now runs Ridge → Forest Floor → Dry Plain, then back
+west along the river to the River Mouth for 8. The checklist's "remembers" is rung 6, "is
+pulled and pushed" rung 7. **Entries above dated before this use the old numbers**: in
+*Waypoint 6: a more faithful desert ant* and *Waypoint 6: polarised cues*, read 7 for 6; in
+*Waypoint 7: a fading memory, Vehicle 5 as a side trail*, read 6 for 7. The roundworm's
+pages still describe the old plan (a cell that holds, the off switch "designed, not built",
+a lamp flash) until they are rewritten for the fading memory and the blue tape.
 

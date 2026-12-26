@@ -33,8 +33,8 @@ the mock-up. Digital Val is in three separate places that don't share code:
 | 3 | 3a roundworm, 3b hummingbird, 3c earthworm | two ToF / two DLights / DLight + Color Unit down | ready; setups unverified | scenes.js |
 | 4 | sea hare: habituation | two modules, a ToF on a crossed − wire with a supply | trial sketch `waypoints/W4_Habituation` (2026-12-21), not yet run on Val | scenes.js |
 | 5 | toad, tick: Vehicle 4 | two modules, a nerve cell on the wire | ready (`Neuron`, `NEURONS_IN_SETUP`) | scenes.js |
-| 6 | desert ants: potential field | one Atom, two wheels (Val_Field) | ready | scenes.js |
-| 7 | roundworm: memory | a nerve cell that holds; **an off switch** | holding is ready; **the off switch isn't** | scenes.js |
+| 6 | roundworm: a fading memory (swapped with 7, 2026-12-26) | two modules, a Color Unit down on each, blue tape for food; Vehicle 5's off switch an optional side trail | `Neuron` self-listening exists; **no waypoint sketch yet** | scenes.js |
+| 7 | desert ants: potential field (swapped with 6, 2026-12-26) | one Atom, two wheels (Val_Field) | ready; 7b's polarising-filter idea pinned | scenes.js |
 | 8 | jawless fish: subsumption | Val_Brooks: ToF/Color pairs, Keys as bumpers | ready; **hidden presets aren't** | scenes.js (hidden Val) |
 
 ## The idea that holds it together: one waypoint, two ways through
@@ -119,11 +119,11 @@ the join's CAD brought into the repo (designed by the owner), the two-wheel turn
 differ), and sensor models for distance (3a) and colour from above (3c). Habitats and
 cards for each.
 
-**Phase 3: the new firmware (4, 7, 8).** Each is a design question first: how a
+**Phase 3: the new firmware (4, 6, 8; 6 was numbered 7 until 2026-12-26).** Each is a design question first: how a
 habituating wire behaves, how memory is switched off, what the hidden presets are.
 Mock-ups for the owner, then firmware with host tests, then the digital twin.
 
-**Phase 4: waypoint 6** (Val_Field: one Atom, two wheels). The field brain mirrored. Read
+**Phase 4: waypoint 7** (numbered 6 until 2026-12-26; Val_Field: one Atom, two wheels). The field brain mirrored. Read
 PAW's Field Trip notes on push/pull maths before starting.
 
 **Second pass: teaching the code** (owner, 2026-12-26). The waypoint sketches
