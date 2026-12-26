@@ -1657,8 +1657,11 @@ reuses the 2026-11 design (*Memory's off switch*): the cell listens to itself en
 hold, and another wire switches it off. That fits the worm's occasional switch by a sense
 (oxygen, danger) rather than its main fading.
 
-Still to decide: what the "food" is for Val (a blue tape patch under a Color Unit looking
-down, or a lamp), and what dwelling looks like on two independent halves (each wheel
-stopping and starting on its own rhythm?). Then the W7 sketch (the W5 sketch plus the
+**Food and dwelling (owner, 2026-12-26):** the food is **a patch of blue tape**, read by a
+Color Unit on each half **looking down** (as 3c's damp ground): closest to the worm's lawn of
+bacteria. **Dwelling is slowing down**: the cell slows the wheel (a − wire, as the
+roundworm's at 3a), so on the tape and for a while after Val crawls, and when the memory has
+faded it speeds up into long runs. Turning comes only from the two halves differing; no
+randomness in the student code. Then the W7 sketch (the W5 sketch plus the
 cell's self-listening, marked NEW AT WAYPOINT 7) and the guide's pages.
 
