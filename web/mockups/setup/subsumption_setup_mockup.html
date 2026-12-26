@@ -14,7 +14,7 @@ h1{font-size:1.5rem;margin:0 0 4px} h2{font-size:1.2rem;margin:0 0 8px}
 .atom{background:#c9ced6;border:2.5px solid var(--ink);border-radius:14px;padding:14px;width:max-content}
 .matrix{display:grid;grid-template-columns:repeat(5,34px);grid-template-rows:repeat(5,34px);gap:5px;background:#111;padding:8px;border-radius:8px}
 .matrix.small{grid-template-columns:repeat(5,20px);grid-template-rows:repeat(5,20px);gap:3px;padding:5px}
-.px{border-radius:4px;background:#1b1b1b}
+.px{border-radius:22%;background:#1c1c1c}
 .btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 button{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
 button:hover{background:#eef3fa} button.main{background:var(--org);color:#fff;font-weight:bold}
@@ -74,8 +74,11 @@ button:hover{background:#eef3fa} button.main{background:var(--org);color:#fff;fo
 
 <div class="note"><b>What is assumed here</b> (all open to change): layers are built from the bottom up, one at a time; a behaviour is only offered if its sensors were found; "avoid" and "approach" for the same thing can't both be in the stack; five rows is the most the matrix can show. In B, the page does not talk to Val: the child copies the stack onto Val with setup A, or Val is given it another way (a decision for later).</div>
 
+<script src="../../guide/led.js"></script>   <!-- Val's lights: the guide's standard look (2026-12-26) -->
 <script>
-const COL={white:'#f2f2f2',purple:'#a24bd8',yellow:'#f0c628',blue:'#2f6fe0',red:'#e23a3a',green:'#2fbf5a',off:'#1b1b1b'};
+const COL={white:[242,242,242],purple:[162,75,216],yellow:[240,198,40],blue:[47,111,224],red:[226,58,58],green:[47,191,90]};
+const lit=(p,c,b)=>{const L=GuideLED.css(c,b);p.style.background=L.background;p.style.opacity=L.opacity;p.style.boxShadow=L.shadow;};const unlit=(p)=>{p.style.background=GuideLED.OFF;p.style.opacity=1;p.style.boxShadow='';};
+
 const B={
   ESC:{name:'Escape a bump',colour:'white',sign:'red',needs:'wBump',kid:'back away and turn when Val bumps'},
   AV_OBJ:{name:'Avoid objects',colour:'purple',sign:'red',needs:'wObj',opp:'AP_OBJ',kid:'turn away from things that are close'},
@@ -89,12 +92,12 @@ const UPPER=['ESC','AV_OBJ','AP_OBJ','AV_LIGHT','AP_LIGHT'];
 function mk(el){el.innerHTML='';for(let i=0;i<25;i++){const d=document.createElement('div');d.className='px';el.appendChild(d);}}
 // stack: bottom first. Draw bottom-aligned; opts: blinkTop (candidate), inControl index, phase
 function draw(el,stack,o={}){
-  const px=el.children;for(const p of px){p.style.background=COL.off;p.style.opacity=1;}
+  const px=el.children;for(const p of px){unlit(p);}
   stack.forEach((id,i)=>{
     const r=4-i;if(r<0)return;const b=B[id];
     let sign=b.sign==='wander'?(o.wanderFwd?'green':'red'):b.sign;
     const dim=(o.blinkTop&&i===stack.length-1&&o.phase%2===1)?0.15:(o.flashAll&&o.phase%2===1?0.35:1);
-    const set=(c,col,op)=>{const p=px[r*5+c];p.style.background=COL[col];p.style.opacity=op;};
+    const set=(c,col,op)=>{lit(px[r*5+c],COL[col],op);};
     set(0,sign,dim);
     for(let c=2;c<5;c++){
       let op=dim;

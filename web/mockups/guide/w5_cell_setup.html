@@ -18,10 +18,9 @@
 <link rel="stylesheet" href="../../guide/style/notebook.css">
 <style>
   /* the drawn screen, sized and framed like the setup photos */
-  .screen{width:118px;height:118px;border-radius:12px;background:#e9e6df;border:3px solid #fbf8f0;
-    box-shadow:0 1px 3px rgba(0,0,0,.35);padding:12px;transform:rotate(-1.2deg)}
-  .screen.big{width:172px;height:172px;padding:17px;border-radius:18px;transform:rotate(-1deg)}
-  .screen canvas{width:100%;height:100%;display:block;border-radius:6px;background:#121212}
+  .screen{width:118px;height:118px;border-radius:12px;background:#c9ced6;border:2px solid #2b2622;padding:8px}   /* the guide's standard Atom (led.js) */
+  .screen.big{width:172px;height:172px;padding:13px;border-radius:16px}
+  .screen canvas{width:100%;height:100%;display:block;border-radius:6px;background:#111}
   .cellcard{display:grid;grid-template-columns:auto 1fr;gap:14px 18px;align-items:center;margin:8px 0 6px}
   .cellcard .write{margin:0}
   .lampdemo{display:block;width:100%;max-width:380px;margin:6px 0 0}
@@ -51,7 +50,7 @@
       </div>
       <p class="write buildlabel">Then one new screen: the nerve cell.</p>
       <div class="cellcard">
-        <div class="screen"><canvas id="small" width="200" height="200" aria-label="The nerve cell's screen: a cyan block, and a green bar on the right"></canvas></div>
+        <div class="screen"><canvas id="small" width="400" height="400" aria-label="The nerve cell's screen: a cyan block, and a green bar on the right"></canvas></div>
         <div class="key">
           <span class="sw" style="background:#00dcff;opacity:.45"></span><span class="write">the nerve cell</span>
           <span class="sw" style="background:#00ff3c"></span><span class="write">how much light Val feels</span>
@@ -61,7 +60,7 @@
 
     <div class="leaf right"><div class="pagebody">
       <div class="cellcard" style="margin-top:14px">
-        <div class="screen big"><canvas id="big" width="200" height="200" aria-label="Val's screen: the green bar rises as the lamp comes nearer"></canvas></div>
+        <div class="screen big"><canvas id="big" width="400" height="400" aria-label="Val's screen: the green bar rises as the lamp comes nearer"></canvas></div>
         <div>
           <p class="write">Where should Val like the lamp best? Not touching, not far. Hold the lamp there: about half way up the green bar is a good start.</p>
           <div class="presses"><span class="prs" role="img" aria-label="hold the lamp there" title="hold the lamp there">💡</span><span class="prs" role="img" aria-label="long press" title="long press"><span class="bar"></span></span></div>
@@ -94,6 +93,7 @@
   </div>
 </section>
 </main>
+<script src="../../guide/led.js"></script>   <!-- Val's lights: the guide's standard look (2026-12-26) -->
 <script>
 (function () {
   'use strict';
@@ -102,15 +102,8 @@
   const cvs = [document.getElementById('small'), document.getElementById('big')];
   const lamp = document.getElementById('lamp'), dist = document.getElementById('dist'), saying = document.getElementById('saying');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function led(g, r, c, col, b) {
-    const s = 200 / 5, x = c * s + s / 2, y = r * s + s / 2;
-    g.fillStyle = '#1e1e1e'; g.beginPath(); g.arc(x, y, s * 0.34, 0, Math.PI * 2); g.fill();
-    if (b <= 0) { return; }
-    const [R, G, B] = col;
-    const glow = g.createRadialGradient(x, y, 1, x, y, s * 0.55);
-    glow.addColorStop(0, `rgba(${R},${G},${B},${b})`); glow.addColorStop(0.55, `rgba(${R},${G},${B},${b * 0.55})`); glow.addColorStop(1, `rgba(${R},${G},${B},0)`);
-    g.fillStyle = glow; g.beginPath(); g.arc(x, y, s * 0.55, 0, Math.PI * 2); g.fill();
-  }
+  // one pixel in the guide's standard look (web/guide/led.js): 5 pixels of 30.4 with gaps of 8
+  function led(g, r, c, col, b) { GuideLED.paint(g, 8 + c * 38.4, 8 + r * 38.4, 30.4, col, b); }
   // the lamp comes nearer, waits about half way, then goes away again (12 s round)
   function lampAt(t) {
     const p = (t % 12) / 12;
@@ -128,7 +121,8 @@
     const p = (t % 12) / 12;
     saying.textContent = p >= 0.4 && p < 0.6 ? 'here: long press' : '';
     cvs.forEach((cv) => {
-      const g = cv.getContext('2d'); g.clearRect(0, 0, 200, 200);
+      const g = cv.getContext('2d'); g.setTransform(cv.width / 200, 0, 0, cv.width / 200, 0, 0);
+      g.fillStyle = GuideLED.MATRIX; g.fillRect(0, 0, 200, 200);
       for (let r = 0; r < 5; r++) { for (let c = 0; c < 5; c++) { led(g, r, c, WHITE, 0); } }
       led(g, 0, 2, WHITE, Math.sin(t * Math.PI * 3) > -0.3 ? 0.9 : 0.15);   // the wire being set up
       const cell = 0.1 + 0.2 * (0.5 + 0.5 * Math.sin(t * Math.PI));          // the cell, asleep

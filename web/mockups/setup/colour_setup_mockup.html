@@ -12,7 +12,7 @@ h1{font-size:1.5rem;margin:0 0 4px;text-wrap:balance} h2{font-size:1.1rem;margin
 .row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
 .atom{background:#c9ced6;border:2.5px solid var(--ink);border-radius:14px;padding:12px;width:max-content;max-width:100%}
 .matrix{display:grid;grid-template-columns:repeat(5,38px);grid-template-rows:repeat(5,38px);gap:6px;background:#111;padding:9px;border-radius:8px}
-.px{border-radius:5px;background:#1b1b1b}
+.px{border-radius:22%;background:#1c1c1c}
 .btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 button{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -77,6 +77,7 @@ table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
 <br><b>Vehicle:</b> one channel per Color Unit, chosen first; the sign and the low and high follow, as today.
 <b>Field:</b> light's sign, then low and high (taken once, on light intensity, shared by every channel), then magenta, yellow and cyan, each starting on x. Only 3 wires can be active; once 3 are, the rest are skipped.</div>
 
+<script src="../../guide/led.js"></script>   <!-- Val's lights: the guide's standard look (2026-12-26) -->
 <script>
 const C={white:[242,242,242],M:[255,0,220],Y:[255,210,0],Cy:[0,229,255],grey:[110,110,110],moon:[40,60,255],sun:[255,160,0],green:[47,191,90],red:[226,58,58]};
 const CH=['L','M','Y','Cy'],CHNAME={L:'light',M:'magenta',Y:'yellow',Cy:'cyan'},CHCOL={L:C.white,M:C.M,Y:C.Y,Cy:C.Cy};
@@ -87,7 +88,8 @@ let sketch='vehicle';
 function grid(el){el.innerHTML='';for(let i=0;i<25;i++){const d=document.createElement('div');d.className='px';el.appendChild(d);}return el.children;}
 const m=grid(document.getElementById('m'));
 function pic(buf,rows,col,b=1){rows.forEach((s,r)=>[...s].forEach((ch,c)=>{if(ch!=='.')buf[(r+1)*5+c]=[col,b];}));}
-function paint(buf){for(let i=0;i<25;i++){const p=m[i];if(buf[i]){const[c,b]=buf[i];p.style.background=`rgb(${c[0]},${c[1]},${c[2]})`;p.style.opacity=Math.max(0.08,b);}else{p.style.background='#1b1b1b';p.style.opacity=1;}}}
+const lit=(p,c,b)=>{const L=GuideLED.css(c,b);p.style.background=L.background;p.style.opacity=L.opacity;p.style.boxShadow=L.shadow;};const unlit=(p)=>{p.style.background=GuideLED.OFF;p.style.opacity=1;p.style.boxShadow='';};
+function paint(buf){for(let i=0;i<25;i++){const p=m[i];if(buf[i]&&buf[i][1]>0){lit(p,buf[i][0],buf[i][1]);}else{unlit(p);}}}
 // ---- the pretend light ----
 const LIGHTS={off:[0,0,0],R:[1,0,0],G:[0,1,0],B:[0,0,1],W:[1,1,1],M:[1,0,1],Y:[1,1,0],C:[0,1,1],hue:null};
 let light='W';

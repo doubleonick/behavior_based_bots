@@ -58,7 +58,7 @@ p{margin:6px 0}
 .inset{position:absolute;left:10px;bottom:10px;background:#c9ced6;border:2px solid var(--ink);border-radius:12px;padding:7px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
 .inset .lbl{font:400 14px var(--hand);color:var(--ink);text-align:center;margin-top:2px}
 .inset .scr{position:relative;display:grid;grid-template-columns:repeat(5,18px);grid-template-rows:repeat(5,18px);gap:4px;background:#111;padding:6px;border-radius:6px;overflow:hidden}
-.inset .scr i{border-radius:4px;background:#3a3c40}
+.inset .scr i{border-radius:22%;background:#1c1c1c}   /* the guide's standard look (web/guide/led.js) */
 .inset .glow{position:absolute;inset:0;opacity:0;pointer-events:none;background:radial-gradient(circle,rgba(214,236,255,.9) 0,rgba(140,192,246,.45) 35%,rgba(110,165,235,0) 75%)}
 .chip{font:13px var(--sc);border:1.2px solid var(--ink);padding:0 6px;white-space:nowrap;background:var(--paper);letter-spacing:.06em}
 .chip.long{background:#f5c08a;color:var(--ink);border-color:#E07A2E}
@@ -184,7 +184,8 @@ table.log select{font:400 17px var(--hand);background:var(--paper);border:1px so
 </div>
 
 <script src="parts.js"></script>
-<script src="robot_config.js"></script>   <!-- ROBOT: numbers shared with the firmware (tools/gen_config.py) -->
+<script src="robot_config.js"></script>
+<script src="../../../guide/led.js"></script>   <!-- Val's lights: the guide's standard look (2026-12-26) -->   <!-- ROBOT: numbers shared with the firmware (tools/gen_config.py) -->
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 <script type="module">
 import * as THREE from 'three';
@@ -609,15 +610,15 @@ function powerFrame(now) {
   paintLeds(b, press);
 }
 function paintLeds(b, press) {
-  const g = ledCtx; g.fillStyle = '#141416'; g.fillRect(0, 0, 200, 200);
+  // Val's lights in the guide's standard look (web/guide/led.js), on the model and in the inset
+  const g = ledCtx; g.fillStyle = GuideLED.MATRIX; g.fillRect(0, 0, 200, 200);
   for (let r = 0; r < 5; r++) {
     for (let c = 0; c < 5; c++) {
       const p = b[r * 5 + c], x = 32 + 36 * r, y = 168 - 36 * c;   // row r toward Val's back, column c toward Val's right
-      g.shadowBlur = 0; g.fillStyle = '#3a3c40';
-      if (p && p[1] > 0.05) { const [col, k] = p; g.fillStyle = `rgb(${col.map((v) => Math.round(58 + (v - 58) * Math.min(1, k + 0.1))).join(',')})`; g.shadowColor = g.fillStyle; g.shadowBlur = 14 * k; }
-      g.fillRect(x - 12, y - 12, 24, 24);
-      insetPx[r * 5 + c].style.background = p && p[1] > 0.05 ? g.fillStyle : '#3a3c40';
-      insetPx[r * 5 + c].style.boxShadow = p && p[1] > 0.05 ? `0 0 ${6 * p[1]}px ${g.fillStyle}` : 'none';
+      const on = p && p[1] > 0.05, st = insetPx[r * 5 + c].style;
+      GuideLED.paint(g, x - 13, y - 13, 26, on ? p[0] : null, on ? p[1] : 0);
+      if (on) { const L = GuideLED.css(p[0], p[1]); st.background = L.background; st.opacity = L.opacity; st.boxShadow = L.shadow; }
+      else { st.background = GuideLED.OFF; st.opacity = 1; st.boxShadow = 'none'; }
     }
   }
   g.shadowBlur = 0;

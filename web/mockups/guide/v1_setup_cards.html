@@ -48,7 +48,7 @@ h1{font:700 2rem/1.15 var(--read);margin:0 0 6px;text-wrap:balance}
 .step .when{font:15px var(--hand);color:var(--pen)}
 .atom{background:#c9ced6;border:2px solid var(--ink);border-radius:12px;padding:8px;width:max-content}
 .matrix{display:grid;grid-template-columns:repeat(5,22px);grid-template-rows:repeat(5,22px);gap:4px;background:#111;padding:6px;border-radius:6px}
-.px{border-radius:4px;background:#1c1c1c}
+.px{border-radius:22%;background:#1c1c1c}
 .try{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .try button{font:13px var(--tag);color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:4px 8px;cursor:pointer}
 .try button:hover{background:#eef3fa}
@@ -109,6 +109,7 @@ code{font:15px ui-monospace,Menlo,Consolas,monospace;background:#eef2f8;padding:
   </div>
 </div>
 
+<script src="../../guide/led.js"></script>   <!-- Val's lights: the guide's standard look (2026-12-26) -->
 <script>
 /* Colours and pictures copied from Val's firmware (Palette.h, Icons.h), so the cards
    match the robot. */
@@ -166,8 +167,8 @@ CARDS.forEach(c=>{
 });
 const trouble=grid(document.querySelector('[data-pic="nosensor"]'));
 function grid(el){for(let i=0;i<25;i++){const d=document.createElement('div');d.className='px';el.appendChild(d);}return el.children;}
-function paint(px,buf){for(let i=0;i<25;i++){const p=px[i];if(buf[i]){const[c,b]=buf[i];
-  p.style.background=`rgb(${c[0]},${c[1]},${c[2]})`;p.style.opacity=Math.max(0.1,b);}else{p.style.background='#1c1c1c';p.style.opacity=1;}}}
+const lit=(p,c,b)=>{const L=GuideLED.css(c,b);p.style.background=L.background;p.style.opacity=L.opacity;p.style.boxShadow=L.shadow;};const unlit=(p)=>{p.style.background=GuideLED.OFF;p.style.opacity=1;p.style.boxShadow='';};
+function paint(px,buf){for(let i=0;i<25;i++){const p=px[i];if(buf[i]&&buf[i][1]>0){lit(p,buf[i][0],buf[i][1]);}else{unlit(p);}}}
 function rows(buf,pic,col,b){pic.forEach((s,r)=>[...s].forEach((ch,c)=>{if(ch==='#')buf[r*5+c]=[col,b];}));}
 function meter(buf,level){for(let k=0;k<4;k++){const f=Math.max(0,Math.min(1,level*4-k));buf[(4-k)*5+4]=[P.white,0.15+0.75*f];}}
 function dot(buf,t,col){buf[2]=[col||P.white,Math.sin(t*Math.PI*3)>-0.3?0.9:0.15];}

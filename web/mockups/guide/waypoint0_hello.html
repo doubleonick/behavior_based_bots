@@ -57,9 +57,10 @@ button{font:inherit}
 
 /* ---- Val's face: the Atom Matrix, 24 mm square, 5x5 LEDs under a milky cover ---- */
 .stage{display:flex;align-items:center;justify-content:center;gap:18px;margin:6px 0 4px;min-height:226px;position:relative}
-.atom{width:190px;height:190px;border-radius:16px;padding:20px;background:#2b2d31;
-  box-shadow:inset 0 0 0 4px #3b3e44,inset 0 0 0 5px #1b1c1f,3px 5px 0 rgba(51,37,26,.25);display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
-.atom i{border-radius:5px;background:#3a3c40;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);transition:none}
+/* the guide's standard Atom (web/guide/led.js, 2026-12-26): a light grey case, a black matrix */
+.atom{width:190px;height:190px;border-radius:18px;padding:9px;background:#111;border:15px solid #c9ced6;
+  box-shadow:0 0 0 2px #2b2622,3px 5px 0 2px rgba(51,37,26,.25);display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.atom i{border-radius:22%;background:#1c1c1c;transition:none}
 .bubble{position:absolute;left:calc(50% + 104px);top:-6px;min-width:150px;font:700 26px/1.1 var(--hand);color:var(--pen);
   background:#fffdf6;border:2px solid var(--ink);border-radius:18px;padding:8px 14px;opacity:0;transition:opacity .15s}
 .bubble::after{content:"";position:absolute;left:-14px;bottom:10px;border:8px solid transparent;border-right:12px solid var(--ink)}
@@ -84,7 +85,7 @@ button{font:inherit}
   .leaf{min-height:calc((100vw - 32px) * 632 / 458)}
   .leaf.left,.leaf.right{border-radius:6px 16px 16px 6px}
   .pagebody{overflow:visible;padding:26px 22px 12px 26px}
-  .atom{width:160px;height:160px;padding:16px;gap:8px}
+  .atom{width:160px;height:160px;padding:7px;gap:7px;border-width:12px}
   .bubble{left:auto;right:6px}
   .notes .flow{grid-template-columns:1fr}
 }
@@ -161,6 +162,7 @@ button{font:inherit}
   <p>The child first builds Val when Val has something to do (Waypoint 1's "Can Val do that?"), so no build without a reason. The opening goes straight from the prologue to the map in two spreads fewer.</p>
 </section>
 
+<script src="../../guide/led.js"></script>   <!-- Val's lights: the guide's standard look (2026-12-26) -->
 <script>
 (function () {
   'use strict';
@@ -213,14 +215,13 @@ button{font:inherit}
       if (ch === 'M') { put(r, c, MOUTH, BASE); }
     }));
   }
-  // an LED on the page: off is the cover's grey; lit is its colour, glowing
+  // an LED on the page, in the guide's standard look (web/guide/led.js)
   function push() {
     px.forEach((p, k) => {
-      if (p.i <= 0.02) { cells[k].style.background = ''; cells[k].style.boxShadow = ''; return; }
-      const s = Math.min(1, p.i / BASE);
-      const [r, g, b] = p.c.map((v) => Math.round(58 + (v - 58) * s));
-      cells[k].style.background = `rgb(${r},${g},${b})`;
-      cells[k].style.boxShadow = `0 0 ${6 + 10 * s}px ${2 + 3 * s}px rgba(${p.c.join(',')},${0.55 * s})`;
+      const st = cells[k].style;
+      if (p.i <= 0.02) { st.background = ''; st.boxShadow = ''; st.opacity = ''; return; }
+      const L = GuideLED.css(p.c, p.i);
+      st.background = L.background; st.opacity = L.opacity; st.boxShadow = L.shadow;
     });
   }
   // the resting face: blink, glance left, glance right, double blink (7 s), as drawNeutral

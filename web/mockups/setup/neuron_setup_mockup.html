@@ -11,7 +11,7 @@ h1{font-size:1.5rem;margin:0 0 4px} p{margin:0 0 12px}
 .row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
 .atom{background:#c9ced6;border:2.5px solid var(--ink);border-radius:14px;padding:14px;width:max-content}
 .matrix{display:grid;grid-template-columns:repeat(5,40px);grid-template-rows:repeat(5,40px);gap:6px;background:#111;padding:9px;border-radius:8px}
-.px{border-radius:5px;background:#1b1b1b}
+.px{border-radius:22%;background:#1c1c1c}
 .btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 button,select{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}
 button.main{background:var(--org);color:#fff;font-weight:bold}
@@ -46,8 +46,11 @@ forward strength sets the cell's <b>gain</b>: 1, 2, 5, 10, 20 for the five shade
 the self weight has five choices starting at zero: 0 (no loop), 0.375, 0.75, 1.125, 1.5;
 the threshold is shown to Val, like the low and high points: hold Val where the cell should start to fire and long press, then try it before keeping it; any level from 0 to 1 is allowed (0: the cell is always awake; 1: it only wakes at the high point);
 On the real LEDs the two dimmest shades may be hard to tell apart.</div>
+<script src="../../guide/led.js"></script>   <!-- Val's lights: the guide's standard look (2026-12-26) -->
 <script>
 const COL={green:[47,191,90],red:[226,58,58],cyan:[0,229,255],white:[242,242,242]};
+const lit=(p,c,b)=>{const L=GuideLED.css(c,b);p.style.background=L.background;p.style.opacity=L.opacity;p.style.boxShadow=L.shadow;};const unlit=(p)=>{p.style.background=GuideLED.OFF;p.style.opacity=1;p.style.boxShadow='';};
+
 const SHADE=[0.2,0.4,0.6,0.8,1.0],GAINS=[1,2,5,10,20],SELFS=[0,0.375,0.75,1.125,1.5],SELF_SHADE=[0,0.25,0.5,0.75,1.0];
 const PLACES=['none','on','beside'];
 const RING=[[1,1],[2,1],[3,1],[3,2],[3,3],[2,3],[1,3],[1,2]];   // counter-clockwise from top left
@@ -108,7 +111,7 @@ function draw(){
     read.textContent=`sensor ${x.toFixed(2)}`+(p==='none'?'':` · cell fires ${cell.toFixed(2)}`)+` · reaches motor ${passed.toFixed(2)}`+(p!=='none'&&self>=th+1/g?' · this cell can hold itself on':'');
   }
   if(st.screen!==5){read.textContent=(st.screen===2)?('threshold set at '+st.th.toFixed(2)):'';}
-  for(let i=0;i<25;i++){const px=m.children[i];if(buf[i]){const [c,b]=buf[i];const [r,g,bl]=COL[c];px.style.background=`rgb(${r},${g},${bl})`;px.style.opacity=Math.max(0.07,b);}else{px.style.background='#1b1b1b';px.style.opacity=1;}}
+  for(let i=0;i<25;i++){const px=m.children[i];if(buf[i]&&buf[i][1]>0){lit(px,COL[buf[i][0]],buf[i][1]);}else{unlit(px);}}
 }
 reset();setInterval(draw,40);
 </script></body></html>

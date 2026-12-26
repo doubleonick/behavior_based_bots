@@ -12,7 +12,7 @@ h1{font-size:1.5rem;margin:0 0 4px;text-wrap:balance} h2{font-size:1.1rem;margin
 .row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
 .atom{background:#c9ced6;border:2.5px solid var(--ink);border-radius:14px;padding:12px;width:max-content;max-width:100%}
 .matrix{display:grid;grid-template-columns:repeat(5,38px);grid-template-rows:repeat(5,38px);gap:6px;background:#111;padding:9px;border-radius:8px}
-.px{border-radius:5px;background:#1b1b1b}
+.px{border-radius:22%;background:#1c1c1c}
 .btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 button{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -68,7 +68,9 @@ the silencing wire works against the cell at a fixed, strong strength (twice wha
 the choices are the other wires on the same module, whatever their sensor; a wire can silence only one cell for now.
 <br><b>On Val's matrix:</b> only two dots show: the cell's own wire (cyan, top left) and the silencer (red). The cell is an outline when the memory is off and a filled block when it is on.</div>
 
+<script src="../../guide/led.js"></script>   <!-- Val's lights: the guide's standard look (2026-12-26) -->
 <script>
+const lit=(p,c,b)=>{const L=GuideLED.css(c,b);p.style.background=L.background;p.style.opacity=L.opacity;p.style.boxShadow=L.shadow;};const unlit=(p)=>{p.style.background=GuideLED.OFF;p.style.opacity=1;p.style.boxShadow='';};
 const COL={cyan:[0,229,255],red:[226,58,58],green:[47,191,90],white:[200,200,215],grey:[90,90,100]};
 const DOTCOL={A:0,B:2,C:4};
 const CHOICES=['none','B','C'];
@@ -119,7 +121,7 @@ function step(){
     put(1,0,COL.cyan,a>0.05?0.9:0.15);            // the cell's own wire, lit while its sensor feels something
     if(st.silencer!=='none'){put(0,DOTCOL[st.silencer],COL.red,1);runSpikes(silVal>0.05);}
   }
-  for(let i=0;i<25;i++){const p=m[i];if(buf[i]){const[cc,bb]=buf[i];p.style.background=`rgb(${cc[0]},${cc[1]},${cc[2]})`;p.style.opacity=Math.max(0.07,bb);}else{p.style.background='#1b1b1b';p.style.opacity=1;}}
+  for(let i=0;i<25;i++){const p=m[i];if(buf[i]&&buf[i][1]>0){lit(p,buf[i][0],buf[i][1]);}else{unlit(p);}}
   world.hidden=st.screen!=='drive';
   state.innerHTML=st.screen==='drive'?`<span class="chip ${cellOn?'lit':''}">memory cell: ${cellOn?'ON':'off'}</span><span class="chip">wheel: ${wheelText(Math.min(1,st.out+b+c))}</span><span class="chip">light on A ${a.toFixed(2)}</span><span class="chip">silencer (${st.silencer==='none'?'none':'Port '+st.silencer}) ${silVal.toFixed(2)}</span>`:'';
 }

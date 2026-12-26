@@ -19,7 +19,7 @@ button,select{font:inherit;color:var(--ink);background:#fff;border:2px solid var
 .pair figure{margin:0}.pair figcaption{font-size:15px;font-weight:bold;margin-bottom:4px}
 .atom{background:#c9ced6;border:2.5px solid var(--ink);border-radius:12px;padding:10px;width:max-content}
 .matrix{display:grid;grid-template-columns:repeat(5,24px);grid-template-rows:repeat(5,24px);gap:4px;background:#111;padding:7px;border-radius:8px}
-.px{border-radius:4px;background:#1b1b1b}
+.px{border-radius:22%;background:#1c1c1c}
 .read{font-size:15px;margin-top:10px;background:#fff;border:2px solid var(--ink);padding:8px}
 .read b{display:inline-block;min-width:118px}
 .note{background:var(--note);border:2px solid var(--ink);padding:12px;margin-top:16px;font-size:16px}
@@ -47,6 +47,7 @@ button,select{font:inherit;color:var(--ink);background:#fff;border:2px solid var
 <b>Cell view.</b> The cell fills the middle 3 x 3. Spikes come in at the top, the cell's answer leaves at the bottom. <b>The more of the nine squares are lit, the harder it is firing</b> (none lit = silent). What leaves the bottom is green if it drives the motor on, red if it holds the wire back.<br>
 <b>Memory.</b> A cell that listens to itself has a loop: its own spikes run from the bottom, up the right-hand edge, and back in at the top. The loop is always faintly drawn, so you can see the cell has one, and cyan spikes run round it while the cell is firing. When the light has gone and the loop is still running, that is the memory.
 </div>
+<script src="../../guide/led.js"></script>   <!-- Val's lights: the guide's standard look (2026-12-26) -->
 <script>
 const COL={green:[47,191,90],cyan:[0,229,255],white:[242,242,242],red:[226,58,58]};
 const FRAME=40,TAIL=2.5,MIN_RATE=0.5,MAX_RATE=10;
@@ -69,7 +70,8 @@ const sims=KINDS.map(k=>{
 function fire(seg,rate,maxAge){seg.ages=seg.ages.map(a=>a+1).filter(a=>a<=maxAge);
   if(rate<=0)return;const b=seg.phase;seg.phase+=rate*FRAME/1000;if(Math.floor(seg.phase)>Math.floor(b))seg.ages.push(0);}
 function rate(v,silent){if(silent&&v<=0.005)return 0;return MIN_RATE+(MAX_RATE-MIN_RATE)*Math.max(0,Math.min(1,v));}
-function show(px,buf){for(let i=0;i<25;i++){const p=px[i];if(buf[i]){const [col,b]=buf[i];const [r,g,bl]=COL[col];p.style.background=`rgb(${r},${g},${bl})`;p.style.opacity=Math.max(0.1,b);}else{p.style.background='#1b1b1b';p.style.opacity=1;}}}
+const lit=(p,c,b)=>{const L=GuideLED.css(c,b);p.style.background=L.background;p.style.opacity=L.opacity;p.style.boxShadow=L.shadow;};const unlit=(p)=>{p.style.background=GuideLED.OFF;p.style.opacity=1;p.style.boxShadow='';};
+function show(px,buf){for(let i=0;i<25;i++){const p=px[i];if(buf[i]&&buf[i][1]>0){lit(p,COL[buf[i][0]],buf[i][1]);}else{unlit(p);}}}
 let flashUntil=0;
 function step(){
   const th=+document.getElementById('th').value,g=+gain.value;
