@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-26** · **Waypoint 6 pinned** (owner): 6b's two cues might be two lamps with crossed polarising filters, each read by its own pair of outward-facing sensors behind matching filters; a bench test first, later. See *Waypoint 6: polarised cues*.
 - **2026-12-26** · Waypoint 6 stays the desert ant (owner), with disclaimers in 6a's Look inside and both grown-up boxes: Val imitates the ant's home arrow with a lamp; the ant computes it inside. A more faithful ant is noted for the future. See *Waypoint 6: a more faithful desert ant*.
 - **2026-12-26** · Firmware: **the tick's and toad's sketches tidied** (`W5_Vehicle4b`, `W5_Vehicle4a`): a comment that appeared twice in `loop()` removed; 4b's header said its code was waypoint 3's (it is the hatchling's, 2b's); the Serial line keeps 2b's Push and adds the Signal, marked NEW AT WAYPOINT 5, so only marked lines differ from 2b. No change to what Val does (host tests: same speeds and LED frames). Both logged in `docs/val-testing-log.md` to try on Val later.
 - **2026-12-26** · Guide: **one look for Val's lights everywhere** (owner's choice, "C with Val's glow"): `web/guide/led.js` draws every Atom Matrix (Val's face on Wake Val up, all the drawn setup screens): grey case, black matrix, square pixels, a lit LED brighter than its level with a white-hot centre fading to the edges. See *Val's lights* in `web/OUTLINE.md`. **Correction:** the 2026-12-23 round dots with halos read washed out and dim; dropped. A grey must stay grey: the glow's colour boost is capped at half again. The older mock-ups (`web/mockups/setup/` five, and `guide/` v1_setup_cards, w5_cell_setup, waypoint0_hello, medium) moved over too, loading `led.js` from the guide; `setup_screen_styles.html` keeps the comparison. The 3D build mock-up's lights load without errors but weren't looked at (they show only once digital Val is built and switched on).
@@ -1608,3 +1609,30 @@ Val can come:
   behaviour, closer to waypoint 8's layers.
 - **Trail-following ants** (wood and garden ants: two antennae comparing scent left and
   right) fit waypoints 2 and 3 (crossed wires), not 6. Desert ants lay no foraging trails.
+
+## Waypoint 6: polarised cues (idea, pinned 2026-12-26)
+
+The owner's idea for 6b's two cues (the sun's home arrow and the landmarks): two lamps,
+each behind a linear polarising filter, the two filters crossed; each sensor behind a filter
+matching one lamp, so it reads mostly that lamp. Room light, unpolarised, reaches both
+equally (the calibration's low point takes it out). It echoes the ant's real sense: desert
+ants read the sky's polarisation pattern for their compass (the dorsal rim area; Wehner;
+high confidence), though they take a bearing from it rather than head toward a light.
+
+- **Four sensors**, facing outward (upward ones see ceiling bounce, which scrambles the
+  polarisation): a left and right pair per lamp, so the field can steer. On one Atom: a PaHub
+  with four DLights, or a passive Grove splitter in Ports B and C with a DLight and a Color
+  Unit (clear filter) on each (different addresses). Neither tried on Val (medium confidence).
+- **Filters:** cheap linear film usually blocks well over 90% crossed (medium confidence); a
+  lamp's filter dims it by over half, so an LED torch (a bulb heats the film). Not cinema 3D
+  glasses (circular polarisers).
+- **Glare:** shiny floors reflect polarised light into the wrong sensor; matte floor, lamps
+  low and aimed at Val (medium-low confidence until tried).
+- **For the guide:** turn one lamp's filter a quarter turn and its pull moves to the other
+  pair of sensors; Val changes its mind with nothing else moved.
+- **Bench test first** (logged in `docs/val-testing-log.md`): a DLight behind film, an LED
+  torch behind film, lined up then crossed; under a tenth crossed means it works.
+
+Waypoint 6 otherwise waits: body decided (the same two-module frame, one Atom and Motion
+driving both servos); sensors, setup screens and the simple W6 sketch not decided.
+

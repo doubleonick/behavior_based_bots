@@ -25,6 +25,7 @@ section. Whoever changes firmware adds a line here.
 
 From `FUTURE_WORK.md` and `docs/hardware.md`; older, lower priority while the guide comes first.
 
+- **Bench test, polarising filters (waypoint 6b, pinned 2026-12-26):** a DLight behind polariser film (`Ex7_DLight`, Port A), an LED torch behind another strip; lux with the filters lined up, then one turned a quarter turn. Crossed under a tenth of lined up: the idea works. Then with the room lights on, and over Val's floor (glare). See *Waypoint 6: polarised cues* in `FUTURE_WORK.md`.
 - **Unit_Tester with a Light Unit** in Port A, then Port A empty: G32 green/red (held) with it, grey (floating) without (daily reminder).
 - `SERVO_FACES_INWARD` fix for the v31 frame (the servo-side dot on the mount screen), `docs/hardware.md`.
 - Val_Vehicle: `NEURONS_IN_SETUP` (neurons on the setup screens; host test `vehicle_neuron_setup`); Vehicles 4a / 4b with `Neuron`.
