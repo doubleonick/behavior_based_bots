@@ -5,7 +5,7 @@
    firmware's hello changes, change it here too.
 
    No words or colours of its own: the words come from the caller, the colours from the
-   style (--val-eye, --val-mouth, --val-led-off).
+   style (--val-eye, --val-mouth); how a light looks is led.js's, the guide's standard.
 
    window.GuideFace.mount(grid, { bubble, words, onTalk, onRest }) fills `grid` with 25
    lights and returns { hello(), stop() }. */
@@ -89,11 +89,10 @@
     // the colours are read when Val is switched on, not when the page is drawn: a page
     // still hidden may not have its style yet (2026-12-03: the owner saw no face at all on
     // their device); the firmware's colours if the style gives none
-    let COL = null, OFF = null;
+    let COL = null;
     function colours() {
       const style = getComputedStyle(grid);
       COL = { eye: rgb(style.getPropertyValue('--val-eye'), [0, 150, 255]), mouth: rgb(style.getPropertyValue('--val-mouth'), [255, 110, 0]) };
-      OFF = rgb(style.getPropertyValue('--val-led-off'), [58, 60, 64]);
     }
     grid.innerHTML = '';
     const cells = [];
@@ -101,15 +100,14 @@
     const g = new Canvas();
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // a light on the page: off is the cover's grey; lit, its colour with a glow
+    // a light on the page, in the guide's standard look (led.js)
     function show() {
       if (!COL) { colours(); }
       g.px.forEach((p, k) => {
-        if (p.i <= 0.02) { cells[k].style.background = ''; cells[k].style.boxShadow = ''; return; }
-        const s = Math.min(1, p.i / BASE), c = COL[p.c];
-        const mix = c.map((v, n) => Math.round(OFF[n] + (v - OFF[n]) * s));
-        cells[k].style.background = `rgb(${mix.join(',')})`;
-        cells[k].style.boxShadow = `0 0 ${6 + 10 * s}px ${2 + 3 * s}px rgba(${c.join(',')},${(0.55 * s).toFixed(2)})`;
+        const st = cells[k].style;
+        if (p.i <= 0.02) { st.background = ''; st.boxShadow = ''; st.opacity = ''; return; }
+        const look = window.GuideLED.css(COL[p.c], p.i);
+        st.background = look.background; st.opacity = look.opacity; st.boxShadow = look.shadow;
       });
     }
 

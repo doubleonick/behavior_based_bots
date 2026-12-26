@@ -166,6 +166,14 @@ the prologue sketches with these:
 - **Paper and capture:** plain or dot-grid paper; a scan or flat photo in even light.
   The cleaning step (trace to vector, remove specks) and either style can then be
   added automatically.
+- **Val's lights (owner, 2026-12-26: the universal standard).** Every drawing of the Atom
+  Matrix (the face, the setup screens, any new mock-up) uses one look, `web/guide/led.js`:
+  a light grey case with an ink line, a black matrix, rounded-square pixels; a lit LED
+  looks brighter than its level (the square root of it), with Val's glow as on the real
+  matrix: a nearly white centre, the colour stronger round it, fading to the pixel's
+  edges, and a thin glow round it. Chosen as "C with Val's glow" from
+  `web/mockups/guide/setup_screen_styles.html`; replaces the round dots with halos
+  (2026-12-23), which read washed out and dim.
 
 ---
 

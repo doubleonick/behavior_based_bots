@@ -141,20 +141,14 @@
   function screen(kind, big, alt, c) {
     c = c || {};
     const signs = c.signs || [c.sign === undefined ? 1 : c.sign];
-    return `<span class="screen${big ? ' big' : ''}${c.mid ? ' mid' : ''}"><canvas width="200" height="200" data-screen="${kind}" data-signs="${signs.join(',')}" data-wire="${c.wire || 0}" role="img" aria-label="${K().esc(alt || '')}"></canvas></span>`;
+    return `<span class="screen${big ? ' big' : ''}${c.mid ? ' mid' : ''}"><canvas width="400" height="400" data-screen="${kind}" data-signs="${signs.join(',')}" data-wire="${c.wire || 0}" role="img" aria-label="${K().esc(alt || '')}"></canvas></span>`;
   }
   // one LED: a solid, hard-edged dot (dark when off), and when lit a thin halo round it
   // (owner, 2026-12-23: a light glow, so each LED can be counted)
-  function led(g, r, c, col, b) {
-    const s = 40, x = c * s + s / 2, y = r * s + s / 2, core = s * 0.3;
-    g.fillStyle = '#262626'; g.beginPath(); g.arc(x, y, core, 0, Math.PI * 2); g.fill();
-    if (!col || b <= 0) { return; }
-    const rgb = col.join(',');
-    const halo = g.createRadialGradient(x, y, core, x, y, s * 0.46);
-    halo.addColorStop(0, `rgba(${rgb},${0.45 * b})`); halo.addColorStop(1, `rgba(${rgb},0)`);
-    g.fillStyle = halo; g.beginPath(); g.arc(x, y, s * 0.46, 0, Math.PI * 2); g.fill();
-    g.fillStyle = `rgba(${rgb},${Math.min(1, 0.15 + b)})`; g.beginPath(); g.arc(x, y, core, 0, Math.PI * 2); g.fill();
-  }
+  // one pixel in the guide's standard look (led.js); the matrix is 200 across: 5 pixels of
+  // 30.4 with gaps of 8, as the Atom's are
+  const GAP = 8, PX = 30.4;
+  function led(g, r, c, col, b) { window.GuideLED.paint(g, GAP + c * (PX + GAP), GAP + r * (PX + GAP), PX, col, b); }
   // the lamp comes nearer, waits about half way (the long press), comes nearer still, goes away
   function lampFar(t) {
     const p = (t % 12) / 12;
@@ -196,7 +190,8 @@
       meter(felt, PAL.green);
       put(4 - Math.max(0, Math.min(3, Math.ceil(felt * 4) - 1)), 4, PAL.cyan, 0.95);
     }
-    g.clearRect(0, 0, 200, 200);
+    g.setTransform(cv.width / 200, 0, 0, cv.width / 200, 0, 0);   // drawn at twice the size, for sharp screens
+    g.fillStyle = window.GuideLED.MATRIX; g.fillRect(0, 0, 200, 200);
     for (let i = 0; i < 25; i++) { const v = buf[i]; led(g, Math.floor(i / 5), i % 5, v && v[0], v ? v[1] : 0); }
   }
   function drawLamp(svg, t) {
