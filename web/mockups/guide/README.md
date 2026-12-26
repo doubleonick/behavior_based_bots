@@ -36,4 +36,4 @@ story text and the title are placeholders.
 
 The "Learn Val's button" link in the opening points at the published setup cards.
 Decisions behind them are in `FUTURE_WORK.md` (the web guide section).
-- `setup_screen_styles.html` (2026-12-26): the drawn setup screens, moon and sun: A the older drawings (grey case, crisp square pixels) and C (A with lit pixels brighter and a thin glow), each flat and with Val's glow (a nearly white centre, the colour stronger round it, fading to the edges). For the owner to choose.
+- `setup_screen_styles.html` (2026-12-26): the drawn setup screens, moon and sun: A the older drawings (grey case, crisp square pixels) and C (A with lit pixels brighter and a thin glow), each flat and with Val's glow (a nearly white centre, the colour stronger round it, fading to the edges). A second sheet shows Val's face in C (hello, resting, happy, sad). For the owner to choose.
