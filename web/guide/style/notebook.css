@@ -458,6 +458,10 @@ button{font:inherit}
 .build .key{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center}
 .build .key .write{margin:0}
 .build .sw{display:inline-block;width:18px;height:18px;border-radius:4px}
+.build .sw.floor{background:#c9b48f;border:1.5px solid var(--ink)}.build .sw.tape{background:#3d7fd1;border:1.5px solid var(--ink)}
+.build .clearbox{position:relative;opacity:.4}
+.build .clearbox::after{content:"";position:absolute;left:-2px;right:-2px;top:50%;border-top:2.5px solid #c0392b;transform:rotate(-30deg)}
+.build .screen.mid{width:104px;height:104px;padding:11px}
 .build .sw.cyan{background:#00dcff;opacity:.45}.build .sw.green{background:#00ff3c}
 .lampdemo{display:block;width:100%;max-width:380px;margin:-4px 0 0}
 .lampdemo text{font:16px var(--hand);fill:var(--pencil)}

@@ -14,9 +14,12 @@
        { cards: [ { photo, press: [...] }, ... ] }   setup cards: photos of Val's screen,
            and the press that answers each ('short', 'long', 'hand', 'lamp')
        { title: 'Build Val', small: 'Vehicle 1' }, { art, w }, { placeholder: '...' }
-       { screens: [ { s, alt, press }, ... ], small, text }   setup cards DRAWN, not
-           photographed (waypoint 5 on, 2026-12-23): Val's screen as the firmware draws it,
-           live; s is 'mount', 'plus', 'moon', 'sun', 'cell' or 'check'
+       { screens: [ { s, alt, press, sign }, ... ], small, text }   setup cards DRAWN, not
+           photographed (waypoint 3 on, 2026-12-23): Val's screen as the firmware draws it,
+           live; s is 'mount', 'plus' / 'minus' (the sign screen; sign: 1 or -1), 'moon',
+           'sun', 'far', 'near' (a distance sensor), 'dry', 'damp' (the Color Unit looking
+           down), 'cell' or 'check'. With two wires (3c): signs: [1, -1], wire: 0 or 1
+       { screenStep: { s, alt, text, press, sign } }   one drawn screen with its own words
        { cellKey: true }, { cellStep: 'words' }, { lampDemo: true }, { pencil: 'words' }
            the nerve cell's screen: what its colours mean; the big screen with the lamp
            and the long press; a lamp coming nearer, the bar following it; a pencil note
@@ -37,7 +40,9 @@ window.GUIDE.build = {
   runhead: 'Build Val',
   runheadSetup: 'Set Val up',
   turnLabel: 'Turn Val over',
-  press: { short: 'short press', long: 'long press', hand: 'cover the sensor with your hand', lamp: 'shine the lamp on it' },
+  press: { short: 'short press', long: 'long press', hand: 'cover the sensor with your hand', lamp: 'shine the lamp on it',
+    box: 'hold a box close in front of the sensor', clear: 'nothing in front of the sensor',
+    dry: 'stand Val on the dry floor', tape: 'stand Val with the Color Unit over the blue tape' },
   // the nerve cell's screen (waypoint 5): its key, and the lamp drawing's words
   cellKey: { cell: 'the nerve cell', felt: 'how much light Val feels' },
   lampDemo: { val: 'Val', lamp: 'lamp', here: 'here: long press' },
@@ -154,6 +159,68 @@ window.GUIDE.build = {
        { screens: [{ s: 'check', alt: 'Done: a check mark' }], text: 'A green check: done. Then the same on the other Atom.' },
        { pencil: 'Val goes too soon? Hold the screen 2 seconds and set it again, the lamp a little nearer. Never goes? A little farther.' }]
     ],
+    // waypoints 3 and 4 (2026-12-26): what changes on Val, then the setup screens, drawn as
+    // ValBox draws them (firmware/shared/ValBox.cpp drawSetup). Words from each sketch's
+    // SETTING VAL UP and HARDWARE notes
+    'setup-3a': [
+      [{ title: 'setup' }, { legend: true },
+       { label: 'On both modules, swap the sense: unplug the DLight from Port B, and plug a ToF into the same Port B, looking forward.' },
+       { label: 'Then on each Atom:' },
+       { small: true, screens: [{ s: 'mount', alt: 'Which side is the servo on: a blue arrow, an amber dot', press: ['short', 'long'] },
+                                { s: 'minus', sign: -1, alt: 'The wire: a red minus', press: ['short', 'long'] },
+                                { s: 'far', sign: -1, alt: 'Nothing near: a small square, with the meter', press: ['clear', 'long'] },
+                                { s: 'near', sign: -1, alt: 'Something close: a big square, with the meter', press: ['box', 'long'] }] },
+       { label: 'Short presses until the red minus shows, then a long press: the roundworm’s wire is −.' }],
+      [{ screenStep: { s: 'far', sign: -1, alt: 'A small square: nothing near', text: 'The small square: nothing near. Clear the space in front of the ToF, then a long press.', press: ['clear', 'long'] } },
+       { screenStep: { s: 'near', sign: -1, alt: 'A big square: something close', text: 'The big square: something close. Hold a box just in front of it, then a long press.', press: ['box', 'long'] } },
+       { screens: [{ s: 'check', sign: -1, alt: 'Done: a check mark, and a red dot for the − wire' }], text: 'A check, with a red dot for the − wire: done. Then the same on the other Atom.' },
+       { pencil: 'Val speeds into the box? The wire is + (green). Set it up again and choose −.' }]
+    ],
+    'setup-3b': [
+      [{ title: 'setup' }, { legend: true },
+       { label: 'Back to the DLights, looking up. Unplug each ToF, and plug a DLight into the other module’s Port B: the cables cross, as in Vehicle 2b.' },
+       { ref: { art: 'v2/cross', w: 250, text: 'Each DLight’s cable goes to the other module.' } },
+       { label: 'The wire stays −, as for the roundworm. Only the body changes: the senses cross.' }],
+      [{ label: 'Then on each Atom:' },
+       { small: true, screens: [{ s: 'mount', alt: 'Which side is the servo on: a blue arrow, an amber dot', press: ['short', 'long'] },
+                                { s: 'minus', sign: -1, alt: 'The wire: a red minus', press: ['short', 'long'] },
+                                { s: 'moon', sign: -1, alt: 'Dark: the moon, with the meter', press: ['hand', 'long'] },
+                                { s: 'sun', sign: -1, alt: 'Bright: the sun, with the meter', press: ['lamp', 'long'] }] },
+       { label: 'For the sun, shine the lamp down on the DLight from above, about as close as Val will get.' },
+       { screens: [{ s: 'check', sign: -1, alt: 'Done: a check mark, and a red dot for the − wire' }], text: 'A check, with a red dot: done. Then the same on the other Atom.' },
+       { pencil: 'Val stays at the first lamp? The cables aren’t crossed: that’s the roundworm’s body.' }]
+    ],
+    'setup-3c': [
+      [{ title: 'setup' }, { legend: true },
+       { label: 'Each module keeps a DLight looking up, in its own Port B (not crossed). Add a Color Unit in Port C, pointing down at the floor.' },
+       { label: 'Two wires on each Atom this time. The dots on the top row show which one you are setting up: the left dot light, the right dot damp.' },
+       { label: 'First the light wire:' },
+       { small: true, screens: [{ s: 'mount', alt: 'Which side is the servo on: a blue arrow, an amber dot', press: ['short', 'long'] },
+                                { s: 'plus', signs: [1, -1], wire: 0, alt: 'The light wire: a green plus, the left dot blinking', press: ['short', 'long'] },
+                                { s: 'moon', signs: [1, -1], wire: 0, alt: 'Dark: the moon', press: ['hand', 'long'] },
+                                { s: 'sun', signs: [1, -1], wire: 0, alt: 'Bright: the sun', press: ['lamp', 'long'] }] }],
+      [{ label: 'Then the damp wire (the left dot is green now):' },
+       { small: true, screens: [{ s: 'minus', signs: [1, -1], wire: 1, alt: 'The damp wire: a red minus, the right dot blinking', press: ['short', 'long'] },
+                                { s: 'dry', signs: [1, -1], wire: 1, alt: 'Dry floor: a grey block, with the meter', press: ['dry', 'long'] },
+                                { s: 'damp', signs: [1, -1], wire: 1, alt: 'Damp ground: a cyan block, with the meter', press: ['tape', 'long'] }] },
+       { label: 'Grey: Val on the dry floor. Cyan: the Color Unit over the blue tape.' },
+       { screens: [{ s: 'check', signs: [1, -1], alt: 'Done: a check mark, a green dot and a red dot' }], text: 'A check, a green dot and a red one: done. Then the same on the other Atom.' },
+       { pencil: 'Set it up on the floor Val will run on, with the tape you will use: floors look different.' }]
+    ],
+    'setup-4': [
+      [{ title: 'setup' }, { legend: true },
+       { label: 'The ToFs again, looking forward, and crossed: each ToF’s cable goes into the other module’s Port B.' },
+       { label: 'Then on each Atom:' },
+       { small: true, screens: [{ s: 'mount', alt: 'Which side is the servo on: a blue arrow, an amber dot', press: ['short', 'long'] },
+                                { s: 'minus', sign: -1, alt: 'The wire: a red minus', press: ['short', 'long'] },
+                                { s: 'far', sign: -1, alt: 'Nothing near: a small square', press: ['clear', 'long'] },
+                                { s: 'near', sign: -1, alt: 'Something close: a big square', press: ['box', 'long'] }] },
+       { label: 'Short presses until the red minus shows, then a long press: the sea hare’s wire is −.' }],
+      [{ screenStep: { s: 'near', sign: -1, alt: 'A big square: something close', text: 'For the big square, hold the box where Val should swerve hardest: about as near as it will come on a run.', press: ['box', 'long'] } },
+       { screens: [{ s: 'check', sign: -1, alt: 'Done: a check mark, and a red dot for the − wire' }], text: 'A check, with a red dot: done. Then the same on the other Atom.' },
+       { label: 'Setting up fills Val’s supply again: a fresh start, as if Val had rested.' },
+       { pencil: 'Val stops swerving before you see any change? Its supply has run down. Leave Val alone for a minute, then try again.' }]
+    ],
     // 2b: the DLights stay in Port B (owner, 2026-12-02), so the wires are crossed by
     // swapping the two DLight cables across, each to the other module's Port B
     'v2b-cross': [
@@ -172,6 +239,11 @@ window.GUIDE.build = {
     v2: { art: 'v2', title: 'Vehicles 2a and 2b', modules: ['v2-two', 'v2-join', 'setup-v2'] },
     // Vehicle 2b: the DLight cables crossed, then setup x2 again
     v2b: { art: 'v2', title: 'Vehicle 2b: crossed', modules: ['v2b-cross'] },
+    // waypoints 3 and 4: a sensor swapped or crossed, then setup; shown on each build page
+    v3: { art: 'v3', title: 'Vehicle 3a', modules: ['setup-3a'] },
+    v3b: { art: 'v3', title: 'Vehicle 3b', modules: ['setup-3b'] },
+    v3c: { art: 'v3', title: 'Vehicle 3c', modules: ['setup-3c'] },
+    v4: { art: 'v4', title: 'Habituation', modules: ['setup-4'] },
     // waypoint 5: setting the nerve cell (no new parts); shown on the waypoint's build page
     v5: { art: 'v5', title: 'Vehicle 4a', modules: ['setup-cell-toad'] },
     v5b: { art: 'v5', title: 'Vehicle 4b', modules: ['setup-cell-tick'] }

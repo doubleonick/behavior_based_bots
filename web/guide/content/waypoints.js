@@ -226,7 +226,7 @@ window.GUIDE.waypoints = [
         ask: 'Could Val get used to something, like the sea hare?',
         wireAsk: 'What should the wire do each time the source comes back?',
         wires: ['the same every time', 'a little less each time', 'I’m not sure'],
-        then: '[A wire with a supply: the trial sketch firmware/waypoints/W4_Habituation, not yet run on Val.]', toBuild: 'build Val'
+        then: 'Cross the ToFs and set Val up again.', toBuild: 'set Val up'
       },
       trials: {
         text: 'Put a box in Val’s way. Val keeps driving, so after each run catch it and set it back at the start: five runs, one straight after another. Predict every run first, then mark what Val did.',

@@ -49,7 +49,8 @@
   const TURN = () => `<div class="turnover" role="img" aria-label="${K().esc(B().turnLabel)}"><svg viewBox="0 0 60 34" width="60" height="34" aria-hidden="true"><rect x="14" y="16" width="32" height="12" rx="2" class="tv-body"/><path d="M10 18 C10 4 50 4 50 14" class="tv-arrow"/><path d="M45 9 l5 5 l5 -6" class="tv-arrow"/></svg></div>`;
   function press(kind) {
     const label = K().esc(B().press[kind]);
-    const inner = { short: '<span class="dot"></span>', long: '<span class="bar"></span>', hand: '✋', lamp: '💡' }[kind];
+    const inner = { short: '<span class="dot"></span>', long: '<span class="bar"></span>', hand: '✋', lamp: '💡',
+      box: '📦', clear: '<span class="clearbox">📦</span>', dry: '<span class="sw floor"></span>', tape: '<span class="sw tape"></span>' }[kind];
     return `<span class="prs" role="img" aria-label="${label}" title="${label}">${inner}</span>`;
   }
   function block(build, b, counter) {
@@ -87,7 +88,7 @@
     // drawn setup cards (waypoint 5 on): Val's screen as the firmware draws it, live
     if (b.screens) {
       return `<div class="cards drawn${b.small ? ' four' : ''}${b.text ? ' withtext' : ''}">${b.screens.map((c) => `<div class="card">
-        ${screen(c.s, false, c.alt)}${c.press ? `<div>${c.press.map(press).join(' ')}</div>` : ''}</div>`).join('')}
+        ${screen(c.s, false, c.alt, c)}${c.press ? `<div>${c.press.map(press).join(' ')}</div>` : ''}</div>`).join('')}
         ${b.text ? `<p class="write">${e(b.text)}</p>` : ''}</div>`;
     }
     if (b.cellKey) {
@@ -99,6 +100,11 @@
     if (b.cellStep) {
       return `<div class="cellstep">${screen('cell', true, B().cellKey.cell)}<div><p class="write">${e(b.cellStep)}</p>
         <div>${press('lamp')} ${press('long')}</div></div></div>`;
+    }
+    if (b.screenStep) {
+      const c = b.screenStep;
+      return `<div class="cellstep">${screen(c.s, false, c.alt, Object.assign({ mid: true }, c))}<div><p class="write">${e(c.text)}</p>
+        ${c.press ? `<div>${c.press.map(press).join(' ')}</div>` : ''}</div></div>`;
     }
     if (b.lampDemo) {
       const w = B().lampDemo;
@@ -120,13 +126,22 @@
   // shows from ValBox's drawSetup(): the top-middle dot blinks for the wire being set up;
   // the moon and sun have a white meter on the right; the nerve cell's screen a dim cyan
   // block (the cell, asleep) and the meter in the wire's colour, its top light cyan.
-  const PAL = { white: [180, 180, 200], green: [0, 255, 60], blue: [0, 150, 255], amber: [255, 110, 0],
-    moon: [40, 60, 255], sun: [255, 160, 0], cyan: [0, 220, 255] };
-  const ICON = { plus: ['.....', '.....', '..#..', '.###.', '..#..'], moon: ['.....', '.##..', '#....', '#....', '.##..'],
-    sun: ['.....', '#..#.', '.##..', '.##..', '#..#.'], check: ['.....', '....#', '...#.', '#.#..', '.#...'] };
+  const PAL = { white: [180, 180, 200], green: [0, 255, 60], red: [255, 0, 0], grey: [70, 70, 80], blue: [0, 150, 255],
+    amber: [255, 110, 0], moon: [40, 60, 255], sun: [255, 160, 0], teal: [0, 200, 160], cyan: [0, 220, 255] };
+  const ICON = { plus: ['.....', '.....', '..#..', '.###.', '..#..'], minus: ['.....', '.....', '.....', '.###.', '.....'],
+    cross: ['.....', '.....', '.#.#.', '..#..', '.#.#.'], moon: ['.....', '.##..', '#....', '#....', '.##..'],
+    sun: ['.....', '#..#.', '.##..', '.##..', '#..#.'], far: ['.....', '.....', '.##..', '.##..', '.....'],
+    near: ['.....', '####.', '#..#.', '#..#.', '####.'], block: ['.....', '.##..', '####.', '####.', '.##..'],
+    check: ['.....', '....#', '...#.', '#.#..', '.#...'] };
+  const DOT_COLS = { 1: [2], 2: [1, 3], 3: [0, 2, 4] };   // Icons.h DOT_COLS
+  const signColor = (s) => (s > 0 ? PAL.green : (s < 0 ? PAL.red : PAL.grey));   // ValBox colorForSign
   const ARROW = [[0, 2], [1, 1], [1, 2], [1, 3], [2, 0], [2, 2], [2, 4], [3, 2], [4, 2]];
-  function screen(kind, big, alt) {
-    return `<span class="screen${big ? ' big' : ''}"><canvas width="200" height="200" data-screen="${kind}" role="img" aria-label="${K().esc(alt || '')}"></canvas></span>`;
+  // c (optional): sign (the wire's: 1, -1 or 0; default 1), and for a sensor with two wires
+  // (waypoint 3c) signs: [first, second] and wire: which one is being set up (0 or 1)
+  function screen(kind, big, alt, c) {
+    c = c || {};
+    const signs = c.signs || [c.sign === undefined ? 1 : c.sign];
+    return `<span class="screen${big ? ' big' : ''}${c.mid ? ' mid' : ''}"><canvas width="200" height="200" data-screen="${kind}" data-signs="${signs.join(',')}" data-wire="${c.wire || 0}" role="img" aria-label="${K().esc(alt || '')}"></canvas></span>`;
   }
   // one LED: a solid, hard-edged dot (dark when off), and when lit a thin halo round it
   // (owner, 2026-12-23: a light glow, so each LED can be counted)
@@ -150,16 +165,29 @@
   }
   function drawScreen(cv, kind, t) {
     const g = cv.getContext('2d'), pulse = 0.6 + 0.3 * Math.sin(t * Math.PI * 2);
+    const signs = (cv.dataset.signs || '1').split(',').map(Number), wire = +(cv.dataset.wire || 0);
     const buf = {};
     const put = (r, c, col, b) => { buf[r * 5 + c] = [col, b]; };
-    const icon = (rows, col) => rows.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === '#') { put(r, c, col, pulse); } }));
+    const icon = (rows, col, b) => rows.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === '#') { put(r, c, col, b === undefined ? pulse : b); } }));
     const meter = (level, col) => { for (let k = 0; k < 4; k++) { put(4 - k, 4, col, (col === PAL.white ? 0.15 : 0.12) + (col === PAL.white ? 0.75 : 0.78) * Math.max(0, Math.min(1, level * 4 - k))); } };
-    const dot = (col) => put(0, 2, col || PAL.white, col ? 0.7 : (Math.sin(t * Math.PI * 3) > -0.3 ? 0.9 : 0.15));
+    // ValBox drawDots: wires done in their sign's colour, the one being set up blinking white
+    const dots = (done) => DOT_COLS[signs.length].forEach((c, j) => {
+      if (done || j < wire) { put(0, c, signColor(signs[j]), 0.7); } else if (j === wire) { put(0, c, PAL.white, Math.sin(t * Math.PI * 3) > -0.3 ? 0.9 : 0.15); } else { put(0, c, PAL.white, 0.15); }
+    });
+    const dot = () => dots(false);
+    const live = (lv) => meter(lv + 0.06 * Math.sin(t * 2), PAL.white);   // the sensor's live meter
+    const sign = signs[wire];
     if (kind === 'mount') { ARROW.forEach(([r, c]) => put(r, c, PAL.blue, 0.35 + 0.55 * (0.5 + 0.5 * Math.sin((r + t * 4) * 1.6)))); put(4, 0, PAL.amber, 0.9); }
-    if (kind === 'plus') { dot(); icon(ICON.plus, PAL.green); }
-    if (kind === 'moon') { dot(); icon(ICON.moon, PAL.moon); meter(0.08 + 0.06 * Math.sin(t * 2), PAL.white); }
-    if (kind === 'sun') { dot(); icon(ICON.sun, PAL.sun); meter(0.92 + 0.06 * Math.sin(t * 2), PAL.white); }
-    if (kind === 'check') { dot(PAL.green); icon(ICON.check, PAL.green); for (const k in buf) { buf[k][1] = 0.9; } }
+    if (kind === 'plus' || kind === 'minus' || kind === 'cross') {
+      dot(); icon(sign > 0 ? ICON.plus : (sign < 0 ? ICON.minus : ICON.cross), signColor(sign)); live(0.3);
+    }
+    if (kind === 'moon') { dot(); icon(ICON.moon, PAL.moon); live(0.08); }
+    if (kind === 'sun') { dot(); icon(ICON.sun, PAL.sun); live(0.92); }
+    if (kind === 'far') { dot(); icon(ICON.far, PAL.teal, pulse * 0.7); live(0.06); }
+    if (kind === 'near') { dot(); icon(ICON.near, PAL.teal); live(0.9); }
+    if (kind === 'dry') { dot(); icon(ICON.block, PAL.grey); live(0.1); }
+    if (kind === 'damp') { dot(); icon(ICON.block, PAL.cyan); live(0.55); }
+    if (kind === 'check') { icon(ICON.check, PAL.green, 0.9); dots(true); }
     if (kind === 'cell') {
       dot();
       const cell = 0.1 + 0.2 * (0.5 + 0.5 * Math.sin(t * Math.PI));
