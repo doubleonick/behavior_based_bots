@@ -400,10 +400,10 @@ window.GUIDE.waypoints = [
       inside: {
         cards: ['attracted', 'aggressive'],
         ask: 'So: can Val do what the ant does?',
-        reveal: ['Attracted and Aggressive both head for the lamp. Aggressive does it with crossed wires to the wheels. Attracted does it with an arrow: the lamp pulls Val toward it, wherever Val is facing.', 'Repulsed is the same arrow, turned round: the box pushes Val away.'],
+        reveal: ['Attracted and Aggressive both head for the lamp. Aggressive does it with crossed wires to the wheels. Attracted does it with an arrow: the lamp pulls Val toward it, wherever Val is facing.', 'Repulsed is the same arrow, turned round: the box pushes Val away.', 'One difference from the real ant: its nest gives off no light. The ant carries its home arrow inside it, by counting its steps and reading the sun. Val gets its arrow from a lamp. The same arrow, from a different place.'],
         moral: 'The same behaviour can come from different insides.',
         jargon: 'A field of arrows, one at every spot, is a potential field.',
-        grownUp: '[For the grown-up: desert ants (Cataglyphis) steer home by path integration and around obstacles (Wehner; well sourced). Val_Field’s push and pull per sensor exists; this setup is unverified on the robot.]'
+        grownUp: '[For the grown-up: desert ants (Cataglyphis) keep a running home vector by path integration (a sun and polarised-light compass, and step counting) and detour round obstacles (Wehner; well sourced). Val imitates the result, not the mechanism: the ant computes its home arrow inside itself, while Val senses a lamp’s pull from outside, and the lamp stands for “where home is”. Desert ants forage alone and lay no scent trails (the orange line in the window is only where the ant has been). Val_Field’s push and pull per sensor exists; this setup is unverified on the robot.]'
       }
     }, {
       k: 'b', who: 'ant2', valScene: 'val-two', still: 'creatures/ant.svg', val: null, build: null,
@@ -444,7 +444,7 @@ window.GUIDE.waypoints = [
         reveal: ['Each lamp adds an arrow. Val drives along their sum: between them, closer to the stronger.', 'The ant’s cues add up too, each weighed by how sure it is.'],
         moral: 'Many small pulls, one path.',
         jargon: 'Adding the arrows is a vector sum.',
-        grownUp: '[For the grown-up: Cataglyphis combines path integration and landmark guidance as a weighted average (Wehner; Wystrach et al.; well sourced). Two equal attractors can trap a potential-field robot between them (a local minimum); worth a later page. Val_Field with two pulling sensors is unverified on the robot.]'
+        grownUp: '[For the grown-up: Cataglyphis combines path integration and landmark guidance as a weighted average, each cue weighed by how reliable it is (Wehner; Wystrach, Mangan & Webb 2015; well sourced). Val can’t recognise a view: its second pull stands in for the landmarks, it doesn’t copy how ants use them. Two equal attractors can trap a potential-field robot between them (a local minimum); worth a later page. Val_Field with two pulling sensors is unverified on the robot.]'
       }
     }],
     report: {

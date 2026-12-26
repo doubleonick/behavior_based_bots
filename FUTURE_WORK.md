@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-26** · Waypoint 6 stays the desert ant (owner), with disclaimers in 6a's Look inside and both grown-up boxes: Val imitates the ant's home arrow with a lamp; the ant computes it inside. A more faithful ant is noted for the future. See *Waypoint 6: a more faithful desert ant*.
 - **2026-12-26** · Firmware: **the tick's and toad's sketches tidied** (`W5_Vehicle4b`, `W5_Vehicle4a`): a comment that appeared twice in `loop()` removed; 4b's header said its code was waypoint 3's (it is the hatchling's, 2b's); the Serial line keeps 2b's Push and adds the Signal, marked NEW AT WAYPOINT 5, so only marked lines differ from 2b. No change to what Val does (host tests: same speeds and LED frames). Both logged in `docs/val-testing-log.md` to try on Val later.
 - **2026-12-26** · Guide: **one look for Val's lights everywhere** (owner's choice, "C with Val's glow"): `web/guide/led.js` draws every Atom Matrix (Val's face on Wake Val up, all the drawn setup screens): grey case, black matrix, square pixels, a lit LED brighter than its level with a white-hot centre fading to the edges. See *Val's lights* in `web/OUTLINE.md`. **Correction:** the 2026-12-23 round dots with halos read washed out and dim; dropped. A grey must stay grey: the glow's colour boost is capped at half again. The older mock-ups (`web/mockups/setup/` five, and `guide/` v1_setup_cards, w5_cell_setup, waypoint0_hello, medium) moved over too, loading `led.js` from the guide; `setup_screen_styles.html` keeps the comparison. The 3D build mock-up's lights load without errors but weren't looked at (they show only once digital Val is built and switched on).
 - **2026-12-26** · Guide: **Set Val up pages for waypoints 3a, 3b, 3c and 4** (were placeholders), drawn like waypoint 5's: what changes on Val (ToF swapped in, cables crossed, the Color Unit added in Port C pointing down), then each sketch's setup screens as ValBox draws them: the red minus, the distance squares, the damp blocks, two dots on the top row for 3c's two wires, the check's dots in each wire's colour; new presses (box, nothing in front, dry floor, blue tape). Waypoint 4's "then" placeholder replaced. **Correction:** the drawn sign screens (+ / −) lacked the live meter ValBox shows beside them; added (waypoint 5's + too). Not checked against the real screens on Val.
@@ -1583,3 +1584,27 @@ Unverified on Val: the habituating wire does not exist in the firmware yet; the 
 (medium-low confidence); two equal lamps may trap Val between them (a potential field's
 local minimum; noted in 6b's grown-up box).
 
+
+## Waypoint 6: a more faithful desert ant (future; noted 2026-12-26)
+
+The owner kept the desert ant at waypoint 6 (2026-12-26), with disclaimers: Val imitates
+the result of the ant's navigation, not its mechanism. What the real ant uses, and how close
+Val can come:
+
+- **Home arrow (path integration).** The ant keeps a running vector home from a sun and
+  polarised-light compass plus step counting; nothing out in the world gives off "home".
+  Val at 6 gets the same arrow from a lamp (sensed, outside). **More faithful, later:** Val
+  keeps its own home arrow: heading from the Atom Matrix's motion sensor (the BMI270's gyro;
+  `firmware/tools/IMU_Test/`), distance from wheel speed x time, summed as Val drives; the
+  field then pulls along that internal arrow. Needs measuring first: gyro drift over a run,
+  and how far wheel time misjudges distance (the two servos differ; `docs/measuring-val.md`).
+  Confidence it holds over a metre or two: medium-low. Could be an optional extra page at 6,
+  or a later waypoint.
+- **Landmarks (view matching).** The ant compares what it sees with a remembered view. Val
+  can't; any second pull is a stand-in.
+- **Cue weighting.** The ant averages its cues, each weighed by how reliable it is
+  (Wystrach, Mangan & Webb 2015). Val can show this with two pulls of different strength.
+- **Systematic search** when the home arrow runs out and there is no nest: a switch of
+  behaviour, closer to waypoint 8's layers.
+- **Trail-following ants** (wood and garden ants: two antennae comparing scent left and
+  right) fit waypoints 2 and 3 (crossed wires), not 6. Desert ants lay no foraging trails.
