@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-27** · **Waypoint 8: Val draws its own mystery** (owner's idea): constraints plus a random draw instead of hidden presets; Explorer always at the bottom; a new draw at setup on request, remembered; easy (2 cards) or hard (3); the answer as colour-coded rows on Val, no Atom-to-browser link. Mock-up `web/mockups/setup/w8_mystery_mockup.html`. See *Waypoint 8: decisions so far*.
 - **2026-12-27** · **Waypoint 7: no turn bias** (owner): behaviour kept as honest as possible; a head-on stall is for the owner to work on through Val's body and the arena. **Waypoint 8 decided so far** (owner): the bump comes from the Atom's own IMU (no port; waypoint 7's body unchanged); Explorer at the bottom is 3b's wiring (DLights crossed −); a new plain sketch `W8_Layers`. Open: where the hidden order is chosen, mock-up `web/mockups/setup/w8_hiding_mockup.html`.
 - **2026-12-27** · **Correction** (owner): for waypoint 7 the one Atom and its Motion go in the **middle** of the joined frame, on the segment made for a Motion mount; the side modules keep only their servos. The sketch header, the guide's setup page and the testing log had said to keep the left module's Atom. See *Waypoint 7: the desert ant's sketch*.
 - **2026-12-27** · Waypoint 7 written: `W7_Field` (one Atom, two wheels, three arrows: DLights B/C pull, ToF A pushes), ValBox's third wire and two-wheel mode (no mount screen), host test `w7_field`, the guide's setup page. Not yet run on Val. See *Waypoint 7: the desert ant's sketch*.
@@ -1732,4 +1733,21 @@ for the real trial (medium confidence it will be needed with a square box).
   `web/mockups/setup/w8_hiding_mockup.html` compares one line in the sketch, presets in the
   sketch picked by a number on Val (recommended), and each layer set on Val by a secret way
   into setup.
+- **Superseded the same day** (owner): no hidden presets. "A set of constraints for what
+  behaviour may go where and a RNG to determine order within those constraints." Val draws the
+  order itself (`esp_random()`, the ESP32's hardware random numbers; high confidence), so it
+  is in no code and nobody knows it, the grown-up included, until Val shows it.
+  - The one constraint the logic forces: **Explorer at the bottom** (it always fires, so a
+    layer under it would never drive). The rest is a choice: **levels by layer count**, easy
+    draws 2 of Afraid / Repulsed / Aggressive, hard all 3 (6 orders).
+  - **A new draw at setup, on request**, and remembered, so a restart doesn't reshuffle it.
+  - **The answer is shown on Val, colour-coded** (owner: avoids Atom-to-browser
+    communication): one row per layer, top first; column 0 the sign (red away, green toward),
+    columns 2-4 the colour of the sense that sets it off, as Val_Brooks: bump white, box
+    purple, lamp yellow, Explorer blue. The guide's cards stay colourless (one ink, one pip),
+    so the colour belongs to the sense; the reveal page gives the key.
+  - While driving, Val shows only its face or spikes, never the rows.
+  - Mock-up of the last setup screen (keep / new easy / new hard / show the answer, chosen by
+    a dot on the bottom row): `web/mockups/setup/w8_mystery_mockup.html`. The hiding mock-up
+    (`w8_hiding_mockup.html`) is kept as the record of the options dropped.
 
