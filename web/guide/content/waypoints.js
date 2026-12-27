@@ -463,7 +463,7 @@ window.GUIDE.waypoints = [
         ask: 'Could Val head for something and keep off another, like the ant?',
         wireAsk: 'A lamp to reach and a box in the way. How should each sensor act?',
         wires: ['the lamp pulls, the box pushes', 'both pull', 'I’m not sure'],
-        then: 'Build the two-wheeled Val.', toBuild: 'build Val'
+        then: 'One Atom drives both wheels, with three senses: a light sensor on each side, and a ToF ahead.', toBuild: 'set Val up'
       },
       trials: {
         text: 'A lamp beyond a box. Draw the arrows first: where will Val go? Then run Val three times and mark it.',

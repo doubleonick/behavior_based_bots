@@ -243,6 +243,28 @@ window.GUIDE.build = {
        { screens: [{ s: 'check', sign: -1, alt: 'Done: a check mark, and a red dot for the − wire' }], text: 'A check, with a red dot: done. Then the same on the other Atom.' },
        { pencil: 'To try another choice, hold the screen 2 seconds and go through setup again: only the listening screen needs changing.' }]
     ],
+    // waypoint 7 (2026-12-27): one Atom drives both wheels; three senses, each port its
+    // arrow's direction (B left, A ahead, C right); setup: pull / push / off and the
+    // calibration for each, no screen for the servo's side. Words from W7_Field's notes
+    'setup-7': [
+      [{ title: 'setup' }, { legend: true },
+       { label: 'One Atom drives both wheels now. Take the Atom off the right module. Plug the right module’s servo into S2 on the left module’s Motion (the left servo stays in S1).' },
+       { label: 'Three senses: DLights looking up in Port B (left) and Port C (right), a ToF in Port A looking ahead. Each port sets its arrow’s way; the top row’s dots show which you are setting up.' },
+       { label: 'First the left DLight: green + (it pulls), then the moon and the sun.' },
+       { small: true, screens: [{ s: 'plus', signs: [1, -1, 1], wire: 0, alt: 'The left wire: a green plus, the left dot blinking', press: ['short', 'long'] },
+                                { s: 'moon', signs: [1, -1, 1], wire: 0, alt: 'Dark: the moon', press: ['hand', 'long'] },
+                                { s: 'sun', signs: [1, -1, 1], wire: 0, alt: 'Bright: the sun', press: ['lamp', 'long'] }] }],
+      [{ label: 'Then the ToF ahead: red − (it pushes), then the small square and the big one.' },
+       { small: true, screens: [{ s: 'minus', signs: [1, -1, 1], wire: 1, alt: 'The middle wire: a red minus, the middle dot blinking', press: ['short', 'long'] },
+                                { s: 'far', signs: [1, -1, 1], wire: 1, alt: 'Nothing near: a small square', press: ['clear', 'long'] },
+                                { s: 'near', signs: [1, -1, 1], wire: 1, alt: 'Something close: a big square', press: ['box', 'long'] }] },
+       { label: 'Then the right DLight, as the left: green +, moon, sun.' },
+       { small: true, screens: [{ s: 'plus', signs: [1, -1, 1], wire: 2, alt: 'The right wire: a green plus, the right dot blinking', press: ['short', 'long'] },
+                                { s: 'moon', signs: [1, -1, 1], wire: 2, alt: 'Dark: the moon', press: ['hand', 'long'] },
+                                { s: 'sun', signs: [1, -1, 1], wire: 2, alt: 'Bright: the sun', press: ['lamp', 'long'] }] },
+       { screens: [{ s: 'check', signs: [1, -1, 1], alt: 'Done: a check mark, green, red and green dots' }], text: 'A check, with green, red and green dots: done.' },
+       { pencil: 'Val stops in front of the box? Put the lamp off to one side of it: a push straight ahead doesn’t say which way to go round.' }]
+    ],
     // 2b: the DLights stay in Port B (owner, 2026-12-02), so the wires are crossed by
     // swapping the two DLight cables across, each to the other module's Port B
     'v2b-cross': [
@@ -270,6 +292,8 @@ window.GUIDE.build = {
     v5: { art: 'v5', title: 'Vehicle 4a', modules: ['setup-cell-toad'] },
     v5b: { art: 'v5', title: 'Vehicle 4b', modules: ['setup-cell-tick'] },
     // waypoint 6: the roundworm's body and the listening cell; shown on the waypoint's build page
-    v6: { art: 'v5', title: 'A fading memory', modules: ['setup-6'] }
+    v6: { art: 'v5', title: 'A fading memory', modules: ['setup-6'] },
+    // waypoint 7: one Atom, two wheels, three senses; shown on the waypoint's build page
+    v7: { art: 'v5', title: 'A potential field', modules: ['setup-7'] }
   }
 };

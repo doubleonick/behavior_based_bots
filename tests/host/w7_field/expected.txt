@@ -1,0 +1,54 @@
+[  0.00s] DLight in Port B
+[  0.00s] Second sense: ToF (distance) in Port A
+[  0.00s] Third sense: DLight in Port C
+[  0.00s] [  0.00s] Waypoint 7: a potential field, the desert ant (all of Val)
+   >> t=0.00s S1 90 S2 90
+[  3.49s] Setup: DLight
+[ 20.60s] Setup done: two wheels; wire 1 +1, nothing 5, full 1000; wire 2 -1, nothing 1200, full 100; wire 3 +1, nothing 5, full 1000
+[ 20.60s] [ 20.60s] Matrix: spikes
+[ 20.60s] Felt: left 0.00 ahead 0.00 right 0.00  Arrow: across 0.00 forward 0.00  Wheels: 0.25 0.25
+   >> t=20.60s S1 87 S2 93
+[ 21.10s] Felt: left 0.00 ahead 0.00 right 0.00  Arrow: across 0.00 forward 0.00  Wheels: 0.25 0.25
+   >> t=21.10s S1 68 S2 112
+[ 21.60s] Felt: left 0.00 ahead 0.00 right 0.00  Arrow: across 0.00 forward 0.00  Wheels: 0.25 0.25
+[ 22.10s] Felt: left 0.00 ahead 0.00 right 0.00  Arrow: across 0.00 forward 0.00  Wheels: 0.25 0.25
+   >> t=22.46s S1 68 S2 113
+[ 22.60s] Felt: left 0.00 ahead 0.00 right 0.00  Arrow: across 0.00 forward 0.00  Wheels: 0.25 0.25
+[ 23.10s] Felt: left 0.00 ahead 0.00 right 0.00  Arrow: across 0.00 forward 0.00  Wheels: 0.25 0.25
+[ 23.60s] Felt: left 0.00 ahead 0.00 right 0.00  Arrow: across 0.00 forward 0.00  Wheels: 0.25 0.25
+[ 24.10s] Felt: left 0.00 ahead 0.00 right 0.00  Arrow: across 0.00 forward 0.00  Wheels: 0.25 0.25
+[ 24.60s] Felt: left 0.00 ahead 0.00 right 0.00  Arrow: across 0.00 forward 0.00  Wheels: 0.25 0.25
+[ 25.10s] Felt: left 0.00 ahead 0.00 right 0.00  Arrow: across 0.00 forward 0.00  Wheels: 0.25 0.25
+[ 25.60s] Felt: left 0.00 ahead 0.00 right 0.00  Arrow: across 0.00 forward 0.00  Wheels: 0.25 0.25
+   >> t=26.00s S1 66 S2 120
+[ 26.10s] Felt: left 0.60 ahead 0.00 right 0.20  Arrow: across -0.29 forward 0.56  Wheels: 0.36 0.82
+   >> t=26.50s S1 58 S2 163
+[ 26.60s] Felt: left 0.60 ahead 0.00 right 0.20  Arrow: across -0.29 forward 0.56  Wheels: 0.36 0.82
+[ 27.10s] Felt: left 0.60 ahead 0.00 right 0.20  Arrow: across -0.29 forward 0.56  Wheels: 0.36 0.82
+[ 27.60s] Felt: left 0.60 ahead 0.00 right 0.20  Arrow: across -0.29 forward 0.56  Wheels: 0.36 0.82
+[ 28.10s] Felt: left 0.60 ahead 0.00 right 0.20  Arrow: across -0.29 forward 0.56  Wheels: 0.36 0.82
+[ 28.60s] Felt: left 0.60 ahead 0.00 right 0.20  Arrow: across -0.29 forward 0.56  Wheels: 0.36 0.82
+[ 29.10s] Felt: left 0.60 ahead 0.00 right 0.20  Arrow: across -0.29 forward 0.56  Wheels: 0.36 0.82
+[ 29.60s] Felt: left 0.60 ahead 0.00 right 0.20  Arrow: across -0.29 forward 0.56  Wheels: 0.36 0.82
+   >> t=30.00s S1 61 S2 154
+[ 30.10s] Felt: left 0.50 ahead 0.91 right 0.50  Arrow: across 0.00 forward -0.20  Wheels: 0.13 0.13
+   >> t=30.50s S1 78 S2 102
+[ 30.60s] Felt: left 0.50 ahead 0.91 right 0.50  Arrow: across 0.00 forward -0.20  Wheels: 0.13 0.13
+[ 31.10s] Felt: left 0.50 ahead 0.91 right 0.50  Arrow: across 0.00 forward -0.20  Wheels: 0.13 0.13
+[ 31.60s] Felt: left 0.50 ahead 0.91 right 0.50  Arrow: across 0.00 forward -0.20  Wheels: 0.13 0.13
+[ 32.10s] Felt: left 0.50 ahead 0.91 right 0.50  Arrow: across 0.00 forward -0.20  Wheels: 0.13 0.13
+[ 32.60s] Felt: left 0.50 ahead 0.91 right 0.50  Arrow: across 0.00 forward -0.20  Wheels: 0.13 0.13
+[ 33.10s] Felt: left 0.50 ahead 0.91 right 0.50  Arrow: across 0.00 forward -0.20  Wheels: 0.13 0.13
+[ 33.60s] Felt: left 0.50 ahead 0.91 right 0.50  Arrow: across 0.00 forward -0.20  Wheels: 0.13 0.13
+   >> t=34.00s S1 75 S2 97
+[ 34.10s] Felt: left 0.20 ahead 0.86 right 0.70  Arrow: across 0.36 forward -0.23  Wheels: 0.40 -0.17
+   >> t=34.51s S1 55 S2 75
+[ 34.60s] Felt: left 0.20 ahead 0.86 right 0.70  Arrow: across 0.36 forward -0.23  Wheels: 0.40 -0.17
+   >> t=35.01s S1 54 S2 74
+[ 35.10s] Felt: left 0.20 ahead 0.86 right 0.70  Arrow: across 0.36 forward -0.23  Wheels: 0.40 -0.17
+[ 35.60s] Felt: left 0.20 ahead 0.86 right 0.70  Arrow: across 0.36 forward -0.23  Wheels: 0.40 -0.17
+[ 36.10s] Felt: left 0.20 ahead 0.86 right 0.70  Arrow: across 0.36 forward -0.23  Wheels: 0.40 -0.17
+[ 36.60s] Felt: left 0.20 ahead 0.86 right 0.70  Arrow: across 0.36 forward -0.23  Wheels: 0.40 -0.17
+[ 37.10s] Felt: left 0.20 ahead 0.86 right 0.70  Arrow: across 0.36 forward -0.23  Wheels: 0.40 -0.17
+[ 37.60s] Felt: left 0.20 ahead 0.86 right 0.70  Arrow: across 0.36 forward -0.23  Wheels: 0.40 -0.17
+LED frames shown: 957, checksum ddc95a08

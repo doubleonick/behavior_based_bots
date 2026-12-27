@@ -11,6 +11,8 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-27** · Waypoint 7 written: `W7_Field` (one Atom, two wheels, three arrows: DLights B/C pull, ToF A pushes), ValBox's third wire and two-wheel mode (no mount screen), host test `w7_field`, the guide's setup page. Not yet run on Val. See *Waypoint 7: the desert ant's sketch*.
+- **2026-12-27** · **Waypoint 7 (the ant) decided** (owner): one Atom drives both wheels (S1 left, S2 right) on the joined frame; **two DLights looking up in Ports B (left) and C (right) pull, a ToF in Port A looking ahead pushes**; each port fixes its sensor's direction, so setup asks only pull / push / off and the calibration; **a new plain sketch** (`W7_Field`, the waypoint style, not Val_Field's classes).
 - **2026-12-27** · Firmware: **`W6_Memory`, the roundworm's fading memory** (not yet run on Val; host test `w6_memory`): the tick's cell on a − wire hears `cellListens` × what it fired a moment ago (0.3 s); level fixed at 0.2 so floor flicker is ignored, strength 1.25 so the memory fades; a Color Unit down reads blueness (own Senses tab). **ValBox gains a listening screen** (`useListeningCell()`, `cellListens`; a ring going round the cell as Val_Vehicle's self screen: not at all / a little 0.97 / a lot 1.2, the last holding, Vehicle 5). The guide's waypoint 6 setup pages (`setup-6`, build `v6`) draw it. Logged in `docs/val-testing-log.md`.
 - **2026-12-27** · **Waypoint 6's pages rewritten** for the fading memory: Can Val asks how much the cell listens to itself; Try it compares the tick's cell (slow on the tape only) with one that listens a little (slow a while after, then fast) on blue tape, in a new window (`val-memory`, each half's memory drawn as a ring); Look inside: "A cell that listens to itself remembers, for a while" (leaky). **Vehicle 5 is the optional side trail** (`side6`, a tag on the Field Entry): the owner's words, turn the listening all the way up, a lamp switches the memory off (window `val-v5`; the off switch not yet built for Val). See *Waypoint 7: a fading memory, Vehicle 5 as a side trail* (now waypoint 6).
 - **2026-12-26** · **Waypoints 6 and 7 swapped** (owner): 6 is now the roundworm's fading memory (it follows straight on from 5's nerve cell), 7 the desert ant's potential field (one Atom, two wheels, just before 8's layers). Map paths redrawn (Ridge → Forest Floor → Dry Plain → River Mouth), checklist rungs renumbered. Entries dated before this use the old numbers. See *Waypoints 6 and 7 swapped*.
@@ -1682,4 +1684,26 @@ pulled and pushed" rung 7. **Entries above dated before this use the old numbers
 *Waypoint 7: a fading memory, Vehicle 5 as a side trail*, read 6 for 7. The roundworm's
 pages still describe the old plan (a cell that holds, the off switch "designed, not built",
 a lamp flash) until they are rewritten for the fading memory and the blue tape.
+
+## Waypoint 7: the desert ant's sketch (2026-12-27)
+
+Written: `firmware/waypoints/W7_Field/`, a new plain sketch (not Vehicle 1's with lines
+changed: the steering is new). One Atom, two wheels (S1 left, S2 right, directions fixed
+-1 / +1 as the v31 servos face in). Each port is an arrow's direction: B left and C right at
+45°, A ahead. Arrow = sign × felt; the sum's forward part sets both wheels
+(`CRUISE` 0.25 + `FORWARD_GAIN` 0.6 × forward), its across part turns (`TURN_GAIN` 0.8),
+as `Val_Field` and PAW's Field Trip do (looked at, not copied).
+
+ValBox: a third wire (`wireSign3` etc., `useThirdSensor`, `valIsBusyWithThree`,
+`showValWithThree`), and `useTwoWheels()`, which skips the mount screen and shows both wheels
+in the spikes. A weak `wheelDirection` so a two-wheel sketch needn't define it. + / − / x are
+reused as pull / push / off, as `Val_Field`'s setup already does, so no new look.
+
+Caught by the host build: constants used in `loop()` must sit in the main tab (the IDE joins
+it first), so LEFT / AHEAD / RIGHT live there, not in Senses.
+
+Open, for the trial: a head-on push stalls Val (the test's 30–34 s: wheels 0.13 / 0.13,
+pushed back but not turned); the guide's pencil note says to put the lamp to one side of the
+box, PAW's finding. Whether Val needs a small built-in turn bias near a head-on push is left
+for the real trial (medium confidence it will be needed with a square box).
 

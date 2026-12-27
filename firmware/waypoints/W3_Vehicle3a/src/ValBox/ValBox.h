@@ -46,6 +46,12 @@ extern int  wireSign2;
 extern long noneReading2;
 extern long fullReading2;
 
+// A third sense, for a sketch with three (the ant's potential field, waypoint 7). On
+// the field's setup screens, + is pull, - is push, x is off.
+extern int  wireSign3;
+extern long noneReading3;
+extern long fullReading3;
+
 // A nerve cell on the wire (waypoint 5): the level it answers to, 0..1 of what the
 // sensor feels. A sketch with a cell makes this variable and calls useCell() in
 // setup(); the setup screens then end with one more screen, to set the level.
@@ -97,6 +103,15 @@ void useSensor(int kind, char port);
 // A second sense (Vehicle 3c): its kind and port, for the setup screens' second wire
 void useSecondSensor(int kind, char port);
 
+// A third sense (waypoint 7): its kind and port, for the setup screens' third wire.
+// The top row's dots stand for the wires left to right: with three, the first is on
+// the left, the second in the middle, the third on the right.
+void useThirdSensor(int kind, char port);
+
+// Two wheels, S1 left and S2 right, each fixed on its side (waypoint 7): setup has no
+// screen for which side the servo is on
+void useTwoWheels();
+
 // The sketch has a nerve cell on its wire: add the cell's screen to setup
 void useCell();
 
@@ -116,12 +131,15 @@ int readButton();
 // reading = the sensor's own number now, for the setup's nothing and full points.
 bool valIsBusy(int press, long reading);
 bool valIsBusyWithTwo(int press, long reading, long reading2);   // two senses
+bool valIsBusyWithThree(int press, long reading, long reading2, long reading3);   // three
 float setupWheelSpeed();
 
 // The face (or the spikes while the wheel turns), once per loop when Val isn't busy.
 // felt = 0..1, speed = what the wiring asks the wheel for.
 void showVal(float felt, float speed);
 void showValWithTwo(float felt, float felt2, float speed);       // two senses
+// three senses and two wheels (each -1..1, negative backwards): the spikes show both wheels
+void showValWithThree(float felt, float felt2, float felt3, float leftSpeed, float rightSpeed);
 
 // The names of things, for Serial
 const char* sensorName(int kind);

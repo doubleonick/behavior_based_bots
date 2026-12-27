@@ -53,9 +53,14 @@ int  kindInUse = NOTHING_FOUND;
 char portInUse = PORT_B;
 int  secondKind = NOTHING_FOUND;       // a second sense (Vehicle 3c)
 char secondPort = PORT_B;
-int  wireCount = 1;                    // 2 once the sketch uses a second sense
+int  thirdKind = NOTHING_FOUND;        // a third sense (waypoint 7)
+char thirdPort = PORT_C;
+int  wireCount = 1;                    // 2 once the sketch uses a second sense, 3 a third
+bool twoWheels = false;                // S1 left, S2 right, fixed (useTwoWheels())
+float leftNow = 0;                     // the two wheels' speeds, for the spikes
+float rightNow = 0;
 int  wireNow = 0;                      // the wire the setup screens are on (0 or 1)
-long readingNow[2] = {0, 0};           // each sense's reading now, for the setup
+long readingNow[3] = {0, 0, 0};        // each sense's reading now, for the setup
 bool setUpBefore = false;              // the setup was done (this time on, or remembered)
 bool cellInUse = false;                // the sketch has a nerve cell (useCell())
 bool listeningInUse = false;           // the cell listens to itself (useListeningCell())
@@ -64,10 +69,13 @@ bool listeningInUse = false;           // the cell listens to itself (useListeni
 int foundSda[3] = {-1, -1, -1};
 int foundScl[3] = {-1, -1, -1};
 
-// The setup's choices for wire 0 (the sketch's first sense) or wire 1 (its second)
+// The setup's choices for wire 0 (the sketch's first sense), 1 (its second) or 2 (third)
 int& signOf(int w) {
   if (w == 1) {
     return wireSign2;
+  }
+  if (w == 2) {
+    return wireSign3;
   }
   return wireSign;
 }
@@ -75,17 +83,26 @@ long& noneOf(int w) {
   if (w == 1) {
     return noneReading2;
   }
+  if (w == 2) {
+    return noneReading3;
+  }
   return noneReading;
 }
 long& fullOf(int w) {
   if (w == 1) {
     return fullReading2;
   }
+  if (w == 2) {
+    return fullReading3;
+  }
   return fullReading;
 }
 int kindOf(int w) {
   if (w == 1) {
     return secondKind;
+  }
+  if (w == 2) {
+    return thirdKind;
   }
   return kindInUse;
 }
@@ -131,6 +148,10 @@ void saveSetup() {
   saved.putLong("sign2", wireSign2);
   saved.putLong("none2", noneReading2);
   saved.putLong("full2", fullReading2);
+  saved.putUChar("kind3", (uint8_t)thirdKind);
+  saved.putLong("sign3", wireSign3);
+  saved.putLong("none3", noneReading3);
+  saved.putLong("full3", fullReading3);
   saved.putFloat("cell", cellLevel);
   saved.putFloat("listen", cellListens);
   saved.end();
@@ -138,6 +159,7 @@ void saveSetup() {
 
 int savedKind = NOTHING_FOUND;
 int savedKind2 = NOTHING_FOUND;
+int savedKind3 = NOTHING_FOUND;
 
 void loadSetup() {
   if (!REMEMBER_SETUP) {
@@ -154,6 +176,10 @@ void loadSetup() {
     wireSign2 = saved.getLong("sign2", wireSign2);
     noneReading2 = saved.getLong("none2", noneReading2);
     fullReading2 = saved.getLong("full2", fullReading2);
+    savedKind3 = saved.getUChar("kind3", NOTHING_FOUND);
+    wireSign3 = saved.getLong("sign3", wireSign3);
+    noneReading3 = saved.getLong("none3", noneReading3);
+    fullReading3 = saved.getLong("full3", fullReading3);
     cellLevel = saved.getFloat("cell", cellLevel);
     cellListens = saved.getFloat("listen", cellListens);
   }
@@ -193,7 +219,11 @@ void finishSetup() {
   if (servoOnLeft()) {
     side = "left";
   }
-  if (wireCount == 2) {
+  if (wireCount == 3) {
+    Serial.printf("Setup done: two wheels; wire 1 %+d, nothing %ld, full %ld; wire 2 %+d, nothing %ld, "
+                  "full %ld; wire 3 %+d, nothing %ld, full %ld\n", wireSign, noneReading, fullReading,
+                  wireSign2, noneReading2, fullReading2, wireSign3, noneReading3, fullReading3);
+  } else if (wireCount == 2) {
     Serial.printf("Setup done: servo on the %s, wire %+d, nothing %ld, full %ld; "
                   "wire 2 %+d, nothing %ld, full %ld\n", side, wireSign, noneReading, fullReading,
                   wireSign2, noneReading2, fullReading2);
@@ -463,7 +493,13 @@ bool runSetup(int press) {
   handleSetupPress(press);
   uint32_t now = millis();
   if (screen == ENTER && now - screenMs >= ENTER_MS) {
-    goTo(MOUNT);
+    if (!twoWheels) {
+      goTo(MOUNT);
+    } else if (kindInUse == NOTHING_FOUND && secondKind == NOTHING_FOUND && thirdKind == NOTHING_FOUND) {
+      goTo(NO_SENSOR);                 // two wheels: no side to choose, straight to the wires
+    } else {
+      startWire(0);
+    }
   } else if (screen == NO_SENSOR && now - screenMs >= NO_SENSOR_MS) {
     goTo(DONE);
   } else if (screen == DONE && now - screenMs >= DONE_MS) {
@@ -659,7 +695,11 @@ void showFeelings(const float felts[], float speed) {
     for (int w = 0; w < wireCount; w++) {
       spikes.setLane(w, felts[w], (float)signOf(w));
     }
-    spikes.setWheel(speed);
+    if (twoWheels) {
+      spikes.setWheels(leftNow, rightNow);
+    } else {
+      spikes.setWheel(speed);
+    }
     spikes.update();
   } else {
     face.update();
@@ -696,6 +736,10 @@ bool busy(int press) {
 __attribute__((weak)) int  wireSign2 = 0;
 __attribute__((weak)) long noneReading2 = 0;
 __attribute__((weak)) long fullReading2 = 1000;
+__attribute__((weak)) int  wheelDirection = -1;   // a sketch with two wheels (each fixed on its side)
+__attribute__((weak)) int  wireSign3 = 0;
+__attribute__((weak)) long noneReading3 = 0;
+__attribute__((weak)) long fullReading3 = 1000;
 __attribute__((weak)) float cellLevel = 0.5f;   // a sketch without a nerve cell
 __attribute__((weak)) float cellListens = 0;    // a sketch whose cell doesn't listen to itself
 
@@ -784,6 +828,25 @@ void useSecondSensor(int kind, char port) {
   }
 }
 
+void useThirdSensor(int kind, char port) {
+  wireCount = 3;
+  thirdKind = kind;
+  thirdPort = port;
+  if (kind != NOTHING_FOUND) {
+    Serial.printf("Third sense: %s in Port %c\n", sensorName(kind), port);
+  } else {
+    Serial.println("No third sensor found. Is it plugged in?");
+  }
+  if (kind != savedKind3) {
+    setUpBefore = false;               // a different third sensor from last time: set up again
+  }
+}
+
+// Two wheels, each on its own side: no screen for which side the servo is on
+void useTwoWheels() {
+  twoWheels = true;
+}
+
 void talkToPort(char port) {
   int i = port - 'A';
   if (i < 0 || i > 2 || foundSda[i] < 0) {
@@ -819,6 +882,13 @@ bool valIsBusyWithTwo(int press, long reading, long reading2) {
   return busy(press);
 }
 
+bool valIsBusyWithThree(int press, long reading, long reading2, long reading3) {
+  readingNow[0] = reading;
+  readingNow[1] = reading2;
+  readingNow[2] = reading3;
+  return busy(press);
+}
+
 float setupWheelSpeed() {
   if (screen == MOUNT) {
     return MOUNT_SPEED;                // turn slowly "forward" so you can check it
@@ -827,12 +897,20 @@ float setupWheelSpeed() {
 }
 
 void showVal(float felt, float speed) {
-  float felts[2] = {felt, 0};
+  float felts[3] = {felt, 0, 0};
   showFeelings(felts, speed);
 }
 
 void showValWithTwo(float felt, float felt2, float speed) {
-  float felts[2] = {felt, felt2};
+  float felts[3] = {felt, felt2, 0};
+  showFeelings(felts, speed);
+}
+
+void showValWithThree(float felt, float felt2, float felt3, float leftSpeed, float rightSpeed) {
+  float felts[3] = {felt, felt2, felt3};
+  leftNow = leftSpeed;
+  rightNow = rightSpeed;
+  float speed = max(fabsf(leftSpeed), fabsf(rightSpeed));   // moving: either wheel turning
   showFeelings(felts, speed);
 }
 
