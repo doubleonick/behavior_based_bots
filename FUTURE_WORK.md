@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-27** · **Waypoint 7: no turn bias** (owner): behaviour kept as honest as possible; a head-on stall is for the owner to work on through Val's body and the arena. **Waypoint 8 decided so far** (owner): the bump comes from the Atom's own IMU (no port; waypoint 7's body unchanged); Explorer at the bottom is 3b's wiring (DLights crossed −); a new plain sketch `W8_Layers`. Open: where the hidden order is chosen, mock-up `web/mockups/setup/w8_hiding_mockup.html`.
 - **2026-12-27** · **Correction** (owner): for waypoint 7 the one Atom and its Motion go in the **middle** of the joined frame, on the segment made for a Motion mount; the side modules keep only their servos. The sketch header, the guide's setup page and the testing log had said to keep the left module's Atom. See *Waypoint 7: the desert ant's sketch*.
 - **2026-12-27** · Waypoint 7 written: `W7_Field` (one Atom, two wheels, three arrows: DLights B/C pull, ToF A pushes), ValBox's third wire and two-wheel mode (no mount screen), host test `w7_field`, the guide's setup page. Not yet run on Val. See *Waypoint 7: the desert ant's sketch*.
 - **2026-12-27** · **Waypoint 7 (the ant) decided** (owner): one Atom drives both wheels (S1 left, S2 right) on the joined frame; **two DLights looking up in Ports B (left) and C (right) pull, a ToF in Port A looking ahead pushes**; each port fixes its sensor's direction, so setup asks only pull / push / off and the calibration; **a new plain sketch** (`W7_Field`, the waypoint style, not Val_Field's classes).
@@ -1712,4 +1713,23 @@ Open, for the trial: a head-on push stalls Val (the test's 30–34 s: wheels 0.1
 pushed back but not turned); the guide's pencil note says to put the lamp to one side of the
 box, PAW's finding. Whether Val needs a small built-in turn bias near a head-on push is left
 for the real trial (medium confidence it will be needed with a square box).
+
+## Waypoint 8: decisions so far (2026-12-27)
+
+- Waypoint 7 keeps **no turn bias** (owner): "I want to keep behaviour as honest as possible.
+  I can experiment with the body of the robot and the environment." The head-on stall stays
+  as it is; recorded so it isn't added later as a fix.
+- The bump (Afraid, the top layer in the guide's example) comes from the **Atom Matrix's own
+  IMU**: a jolt, its side from the sideways part. No port, so waypoint 7's body (DLights B / C,
+  ToF A, one Atom in the middle) carries over unchanged. Unknown: the plain-code way to read
+  the BMI270 (or MPU6886 on a v1.0) without the SparkFun library; `tools/IMU_Test` uses the
+  library.
+- **Explorer** at the bottom is exactly 3b's wiring (DLights crossed −), not Val_Brooks'
+  wander: an earlier card, as the guide promises.
+- **A new plain sketch, `W8_Layers`**, in the waypoint style, reusing W7_Field's two-wheel
+  Wheel and three-port Senses.
+- Open: where the hidden order is chosen. The owner asked for examples; mock-up
+  `web/mockups/setup/w8_hiding_mockup.html` compares one line in the sketch, presets in the
+  sketch picked by a number on Val (recommended), and each layer set on Val by a secret way
+  into setup.
 

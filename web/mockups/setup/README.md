@@ -11,6 +11,7 @@ but nothing here runs on the robot.
 | `neuron_display_mockup.html` | two views of a cell while driving: the wiring view (where the cell sits) and a zoomed-in cell (nine squares for how hard it fires, a loop for memory) | an idea on the table; the driving view is not decided |
 | `colour_setup_mockup.html` | the Color Unit as light or one colour: Val_Vehicle (choose one channel) and Val_Field (light plus up to three colour wires), a pretend RGBW flashlight, and the fuzzy-hue tuning (also published as a private artifact) | Val_Vehicle and Val_Field **built (2026-11)** |
 | `memory_off_mockup.html` | what switches a memory cell off: another wire on the module (cyan dot = the memory's own wire, red dot and spikes = the one that switches it off; outline = off, filled = on), with a pretend light, colour and Key (also a private artifact) | agreed (2026-11), not built |
+| `w8_hiding_mockup.html` | waypoint 8: where the hidden layers' order is chosen: (1) one line in the sketch, (2) presets listed in the sketch, a number on Val, (3) each layer set on Val by a secret way into setup; the code a grown-up sees and the screen a child sees (2026-12-27) | waiting on the owner |
 | `subsumption_setup_mockup.html` | choosing Val_Brooks' layers: (A) on Val, bottom-up with the one button; (B) planned in the guide, with a prediction | A is workable; B waits on the guide talking to Val (tentative, over USB) |
 
 Decisions and open questions are recorded in `FUTURE_WORK.md`.
