@@ -382,26 +382,33 @@ window.GUIDE.waypoints = [
         said: 'Here is what scientists who study roundworms say:',
         answer: 'Persistent fits best: it keeps dwelling for a while after the food has gone, then roams; what it does depends on what happened before, not just now. The others only depend on now.'
       },
+      // 2026-12-26 (owner): the memory fades. One new feature on waypoint 5's nerve cell: it
+      // listens to itself a little. Food is blue tape under a Color Unit looking down on each
+      // half; the cell slows its wheel. Vehicle 5 (a cell that holds, another sense that
+      // switches it off) is an optional side trail beside the Field Entry (report.side).
       canVal: {
-        text: 'A nerve cell that listens to itself: once on, it keeps itself on, until another wire switches it off.',
+        text: 'The nerve cell from the ridge, with one new wire: it listens to itself. While Val is on the food, the cell slows its wheel. After the food, it keeps hearing itself, a little less each moment, until it fades.',
         ask: 'Could Val remember, like the roundworm?',
-        wireAsk: 'What should switch Val back?',
-        wires: ['nothing: it stays on', 'another wire switches it off', 'I’m not sure'],
-        then: '[The off switch is designed, not built.]', toBuild: 'set Val up'
+        wireAsk: 'How much should the cell listen to itself?',
+        wires: ['not at all', 'a little', 'a lot', 'I’m not sure'],
+        then: 'Give each half a Color Unit looking down, lay some blue tape for food, and set the nerve cell to listen to itself a little.', toBuild: 'set Val up'
       },
       trials: {
-        text: 'Shine the lamp on Val for a moment, then take it away. Predict first, then run Val three times and mark what it did.',
-        where: ['kept going as if lit', 'stopped at once', 'something else'],
-        list: [{ id: 'g1', what: 'a flash of light', why: 'a nerve cell that holds' }],
-        valWindow: 'Val, a nerve cell that feeds itself (simulated)'
+        text: 'Lay a patch of blue tape: the food. Let Val drive onto it and off again. Predict first, then run Val three times and mark what it did.',
+        where: ['slow on the tape only', 'slow a while after, then fast', 'slow for ever', 'something else'],
+        list: [
+          { id: 'g1', what: 'the cell does not listen to itself', why: 'the tick’s nerve cell, as at the ridge' },
+          { id: 'g2', what: 'the cell listens to itself a little', why: 'a memory that fades' }
+        ],
+        valWindow: 'Val, a nerve cell that listens to itself a little (simulated)'
       },
       inside: {
         cards: ['persistent', 'love'],
         ask: 'So: can Val do what the roundworm does?',
-        reveal: ['The nerve cell’s output feeds back into itself, so once it is on it stays on: Val remembers the flash.', 'The worm’s dwelling and roaming are states that last, set by nerve cells and chemicals inside it.'],
-        moral: 'A loop in the wiring is a memory.',
-        jargon: 'Braitenberg’s Vehicle 5: a state held by feedback.',
-        grownUp: '[For the grown-up: dwelling and roaming in C. elegans are persistent states (serotonin and PDF signalling; medium-high confidence). Val_Vehicle’s self-listening Neuron runs recognisably; its off switch is not built.]'
+        reveal: ['The nerve cell hears a little of what it said a moment ago. After the food, it keeps itself going, each moment a little weaker: Val remembers the food for a while, then forgets.', 'The roundworm’s dwelling lingers and fades too, kept going by chemicals inside it.'],
+        moral: 'A cell that listens to itself remembers, for a while.',
+        jargon: 'A memory that drains away by itself is called leaky.',
+        grownUp: '[For the grown-up: after leaving food, C. elegans keeps turning often (local search) for several minutes, then switches to long runs (Gray, Hill & Bargmann 2005); dwelling states are set by serotonin signalling (Flavell et al. 2013); medium-high confidence. Val’s cell is a leaky integrator: its output is fed back at a weight below what would hold it, so it decays. The waypoint sketch is not written yet; Val_Vehicle’s self-listening Neuron has run recognisably on Val.]'
       }
     }],
     report: {
@@ -409,7 +416,20 @@ window.GUIDE.waypoints = [
       questions: [{ id: 'roundworm', q: 'Is the roundworm an agent?' }, { id: 'canval', q: 'Can Val do what it does?' }, { id: 'val', q: 'Is Val an agent?' }],
       rung: 'New on the checklist: remembers',
       badges: [{ id: 'roundworm', sticker: 'Your roundworm badge (again): open the checklist' }],
-      footnote: '[Draft:] Do you keep feeling a little scared after a fright has passed? How long does it last?', footnoteArt: 'creatures/roundworm.svg', footnoteAlt: 'A roundworm'
+      footnote: '[Draft:] Do you keep feeling a little scared after a fright has passed? How long does it last?', footnoteArt: 'creatures/roundworm.svg', footnoteAlt: 'A roundworm',
+      // the optional side trail (owner, 2026-12-26): "Not everyone will explore it; some might."
+      side: {
+        link: 'A side trail: Vehicle 5',
+        runhead: 'Waypoint 6 · a side trail',
+        heading: 'A side trail: Vehicle 5',
+        text: ['The real roundworm works pretty similarly to the self-talking nerve cells we just saw.', 'This pair of cells (one per side of Val) is close to Braitenberg’s Vehicle 5, which has another sense that may interrupt the Persistent behaviour.'],
+        try: 'To see what Vehicle 5 looks like: turn each cell’s listening all the way up, so it holds on for good. Then give the light a wire that switches the memory off. Drive Val over the food, then past the lamp.',
+        ask: 'What do you think Val will do after the food? And after the lamp?',
+        note: '[Turning the listening up works now. The light’s off switch is designed, not yet built for Val: the window shows what it would do.]',
+        scene: 'val-v5', valWindow: 'Val, Vehicle 5 (simulated)',
+        grownUp: '[For the grown-up: Braitenberg’s Vehicle 5 adds threshold units whose output feeds back on themselves, so a state outlasts its cause: memory. Here the cell is fed back strongly enough to hold, and a second sense inhibits it (FUTURE_WORK.md, Memory’s off switch, 2026-11). The worm’s own switching is mostly by fading, sometimes by a sense (oxygen, a threat); medium confidence.]',
+        back: 'back to the Field Entry'
+      }
     }
   },
 

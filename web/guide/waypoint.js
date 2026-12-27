@@ -432,6 +432,7 @@
         <textarea class="notes" data-note="observed" aria-label="${e(T.observed)}">${e(rep.observed || '')}</textarea>
         <p class="write">${e(T.why)}</p>
         <textarea class="notes" data-note="why" aria-label="${e(T.why)}">${e(rep.why || '')}</textarea>
+        ${T.side && o.side ? `<p class="center sidetrail"><button class="tag" type="button" data-go="${o.side}">${e(T.side.link)} →</button></p>` : ''}
         ${back(o.back)}
         <span class="pageno"></span>
       </div>

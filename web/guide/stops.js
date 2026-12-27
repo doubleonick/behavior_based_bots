@@ -138,8 +138,44 @@
     const last = views[views.length - 1];
     P[report] = () => W().reportPage({ view: report, store: report, back: last[last.length - 1], next: 'map',
       bar: `<p class="runhead">${K().esc(wp.runhead)} · ${K().esc(SH().report.heading)}</p>`,
-      T: Object.assign({}, SH().report, { answers: SH().answers }, wp.report) });
+      T: Object.assign({}, SH().report, { answers: SH().answers }, wp.report), side: wp.report.side ? 'side' + n : null });
+
+    // an optional side trail beside the Field Entry (waypoint 6: Vehicle 5), opened from it
+    if (wp.report.side) {
+      const id = 'side' + n;
+      section(id, `Waypoint ${n}: a side trail`);
+      P[id] = () => sidePage(id, wp.report.side, report);
+    }
   });
+
+  // ---------- a side trail: words and a Val window; back to the Field Entry ----------
+  function sidePage(id, T, report) {
+    const e = K().esc, S = SH(), win = id + '-val';
+    K().$(id).innerHTML = `<div class="spread">
+      <div class="leaf left">
+        <p class="runhead">${e(T.runhead)}</p>
+        ${W().head(T.heading)}
+        ${T.text.map((x) => `<p class="write">${e(x)}</p>`).join('')}
+        <p class="write pen">${e(T.try)}</p>
+        <p class="write">${e(T.ask)}</p>
+        <textarea class="notes" data-side="${id}" aria-label="${e(T.ask)}">${e((K().saved().sides || {})[id] || '')}</textarea>
+        <button class="turn back" type="button" data-go="${report}">← ${e(T.back)}</button>
+        <span class="pageno"></span>
+      </div>
+      <div class="leaf right">
+        <div class="small-window">${W().windowHTML(win, T.valWindow)}</div>
+        <p class="center"><button class="tag" type="button" id="${win}-play" aria-pressed="false">${e(S.play)}</button></p>
+        <p class="pencilnote">${e(T.note)}</p>
+        ${W().slip(T.grownUp)}
+        ${W().next('map', S.report.toMap)}
+        <span class="pageno"></span>
+      </div>
+    </div>`;
+    W().setTrays([W().tray(win, T.scene)]);
+    W().playTag(win + '-play', { play: S.play, pause: S.pause });
+    const box = K().$(id).querySelector('[data-side]');
+    box.oninput = () => { const all = K().saved().sides || {}; all[id] = box.value; K().save({ sides: all }); };
+  }
 
   // ---------- the build: its own pages, or a placeholder until its steps are drawn ----------
   function buildPage(id, runhead, part, back, next, label) {

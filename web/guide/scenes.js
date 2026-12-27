@@ -14,10 +14,10 @@
                  the smallest, backs off from the biggest
      tick        5b: a grass stem from the side; a deer comes near (the first time not near
                  enough); the tick drops only once the smell passes its threshold
-     ant         6a: home pulls, a rock pushes; it goes round (the arrows are drawn)
-     ant2        6b: the sun's way home and the landmarks' way home pull equally; it goes
+     ant         7a: home pulls, a rock pushes; it goes round (the arrows are drawn)
+     ant2        7b: the sun's way home and the landmarks' way home pull equally; it goes
                  between them
-     roundworm2  7:  a food patch that runs out; it dwells, keeps dwelling for a while
+     roundworm2  6:  a food patch that runs out; it dwells, keeps dwelling for a while
                  after the food is gone, then roams in long runs, until it finds more
      lamprey     8:  a river bottom from the side; it swims, turns, feeds, and darts away
                  when a shadow passes over
@@ -30,9 +30,11 @@
                  level); it circles
      val-thresh  5b: a lamp brought slowly closer; crossed wires through an all-or-none
                  neuron; nothing, then everything (the dashed ring is the threshold)
-     val-field   6a: the lamp pulls, the box pushes; the arrows add
-     val-two     6b: two lamps pull equally; it ends up between them
-     val-memory  7:  a flash of light; a neuron that feeds itself keeps Val going after
+     val-memory  6:  blue tape for food, a Color Unit down on each half; the nerve cell
+                 hears itself a little, so Val keeps slowing a while after, then runs
+     val-v5      6, the side trail: the cell holds (Vehicle 5) until the lamp switches it off
+     val-field   7a: the lamp pulls, the box pushes; the arrows add
+     val-two     7b: two lamps pull equally; it ends up between them
      val-layers  8:  the hidden Val: bump (escape) over box (avoid) over lamp (approach)
                  over wander
    Val's rules mirror firmware/Val_Vehicle (Connection.h, Neuron.h) and Val_Field in
@@ -840,30 +842,79 @@
   };
 
   // ---------- 7 · a flash of light, and a neuron that feeds itself ----------
+  // ---------- 6 · a fading memory: the nerve cell listens to itself a little ----------
+  // (owner, 2026-12-26) Each half's Color Unit looks down; blue tape is the food. Its wire
+  // goes through waypoint 5's nerve cell, which now also hears a little of what it said a
+  // moment ago, so after the tape it keeps going, each moment a little weaker. The cell
+  // slows its own wheel (a − wire, as the roundworm's at 3a): on the tape and for a while
+  // after, Val crawls; once the memory has faded, it runs.
+  // MEM_SELF: how much the cell hears itself (below 1, so it fades; the closer to 1, the
+  // longer); MEM_EASE: how quickly the cell follows (seconds). Fades to a third in about
+  // MEM_EASE / (1 - MEM_SELF) = 4 s. Tuned here, not measured on Val.
+  const MEM_SELF = 0.96, MEM_EASE = 0.16, MEM_SLOW = 0.75;
+  function memoryCell(out, felt, self, dt) {
+    const target = clamp(felt + self * out, 0, 1);
+    return out + (target - out) * Math.min(1, dt / MEM_EASE);
+  }
+  // at the rim, turn back in (rather than start again, which would lose the memory)
+  function turnBack(s, nx, ny) {
+    if (inside(nx, ny, 8)) { s.x = nx; s.y = ny; return; }
+    s.h = Math.atan2(C - s.y, C - s.x) + (rnd() - 0.5) * 1.2;
+  }
+  function drawTapes(s, g) {
+    tapes(s).forEach((t) => {
+      const x0 = t[0] - TAPE_W / 2, y0 = t[1] - TAPE_H / 2;
+      g.fillStyle = 'rgba(70,140,200,.75)'; g.fillRect(x0, y0, TAPE_W, TAPE_H);
+      g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1;
+      for (let y = y0 + 12; y < y0 + TAPE_H; y += 16) { g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + TAPE_W, y); g.stroke(); }
+    });
+  }
+  // each half's memory, drawn as a ring on its side of Val: bright when full, gone when faded
+  function drawMemory(s, g) {
+    const fx = Math.cos(s.h), fy = Math.sin(s.h), lx = fy, ly = -fx;
+    [[s.mL, 1], [s.mR, -1]].forEach(([m, side]) => {
+      if (m < 0.03) { return; }
+      g.strokeStyle = `rgba(120,200,255,${(0.25 + 0.7 * m).toFixed(2)})`; g.lineWidth = 1 + 2.5 * m;
+      g.beginPath(); g.arc(s.x + side * 14 * lx - 4 * fx, s.y + side * 14 * ly - 4 * fy, 5 + 4 * m, 0, TAU); g.stroke();
+    });
+  }
   S['val-memory'] = {
     trail: true,
-    kinds: [],   // the flash is the hand's, in front of Val: only Val is placed
-    init(s) { valAt(s, C - 10, C + 90, -Math.PI / 2 - 0.3); s.out = 0; s.clock = 0; s.flash = null; },
+    kinds: ['tape'],
+    sources: () => ({ tape: [[C + 10, C - 20]] }),
+    init(s) { valAt(s, C - 110, C + 100, -0.75); s.mL = 0; s.mR = 0; },
     step(s, dt) {
-      s.clock += dt;
-      // the hand shines the lamp at Val for a moment, then takes it away
-      if (s.clock > 1.5 && s.clock < 2.5) {
-        if (!s.flash) { s.flash = [s.x + Math.cos(s.h) * 70, s.y + Math.sin(s.h) * 70]; }   // held still, in front of Val
-      } else { s.flash = null; }
-      const felt = s.flash ? 1 : 0;
-      // Neuron.h: drive = input + selfWeight x output; threshold .5, gain 2, selfWeight 1.2:
-      // once on, its own firing keeps it on
-      const target = clamp(2 * (felt + 1.2 * s.out - 0.5), 0, 1);
-      s.out += (target - s.out) * Math.min(1, dt / 0.15);
-      const [nx, ny] = wheels(s, s.out, s.out, dt, 55, 22, 0.25);
-      if (inside(nx, ny)) { s.x = nx; s.y = ny; } else { s.stuck = true; }
-      if (s.stuck) { s.still += dt; if (s.still > 1.2) { s.init(); } }
+      const [dL, dR] = eyes(s, tapeAt(s), 0, 10);
+      s.mL = memoryCell(s.mL, dL, MEM_SELF, dt); s.mR = memoryCell(s.mR, dR, MEM_SELF, dt);
+      const [nx, ny] = wheels(s, 1 - MEM_SLOW * s.mL, 1 - MEM_SLOW * s.mR, dt, 60, 22, 0.2);
+      turnBack(s, nx, ny);
     },
-    draw(s, g) {
-      floor(s, g);
-      if (s.flash) { lamp(s, g, s.flash, 120); }
-      s.trailDraw(g, 8); drawVal(s, g);
-    }
+    draw(s, g) { floor(s, g); drawTapes(s, g); s.trailDraw(g, 8); drawVal(s, g); drawMemory(s, g); }
+  };
+
+  // ---------- 6 · the side trail: Vehicle 5, a memory that holds until switched off ----------
+  // The same cell turned up until it holds (it hears itself as strongly as the food), with
+  // a threshold so a faded cell stays quiet: once the tape switches it on it stays on. A
+  // second sense, the light, switches it off (the 2026-11 design, FUTURE_WORK.md *Memory's
+  // off switch*; not yet built for Val): near the lamp, Val forgets and runs again.
+  const V5_SELF = 1.2, V5_THRESHOLD = 0.5, V5_GAIN = 2, V5_OFF = 3;
+  function holdingCell(out, felt, light, dt) {
+    const target = clamp(V5_GAIN * (felt + V5_SELF * out - V5_THRESHOLD) - V5_OFF * light, 0, 1);
+    return out + (target - out) * Math.min(1, dt / MEM_EASE);
+  }
+  S['val-v5'] = {
+    trail: true,
+    kinds: ['tape', 'lamp'],
+    sources: () => ({ tape: [[C - 50, C + 50]], lamp: [[C + 10, C - 95]] }),
+    init(s) { valAt(s, C - 60, C + 120, -1.3); s.mL = 0; s.mR = 0; },
+    step(s, dt) {
+      const [dL, dR] = eyes(s, tapeAt(s), 0, 10), [lL, lR] = eyes(s, lampsLight(s, 70), 16, 10);
+      s.mL = holdingCell(s.mL, dL, lL, dt); s.mR = holdingCell(s.mR, dR, lR, dt);
+      const [nx, ny] = wheels(s, 1 - MEM_SLOW * s.mL, 1 - MEM_SLOW * s.mR, dt, 60, 22, 0.2);
+      if (atLamp(s, nx, ny, 14)) { s.h += Math.PI * (0.7 + 0.6 * rnd()); return; }
+      turnBack(s, nx, ny);
+    },
+    draw(s, g) { floor(s, g); drawTapes(s, g); lamps(s).forEach((p) => lamp(s, g, p, 140)); s.trailDraw(g, 8); drawVal(s, g); drawMemory(s, g); }
   };
 
   // ---------- 8 · the hidden Val: layers, the top one wins ----------
