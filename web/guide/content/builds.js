@@ -248,7 +248,7 @@ window.GUIDE.build = {
     // calibration for each, no screen for the servo's side. Words from W7_Field's notes
     'setup-7': [
       [{ title: 'setup' }, { legend: true },
-       { label: 'One Atom drives both wheels now. Take the Atom off the right module. Plug the right module’s servo into S2 on the left module’s Motion (the left servo stays in S1).' },
+       { label: 'One Atom drives both wheels now, from the middle. Take the Atom and Motion off each side module, and fit one Atom on its Motion on the middle segment’s mount. The left servo plugs into S1, the right into S2.' },
        { label: 'Three senses: DLights looking up in Port B (left) and Port C (right), a ToF in Port A looking ahead. Each port sets its arrow’s way; the top row’s dots show which you are setting up.' },
        { label: 'First the left DLight: green + (it pulls), then the moon and the sun.' },
        { small: true, screens: [{ s: 'plus', signs: [1, -1, 1], wire: 0, alt: 'The left wire: a green plus, the left dot blinking', press: ['short', 'long'] },

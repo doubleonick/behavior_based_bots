@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-27** · **Correction** (owner): for waypoint 7 the one Atom and its Motion go in the **middle** of the joined frame, on the segment made for a Motion mount; the side modules keep only their servos. The sketch header, the guide's setup page and the testing log had said to keep the left module's Atom. See *Waypoint 7: the desert ant's sketch*.
 - **2026-12-27** · Waypoint 7 written: `W7_Field` (one Atom, two wheels, three arrows: DLights B/C pull, ToF A pushes), ValBox's third wire and two-wheel mode (no mount screen), host test `w7_field`, the guide's setup page. Not yet run on Val. See *Waypoint 7: the desert ant's sketch*.
 - **2026-12-27** · **Waypoint 7 (the ant) decided** (owner): one Atom drives both wheels (S1 left, S2 right) on the joined frame; **two DLights looking up in Ports B (left) and C (right) pull, a ToF in Port A looking ahead pushes**; each port fixes its sensor's direction, so setup asks only pull / push / off and the calibration; **a new plain sketch** (`W7_Field`, the waypoint style, not Val_Field's classes).
 - **2026-12-27** · Firmware: **`W6_Memory`, the roundworm's fading memory** (not yet run on Val; host test `w6_memory`): the tick's cell on a − wire hears `cellListens` × what it fired a moment ago (0.3 s); level fixed at 0.2 so floor flicker is ignored, strength 1.25 so the memory fades; a Color Unit down reads blueness (own Senses tab). **ValBox gains a listening screen** (`useListeningCell()`, `cellListens`; a ring going round the cell as Val_Vehicle's self screen: not at all / a little 0.97 / a lot 1.2, the last holding, Vehicle 5). The guide's waypoint 6 setup pages (`setup-6`, build `v6`) draw it. Logged in `docs/val-testing-log.md`.
@@ -1686,6 +1687,11 @@ pages still describe the old plan (a cell that holds, the off switch "designed, 
 a lamp flash) until they are rewritten for the fading memory and the blue tape.
 
 ## Waypoint 7: the desert ant's sketch (2026-12-27)
+
+Correction (owner, 2026-12-27): the electronics go in the middle. The joined frame has a
+segment with a Motion Base mount; one Atom on one Motion sits there, and the side modules'
+Atoms and Motions come off (the first wording kept the left module's Atom and ran the right
+servo across to it). The wheel directions (-1 / +1) assume the side servos still face in.
 
 Written: `firmware/waypoints/W7_Field/`, a new plain sketch (not Vehicle 1's with lines
 changed: the steering is new). One Atom, two wheels (S1 left, S2 right, directions fixed

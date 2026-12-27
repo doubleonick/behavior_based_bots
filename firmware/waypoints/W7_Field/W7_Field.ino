@@ -16,7 +16,8 @@
     A new way of steering, so this is a new sketch, not Vehicle 1's with a few lines
     changed. Until now each half of Val had its own Atom and its own wheel, and the
     wires went from senses to that one wheel. Now ONE Atom drives BOTH wheels, and
-    decides with arrows: a potential field. The other Atom comes off.
+    decides with arrows: a potential field. It sits in the middle of the joined frame,
+    on the segment made for a Motion; the two side modules keep only their wheels.
     The tabs are the same kind as before, but Senses reads three sensors (one in each
     port) and Wheel turns two wheels, forwards or backwards.
 
@@ -32,9 +33,10 @@
       Wheel     turning the two wheels (the ant's own)
 
   HARDWARE
-    M5Stack Atom Matrix on an Atom Motion, on one of the two joined modules; the
-      other module's Atom comes off
-    two continuous servos: the left wheel's in S1, the right wheel's in S2
+    one M5Stack Atom Matrix on one Atom Motion, on the middle segment of the joined
+      frame (its Motion mount); the side modules' Atoms and Motions come off
+    two continuous servos, still on the side modules: the left wheel's in S1, the
+      right wheel's in S2
     Port B: a DLight looking up, on the left side
     Port C: a DLight looking up, on the right side
     Port A: a ToF looking ahead
