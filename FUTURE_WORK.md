@@ -1750,4 +1750,14 @@ for the real trial (medium confidence it will be needed with a square box).
   - Mock-up of the last setup screen (keep / new easy / new hard / show the answer, chosen by
     a dot on the bottom row): `web/mockups/setup/w8_mystery_mockup.html`. The hiding mock-up
     (`w8_hiding_mockup.html`) is kept as the record of the options dropped.
+- **Changed the same day** (owner): "the Explorer should not be revealed ... there should be
+  a pure straight cruise option and every layer must be guessed." So the bottom layer is drawn
+  too, from the two that always fire: **Explorer** (3b, away from light) or **Cruise**
+  (straight ahead, steady); only one, as anything under an always-firing layer never drives.
+  Easy: 3 layers (2 cards + bottom, 12 stacks); hard: 4 (3 cards + bottom, 12 stacks). All
+  rows grey until the answer. Key: Explorer yellow with red (the lamp, away), Cruise blue with
+  green (no sense, forward). Mock-up updated.
+  - To be decided: Cruise slower than Explorer's speed in the dark (it runs at full speed
+    there), so the two can be told apart even with no light about; otherwise, with
+    Aggressive above it, Explorer only shows itself in dim light below Aggressive's level.
 
