@@ -18,7 +18,8 @@
            photographed (waypoint 3 on, 2026-12-23): Val's screen as the firmware draws it,
            live; s is 'mount', 'plus' / 'minus' (the sign screen; sign: 1 or -1), 'moon',
            'sun', 'far', 'near' (a distance sensor), 'dry', 'damp' (the Color Unit looking
-           down), 'cell' or 'check'. With two wires (3c): signs: [1, -1], wire: 0 or 1
+           down), 'cell', 'listen0' / 'listen1' / 'listen2' (the cell listening to itself:
+           not at all, a little, a lot) or 'check'. With two wires (3c): signs: [1, -1], wire: 0 or 1
        { screenStep: { s, alt, text, press, sign } }   one drawn screen with its own words
        { cellKey: true }, { cellStep: 'words' }, { lampDemo: true }, { pencil: 'words' }
            the nerve cell's screen: what its colours mean; the big screen with the lamp
@@ -221,6 +222,27 @@ window.GUIDE.build = {
        { label: 'Setting up fills Val’s supply again: a fresh start, as if Val had rested.' },
        { pencil: 'Val stops swerving before you see any change? Its supply has run down. Leave Val alone for a minute, then try again.' }]
     ],
+    // waypoint 6 (2026-12-27): the roundworm's body (a Color Unit looking down, the food
+    // blue tape) and the new listening screen; words from W6_Memory's SETTING VAL UP
+    'setup-6': [
+      [{ title: 'setup' }, { legend: true },
+       { label: 'On both modules, unplug the DLight. Plug a Color Unit into Port C, pointing straight down at the floor, under its own module (not crossed).' },
+       { label: 'Lay a patch of blue tape on the floor: the roundworm’s food.' },
+       { label: 'Then on each Atom:' },
+       { small: true, screens: [{ s: 'mount', alt: 'Which side is the servo on: a blue arrow, an amber dot', press: ['short', 'long'] },
+                                { s: 'minus', sign: -1, alt: 'The wire: a red minus', press: ['short', 'long'] },
+                                { s: 'dry', sign: -1, alt: 'The floor: a grey block, with the meter', press: ['dry', 'long'] },
+                                { s: 'damp', sign: -1, alt: 'The food: a cyan block, with the meter', press: ['tape', 'long'] }] },
+       { label: 'The wire is −: food slows Val. Grey: Val on the floor. Cyan: the Color Unit over the blue tape.' }],
+      [{ label: 'Then one new screen: the nerve cell listening to itself. A light goes round the cell’s edge: what it fired a moment ago, coming back to it.' },
+       { small: true, screens: [{ s: 'listen0', sign: -1, alt: 'Not at all: nothing goes round the cell' },
+                                { s: 'listen1', sign: -1, alt: 'A little: a dim light goes round the cell' },
+                                { s: 'listen2', sign: -1, alt: 'A lot: a bright light goes round the cell' }] },
+       { label: 'Short presses: not at all (nothing goes round), a little (dim), a lot (bright).' },
+       { screenStep: { s: 'listen1', sign: -1, alt: 'A little: a dim light going round the cell', text: 'Choose how much Val should remember. For the roundworm: a little. Then a long press.', press: ['short', 'long'] } },
+       { screens: [{ s: 'check', sign: -1, alt: 'Done: a check mark, and a red dot for the − wire' }], text: 'A check, with a red dot: done. Then the same on the other Atom.' },
+       { pencil: 'To try another choice, hold the screen 2 seconds and go through setup again: only the listening screen needs changing.' }]
+    ],
     // 2b: the DLights stay in Port B (owner, 2026-12-02), so the wires are crossed by
     // swapping the two DLight cables across, each to the other module's Port B
     'v2b-cross': [
@@ -246,6 +268,8 @@ window.GUIDE.build = {
     v4: { art: 'v4', title: 'Habituation', modules: ['setup-4'] },
     // waypoint 5: setting the nerve cell (no new parts); shown on the waypoint's build page
     v5: { art: 'v5', title: 'Vehicle 4a', modules: ['setup-cell-toad'] },
-    v5b: { art: 'v5', title: 'Vehicle 4b', modules: ['setup-cell-tick'] }
+    v5b: { art: 'v5', title: 'Vehicle 4b', modules: ['setup-cell-tick'] },
+    // waypoint 6: the roundworm's body and the listening cell; shown on the waypoint's build page
+    v6: { art: 'v5', title: 'A fading memory', modules: ['setup-6'] }
   }
 };

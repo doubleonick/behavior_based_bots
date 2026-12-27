@@ -136,6 +136,7 @@
   const DOT_COLS = { 1: [2], 2: [1, 3], 3: [0, 2, 4] };   // Icons.h DOT_COLS
   const signColor = (s) => (s > 0 ? PAL.green : (s < 0 ? PAL.red : PAL.grey));   // ValBox colorForSign
   const ARROW = [[0, 2], [1, 1], [1, 2], [1, 3], [2, 0], [2, 2], [2, 4], [3, 2], [4, 2]];
+  const RING = [[1, 1], [2, 1], [3, 1], [3, 2], [3, 3], [2, 3], [1, 3], [1, 2]];   // ValBox's RING
   // c (optional): sign (the wire's: 1, -1 or 0; default 1), and for a sensor with two wires
   // (waypoint 3c) signs: [first, second] and wire: which one is being set up (0 or 1)
   function screen(kind, big, alt, c) {
@@ -182,6 +183,15 @@
     if (kind === 'dry') { dot(); icon(ICON.block, PAL.grey); live(0.1); }
     if (kind === 'damp') { dot(); icon(ICON.block, PAL.cyan); live(0.55); }
     if (kind === 'check') { icon(ICON.check, PAL.green, 0.9); dots(true); }
+    // the cell listening to itself (waypoint 6; ValBox's LISTEN screen): its signal goes
+    // round the cell's edge, anticlockwise; listen0 nothing goes round (not at all),
+    // listen1 dim (a little), listen2 bright (a lot)
+    if (kind === 'listen0' || kind === 'listen1' || kind === 'listen2') {
+      dot();
+      const shade = [0, 0.45, 1][+kind.slice(-1)], head = Math.floor(t * 8) % 8;
+      RING.forEach(([r, c], k) => { const behind = (head - k + 8) % 8; put(r, c, PAL.cyan, shade > 0 && behind < 3 ? shade * (1 - behind / 3.5) : 0.07); });
+      put(2, 2, PAL.cyan, 0.25);
+    }
     if (kind === 'cell') {
       dot();
       const cell = 0.1 + 0.2 * (0.5 + 0.5 * Math.sin(t * Math.PI));

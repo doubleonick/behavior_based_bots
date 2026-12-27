@@ -1,0 +1,122 @@
+[  0.00s] Color Unit (how blue) in Port C
+[  0.00s] [  0.00s] Waypoint 6: a fading memory, the roundworm (one half of Val)
+   >> t=0.00s servo 90
+[  3.49s] Setup: Color Unit (how blue)
+   >> t=4.00s servo 86
+   >> t=4.28s servo 65
+   >> t=7.00s servo 67
+   >> t=7.28s servo 88
+   >> t=7.48s servo 90
+[ 14.60s] Setup done: servo on the left, wire -1, nothing 250, full 500, the cell listens 0.97
+[ 14.60s] [ 14.60s] Matrix: spikes
+[ 14.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+   >> t=14.60s servo 77
+   >> t=14.86s servo 9
+[ 15.10s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+   >> t=15.22s servo 0
+[ 15.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 16.10s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 16.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 17.10s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 17.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 18.10s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 18.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 19.10s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 19.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+   >> t=20.00s servo 9
+[ 20.10s] Reading: 500  Felt: 1.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+   >> t=20.26s servo 57
+   >> t=20.58s servo 63
+[ 20.60s] Reading: 500  Felt: 1.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 21.10s] Reading: 500  Felt: 1.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 21.60s] Reading: 500  Felt: 1.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 22.10s] Reading: 500  Felt: 1.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 22.60s] Reading: 500  Felt: 1.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+   >> t=23.02s servo 62
+[ 23.10s] Reading: 250  Felt: 0.00  Speed: 0.36  Push: 0.36  Signal: 0.92
+   >> t=23.34s servo 57
+[ 23.60s] Reading: 250  Felt: 0.00  Speed: 0.40  Push: 0.40  Signal: 0.86
+   >> t=23.62s servo 54
+   >> t=23.90s servo 50
+[ 23.91s] Matrix: face (Curious, during the run)
+[ 24.10s] Reading: 250  Felt: 0.00  Speed: 0.50  Push: 0.50  Signal: 0.71
+   >> t=24.20s servo 45
+   >> t=24.48s servo 39
+[ 24.60s] Reading: 250  Felt: 0.00  Speed: 0.65  Push: 0.65  Signal: 0.50
+   >> t=24.74s servo 32
+   >> t=25.06s servo 23
+[ 25.10s] Reading: 250  Felt: 0.00  Speed: 0.75  Push: 0.75  Signal: 0.35
+   >> t=25.38s servo 12
+[ 25.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+   >> t=25.66s servo 1
+[ 26.10s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 26.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 26.91s] [ 26.91s] Matrix: spikes
+[ 27.10s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 27.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 28.10s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 28.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 29.10s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 29.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 30.10s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 30.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 31.10s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 31.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 32.10s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 32.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 33.10s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 33.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 34.10s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 34.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 35.10s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 35.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 36.00s] Setup: Color Unit (how blue)
+   >> t=36.00s servo 14
+   >> t=36.26s servo 81
+   >> t=36.52s servo 81
+   >> t=36.78s servo 65
+   >> t=39.00s servo 67
+   >> t=39.28s servo 88
+   >> t=39.48s servo 90
+[ 47.60s] Setup done: servo on the left, wire -1, nothing 250, full 500, the cell listens 1.20
+[ 47.60s] [ 47.60s] Matrix: spikes
+[ 47.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+   >> t=47.60s servo 77
+   >> t=47.86s servo 9
+[ 48.10s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+   >> t=48.22s servo 0
+[ 48.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 49.10s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+[ 49.60s] Reading: 250  Felt: 0.00  Speed: 1.00  Push: 1.00  Signal: 0.00
+   >> t=50.00s servo 9
+[ 50.10s] Reading: 500  Felt: 1.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+   >> t=50.26s servo 57
+   >> t=50.58s servo 63
+[ 50.60s] Reading: 500  Felt: 1.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 51.10s] Reading: 500  Felt: 1.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 51.60s] Reading: 500  Felt: 1.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 52.10s] Reading: 500  Felt: 1.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 52.60s] Reading: 500  Felt: 1.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 53.10s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 53.60s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 54.10s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 54.60s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 55.10s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 55.60s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 56.10s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 56.60s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 57.10s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 57.60s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 58.10s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 58.60s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 59.10s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 59.60s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 60.10s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 60.60s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 61.10s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 61.60s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 62.10s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 62.60s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 63.10s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+[ 63.60s] Reading: 250  Felt: 0.00  Speed: 0.30  Push: 0.30  Signal: 1.00
+LED frames shown: 1609, checksum 409e2d96

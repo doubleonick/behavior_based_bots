@@ -9,14 +9,16 @@
   Everything else is in this box:
     - the face, and the spikes while Val drives
     - the setup screens (hold the button 2 s): the wire's sign, what counts as
-      feeling nothing and feeling it fully, and (waypoint 5) the nerve cell's level
+      feeling nothing and feeling it fully, (waypoint 5) the nerve cell's level, and
+      (waypoint 6) how much the cell listens to itself
     - the button: short press, long press, hold
     - finding which sensor is in which port
     - remembering the setup when Val is switched off
 
   The box never reads a sensor for the sketch and never moves the wheel itself.
   It is handed numbers, and it fills in the setup's choices in the sketch's own
-  variables (wireSign, noneReading, fullReading, wheelDirection, cellLevel).
+  variables (wireSign, noneReading, fullReading, wheelDirection, cellLevel,
+  cellListens).
 
   You don't need to read this box to understand what Val decides. You can, though:
   it is all in the sketch's src/ValBox folder. The Arduino IDE compiles everything in
@@ -48,6 +50,15 @@ extern long fullReading2;
 // sensor feels. A sketch with a cell makes this variable and calls useCell() in
 // setup(); the setup screens then end with one more screen, to set the level.
 extern float cellLevel;
+
+// A nerve cell that listens to itself (waypoint 6): how much of what it fired a moment
+// ago it hears again. A sketch with one makes this variable and calls useListeningCell()
+// in setup(); the setup screens then end with the listening screen: a ring going round
+// the cell, three choices, nothing going round (not at all, 0), dim (a little,
+// LISTEN_A_LITTLE: the memory fades) and bright (a lot, LISTEN_A_LOT: it holds).
+extern float cellListens;
+const float LISTEN_A_LITTLE = 0.97f;
+const float LISTEN_A_LOT    = 1.2f;
 
 // ---------------------------------------------------------------------
 //  Ports and the kinds of sensor the box can find
@@ -88,6 +99,9 @@ void useSecondSensor(int kind, char port);
 
 // The sketch has a nerve cell on its wire: add the cell's screen to setup
 void useCell();
+
+// The sketch's nerve cell listens to itself: add the listening screen to setup
+void useListeningCell();
 
 // Two sensors in two ports share the Atom's one sensor line, Wire1: point it at a
 // port before reading the sensor there. (findSensor() remembers each port's wire order.)

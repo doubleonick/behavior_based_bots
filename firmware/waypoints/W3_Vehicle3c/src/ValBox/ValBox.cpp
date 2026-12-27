@@ -58,6 +58,7 @@ int  wireNow = 0;                      // the wire the setup screens are on (0 o
 long readingNow[2] = {0, 0};           // each sense's reading now, for the setup
 bool setUpBefore = false;              // the setup was done (this time on, or remembered)
 bool cellInUse = false;                // the sketch has a nerve cell (useCell())
+bool listeningInUse = false;           // the cell listens to itself (useListeningCell())
 
 // Each port's wire order, as findSensor() found it (for talkToPort())
 int foundSda[3] = {-1, -1, -1};
@@ -92,7 +93,8 @@ int kindOf(int w) {
 // ---- The setup screens ----
 // NOTHING: the moon (light) or small square (distance); FULL: the sun or big square;
 // CELL: the nerve cell's level (waypoint 5), one long press
-enum Screen { OFF, ENTER, MOUNT, NO_SENSOR, SIGN, NOTHING, FULL, CELL, DONE };
+// LISTEN: how much the cell listens to itself (waypoint 6): short press changes, long confirms
+enum Screen { OFF, ENTER, MOUNT, NO_SENSOR, SIGN, NOTHING, FULL, CELL, LISTEN, DONE };
 Screen screen = OFF;
 uint32_t screenMs = 0;
 FrameTimer timer;
@@ -130,6 +132,7 @@ void saveSetup() {
   saved.putLong("none2", noneReading2);
   saved.putLong("full2", fullReading2);
   saved.putFloat("cell", cellLevel);
+  saved.putFloat("listen", cellListens);
   saved.end();
 }
 
@@ -152,6 +155,7 @@ void loadSetup() {
     noneReading2 = saved.getLong("none2", noneReading2);
     fullReading2 = saved.getLong("full2", fullReading2);
     cellLevel = saved.getFloat("cell", cellLevel);
+    cellListens = saved.getFloat("listen", cellListens);
   }
   saved.end();
 }
@@ -196,6 +200,9 @@ void finishSetup() {
   } else if (cellInUse) {
     Serial.printf("Setup done: servo on the %s, wire %+d, nothing %ld, full %ld, cell level %.2f\n",
                   side, wireSign, noneReading, fullReading, cellLevel);
+  } else if (listeningInUse) {
+    Serial.printf("Setup done: servo on the %s, wire %+d, nothing %ld, full %ld, the cell listens %.2f\n",
+                  side, wireSign, noneReading, fullReading, cellListens);
   } else {
     Serial.printf("Setup done: servo on the %s, wire %+d, nothing %ld, full %ld\n", side, wireSign,
                   noneReading, fullReading);
@@ -267,6 +274,8 @@ void handleSetupPress(int press) {
       fullOf(wireNow) = reading;
       if (cellInUse && wireNow == 0) {
         goTo(CELL);                      // the nerve cell's level next
+      } else if (listeningInUse && wireNow == 0) {
+        goTo(LISTEN);                    // how much the cell listens to itself next
       } else {
         startWire(wireNow + 1);
       }
@@ -276,8 +285,24 @@ void handleSetupPress(int press) {
       cellLevel = feltNow(wireNow);      // the cell answers to what the sensor feels now
       startWire(wireNow + 1);            // one press: set and kept (owner, 2026-12-23)
     }
+  } else if (screen == LISTEN) {
+    if (press == SHORT_PRESS) {
+      // not at all -> a little -> a lot -> not at all
+      if (cellListens < LISTEN_A_LITTLE) {
+        cellListens = LISTEN_A_LITTLE;
+      } else if (cellListens < LISTEN_A_LOT) {
+        cellListens = LISTEN_A_LOT;
+      } else {
+        cellListens = 0;
+      }
+    } else if (press == LONG_PRESS) {
+      startWire(wireNow + 1);
+    }
   }
 }
+
+// The listening screen's ring: the edge of the cell, round which its signal goes
+const int8_t RING[8][2] = {{1, 1}, {2, 1}, {3, 1}, {3, 2}, {3, 3}, {2, 3}, {1, 3}, {1, 2}};
 
 const Canvas::Color& colorForSign(int sign) {
   if (sign > 0) {
@@ -354,6 +379,29 @@ void drawSetup() {
     canvas.putRows(Icons::CHECK, '#', Palette::GREEN, 0.9f);
   } else {
     drawDots(t);                       // the wire's dot blinks while it is being set up
+    if (screen == LISTEN) {
+      // the cell listening to itself: its signal goes round its edge, anticlockwise (as
+      // Val_Vehicle's self screen); not at all: nothing goes round; a little: dim; a
+      // lot: bright. The middle is the cell.
+      float shade = 0;
+      if (cellListens >= LISTEN_A_LOT) {
+        shade = 1.0f;
+      } else if (cellListens >= LISTEN_A_LITTLE) {
+        shade = 0.45f;
+      }
+      int head = (int)(t * 8) % 8;     // where the signal is on its way round
+      for (int k = 0; k < 8; k++) {
+        float b = 0.07f;
+        int behind = (head - k + 8) % 8;
+        if (shade > 0 && behind < 3) {
+          b = shade * (1.0f - behind / 3.5f);
+        }
+        canvas.put(RING[k][0], RING[k][1], Palette::CYAN, b);
+      }
+      canvas.put(2, 2, Palette::CYAN, 0.25f);
+      canvas.push(leds);
+      return;
+    }
     if (screen == CELL) {
       // the nerve cell, a cyan block, asleep (slowly pulsing) while its level is set.
       // The right-hand column is what the sensor feels, in the wire's colour, its top
@@ -649,6 +697,7 @@ __attribute__((weak)) int  wireSign2 = 0;
 __attribute__((weak)) long noneReading2 = 0;
 __attribute__((weak)) long fullReading2 = 1000;
 __attribute__((weak)) float cellLevel = 0.5f;   // a sketch without a nerve cell
+__attribute__((weak)) float cellListens = 0;    // a sketch whose cell doesn't listen to itself
 
 // ---------------------------------------------------------------------
 //  What the sketch calls
@@ -714,6 +763,11 @@ void useSensor(int kind, char port) {
 // The sketch has a nerve cell on its wire: setup ends with the cell's screen
 void useCell() {
   cellInUse = true;
+}
+
+// The sketch's cell listens to itself: setup ends with the listening screen
+void useListeningCell() {
+  listeningInUse = true;
 }
 
 void useSecondSensor(int kind, char port) {
