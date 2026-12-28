@@ -112,6 +112,10 @@ void useThirdSensor(int kind, char port);
 // screen for which side the servo is on
 void useTwoWheels();
 
+// The signs are the sketch's, not the child's (waypoint 8: each card fixes its own): setup
+// skips the + / - / x screen and only calibrates each sense
+void useFixedSigns();
+
 // The sketch has a nerve cell on its wire: add the cell's screen to setup
 void useCell();
 
@@ -142,4 +146,8 @@ void showValWithTwo(float felt, float felt2, float speed);       // two senses
 void showValWithThree(float felt, float felt2, float felt3, float leftSpeed, float rightSpeed);
 
 // The names of things, for Serial
+// Only Val's face, never the wiring (waypoint 8: nothing may give the layers away): Unsure
+// while Val waits for something to do, Neutral while it drives
+void showFaceOnly(bool driving);
+
 const char* sensorName(int kind);

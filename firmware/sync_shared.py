@@ -28,11 +28,12 @@ SHARED = ROOT / "shared"
 WAYPOINTS = ROOT / "waypoints"
 WAYPOINT_COMMON = WAYPOINTS / "common"
 WAYPOINT_SKETCHES = ["W1_Vehicle1", "W2_Vehicle2a", "W2_Vehicle2b", "W3_Vehicle3a", "W3_Vehicle3b",
-                     "W3_Vehicle3c", "W4_Habituation", "W5_Vehicle4a", "W5_Vehicle4b", "W6_Memory", "W7_Field"]
+                     "W3_Vehicle3c", "W4_Habituation", "W5_Vehicle4a", "W5_Vehicle4b", "W6_Memory", "W7_Field", "W8_Layers"]
 # tabs a waypoint sketch has its own version of, never overwritten from common/
 OWN_TABS = {"W3_Vehicle3c": {"Senses.ino"},   # the earthworm reads two senses
             "W6_Memory": {"Senses.ino"},      # the roundworm reads how blue the ground is
-            "W7_Field": {"Senses.ino", "Wheel.ino"}}   # the ant: three senses, two wheels
+            "W7_Field": {"Senses.ino", "Wheel.ino"},   # the ant: three senses, two wheels
+            "W8_Layers": {"Senses.ino", "Wheel.ino"}}  # the fish: the ant's, and a bump
 
 SKETCHES = ["Val_Vehicle", "Val_Field", "Val_Brooks"]
 # a waypoint sketch's ValBox lives in src/ValBox, where the Arduino IDE compiles it

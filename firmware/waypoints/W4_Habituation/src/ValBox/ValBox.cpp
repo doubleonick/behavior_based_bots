@@ -57,6 +57,7 @@ int  thirdKind = NOTHING_FOUND;        // a third sense (waypoint 7)
 char thirdPort = PORT_C;
 int  wireCount = 1;                    // 2 once the sketch uses a second sense, 3 a third
 bool twoWheels = false;                // S1 left, S2 right, fixed (useTwoWheels())
+bool fixedSigns = false;               // no sign screen (useFixedSigns())
 float leftNow = 0;                     // the two wheels' speeds, for the spikes
 float rightNow = 0;
 int  wireNow = 0;                      // the wire the setup screens are on (0 or 1)
@@ -261,7 +262,11 @@ void startWire(int w) {
     return;
   }
   wireNow = w;
-  goTo(SIGN);
+  if (fixedSigns) {
+    goTo(NOTHING);                     // the sketch fixes the sign: straight to calibrating
+  } else {
+    goTo(SIGN);
+  }
 }
 
 void handleSetupPress(int press) {
@@ -842,6 +847,11 @@ void useThirdSensor(int kind, char port) {
   }
 }
 
+// The sketch fixes the signs: setup only calibrates
+void useFixedSigns() {
+  fixedSigns = true;
+}
+
 // Two wheels, each on its own side: no screen for which side the servo is on
 void useTwoWheels() {
   twoWheels = true;
@@ -912,6 +922,17 @@ void showValWithThree(float felt, float felt2, float felt3, float leftSpeed, flo
   rightNow = rightSpeed;
   float speed = max(fabsf(leftSpeed), fabsf(rightSpeed));   // moving: either wheel turning
   showFeelings(felts, speed);
+}
+
+void showFaceOnly(bool driving) {
+  Face::Expression want = Face::UNSURE;
+  if (driving) {
+    want = Face::NEUTRAL;
+  }
+  if (face.expression() != want && !face.isTalking()) {
+    face.tuneIn(want);
+  }
+  face.update();
 }
 
 const char* sensorName(int kind) {

@@ -36,7 +36,8 @@ TESTS = {"vehicle": "Val_Vehicle", "vehicle_emotions": "Val_Vehicle", "vehicle_u
          "w5_vehicle4a": "waypoints/W5_Vehicle4a",
          "w5_vehicle4b": "waypoints/W5_Vehicle4b",
          "w6_memory": "waypoints/W6_Memory",
-         "w7_field": "waypoints/W7_Field"}
+         "w7_field": "waypoints/W7_Field",
+         "w8_layers": "waypoints/W8_Layers"}
 
 
 def normalise(text):
