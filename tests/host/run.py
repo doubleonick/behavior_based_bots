@@ -160,6 +160,11 @@ def main():
     sys.path.insert(0, str(HERE.parent / "brain"))
     import run_brain
     results.append(run_brain.main())
+    # Waypoint 8: the mystery numbers (sketch and notebook agree), and the cable (the bench
+    # page talking to the real sketch, built for this computer)
+    sys.path.insert(0, str(HERE.parent / "w8"))
+    import run_w8
+    results.append(run_w8.main())
     if not all(results):
         sys.exit(1)
 

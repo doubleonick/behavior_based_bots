@@ -157,6 +157,7 @@ long fullReading3 = 1000;
 // name; layers[0] is the top.
 int layers[4] = {NO_LAYER, NO_LAYER, NO_LAYER, NO_LAYER};
 bool mysteryRunning = false;  // a mystery: never say which layer drives
+bool saidReady = false;       // has Val told the notebook it's ready for a stack?
 char line[40];                // what the notebook is sending, a letter at a time
 int lineLength = 0;
 unsigned long lastPrintMs = 0;
@@ -198,6 +199,12 @@ void loop() {
   if (valIsBusyWithThree(press, leftReading, aheadReading, rightReading)) {
     turnWheels(0, 0);
     return;
+  }
+  // The first time Val is free (hello said, set up), tell the notebook. It waits for
+  // this line, so a stack isn't sent while Val is still starting up.
+  if (!saidReady) {
+    saidReady = true;
+    Serial.println("Val: ready for a stack");
   }
   // No stack yet: stand still, unsure, and wait for the notebook
   if (layers[0] == NO_LAYER) {
@@ -268,8 +275,19 @@ bool wantsTheWheels(int card, float leftFelt, float aheadFelt, float rightFelt) 
 //  Stacks from the notebook
 // =====================================================================
 
-// A guess: the layers as written, top first
+// A guess: the layers as written, top first. A number that isn't a card, or a guess
+// with no top layer, is refused, and Val keeps what it had.
 void useGuess(const int guess[4]) {
+  for (int i = 0; i < 4; i++) {
+    if (guess[i] < NO_LAYER || guess[i] > CRUISE) {
+      Serial.println("Val: that guess has a card I don't know");
+      return;
+    }
+  }
+  if (guess[0] == NO_LAYER) {
+    Serial.println("Val: that guess has no layers");
+    return;
+  }
   for (int i = 0; i < 4; i++) {
     layers[i] = guess[i];
   }
@@ -314,7 +332,7 @@ void useMystery(int number) {
 
 // Read what the notebook sends, a letter at a time, until the end of a line. It sends
 // "GUESS" and four card numbers ("GUESS 1 2 5 0"), "MYSTERY" and a number
-// ("MYSTERY 17"), or "STOP". Serial.available() is how many letters are waiting.
+// ("MYSTERY 17"), "STOP", or "ASK" (who's there?). Serial.available() is how many letters are waiting.
 void listenToTheNotebook() {
   while (Serial.available() > 0) {
     char letter = Serial.read();
@@ -347,6 +365,17 @@ void followTheLine() {
       layers[i] = NO_LAYER;
     }
     Serial.println("Val: stopped");
+  } else if (strcmp(line, "ASK") == 0) {
+    // Who's there, and is it free? (It never says which stack it has.)
+    if (!saidReady) {
+      Serial.println("Val: W8_Layers, starting up");
+    } else if (layers[0] == NO_LAYER) {
+      Serial.println("Val: W8_Layers, ready for a stack");
+    } else {
+      Serial.println("Val: W8_Layers, running a stack");
+    }
+  } else {
+    Serial.println("Val: I don't know that");
   }
 }
 

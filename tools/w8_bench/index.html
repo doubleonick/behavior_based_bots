@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W8 bench: talk to Val running W8_Layers</title>
+<script src="../../web/brain/w8Layers.js"></script>
+<style>
+:root{--ink:#1d2a44;--paper:#f6f8fb;--line:#c9d3e0;--blue:#1f5fa8;--red:#b0302a;--green:#2b7a2b;--amber:#a86a00}
+*{box-sizing:border-box}
+body{margin:0;background:#e9eef5;color:var(--ink);font:15px/1.45 system-ui,Segoe UI,Verdana,sans-serif;padding:14px}
+h1{font-size:1.3rem;margin:0} h2{font-size:1rem;margin:0 0 6px}
+.sub{margin:2px 0 12px;color:#4a5872}
+.grid{display:grid;grid-template-columns:minmax(330px,420px) 1fr;gap:12px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+section{background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:10px 12px;margin-bottom:12px}
+button{font:inherit;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer;margin:2px 4px 2px 0}
+button.go{background:var(--blue);border-color:var(--blue);color:#fff} button:disabled{opacity:.4;cursor:default}
+select,input[type=text]{font:inherit;padding:3px 4px;border:1.5px solid var(--ink);border-radius:5px}
+.status{display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+.status b{font-weight:600}
+.ok{color:var(--green)} .bad{color:var(--red)} .warn{color:var(--amber)}
+.stackview{font-size:.9rem;color:#4a5872;min-height:1.4em}
+.row{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0}
+#log{height:62vh;overflow:auto;background:#10141c;color:#d8dde6;font:12.5px/1.35 Consolas,Menlo,monospace;padding:8px;border-radius:6px;white-space:pre-wrap}
+#log .me{color:#7fb2ff} #log .val{color:#d8dde6} #log .felt{color:#7c8595} #log .note{color:#ffd27f} #log .sys{color:#9fe0a0}
+.clock{font:1.8rem Consolas,monospace}
+small{color:#4a5872}
+</style></head><body>
+<h1>W8 bench</h1>
+<p class="sub">A development tool, not the guide: talks to Val running <code>W8_Layers</code> over USB (Chrome or Edge), shows everything Val says, and logs the session. The plan to follow is in <code>docs/w8-bench-test.md</code>.</p>
+<div class="grid">
+<div>
+<section><h2>The cable</h2>
+  <div class="row"><button class="go" id="connect">Connect to Val</button><button id="disconnect" disabled>Disconnect</button></div>
+  <div class="row"><label><input type="checkbox" id="noReset" checked> hold the reset lines low after opening (try both ways)</label></div>
+  <div class="status">
+    <b>port</b><span id="sPort">not connected</span>
+    <b>Val</b><span id="sVal">not heard from</span>
+    <b>restarts seen</b><span id="sRestarts">0</span>
+    <b>queued</b><span id="sQueue">nothing</span>
+  </div>
+  <div class="row"><label><input type="checkbox" id="waitReady" checked> wait for "ready for a stack" before sending</label></div>
+</section>
+<section><h2>Send</h2>
+  <div class="row"><button id="ask">ASK</button><button id="stop">STOP</button></div>
+  <div class="row">Mystery <select id="myst"></select><button id="sendMyst">Send</button><label><input type="checkbox" id="reveal"> show its stack</label></div>
+  <div class="stackview" id="mystView"></div>
+  <div class="row">Guess, top first:</div>
+  <div class="row" id="guessSel"></div>
+  <div class="stackview" id="guessView"></div>
+  <div class="row"><button id="sendGuess">Send guess</button><button id="sendRaw">Send anyway (test Val's refusals)</button></div>
+  <div class="row"><input type="text" id="raw" placeholder="any line, e.g. GUESS 9 0 0 0" style="flex:1"><button id="sendLine">Send line</button></div>
+</section>
+<section><h2>Run timer</h2>
+  <div class="row"><span class="clock" id="clock">0:00</span><button id="runStart">Start a run</button><button id="runEnd" disabled>End it</button></div>
+  <small>Each run is written in the log with its length and what was running.</small>
+</section>
+<section><h2>Notes</h2>
+  <div class="row"><input type="text" id="note" placeholder="what you saw (Enter adds it to the log)" style="flex:1"></div>
+  <div class="row"><label><input type="checkbox" id="showFelt"> show Val's "Felt" lines</label><button id="save">Save the log</button><button id="clear">Clear</button></div>
+</section>
+</div>
+<section><h2>Everything said</h2><div id="log"></div></section>
+</div>
+<script>
+(function(){
+  const L = window.W8Layers;
+  const $ = id => document.getElementById(id);
+  const S = { port: null, reader: null, writer: null, ready: false, restarts: 0, queue: [], buf: '', connectedAt: 0, runStart: 0, running: '', log: [] };
+
+  // ---- the log ----
+  function stamp(){ const t = new Date(); return t.toTimeString().slice(0,8) + '.' + String(t.getMilliseconds()).padStart(3,'0'); }
+  function log(kind, text){ S.log.push(stamp() + ' ' + ({me:'>>', val:'<<', felt:'<<', note:'**', sys:'--'}[kind]) + ' ' + text);
+    if (kind === 'felt' && !$('showFelt').checked) return;
+    const d = document.createElement('div'); d.className = kind; d.textContent = S.log[S.log.length-1]; $('log').append(d); $('log').scrollTop = 1e9; }
+  function status(){ $('sPort').innerHTML = S.port ? '<span class="ok">open</span>' : 'not connected';
+    $('sVal').innerHTML = S.ready ? '<span class="ok">ready</span>' : (S.port ? '<span class="warn">waiting for "ready for a stack"</span>' : 'not heard from');
+    $('sRestarts').innerHTML = S.restarts ? `<span class="bad">${S.restarts}</span>` : '0';
+    $('sQueue').textContent = S.queue.length ? S.queue.join(' | ') : 'nothing';
+    $('connect').disabled = !!S.port; $('disconnect').disabled = !S.port; }
+
+  // ---- what Val says ----
+  function heard(line){
+    if (line.startsWith('Felt:')) { log('felt', line); return; }
+    log('val', line);
+    if (line.includes('Waypoint 8: layers')) {           // printed once, at start-up
+      S.restarts++; log('sys', 'Val restarted' + (Date.now() - S.connectedAt < 3000 ? ' (just after the port opened)' : ''));
+      S.ready = false; }
+    if (line.includes('ready for a stack')) { S.ready = true; flush(); }
+    status(); }
+  async function readLoop(){
+    const dec = new TextDecoder();
+    while (S.port && S.port.readable) {
+      S.reader = S.port.readable.getReader();
+      try { for (;;) { const { value, done } = await S.reader.read(); if (done) break;
+        S.buf += dec.decode(value); let i; while ((i = S.buf.search(/\r?\n/)) >= 0) { const line = S.buf.slice(0, i); S.buf = S.buf.slice(i + (S.buf[i] === '\r' ? 2 : 1)); if (line.trim()) heard(line.trim()); } } }
+      catch (e) { log('sys', 'read stopped: ' + e.message); }
+      finally { S.reader.releaseLock(); }
+      if (!S.port) break; } }
+
+  // ---- sending ----
+  async function write(line){ await S.writer.write(new TextEncoder().encode(line + '\n')); log('me', line); }
+  async function send(line){
+    if (!S.port) { log('sys', 'not connected: ' + line + ' not sent'); return; }
+    if ($('waitReady').checked && !S.ready && !/^ASK$/.test(line)) { S.queue.push(line); log('sys', 'queued until Val is ready: ' + line); status(); return; }
+    await write(line); }
+  async function flush(){ while (S.queue.length && S.ready) { await write(S.queue.shift()); } status(); }
+
+  // ---- the cable ----
+  $('connect').onclick = async () => {
+    if (!('serial' in navigator)) { log('sys', 'this browser has no Web Serial: use Chrome or Edge on a computer'); return; }
+    try { const port = await navigator.serial.requestPort(); await port.open({ baudRate: 115200 });
+      if ($('noReset').checked && port.setSignals) { await port.setSignals({ dataTerminalReady: false, requestToSend: false }); }
+      S.port = port; S.writer = port.writable.getWriter(); S.connectedAt = Date.now(); S.ready = false;
+      log('sys', 'port open' + ($('noReset').checked ? ', reset lines held low' : ', reset lines as the browser set them'));
+      status(); readLoop(); setTimeout(() => { if (S.port) write('ASK'); }, 300);
+    } catch (e) { log('sys', 'could not open: ' + e.message); } };
+  $('disconnect').onclick = async () => { const p = S.port; S.port = null; S.ready = false;
+    try { if (S.reader) await S.reader.cancel(); S.writer.releaseLock(); await p.close(); } catch (e) {} log('sys', 'port closed'); status(); };
+
+  // ---- the stacks ----
+  for (let n = 1; n <= 24; n++) { const o = document.createElement('option'); o.value = n; o.textContent = n + ' (' + (L.stackOf(n).length) + ' layers)'; $('myst').append(o); }
+  const names = s => s.map(c => L.CARDS[c].word).join(' · ');
+  function showMyst(){ const s = L.stackOf(+$('myst').value); $('mystView').textContent = $('reveal').checked ? names(s) : '(hidden: tick "show its stack" to check what Val should do)'; }
+  $('myst').onchange = showMyst; $('reveal').onchange = showMyst; showMyst();
+  for (let i = 0; i < 4; i++) { const s = document.createElement('select'); s.id = 'g' + i;
+    s.innerHTML = '<option value="0">(none)</option>' + Object.entries(L.CARDS).map(([n, c]) => `<option value="${n}">${c.word}</option>`).join(''); s.onchange = showGuess; $('guessSel').append(s); }
+  function guess(){ return [0,1,2,3].map(i => +$('g' + i).value).filter(c => c); }
+  function showGuess(){ const g = guess(), p = L.problem(g); $('guessView').innerHTML = g.length ? names(g) + (p ? ` <span class="bad">(${p})</span>` : ' <span class="ok">ok</span>') : '';
+    $('sendGuess').disabled = !!p; }
+  showGuess();
+  $('ask').onclick = () => send('ASK');
+  $('stop').onclick = () => send('STOP');
+  $('sendMyst').onclick = () => { S.running = 'mystery ' + $('myst').value; send(L.mysteryLine(+$('myst').value)); };
+  $('sendGuess').onclick = () => { S.running = 'guess ' + names(guess()); send(L.line(guess())); };
+  $('sendRaw').onclick = () => send('GUESS ' + [0,1,2,3].map(i => $('g' + i).value).join(' '));
+  $('sendLine').onclick = () => { if ($('raw').value.trim()) send($('raw').value.trim()); };
+
+  // ---- runs, notes, saving ----
+  let tick = null;
+  $('runStart').onclick = () => { S.runStart = Date.now(); log('note', 'run started: ' + (S.running || 'whatever Val has'));
+    $('runStart').disabled = true; $('runEnd').disabled = false;
+    tick = setInterval(() => { const s = Math.floor((Date.now() - S.runStart)/1000); $('clock').textContent = Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }, 250); };
+  $('runEnd').onclick = () => { clearInterval(tick); const s = Math.round((Date.now() - S.runStart)/1000); log('note', `run ended after ${s} s (${S.running || 'whatever Val had'})`);
+    $('runStart').disabled = false; $('runEnd').disabled = true; };
+  $('note').onkeydown = e => { if (e.key === 'Enter' && $('note').value.trim()) { log('note', $('note').value.trim()); $('note').value = ''; } };
+  $('showFelt').onchange = () => { $('log').innerHTML = ''; const keep = S.log.slice(); S.log = []; keep.forEach(l => { const kind = l.includes('<< Felt') ? 'felt' : l.includes(' >> ') ? 'me' : l.includes(' ** ') ? 'note' : l.includes(' -- ') ? 'sys' : 'val'; log(kind, l.slice(16)); }); };
+  $('save').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([S.log.join('\n') + '\n'], { type: 'text/plain' }));
+    a.download = 'w8-bench-' + new Date().toISOString().slice(0,16).replace(':','') + '.txt'; a.click(); };
+  $('clear').onclick = () => { S.log = []; $('log').innerHTML = ''; };
+  status();
+})();
+</script>
+</body></html>

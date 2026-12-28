@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Waypoint 8: testing guesses (mock-up)</title>
+<script src="../../brain/w8Layers.js"></script>
 <style>
 :root{--ink:#2a2622;--paper:#f3ecdd;--dot:#d9cfb9;--blue:#1f5fa8;--red:#b0302a;--green:#2b7a2b;--note:#fff4e8}
 *{box-sizing:border-box}
@@ -47,10 +48,8 @@ button.go{background:var(--blue);color:#fff;border-color:var(--blue)} button:dis
   const CARDS = {1:{w:'Afraid',s:'of a bump'},2:{w:'Repulsed',s:'by the box'},3:{w:'Aggressive',s:'toward the lamp'},4:{w:'Explorer',s:'away from light'},5:{w:'Cruise',s:'straight ahead'}};
   const ALWAYS = [4,5];                     // they always want the wheels: only at the bottom
   const MIN_SECONDS = 60, MIN_GUESSES = 3, SPEED = 10;
-  // The mystery number -> its stack: the JS twin of useMystery() in W8_Layers.ino
-  const ORDERS = [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]];
-  function stackOf(n){ const mixed = ((n-1)*11) % 24, bottom = mixed % 2 ? 5 : 4, which = Math.floor(mixed/2);
-    const cards = which < 6 ? 2 : 3; return ORDERS[which % 6].slice(0, cards).concat([bottom]); }
+  // The mystery number -> its stack: web/brain/w8Layers.js, the twin of useMystery() in W8_Layers.ino
+  const stackOf = n => window.W8Layers.stackOf(n);
   // ---- what the notebook remembers ----
   const S = { val: null, level: null, mystery: null, guess: [], guesses: [], port: null, writer: null, runStart: 0, solved: false, gaveUp: false };
   const page = document.getElementById('page');

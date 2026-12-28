@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-28** · **Waypoint 8 ready for the bench**: `tools/w8_bench/` (talks to Val over USB, notices restarts, holds stacks until Val is ready, logs), `docs/w8-bench-test.md` (the laptop session, step by step), `tests/w8/` (mystery numbers agree between sketch and notebook; the bench against the real sketch over a faked cable, a restart on opening included: all pass). Firmware: `ASK`, a ready line, refusals of unknown cards. Shared `web/brain/w8Layers.js`. See *Waypoint 8: decisions so far*.
 - **2026-12-28** · Mock-up: **waypoint 8's testing in the notebook** (`web/mockups/guide/w8_experiment.html`): real or simulated Val, the mystery drawn and sent, guesses built from the cards, a run of at least a minute then Continue, right or not, give up after three; real USB sending in Chrome / Edge. See *Waypoint 8: decisions so far*.
 - **2026-12-28** · Firmware: **`W8_Layers`** (not yet run on Val; host test `w8_layers`): five cards as layers (Afraid of a bump from the Atom's IMU, Repulsed, Aggressive, Explorer, Cruise 0.5); the stack arrives from the notebook over USB (`GUESS` / `MYSTERY` / `STOP`) or written into the sketch; the mystery as a number 1 to 24, mixed so its order can't be read; Val shows only its face. ValBox: `useFixedSigns()`, `showFaceOnly()`. Cruise set at 0.5 (Explorer is full speed in the dark), to check on Val. See *Waypoint 8: decisions so far*.
 - **2026-12-28** · **Waypoint 8 as PAW's Robot Ethology** (owner): the notebook builds the mystery and every guess; real or simulated Val; W8 firmware flashed once, then stacks sent over USB (a downloaded sketch as fallback, the mystery only as a number); each run at least a minute, then Continue; correct or incorrect, at least three guesses, then you may give up. Every layer is guessed, Explorer or Cruise at the bottom. See *Waypoint 8: decisions so far*.
@@ -1787,4 +1788,13 @@ for the real trial (medium confidence it will be needed with a square box).
     real Web Serial; the mystery's number decoded the same way in JS and in the sketch
     (keep the two in step). Not yet in the guide: waits on the owner's look at the mock-up.
     The simulated Val for this flow (two windows, the mystery and the guess) isn't built.
+  - 2026-12-28, the owner: test W8 in its entirety on the real Val, from a laptop, before it
+    goes into the notebook. Built for that: the bench (`tools/w8_bench/`), the session plan
+    (`docs/w8-bench-test.md`), and checks without Val (`tests/w8/`). The firmware gained
+    `ASK` (who's there; never which stack), a `ready for a stack` line, and refusals of
+    unknown cards. Found here: the most likely real trouble is Val restarting when the browser
+    opens the port (many ESP32 boards do; medium-high confidence for the Atom): the bench
+    and the notebook must wait for the ready line; the bench tries holding the reset lines
+    low. Not checked: every pair of cards against each other in code (the host story covers
+    the key ones; the bench session covers the doubtful pairs on the floor).
 
