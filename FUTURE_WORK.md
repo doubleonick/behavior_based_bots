@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-28** · **Waypoint 8 as PAW's Robot Ethology** (owner): the notebook builds the mystery and every guess; real or simulated Val; W8 firmware flashed once, then stacks sent over USB (a downloaded sketch as fallback, the mystery only as a number); each run at least a minute, then Continue; correct or incorrect, at least three guesses, then you may give up. Every layer is guessed, Explorer or Cruise at the bottom. See *Waypoint 8: decisions so far*.
 - **2026-12-27** · **Waypoint 8: Val draws its own mystery** (owner's idea): constraints plus a random draw instead of hidden presets; Explorer always at the bottom; a new draw at setup on request, remembered; easy (2 cards) or hard (3); the answer as colour-coded rows on Val, no Atom-to-browser link. Mock-up `web/mockups/setup/w8_mystery_mockup.html`. See *Waypoint 8: decisions so far*.
 - **2026-12-27** · **Waypoint 7: no turn bias** (owner): behaviour kept as honest as possible; a head-on stall is for the owner to work on through Val's body and the arena. **Waypoint 8 decided so far** (owner): the bump comes from the Atom's own IMU (no port; waypoint 7's body unchanged); Explorer at the bottom is 3b's wiring (DLights crossed −); a new plain sketch `W8_Layers`. Open: where the hidden order is chosen, mock-up `web/mockups/setup/w8_hiding_mockup.html`.
 - **2026-12-27** · **Correction** (owner): for waypoint 7 the one Atom and its Motion go in the **middle** of the joined frame, on the segment made for a Motion mount; the side modules keep only their servos. The sketch header, the guide's setup page and the testing log had said to keep the left module's Atom. See *Waypoint 7: the desert ant's sketch*.
@@ -1760,4 +1761,22 @@ for the real trial (medium confidence it will be needed with a square box).
   - To be decided: Cruise slower than Explorer's speed in the dark (it runs at full speed
     there), so the two can be told apart even with no light about; otherwise, with
     Aggressive above it, Explorer only shows itself in dim light below Aggressive's level.
+- **Changed again, 2026-12-28** (owner): emulate PAW's Robot Ethology (`games/ethology/hub.py`,
+  read, nothing copied): the app tracks everything and the guesses run on the physical robot,
+  with a timer, then Continue. So **the notebook builds every stack**: it draws the mystery
+  (same rules) and the child builds each guess there. **Real or simulated Val, chosen in the
+  notebook**, both allowed.
+  - **Flash once, then send stacks**: W8's firmware is uploaded once (downloaded, or straight
+    from the notebook); after that the notebook sends each stack over USB (Web Serial, Chrome /
+    Edge on a computer) and Val runs it. Fallback for other browsers: a downloaded sketch with
+    the stack in it. **The mystery is written there only as a number** (decoded while Val
+    runs), so its order isn't legible; a guess is written plainly. This drops "no Atom-to-browser
+    link" for waypoint 8 only, and drops Val drawing its own order and the on-Val answer
+    screen (the mystery mock-up keeps the record).
+  - **A run lasts at least a minute** (PAW's minimum-time bar): the timer counts up, Continue
+    lights at 60 s.
+  - **Feedback: correct or incorrect** (owner). Multiple guesses, **at least three**, no
+    maximum; after three the explorer may give up and see the answer.
+  - Still open: the notebook pages' look (mock-up first), Cruise's speed, what Val's face
+    shows while a stack runs (it must give nothing away).
 
