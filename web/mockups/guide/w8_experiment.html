@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waypoint 8: testing guesses (mock-up)</title>
+<style>
+:root{--ink:#2a2622;--paper:#f3ecdd;--dot:#d9cfb9;--blue:#1f5fa8;--red:#b0302a;--green:#2b7a2b;--note:#fff4e8}
+*{box-sizing:border-box}
+body{margin:0;background:#5b4636;color:var(--ink);font:17px/1.5 Georgia,serif;padding:18px}
+.book{max-width:1100px;margin:0 auto;background:var(--paper);border-radius:14px;padding:22px 26px;
+ background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:22px 22px}
+h1{font:italic 1.9rem Georgia,serif;margin:0 0 2px} .run{font-variant:small-caps;letter-spacing:.08em;font-size:.85rem;color:#6b5f52}
+h2{font:italic 1.25rem Georgia,serif;margin:14px 0 6px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.steps span{border:1.5px solid var(--ink);border-radius:20px;padding:2px 10px;font-size:.85rem;opacity:.45}
+.steps span.on{opacity:1;background:#fff}
+.cols{display:flex;gap:22px;flex-wrap:wrap} .col{flex:1 1 420px}
+button{font:inherit;font-size:.95rem;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;margin:3px 4px 3px 0}
+button.go{background:var(--blue);color:#fff;border-color:var(--blue)} button:disabled{opacity:.4;cursor:default}
+.choice{display:flex;gap:12px;flex-wrap:wrap}
+.choice label{flex:1 1 200px;border:2px solid var(--ink);border-radius:10px;padding:10px;background:#fff;cursor:pointer}
+.choice input{margin-right:6px}
+.stack{list-style:none;padding:0;margin:6px 0;display:flex;flex-direction:column;gap:6px;max-width:380px}
+.stack li{display:flex;align-items:center;gap:8px;background:#fff;border:2px dashed #9a8e7e;border-radius:8px;padding:6px 8px;min-height:44px}
+.stack li.full{border-style:solid;border-color:var(--ink)}
+.stack li .n{font-size:.8rem;color:#6b5f52;width:4.5em}
+.stack li .x{margin-left:auto;font-size:.8rem;padding:1px 7px}
+.hand{display:flex;flex-wrap:wrap;gap:6px}
+.card{border:2px solid var(--ink);border-radius:8px;background:#fffdf8;padding:5px 10px;cursor:pointer;font-style:italic}
+.card small{display:block;font-style:normal;font-size:.75rem;color:#6b5f52}
+.card.used{opacity:.3;cursor:default}
+.clock{font:2.6rem 'Courier New',monospace;text-align:center;margin:6px 0}
+.bar{height:10px;border-radius:5px;background:#d8ccb6;overflow:hidden} .bar i{display:block;height:100%;width:0;background:var(--blue)}
+.note{background:var(--note);border:1.5px solid var(--ink);border-radius:6px;padding:8px 10px;font-size:.92rem;margin:8px 0}
+.log{width:100%;border-collapse:collapse;font-size:.9rem} .log td,.log th{border-bottom:1px solid #b9ad99;padding:3px 6px;text-align:left}
+.ok{color:var(--green);font-weight:bold} .no{color:var(--red);font-weight:bold}
+.pencil{font-style:italic;color:#5d544a}
+.dev{font:13px/1.4 monospace;color:#6b5f52;margin-top:14px}
+</style></head><body><div class="book">
+<div class="run">Waypoint 8 · The River Mouth · a mock-up</div>
+<h1>Work out Val's layers</h1>
+<div class="steps" id="steps"><span>1 · which Val</span><span>2 · the mystery</span><span>3 · your guess</span><span>4 · run it</span><span>5 · right or not?</span></div>
+<div id="page"></div>
+<div class="dev">Mock-up: the timer runs ten times faster here (60 s shows as 6 s). With "the real Val" in Chrome or Edge, the send buttons really send over USB (Web Serial) to Val running W8_Layers.</div>
+</div>
+<script>
+(function(){
+  // ---- the cards: the same numbers as W8_Layers.ino ----
+  const CARDS = {1:{w:'Afraid',s:'of a bump'},2:{w:'Repulsed',s:'by the box'},3:{w:'Aggressive',s:'toward the lamp'},4:{w:'Explorer',s:'away from light'},5:{w:'Cruise',s:'straight ahead'}};
+  const ALWAYS = [4,5];                     // they always want the wheels: only at the bottom
+  const MIN_SECONDS = 60, MIN_GUESSES = 3, SPEED = 10;
+  // The mystery number -> its stack: the JS twin of useMystery() in W8_Layers.ino
+  const ORDERS = [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]];
+  function stackOf(n){ const mixed = ((n-1)*11) % 24, bottom = mixed % 2 ? 5 : 4, which = Math.floor(mixed/2);
+    const cards = which < 6 ? 2 : 3; return ORDERS[which % 6].slice(0, cards).concat([bottom]); }
+  // ---- what the notebook remembers ----
+  const S = { val: null, level: null, mystery: null, guess: [], guesses: [], port: null, writer: null, runStart: 0, solved: false, gaveUp: false };
+  const page = document.getElementById('page');
+  function step(i){ [...document.querySelectorAll('#steps span')].forEach((s,k)=>s.classList.toggle('on', k===i)); }
+  function h(html){ page.innerHTML = html; }
+
+  // ---- USB: Web Serial, to Val running W8_Layers ----
+  const canUSB = 'serial' in navigator;
+  async function send(line){
+    if (S.val !== 'real') return 'simulated';
+    if (!canUSB) return 'download';
+    try {
+      if (!S.port){ S.port = await navigator.serial.requestPort(); await S.port.open({ baudRate: 115200 }); S.writer = S.port.writable.getWriter(); }
+      await S.writer.write(new TextEncoder().encode(line + '\n')); return 'sent';
+    } catch (e) { return 'failed: ' + e.message; }
+  }
+  function sketchLine(line){ // the download fallback: the two lines the notebook writes into W8_Layers.ino
+    if (line.startsWith('MYSTERY')) return 'const int MYSTERY_NUMBER = ' + line.split(' ')[1] + ';';
+    const g = line.split(' ').slice(1).map(Number); while (g.length < 4) g.push(0);
+    return 'const int GUESS[4] = {' + g.join(', ') + '};';
+  }
+
+  // 1 · which Val
+  function chooseVal(){ step(0);
+    h(`<div class="cols"><div class="col"><h2>Which Val will you test?</h2>
+      <div class="choice">
+        <label><input type="radio" name="v" value="real">the real Val<br><small>W8_Layers uploaded once; the notebook sends each stack down the USB cable${canUSB ? '' : ' (this browser can\'t: you\'ll get a line to put in the sketch instead)'}</small></label>
+        <label><input type="radio" name="v" value="sim">the simulated Val<br><small>in the window beside you, here in the notebook</small></label></div>
+      <h2>How hard?</h2>
+      <div class="choice">
+        <label><input type="radio" name="l" value="easy">three layers<br><small>two cards, and one at the bottom</small></label>
+        <label><input type="radio" name="l" value="hard">four layers<br><small>three cards, and one at the bottom</small></label></div>
+      <p><button class="go" id="b" disabled>Draw the mystery</button></p></div>
+      <div class="col"><div class="note">You can switch between the real Val and the simulated one for any run. Every run is written down, which Val it was on.</div></div></div>`);
+    const upd = () => { S.val = (document.querySelector('[name=v]:checked')||{}).value || null; S.level = (document.querySelector('[name=l]:checked')||{}).value || null; document.getElementById('b').disabled = !(S.val && S.level); };
+    page.querySelectorAll('input').forEach(i => i.onchange = upd);
+    document.getElementById('b').onclick = () => { let n; do { n = 1 + Math.floor(Math.random()*24); } while ((stackOf(n).length === 3) !== (S.level === 'easy')); S.mystery = n; watchMystery(); };
+  }
+
+  // 2 · the mystery
+  async function watchMystery(){ step(1);
+    const how = await send('MYSTERY ' + S.mystery);
+    h(`<h2>Watch the mystery Val</h2>
+      <p>Val now has ${stackOf(S.mystery).length} layers. Nobody knows their order: not you, not your grown-up. Watch it in the arena, with the lamp, the box and your hand (for a bump), and fill in the count on the last page.</p>
+      ${how === 'download' ? `<div class="note">Put this line in W8_Layers.ino, replacing its <code>MYSTERY_NUMBER</code> line, and upload:<br><code>${sketchLine('MYSTERY ' + S.mystery)}</code><br>It is a number, so the order can't be read from it.</div>` : ''}
+      ${how.startsWith && how.startsWith('failed') ? `<div class="note">The cable didn't answer (${how}). Is Val plugged in, and is the Serial Monitor closed?</div>` : ''}
+      ${how === 'simulated' ? '<div class="note">[the simulated mystery Val runs in the window here]</div>' : ''}
+      <p><button class="go" id="b">I've watched: make a guess</button> <button id="r">Send the mystery again</button></p>`);
+    document.getElementById('b').onclick = buildGuess;
+    document.getElementById('r').onclick = watchMystery;
+  }
+
+  // 3 · your guess
+  function buildGuess(){ step(2);
+    const k = stackOf(S.mystery).length;
+    if (S.guess.length !== k) S.guess = new Array(k).fill(0);
+    const rows = S.guess.map((c,i) => `<li class="${c?'full':''}" data-i="${i}"><span class="n">${i===0?'top':i===k-1?'bottom':'layer '+(i+1)}</span>${c?`<span class="card">${CARDS[c].w}<small>${CARDS[c].s}</small></span><button class="x" data-x="${i}">take out</button>`:'<span class="pencil">tap a card for this layer</span>'}</li>`).join('');
+    const hand = [1,2,3,4,5].map(c => `<span class="card ${S.guess.includes(c)?'used':''}" data-c="${c}">${CARDS[c].w}<small>${CARDS[c].s}</small></span>`).join('');
+    const full = S.guess.every(c => c);
+    const bottomOk = !full || ALWAYS.includes(S.guess[k-1]) && S.guess.slice(0,k-1).every(c => !ALWAYS.includes(c));
+    h(`<div class="cols"><div class="col"><h2>Guess ${S.guesses.length + 1}: the layers, top first</h2><ul class="stack">${rows}</ul>
+      ${!bottomOk ? '<div class="note">Explorer and Cruise always want the wheels, so one of them goes at the bottom, and only one: a layer under it would never get a turn.</div>' : ''}
+      <p><button class="go" id="b" ${full && bottomOk ? '' : 'disabled'}>Run this guess</button> <button id="w">Watch the mystery again</button></p></div>
+      <div class="col"><h2>Cards</h2><div class="hand">${hand}</div>
+      <p class="pencil">Tap a card, and it goes in the highest empty layer.</p>
+      ${S.guesses.length ? '<h2>Your runs so far</h2>' + logTable() : ''}</div></div>`);
+    page.querySelectorAll('.card[data-c]').forEach(e => e.onclick = () => { const c = +e.dataset.c; if (S.guess.includes(c)) return; const i = S.guess.indexOf(0); if (i >= 0) { S.guess[i] = c; buildGuess(); } });
+    page.querySelectorAll('[data-x]').forEach(e => e.onclick = () => { S.guess[+e.dataset.x] = 0; buildGuess(); });
+    document.getElementById('b').onclick = runGuess;
+    document.getElementById('w').onclick = watchMystery;
+  }
+
+  // 4 · run it: at least a minute, then Continue
+  async function runGuess(){ step(3);
+    const line = 'GUESS ' + S.guess.join(' ');
+    const how = await send(line);
+    S.runStart = Date.now();
+    h(`<div class="cols"><div class="col"><h2>Run your guess</h2>
+      <p>Val is running your layers. Try it the way you tried the mystery: the lamp, the box, a bump. Does it do the same?</p>
+      ${how === 'download' ? `<div class="note">Put this line in W8_Layers.ino, replacing its <code>GUESS</code> line, and upload:<br><code>${sketchLine(line)}</code></div>` : ''}
+      ${how === 'simulated' ? '<div class="note">[your simulated Val runs here, beside the mystery one]</div>' : ''}
+      <div class="clock" id="clock">0:00</div><div class="bar"><i id="bar"></i></div>
+      <p class="pencil" id="wait">A minute at least: a test needs time to show something.</p>
+      <p><button class="go" id="b" disabled>Continue</button></p></div>
+      <div class="col"><h2>Testing</h2><ol>${S.guess.map(c => `<li>${CARDS[c].w}</li>`).join('')}</ol></div></div>`);
+    const t = setInterval(() => { const s = (Date.now() - S.runStart) / 1000 * SPEED; const done = s >= MIN_SECONDS;
+      document.getElementById('clock').textContent = Math.floor(s/60) + ':' + String(Math.floor(s%60)).padStart(2,'0');
+      document.getElementById('bar').style.width = Math.min(100, s / MIN_SECONDS * 100) + '%';
+      document.getElementById('b').disabled = !done; if (done) document.getElementById('wait').textContent = 'Seen enough? Continue.'; }, 100);
+    document.getElementById('b').onclick = () => { clearInterval(t); S.guesses.push({ stack: S.guess.slice(), val: S.val, seconds: Math.round((Date.now() - S.runStart)/1000*SPEED) }); result(); };
+  }
+
+  // 5 · right or not
+  function result(){ step(4);
+    const last = S.guesses[S.guesses.length - 1], right = last.stack.join() === stackOf(S.mystery).join();
+    if (right) S.solved = true;
+    const canGiveUp = !right && S.guesses.length >= MIN_GUESSES;
+    h(`<div class="cols"><div class="col"><h2>Guess ${S.guesses.length}: <span class="${right?'ok':'no'}">${right?'right!':'not quite'}</span></h2>
+      <p>${right ? 'Your layers are Val\'s layers. Write in your notebook which test convinced you.' : 'Something in the order is different. Which test would tell? Watch the mystery again, then change your guess.'}</p>
+      ${right ? '' : `<p><button class="go" id="again">Try another guess</button> ${canGiveUp ? '<button id="up">I give up: show me</button>' : `<span class="pencil">(after ${MIN_GUESSES} guesses you may give up; ${MIN_GUESSES - S.guesses.length} to go)</span>`}</p>`}
+      <div id="ans"></div></div>
+      <div class="col"><h2>Your runs</h2>${logTable()}</div></div>`);
+    if (!right) { document.getElementById('again').onclick = buildGuess; const u = document.getElementById('up'); if (u) u.onclick = () => { S.gaveUp = true;
+      document.getElementById('ans').innerHTML = '<h2>Val\'s layers</h2><ol>' + stackOf(S.mystery).map(c => `<li>${CARDS[c].w} <small>(${CARDS[c].s})</small></li>`).join('') + '</ol><p class="pencil">Run it on Val once more with these in mind: can you see it now?</p>'; u.remove(); }; }
+  }
+  function logTable(){ return '<table class="log"><tr><th>#</th><th>layers, top first</th><th>Val</th><th>run</th><th></th></tr>' + S.guesses.map((g,i) =>
+    `<tr><td>${i+1}</td><td>${g.stack.map(c => CARDS[c].w).join(' · ')}</td><td>${g.val === 'real' ? 'real' : 'simulated'}</td><td>${Math.floor(g.seconds/60)}:${String(g.seconds%60).padStart(2,'0')}</td><td>${g.stack.join() === stackOf(S.mystery).join() ? '<span class="ok">right</span>' : '<span class="no">no</span>'}</td></tr>`).join('') + '</table>'; }
+
+  // a check that the twin matches the firmware's decoding: 24 different stacks, 12 easy, 12 hard
+  const seen = new Set(); for (let n=1;n<=24;n++) seen.add(stackOf(n).join()); console.assert(seen.size === 24, 'mystery numbers repeat');
+  chooseVal();
+})();
+</script>
+</body></html>

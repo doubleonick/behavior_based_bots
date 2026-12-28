@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-28** · Mock-up: **waypoint 8's testing in the notebook** (`web/mockups/guide/w8_experiment.html`): real or simulated Val, the mystery drawn and sent, guesses built from the cards, a run of at least a minute then Continue, right or not, give up after three; real USB sending in Chrome / Edge. See *Waypoint 8: decisions so far*.
 - **2026-12-28** · Firmware: **`W8_Layers`** (not yet run on Val; host test `w8_layers`): five cards as layers (Afraid of a bump from the Atom's IMU, Repulsed, Aggressive, Explorer, Cruise 0.5); the stack arrives from the notebook over USB (`GUESS` / `MYSTERY` / `STOP`) or written into the sketch; the mystery as a number 1 to 24, mixed so its order can't be read; Val shows only its face. ValBox: `useFixedSigns()`, `showFaceOnly()`. Cruise set at 0.5 (Explorer is full speed in the dark), to check on Val. See *Waypoint 8: decisions so far*.
 - **2026-12-28** · **Waypoint 8 as PAW's Robot Ethology** (owner): the notebook builds the mystery and every guess; real or simulated Val; W8 firmware flashed once, then stacks sent over USB (a downloaded sketch as fallback, the mystery only as a number); each run at least a minute, then Continue; correct or incorrect, at least three guesses, then you may give up. Every layer is guessed, Explorer or Cruise at the bottom. See *Waypoint 8: decisions so far*.
 - **2026-12-27** · **Waypoint 8: Val draws its own mystery** (owner's idea): constraints plus a random draw instead of hidden presets; Explorer always at the bottom; a new draw at setup on request, remembered; easy (2 cards) or hard (3); the answer as colour-coded rows on Val, no Atom-to-browser link. Mock-up `web/mockups/setup/w8_mystery_mockup.html`. See *Waypoint 8: decisions so far*.
@@ -1780,4 +1781,10 @@ for the real trial (medium confidence it will be needed with a square box).
     maximum; after three the explorer may give up and see the answer.
   - Still open: the notebook pages' look (mock-up first), Cruise's speed, what Val's face
     shows while a stack runs (it must give nothing away).
+  - 2026-12-28: firmware written (`W8_Layers`: Cruise 0.5, below Explorer's full speed in
+    the dark; Val's face Unsure while it waits for a stack, Neutral while it drives). The
+    notebook flow as a click-through mock-up, `web/mockups/guide/w8_experiment.html`, with
+    real Web Serial; the mystery's number decoded the same way in JS and in the sketch
+    (keep the two in step). Not yet in the guide: waits on the owner's look at the mock-up.
+    The simulated Val for this flow (two windows, the mystery and the guess) isn't built.
 
