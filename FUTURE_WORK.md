@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-30** · Idea (owner): **Val's Workshop**, after the waypoints: take what you've learned and make something new, inspired by a real creature or not. The general idea only; the owner will flesh it out. See *Val's Workshop*.
 - **2026-12-28** · **Waypoint 8 ready for the bench**: `tools/w8_bench/` (talks to Val over USB, notices restarts, holds stacks until Val is ready, logs), `docs/w8-bench-test.md` (the laptop session, step by step), `tests/w8/` (mystery numbers agree between sketch and notebook; the bench against the real sketch over a faked cable, a restart on opening included: all pass). Firmware: `ASK`, a ready line, refusals of unknown cards. Shared `web/brain/w8Layers.js`. See *Waypoint 8: decisions so far*.
 - **2026-12-28** · Mock-up: **waypoint 8's testing in the notebook** (`web/mockups/guide/w8_experiment.html`): real or simulated Val, the mystery drawn and sent, guesses built from the cards, a run of at least a minute then Continue, right or not, give up after three; real USB sending in Chrome / Edge. See *Waypoint 8: decisions so far*.
 - **2026-12-28** · Firmware: **`W8_Layers`** (not yet run on Val; host test `w8_layers`): five cards as layers (Afraid of a bump from the Atom's IMU, Repulsed, Aggressive, Explorer, Cruise 0.5); the stack arrives from the notebook over USB (`GUESS` / `MYSTERY` / `STOP`) or written into the sketch; the mystery as a number 1 to 24, mixed so its order can't be read; Val shows only its face. ValBox: `useFixedSigns()`, `showFaceOnly()`. Cruise set at 0.5 (Explorer is full speed in the dark), to check on Val. See *Waypoint 8: decisions so far*.
@@ -1798,3 +1799,27 @@ for the real trial (medium confidence it will be needed with a square box).
     low. Not checked: every pair of cards against each other in code (the host story covers
     the key ones; the bench session covers the doubtful pairs on the floor).
 
+## Val's Workshop (idea, 2026-12-30)
+
+**The owner's idea.** After the waypoints, a place to take what you have learned and make
+something new with Val, whether inspired by an actual creature or otherwise. The owner will
+flesh it out when it is time; nothing is designed or built.
+
+(The name was used before for a place on the map, removed 2026-12-07: "the workshop is
+wherever you are". This is an activity, not that place.)
+
+**Notes from a first conversation (Claude's suggestions, none decided):**
+- By waypoint 8, brains have been combined in three ways, which children may mix up:
+  *change* a signal on its way (the supply, cell and memory of waypoints 4 to 6), *blend*
+  pulls by adding them (7, the field), *choose* one to drive (8, the layers).
+- One possible shape: a stack of layers, each a sense, a rule and at most one cell.
+  Blending happens inside a layer, choosing between layers. Start from an ethogram, turn
+  each act into a card, order them, predict, run.
+- Val should show which layer is driving (the opposite of waypoint 8's mystery).
+- To settle: whether a waiting layer's memory keeps fading; whether a layer holds the
+  wheels briefly, so Val doesn't dither; what to say about cards that always want the
+  wheels (Explorer, Cruise), which block everything below; Afraid, which is a turn away in
+  Vehicle 2a but a timed backing away in waypoint 8.
+- Limits: it needs the one-Atom body; three ports and the Atom's own bump sense.
+- Waypoint 8's way of sending stacks over USB without reflashing could be extended to it.
+- A possible waypoint on the way: a cell inside a layer, such as a startle that wears off.
