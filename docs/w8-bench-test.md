@@ -32,8 +32,10 @@ world decides.
       from a box **or a wall**, and Val stops about 1.2 m short. For this session, at the small
       square, hold the box about **40 cm** ahead instead of clearing the space: Repulsed then
       starts at about 34 cm and stops at about 28 cm. *Look for:* `nothing` near 400 in the
-      `Setup done` line for wire 2. If there's time, set up once the usual way too, and note
-      how far from the box Val stops.
+      `Setup done` line for wire 2. At the end of
+      section 4, set up once more the usual way (space clear), run **Repulsed, Cruise** again,
+      and write down how far from the box Val stops each way: **this decides the setup step
+      for waypoints 7 and 8** (owner, 2026-12-30: decide after the bench).
 - [ ] Val says hello, then setup: for each sensor (top-row dot left, middle, right), the moon
       or small square (nothing) then the sun or big square (full). *Look for:* no sign
       screens (+ / − / x); the setup ends with a check; then `Val: ready for a stack`.

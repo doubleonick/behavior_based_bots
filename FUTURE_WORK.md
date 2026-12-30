@@ -1809,7 +1809,7 @@ for the real trial (medium confidence it will be needed with a square box).
       be told apart, but some only by setting Val down where it feels two things at once
       (beside the lamp facing the box; beside the lamp, then a knock), or by a side knock near
       the box. The guide's hints should lead to these tests.
-    - **Open, for the owner: "nothing near" is too far.** With nothing ahead the ToF counts as
+    - **Open: "nothing near" is too far** (owner, 2026-12-30: decide after the bench). With nothing ahead the ToF counts as
       2000 mm, so Repulsed drives from 1.6 m and stops 1.2 m short, of a wall as well as a
       box. Holding the box about 40 cm away at the small square fixes it with no code; the
       bench plan tries that. The other way is a farthest distance in the sketch. Waypoint 7
