@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waypoint 8: the fish, then Val (mock-up)</title>
+<link rel="stylesheet" href="../../guide/style/notebook.css">
+<script src="../../guide/led.js"></script>
+<script src="../../brain/w8Layers.js"></script>
+<script src="../../brain/w8World.js"></script>
+<style>
+/* a mock-up: the notebook's colours and fonts, its own simple two-page layout */
+body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand);padding:14px}
+.m8{max-width:1180px;margin:0 auto}
+.m8 .where{display:flex;flex-wrap:wrap;gap:6px 18px;color:#f3e7cf;margin:0 0 10px;font:14px var(--read)}
+.m8 .where b{font-weight:700;margin-right:6px} .m8 .where button{font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:12px;padding:2px 9px;cursor:pointer;opacity:.65}
+.m8 .where button.on{opacity:1;border-color:#f3e7cf}
+.m8 .pages{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:14px;min-height:600px;background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px}
+.m8 .pg{padding:20px 26px;position:relative;min-width:0} .m8 .pg+.pg{border-left:2px solid rgba(70,50,30,.25)}
+@media(max-width:860px){.m8 .pages{grid-template-columns:1fr}.m8 .pg+.pg{border-left:0;border-top:2px solid rgba(70,50,30,.25)}}
+.m8 h1{font:400 1.75rem/1.2 var(--hand);margin:2px 0 8px;border-bottom:2px solid var(--ink);padding-bottom:4px} .m8 h2{font:700 1.08rem var(--hand);margin:14px 0 4px}
+.m8 .kick{font:.85rem var(--print-sc);letter-spacing:.05em;color:var(--pencil)}
+.m8 p{margin:6px 0} .m8 .pen{color:var(--pen)} .m8 .pencil{color:var(--pencil);font-size:.93rem}
+.m8 .b{font:inherit;color:var(--ink);background:#fffdf6;border:2px solid var(--ink);border-radius:9px;padding:4px 12px;margin:3px 5px 3px 0;cursor:pointer}
+.m8 .b.go{color:#fff;background:var(--pen);border-color:var(--pen)} .m8 .b:disabled{opacity:.4;cursor:default} .m8 .b.on{background:#ffe9b0}
+.m8 :focus-visible{outline:3px solid #c9771b;outline-offset:2px}
+.m8 canvas{display:block;max-width:100%;touch-action:none}
+.m8 .wins{display:flex;gap:10px;justify-content:center} .m8 .wins figure{margin:0;text-align:center;font-size:.92rem;min-width:0;flex:0 1 auto}
+.m8 table{width:100%;border-collapse:collapse;font-size:.95rem} .m8 td,.m8 th{border-bottom:1px solid #b9ad99;padding:3px 5px;text-align:left;vertical-align:top}
+.m8 td input,.m8 .line{font:inherit;color:var(--pen);width:100%;border:0;border-bottom:1px dashed var(--pencil);background:rgba(255,255,255,.35);padding:2px 4px}
+.m8 .logbox{max-height:250px;overflow:auto}
+.m8 .stack{list-style:none;margin:6px 0;padding:0} .m8 .stack li{display:flex;gap:8px;align-items:center;min-height:43px;border:2px dashed #9a8e7e;border-radius:8px;margin:4px 0;padding:2px 8px;background:rgba(255,255,255,.4)}
+.m8 .stack li.full{border-style:solid;border-color:var(--ink);background:#fffdf6} .m8 .stack .n{font:.78rem var(--read);color:var(--pencil);width:4.4em}
+.m8 .stack .x{margin-left:auto;font-size:.85rem;padding:0 8px}
+.m8 .hand{display:flex;flex-wrap:wrap;gap:6px} .m8 .card{font:inherit;text-align:left;line-height:1.15;border:2px solid var(--ink);border-radius:8px;background:#fffdf6;padding:5px 10px;color:var(--ink);cursor:pointer}
+.m8 .card small{display:block;font:.76rem var(--read);color:var(--pencil)} .m8 .card:disabled{opacity:.3;cursor:default}
+.m8 .bar{height:9px;border-radius:5px;background:#d8ccb6;overflow:hidden;margin:6px 0} .m8 .bar i{display:block;height:100%;width:0;background:var(--pen)}
+.m8 .ok{color:var(--right);font-weight:700} .m8 .no{color:var(--wrong);font-weight:700}
+.m8 .pick2{display:grid;grid-template-columns:1fr 1fr;gap:10px} .m8 .pick2 label{border:2px solid var(--ink);border-radius:9px;background:#fffdf6;padding:9px;cursor:pointer}
+.m8 .pick2 small{display:block;font:.8rem var(--read);color:var(--pencil)}
+.m8 .setup{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center} .m8 .setup canvas{width:54px}
+.m8 .setup .two{display:flex;gap:6px}
+.m8 .foot{margin-top:14px} .m8 .done{border:2px solid var(--right);border-radius:9px;padding:6px 10px;background:rgba(255,255,255,.55)}
+.owner{max-width:1180px;margin:12px auto 0;background:#fff;color:#222;border-radius:8px;padding:10px 16px;font:14.5px/1.5 var(--read)}
+.owner ul{margin:4px 0;padding-left:20px}
+</style></head><body>
+<div class="m8"><nav class="where" id="where" aria-label="Pages"></nav><div class="pages" id="pages"></div></div>
+<aside class="owner" id="owner" aria-live="polite"></aside>
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id), rnd = Math.random, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pic = (src) => { const i = new Image(); i.src = '../../guide/art/notebook/' + src; return i; };
+  const IMG = { val: pic('build/v2/top2.webp'), fish: pic('creatures/lamprey.svg') };
+  const FAST = 6;                                      // the run timer goes this much faster in the mock-up
+
+  // ======== THE CARDS (a proposal: not in the firmware or the guide yet) ========
+  // Val: 1 to 5 are W8_Layers' numbers (1 renamed); 6 and 7 are new, from waypoints 2 and 3
+  const VAL_CARDS = {
+    1: ['Startled', 'by a bump: backs away', 'bump'], 2: ['Repulsed', 'by the box: slows, backs off', 'box'],
+    3: ['Aggressive', 'toward the lamp, faster and faster', 'lamp'], 6: ['Afraid', 'of the lamp: speeds off, away', 'lamp'], 7: ['In love', 'with the lamp: slows, and stays', 'lamp'],
+    4: ['Explorer', 'full speed; turns away from light', 'always'], 5: ['Cruise', 'straight on, half speed', 'always'] };
+  const FISH_CARDS = {
+    s: ['Startled', 'by a shadow: darts away', 'shadow'], t: ['Startled', 'by a touch: darts away', 'touch'],
+    l: ['In love', 'with food: slows, and stays', 'food'], a: ['Aggressive', 'toward food: rushes at it, and past', 'food'], f: ['Afraid', 'of food: turns and hurries off', 'food'],
+    c: ['Cruise', 'swims straight on', 'always'], r: ['Restless', 'keeps turning about', 'always'] };
+  // the rules for a draw, and for a guess: one card for each sense, one always-on card, at the bottom
+  function draw(level) {
+    const pick = (a) => a[Math.floor(rnd() * a.length)], shuffle = (a) => a.map((x) => [rnd(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
+    return shuffle([1, 2, pick([3, 6, 7])]).slice(0, level === 'easy' ? 2 : 3).concat([pick([4, 5])]);
+  }
+  function problem(g, CARDS) {
+    if (g.some((c) => !c)) { return ' '; }
+    const senses = g.map((c) => CARDS[c][2]), low = g.length - 1;
+    if (senses[low] !== 'always') { return 'The bottom layer drives when nothing else does. Which card is always on?'; }
+    if (senses.slice(0, low).includes('always')) { return 'That card is always on, so nothing under it would ever get a turn. It can only go at the bottom.'; }
+    if (new Set(senses).size !== senses.length) { return 'Two cards here wait for the same thing, so the lower one would never get a turn. Keep one.'; }
+    return '';
+  }
+  // digital Val with the two proposed cards added, here only
+  const L = window.W8Layers, decide0 = L.decide;
+  L.decide = function (stack, f, bump) {
+    const lit = f.left > L.SETTINGS.WANTS_THE_WHEELS_AT || f.right > L.SETTINGS.WANTS_THE_WHEELS_AT;
+    for (const c of stack) {
+      if (c === 6 && lit) { return { driver: 6, left: f.left, right: f.right }; }
+      if (c === 7 && lit) { return { driver: 7, left: 1 - f.left, right: 1 - f.right }; }
+      if (c < 6) { const d = decide0([c], f, bump); if (d.driver) { return d; } }
+    }
+    return { driver: 0, left: 0, right: 0 };
+  };
+
+  // ======== THE TWO WINDOWS: one set of tests, done to one or two animals at once ========
+  const N = 330, C = N / 2, RIM = 156;
+  let live = null;                                     // the windows on the page now
+  function stop() { if (live) { live.on = false; live = null; } }
+  function run(kind, stacks, canvases, onAct) {
+    stop();
+    const S = kind === 'fish' ? river(stacks) : arena(stacks, onAct);
+    S.on = true; S.t = 0; live = S;
+    canvases.forEach((cv, i) => { cv.width = N * 2; cv.height = N * 2; cv.style.width = canvases.length > 1 ? '250px' : '330px'; if (S.drag) { S.drag(cv, i); } });
+    let last = performance.now();
+    (function tick(now) {
+      if (!S.on) { return; }
+      const dt = clamp((now - last) / 1000, 0, 0.1); last = now;
+      for (let k = 0; k < 20; k++) { S.step(dt / 20); }
+      canvases.forEach((cv, i) => { const g = cv.getContext('2d'); g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, N, N); g.save(); g.beginPath(); g.arc(C, C, RIM, 0, 7); g.clip(); S.draw(g, i); g.restore();
+        g.strokeStyle = '#33251a'; g.lineWidth = 5; g.beginPath(); g.arc(C, C, RIM, 0, 7); g.stroke(); });
+      requestAnimationFrame(tick);
+    })(last);
+    return S;
+  }
+
+  // ---- the river, from the side: fish with layers of cards ----
+  function river(stacks) {
+    const BED = 265, TOP = 62, W = { shadow: -300, dir: 1, food: null };
+    const fish = stacks.map((st) => ({ stack: st, x: C - 40, y: BED - 34, d: 1, v: 30, scare: 0, turn: 0, next: 4, hold: 0 }));
+    return {
+      act(a) {
+        if (a === 'shadow') { W.dir = rnd() < 0.5 ? 1 : -1; W.shadow = W.dir > 0 ? -60 : N + 60; }
+        if (a === 'food') { W.food = { x: clamp(fish[0].x + fish[0].d * 70, 60, N - 60), left: 9 }; }
+        if (a === 'touch') { fish.forEach((f) => { f.touched = 1.2; f.away = f.d; }); }
+        if (a === 'both') { this.act('food'); fish.forEach((f) => { f.x = clamp(W.food.x - 25 * f.d, 50, N - 50); }); setTimeout(() => { if (this.on) { this.act('shadow'); } }, 1500); }
+      },
+      step(dt) {
+        this.t += dt;
+        if (W.shadow > -200 && W.shadow < N + 200) { W.shadow += W.dir * 95 * dt; }
+        if (W.food) { W.food.left -= dt; if (W.food.left <= 0) { W.food = null; } }
+        for (const f of fish) {
+          const over = Math.abs(W.shadow - f.x) < 60, near = W.food && Math.abs(W.food.x - f.x) < 95;
+          if (over && !f.was) { f.shaded = 1.3; f.from = W.shadow > f.x ? 1 : -1; }
+          f.was = over; f.shaded = Math.max(0, (f.shaded || 0) - dt); f.touched = Math.max(0, (f.touched || 0) - dt);
+          let who = null;
+          for (const c of f.stack) { const s = FISH_CARDS[c][2]; if (s === 'always' || (s === 'shadow' && f.shaded) || (s === 'touch' && f.touched) || (s === 'food' && near)) { who = c; break; } }
+          let v = 30, lift = 34; const to = W.food ? Math.sign(W.food.x - f.x) || 1 : 1, gap = W.food ? Math.abs(W.food.x - f.x) : 0;
+          f.feeding = false;
+          if (who === 's') { f.d = -f.from; v = 150; lift = 50; }
+          if (who === 't') { f.d = f.away; v = 150; lift = 50; }
+          if (who === 'l') { if (gap > 22) { f.d = to; v = 30 * clamp(gap / 60, 0.3, 1); } else { v = 0; f.feeding = true; } lift = 20; }
+          if (who === 'a') { if (gap > 30) { f.d = to; } v = 100; lift = 22; }
+          if (who === 'f') { f.d = -to; v = 80; }
+          if (who === 'r') { f.next -= dt; if (f.next <= 0) { f.d *= -1; f.next = 1.5 + rnd() * 2; } v = 34; }
+          f.v += (v - f.v) * Math.min(1, dt * 7); f.x += f.d * f.v * dt; f.y += (BED - lift - f.y) * Math.min(1, dt * 4);
+          if (f.x < 42) { f.x = 42; f.d = 1; } if (f.x > N - 42) { f.x = N - 42; f.d = -1; }
+          f.turn += (f.d - f.turn) * Math.min(1, dt * 9);
+        }
+      },
+      draw(g, i) {
+        const f = fish[i];
+        g.fillStyle = '#f7eed8'; g.fillRect(0, 0, N, TOP); g.fillStyle = '#9fbdb0'; g.fillRect(0, TOP, N, N); g.fillStyle = 'rgba(60,95,90,.35)'; g.fillRect(0, 180, N, N);
+        if (W.shadow > -200 && W.shadow < N + 200) { const s = g.createRadialGradient(W.shadow, 170, 10, W.shadow, 170, 95); s.addColorStop(0, 'rgba(20,30,35,.65)'); s.addColorStop(1, 'rgba(20,30,35,0)'); g.fillStyle = s; g.fillRect(0, TOP, N, N);
+          g.fillStyle = '#3b3b40'; g.beginPath(); g.moveTo(W.shadow - 42, 44); g.quadraticCurveTo(W.shadow, 22, W.shadow + 42, 44); g.quadraticCurveTo(W.shadow, 36, W.shadow - 42, 44); g.fill(); }
+        g.fillStyle = '#a59a83'; g.fillRect(0, BED, N, N); g.fillStyle = 'rgba(70,60,50,.5)'; for (let k = 0; k < 40; k++) { g.beginPath(); g.arc((k * 47) % N, BED + 8 + (k * 13) % 50, 2 + k % 3, 0, 7); g.fill(); }
+        if (W.food) { g.fillStyle = '#b5532c'; for (let k = 0; k < 9; k++) { g.beginPath(); g.arc(W.food.x - 16 + k * 4, BED - 3 - (k * 5) % 9, 2.6, 0, 7); g.fill(); } }
+        if (f.feeding) { g.fillStyle = 'rgba(165,154,131,.8)'; for (let k = 0; k < 5; k++) { g.beginPath(); g.arc(f.x + f.d * 32 + 7 * Math.sin(this.t * 4 + k), BED - 8 - 12 * ((this.t + k * 0.2) % 1), 2.5, 0, 7); g.fill(); } }
+        if (IMG.fish.complete && IMG.fish.naturalWidth) { g.save(); g.translate(f.x, f.y); g.scale(-(Math.abs(f.turn) < 0.15 ? 0.15 : f.turn), 1); g.shadowColor = '#fffaeb'; g.shadowBlur = 6; g.drawImage(IMG.fish, -39, -39, 78, 78); g.restore(); }
+        if (f.touched > 0.9) { g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(f.x - f.d * 34, f.y, 14, 0, 7); g.stroke(); }
+      }
+    };
+  }
+
+  // ---- Val's floor, from above: the same engine as the guide's, in millimetres ----
+  const PX = 0.4, mm = (p) => (p - C) / PX;
+  function arena(stacks, onAct) {
+    const W = { lamp: [C - 70, C - 65], box: [C + 75, C - 20], start: [C - 15, C + 95, -1.25] };
+    const vals = stacks.map((st) => window.W8World.make({ stack: st, radius: RIM / PX, calibration: { clear: 300 }, wobble: 0.04 }));
+    const down = () => vals.forEach((v) => v.place(mm(W.start[0]), mm(W.start[1]), W.start[2]));
+    const things = () => vals.forEach((v) => { v.lamps = W.lamp ? [W.lamp.map(mm)] : []; v.boxes = W.box ? [[mm(W.box[0]), mm(W.box[1]), 45]] : []; });
+    down(); things();
+    const S = {
+      lamp: () => !!W.lamp, box: () => !!W.box,
+      act(a) {
+        if (a === 'down') { down(); }
+        if (a === 'lamp') { W.lamp = W.lamp ? null : [C - 70, C - 65]; }
+        if (a === 'box') { W.box = W.box ? null : [C + 75, C - 20]; }
+        if (a === 'knockL') { vals.forEach((v) => v.knock(-1)); S.flash = [-1, 0.4]; }
+        if (a === 'knockR') { vals.forEach((v) => v.knock(1)); S.flash = [1, 0.4]; }
+        things();
+      },
+      step(dt) { this.t += dt; if (S.flash) { S.flash[1] -= dt; if (S.flash[1] < 0) { S.flash = null; } } if (!S.held) { vals.forEach((v) => v.step(dt * 1000)); } },
+      draw(g, i) {
+        const v = vals[i], x = C + v.x * PX, y = C + v.y * PX;
+        g.fillStyle = '#5c6676'; g.fillRect(0, 0, N, N);
+        if (W.lamp) { const p = g.createRadialGradient(W.lamp[0], W.lamp[1], 3, W.lamp[0], W.lamp[1], 105); p.addColorStop(0, '#fff6cf'); p.addColorStop(0.35, 'rgba(255,246,207,.55)'); p.addColorStop(1, 'rgba(255,246,207,0)'); g.fillStyle = p; g.fillRect(0, 0, N, N); }
+        if (W.box) { g.fillStyle = '#c9a877'; g.strokeStyle = '#33251a'; g.lineWidth = 2; g.fillRect(W.box[0] - 18, W.box[1] - 18, 36, 36); g.strokeRect(W.box[0] - 18, W.box[1] - 18, 36, 36); }
+        g.save(); g.translate(x, y); g.rotate(v.h + Math.PI / 2); g.shadowColor = '#fffaeb'; g.shadowBlur = 7;
+        if (IMG.val.complete && IMG.val.naturalWidth) { const w = 44 * IMG.val.naturalWidth / IMG.val.naturalHeight; g.drawImage(IMG.val, -w / 2, -22, w, 44); }
+        if (S.flash) { g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.arc(S.flash[0] * 30, 0, 9, 0, 7); g.stroke(); } g.restore();
+      },
+      // drag Val, the lamp or the box; both windows' floors stay the same
+      drag(cv, i) {
+        const at = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * N / r.width, (e.clientY - r.top) * N / r.height]; };
+        cv.onpointerdown = (e) => { const p = at(e), v = vals[i], d = (q) => q ? Math.hypot(p[0] - q[0], p[1] - q[1]) : 999;
+          const near = [['val', d([C + v.x * PX, C + v.y * PX])], ['box', d(W.box)], ['lamp', d(W.lamp)]].sort((a, b) => a[1] - b[1])[0];
+          if (near[1] < 32) { S.held = near[0]; cv.setPointerCapture(e.pointerId); } };
+        cv.onpointermove = (e) => { if (!S.held) { return; } let p = at(e); const r = Math.hypot(p[0] - C, p[1] - C); if (r > RIM - 26) { p = [C + (p[0] - C) * (RIM - 26) / r, C + (p[1] - C) * (RIM - 26) / r]; }
+          if (S.held === 'val') { W.start = [p[0], p[1], vals[i].h]; down(); } else { W[S.held] = p; things(); } };
+        cv.onpointerup = () => { if (S.held && onAct) { onAct('moved ' + (S.held === 'val' ? 'Val' : 'the ' + S.held)); } S.held = null; };
+      }
+    };
+    return S;
+  }
+
+  // ======== WHAT THE NOTEBOOK REMEMBERS ========
+  const M = {
+    fish: { secret: ['s', 'l', 'c'], CARDS: FISH_CARDS, log: [], guess: [0, 0, 0], guesses: [], min: 20, name: 'the fish', model: 'your model fish' },
+    val: { secret: null, CARDS: VAL_CARDS, log: [], guess: [], guesses: [], min: 60, name: 'the mystery Val', model: 'Val with your guess', which: 'sim', level: 'easy', ready: false }
+  };
+  const ACTS = {
+    fish: [['shadow', 'pass a shadow over'], ['food', 'drop some food'], ['touch', 'touch its tail'], ['both', 'food, then a shadow']],
+    val: [['lamp', 'lamp on / away'], ['box', 'box in / away'], ['knockL', 'knock its left side'], ['knockR', 'knock its right side'], ['down', 'set Val down again']]
+  };
+  const real = () => M.val.which === 'real';
+  const PAGES = [['fish-watch', 'watch'], ['fish-test', 'test'], ['fish-guess', 'guess and run'], ['val-meet', 'meet it'], ['val-ready', 'get it ready'], ['val-test', 'watch and test'], ['val-guess', 'guess and run'], ['look', 'look inside both']];
+  let page = 'fish-watch';
+  function go(p) { if (p === 'val-ready' && !real()) { p = 'val-test'; } if (/^val-(test|guess)$/.test(p) && !M.val.secret) { deal(); } page = p; show(); scrollTo(0, 0); }
+  function deal() { M.val.secret = draw(M.val.level); M.val.guess = M.val.secret.map(() => 0); M.val.guesses = []; M.val.log = []; }
+  const btn = (to, words, off) => `<p class="foot"><button class="b go" data-to="${to}" ${off ? 'disabled' : ''}>${words} →</button></p>`;
+  const acts = (k) => `<p>${ACTS[k].map(([a, w]) => `<button class="b" data-act="${a}">${w}</button>`).join('')}</p>`;
+  const figure = (id, cap) => `<figure><canvas id="${id}" aria-label="${esc(cap)}"></canvas>${esc(cap)}</figure>`;
+  const log = (k) => `<div class="logbox"><table><tr><th style="width:42%">What I did</th><th>What it did</th></tr>${M[k].log.map((r, i) => `<tr><td>${k === 'val' && real() ? `<input data-did="${i}" value="${esc(r[0])}" aria-label="What I did">` : esc(r[0])}</td><td><input data-log="${i}" value="${esc(r[1])}" placeholder="write what you saw" aria-label="What it did"></td></tr>`).join('')}</table></div>`;
+  const note = (k, what) => { const l = M[k].log; if (l.length && !l[l.length - 1][1] && l[l.length - 1][0] === what) { return; } l.push([what, '']); };
+
+  const OWNER = {
+    'fish-watch': ['The explorer writes their own names for what the fish does; no list is given. (Today’s guide gives four acts to tally.)', 'The window is calm here: some food, then a heron, now and then. The explorer does things to the fish on the next page.'],
+    'fish-test': ['Each test adds a line to the notes by itself; the explorer writes only what the fish did.', 'How many tests before going on? Here: two lines written.'],
+    'fish-guess': ['The fish round teaches the game: cards in layers, some that don’t belong, the guess run beside the real thing.', 'Always the same fish and the same answer (Startled by a shadow, In love with food, Cruise). A run is 20 s, as this is practice.', 'Words: “matches” for the fish. Nobody can open the fish to say “right”.'],
+    'val-meet': ['Easy / hard says how many layers. Should hard hide the number (“three or four”), as an ethologist wouldn’t know?', 'The mystery is drawn from 64 stacks: one card for each sense, any order, one always-on card at the bottom.'],
+    'val-ready': ['Only for the real Val; simulated Val skips this page.', 'Each screen says what Val is learning. The buttons here only pretend to connect.'],
+    'val-test': ['The same page as the fish’s. With the real Val, the explorer writes both columns.', 'Drag the lamp, the box or Val. “Set Val down again” puts it back where it was last set.'],
+    'val-guess': ['A run is at least a minute (6 times faster here). Three guesses before giving up, as you decided.', 'With simulated Val both run side by side. With one real Val they take turns: “run the mystery again” sends it back.', 'Red herrings: 7 cards, of which 3 or 4 are inside.'],
+    'look': ['Both sets of cards, labelled, side by side.', 'The honest difference: Val’s cards are what is inside; the fish’s are only the cards that fit.']
+  };
+
+  // ======== THE PAGES ========
+  function show() {
+    stop(); const P = [];
+    const nav = (from, to) => PAGES.slice(from, to).map(([id, w]) => `<button data-to="${id}" class="${page === id ? 'on' : ''}">${w}</button>`).join('');
+    $('where').innerHTML = `<span><b>1 · The fish</b>${nav(0, 3)}</span><span><b>2 · The mystery Val</b>${nav(3, 7)}</span><span>${nav(7)}</span>`;
+    const kick = (t) => `<div class="kick">Waypoint 8 · ${t}</div>`;
+    if (page === 'fish-watch') {
+      P[0] = `${kick('the fish')}<h1>Watch</h1><p>An early kind of fish, with no jaws. It does several things. Sometimes two of them would pull it different ways at once, and only one can win.</p>
+        <p class="pen">You can’t see inside it. So watch, and write what it <b>does</b>, not what it feels.</p><div class="wins">${figure('w0', 'the jawless fish')}</div>`;
+      P[1] = `<h2>Things I saw it do</h2>${[0, 1, 2, 3].map((i) => `<p><input class="line" data-seen="${i}" value="${esc((M.fish.seen || [])[i] || '')}" placeholder="${i ? '' : 'such as: swims along the bottom'}" aria-label="Something it did"></p>`).join('')}
+        <p class="pencil">Watching shows you what it does. To find out <i>when</i>, and what beats what, you have to try things.</p>${btn('fish-test', 'next: test the fish')}`;
+    }
+    if (page === 'fish-test' || page === 'val-test') {
+      const k = page.split('-')[0], r = k === 'val' && real(), enough = M[k].log.filter((x) => x[1].trim()).length >= 2;
+      P[0] = `${kick(k === 'fish' ? 'the fish' : 'the mystery Val')}<h1>${k === 'fish' ? 'Test the fish' : 'Watch and test the mystery Val'}</h1>
+        <p>${k === 'fish' ? 'Change one thing, and see what the fish does. Then change two at once: which wins?' : 'Just as you did with the fish: change one thing, then two at once. Which wins?'}</p>
+        ${r ? `<p class="done">The mystery is running on your Val now.</p><p>Put it down by the lamp, or facing the box. Knock it gently on one side. Set it down where it feels <b>two things at once</b>.</p><p><button class="b" data-add="1">I tried something: add a line</button></p>`
+            : `<div class="wins">${figure('w0', M[k].name)}</div>${acts(k)}${k === 'val' ? '<p class="pencil">Drag the lamp, the box or Val.</p>' : ''}`}`;
+      P[1] = `<h2>My tests</h2>${log(k)}<p class="pencil">${k === 'fish' ? 'You’ll use these notes to work out what is inside.' : 'No need to know what you’re looking for yet. Surprises are the best notes.'}</p>
+        ${btn(k + '-guess', 'next: what’s inside it?', !enough)}<p class="pencil" id="more">${enough ? '' : 'First, write what happened in two tests.'}</p>`;
+    }
+    if (page === 'fish-guess' || page === 'val-guess') { guessPage(page.split('-')[0], P, kick); }
+    if (page === 'val-meet') {
+      P[0] = `${kick('the mystery Val')}<h1>Now a Val you can’t see inside</h1><p>This Val has cards in layers too. The notebook picks them in secret: which cards, and which is on top. Nobody knows, not even your grown-up.</p><p class="pen">Do what you did with the fish: watch it, test it, guess, and run your guess.</p>`;
+      P[1] = `<h2>Which Val?</h2><div class="pick2"><label><input type="radio" name="which" value="sim" ${real() ? '' : 'checked'}> simulated Val<small>here in the notebook</small></label><label><input type="radio" name="which" value="real" ${real() ? 'checked' : ''}> the real Val<small>on your floor, joined to the computer by its cable</small></label></div>
+        <h2>How hard?</h2><div class="pick2"><label><input type="radio" name="level" value="easy" ${M.val.level === 'easy' ? 'checked' : ''}> easy<small>three layers</small></label><label><input type="radio" name="level" value="hard" ${M.val.level === 'hard' ? 'checked' : ''}> hard<small>four layers</small></label></div>
+        <p class="foot"><button class="b go" id="deal">Pick the secret cards →</button></p>`;
+    }
+    if (page === 'val-ready') {
+      P[0] = `${kick('the mystery Val')}<h1>Get the real Val ready</h1><p>The same Val as at waypoint 7, with a new program.</p>
+        <h2>1 · Give it the new program <span class="pencil">(a grown-up’s job, once)</span></h2><p>In the Arduino IDE, open <b>W8_Layers</b> and press Upload. Then close the Serial Monitor.</p>
+        <h2>2 · Teach it your room</h2><p>Val can’t know how bright your lamp is, or how far “far” is. So you show it. For each of its three sensors: first nothing, then lots. A long press after each.</p>
+        <h2>3 · Join it to the notebook</h2><p><button class="b" id="join">${M.val.ready ? 'joined ✓' : 'Connect to Val'}</button></p>
+        ${M.val.ready ? `<p class="done"><b>Val is ready.</b> The secret cards are inside it.</p>${btn('val-test', 'next: watch and test it')}` : '<p class="pencil">When Val answers, the way on appears here.</p>'}`;
+      P[1] = `<h2>What each screen is asking for</h2><div class="setup">${[['left light sensor', 'moon', 'cover it with your hand: “this is dark”', 'sun', 'hold the lamp close: “this is bright”', 0], ['distance sensor, in front', 'far', '“this is far” [how: decided after the bench test]', 'near', 'hold the box close: “this is near”', 1], ['right light sensor', 'moon', 'cover it: “this is dark”', 'sun', 'the lamp close: “this is bright”', 2]].map(([n, a, at, b, bt, w]) =>
+        `<div class="two"><canvas data-led="${a}" data-w="${w}"></canvas><canvas data-led="${b}" data-w="${w}"></canvas></div><div><b>${n}</b><br><span class="pencil">${at}<br>${bt}</span></div>`).join('')}</div><p class="pencil">The blinking dot in the top row says which sensor. Afterwards Val stands still, looking unsure, until it gets its cards.</p>`;
+    }
+    if (page === 'look') {
+      const V = M.val, open = V.secret && (V.solved || V.gaveUp), fishOpen = M.fish.solved || M.fish.gaveUp;
+      const list = (s, CARDS) => `<ol class="stack">${s.map((c, i) => `<li class="full"><span class="n">${i === 0 ? 'top' : i === s.length - 1 ? 'bottom' : 'layer ' + (i + 1)}</span><span><b>${CARDS[c][0]}</b> ${CARDS[c][1]}</span></li>`).join('')}</ol>`;
+      P[0] = `${kick('look inside')}<h1>The fish’s cards</h1><p class="pencil">the cards that <b>fit</b> what it does</p>${fishOpen ? list(M.fish.secret, FISH_CARDS) : '<p>Finish guessing about the fish first.</p>'}<p>A real fish has nerve cells inside, not cards. These cards fit every test you did. Another set might fit too, until a new test tells them apart.</p>`;
+      P[1] = `<div class="kick">&nbsp;</div><h1>This Val’s cards</h1><p class="pencil">the cards that <b>are</b> inside it</p>${open ? list(V.secret, VAL_CARDS) : '<p>Finish guessing about the mystery Val first.</p>'}<p>In both, the top card that is set off drives, and the others wait. From outside, that looks like choosing.</p><p class="pen">What is the same about them? What can you know about Val that you can’t know about the fish?</p><input class="line" aria-label="Your answer"><p class="foot"><button class="b go" data-to="val-meet" data-new="1">Try another mystery Val</button> <span class="pencil">or on to the Field Entry</span></p>`;
+    }
+    $('pages').innerHTML = `<section class="pg">${P[0]}</section><section class="pg">${P[1]}</section>`;
+    $('owner').innerHTML = `<b>For you, not the explorer:</b><ul>${OWNER[page].map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    wire();
+  }
+
+  function guessPage(k, P, kick) {
+    const G = M[k], n = G.guess.length, bad = problem(G.guess, G.CARDS), last = G.guesses[G.guesses.length - 1], r = k === 'val' && real();
+    const rows = G.guess.map((c, i) => `<li class="${c ? 'full' : ''}"><span class="n">${i === 0 ? 'top' : i === n - 1 ? 'bottom' : 'layer ' + (i + 1)}</span>${c ? `<span><b>${G.CARDS[c][0]}</b> ${G.CARDS[c][1]}</span><button class="b x" data-out="${i}" ${G.running ? 'disabled' : ''}>take out</button>` : '<span class="pencil">empty</span>'}</li>`).join('');
+    const hand = `<div class="hand">${Object.keys(G.CARDS).map((c) => `<button class="card" data-card="${c}" ${G.guess.some((x) => String(x) === c) || G.running ? 'disabled' : ''}><b>${G.CARDS[c][0]}</b><small>${G.CARDS[c][1]}</small></button>`).join('')}</div>`;
+    P[0] = `${kick(k === 'fish' ? 'the fish' : 'the mystery Val')}<h1>What’s inside ${k === 'fish' ? 'the fish' : 'this Val'}?</h1>
+      <p>${k === 'fish' ? 'Picture cards inside it, in layers. The top card that is set off drives, and the ones below wait. ' : ''}<b>Some of these cards are inside, and some are not.</b> Put one in each layer.</p><ol class="stack">${rows}</ol>${bad.trim() ? `<p class="no">${bad}</p>` : ''}${hand}
+      <details><summary class="pencil">my test notes</summary>${log(k)}</details><p><button class="b" data-to="${k}-test">Go back and test some more</button></p>`;
+    const history = G.guesses.length ? `<h2>My guesses</h2><table>${G.guesses.map((g, i) => `<tr><td>${i + 1}</td><td>${g.stack.map((c) => G.CARDS[c][0] + (k === 'fish' && 'st'.includes(c) ? (c === 's' ? ' (shadow)' : ' (touch)') : '')).join(' · ')}</td><td class="${g.ok ? 'ok' : 'no'}">${g.ok ? (k === 'fish' ? 'matches' : 'right') : 'not yet'}</td></tr>`).join('')}</table>` : '';
+    if (G.running) {
+      P[1] = `<h2>Run your guess</h2>${r ? `<p class="done">Val is running <b>${G.showing === 'mystery' ? 'the mystery' : 'your guess'}</b>.</p><p>Do the same tests you did before. Does it do the same things?</p><p><button class="b" id="swap">${G.showing === 'mystery' ? 'Run my guess again' : 'Run the mystery again, to compare'}</button></p>`
+        : `<p>The same tests happen to both. Do they do the same?</p><div class="wins">${figure('w0', G.name)}${figure('w1', G.model)}</div>${acts(k)}`}
+        <div class="bar"><i id="bar"></i></div><p><span class="pencil" id="wait"></span> <button class="b go" id="cont" disabled>I’ve seen enough: ${k === 'fish' ? 'does it match?' : 'was I right?'}</button></p>`;
+    } else if (last && G.fresh) {
+      P[1] = `<h2>${last.ok ? `<span class="ok">${k === 'fish' ? 'It matches!' : 'Right!'}</span>` : `<span class="no">Not yet.</span>`}</h2>
+        <p>${last.ok ? (k === 'fish' ? 'Your model fish does what the fish does, every time.' : 'Those are the cards, in that order.') + ' Which test convinced you?' : 'Something is different: a card, or the order. Which test would show it? Try one where two cards are set off at once.'}</p>
+        ${last.ok ? btn(k === 'fish' ? 'val-meet' : 'look', k === 'fish' ? 'next: a Val you can’t see inside' : 'next: look inside both') : G.guesses.length >= 3 ? `<p><button class="b" id="up">I give up: show me</button></p>` : `<p class="pencil">After three guesses you may give up. ${3 - G.guesses.length} to go.</p>`}${history}`;
+    } else {
+      P[1] = `<h2>Then run it</h2><p>${k === 'fish' ? 'The notebook makes a model fish with your cards, and swims it beside the real one.' : r ? 'The notebook sends your cards to Val down the cable. You do your tests again and compare.' : 'A second Val runs your cards beside the mystery one.'}</p><p><button class="b go" id="run" ${bad ? 'disabled' : ''}>Run this guess →</button></p>${history}`;
+    }
+  }
+
+  function wire() {
+    const k = page.split('-')[0], G = M[k], all = (q, f) => document.querySelectorAll('.m8 ' + q).forEach(f);
+    all('[data-to]', (b) => { b.onclick = () => { if (M[k]) { M[k].running = false; M[k].fresh = false; } if (b.dataset.new) { M.val.secret = null; M.val.ready = false; M.val.solved = M.val.gaveUp = false; } go(b.dataset.to); }; });
+    all('[data-seen]', (i) => { i.oninput = () => { (M.fish.seen = M.fish.seen || [])[i.dataset.seen] = i.value; }; });
+    const wireLog = () => { all('[data-log]', (i) => { i.oninput = () => { G.log[i.dataset.log][1] = i.value; const nb = document.querySelector(`[data-to="${k}-guess"].go`); if (nb && G.log.filter((x) => x[1].trim()).length >= 2) { nb.disabled = false; if ($('more')) { $('more').textContent = ''; } } }; }); all('[data-did]', (i) => { i.oninput = () => { G.log[i.dataset.did][0] = i.value; }; }); };
+    wireLog();
+    const noted = (what) => { if (page.endsWith('-test')) { note(k, what); const b = document.querySelector('.logbox'); b.outerHTML = log(k); wireLog(); const nb = document.querySelector('.logbox'); nb.scrollTop = nb.scrollHeight; } };
+    all('[data-add]', (b) => { b.onclick = () => { G.log.push(['', '']); show(); }; });
+    const cvs = ['w0', 'w1'].map($).filter(Boolean);
+    if (cvs.length) { const S = run(k, cvs.length > 1 ? [G.secret, G.guess.slice()] : [G.secret], cvs, noted);
+      if (page === 'fish-watch') { const again = () => { if (live !== S) { return; } S.act(S.n = S.n === 'food' ? 'shadow' : 'food'); setTimeout(again, 11000); }; setTimeout(again, 3000); }
+      all('[data-act]', (b) => { b.onclick = () => { S.act(b.dataset.act); const a = b.dataset.act; noted(a === 'lamp' ? (S.lamp() ? 'put the lamp in' : 'took the lamp away') : a === 'box' ? (S.box() ? 'put the box in' : 'took the box away') : b.textContent); }; }); }
+    all('[data-card]', (b) => { b.onclick = () => { const i = G.guess.indexOf(0); if (i >= 0) { G.guess[i] = k === 'val' ? +b.dataset.card : b.dataset.card; G.fresh = false; show(); } }; });
+    all('[data-out]', (b) => { b.onclick = () => { G.guess[+b.dataset.out] = 0; G.fresh = false; show(); }; });
+    all('[name=which]', (i) => { i.onchange = () => { M.val.which = i.value; }; }); all('[name=level]', (i) => { i.onchange = () => { M.val.level = i.value; }; });
+    if ($('deal')) { $('deal').onclick = () => { deal(); M.val.solved = M.val.gaveUp = M.val.running = M.val.fresh = false; go('val-ready'); }; }
+    if ($('join')) { $('join').onclick = () => { if (!M.val.secret) { deal(); } M.val.ready = true; show(); }; }
+    if ($('run')) { $('run').onclick = () => { G.running = true; G.showing = 'guess'; G.began = performance.now(); show(); }; }
+    if ($('swap')) { $('swap').onclick = () => { G.showing = G.showing === 'mystery' ? 'guess' : 'mystery'; show(); }; }
+    if ($('up')) { $('up').onclick = () => { G.gaveUp = true; go('look'); }; }
+    if ($('cont')) {
+      const mine = $('cont'), timer = setInterval(() => { if ($('cont') !== mine) { clearInterval(timer); return; } const s = (performance.now() - G.began) / 1000 * FAST;
+        $('bar').style.width = Math.min(100, 100 * s / G.min) + '%'; $('wait').textContent = s < G.min ? `at least ${G.min === 60 ? 'a minute' : G.min + ' seconds'}: a test needs time` : ''; mine.disabled = s < G.min; }, 100);
+      mine.onclick = () => { const ok = G.guess.join() === G.secret.join(); G.guesses.push({ stack: G.guess.slice(), ok }); G.running = false; G.fresh = true; if (ok) { G.solved = true; } show(); };
+    }
+    // Val's setup screens, in the guide's one look for its lights
+    const PICS = { moon: ['.bb..', 'b....', 'b....', '.bb..'], sun: ['o..o.', '.oo..', '.oo..', 'o..o.'], far: ['.....', '.tt..', '.tt..', '.....'], near: ['tttt.', 't..t.', 't..t.', 'tttt.'] }, COL = { b: [40, 60, 255], o: [255, 140, 0], t: [0, 220, 170] };
+    all('[data-led]', (c) => { c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#c9ccd6'; g.fillRect(0, 0, 128, 128); g.fillStyle = window.GuideLED.MATRIX; g.fillRect(12, 12, 104, 104);
+      for (let y = 0; y < 5; y++) { for (let x = 0; x < 5; x++) { let col = null, lv = 0; if (y === 0 && x % 2 === 0) { const w = x / 2; col = w < +c.dataset.w ? [0, 255, 60] : [150, 150, 160]; lv = w === +c.dataset.w ? 1 : 0.35; } else if (y) { col = COL[PICS[c.dataset.led][y - 1][x]]; lv = 0.6; } window.GuideLED.paint(g, 14 + x * 20, 14 + y * 20, 18, col, lv); } } });
+  }
+  window.MOCK = { M, go, draw, problem };              // for checking it by script
+  show();
+})();
+</script></body></html>

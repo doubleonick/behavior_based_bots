@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-30** · Mock-up: **waypoint 8 as two rounds** (`web/mockups/guide/w8_two_rounds.html`): the ethology exercise on the fish, then the same on a mystery Val, then both sets of cards side by side; red herrings; for the owner to try. The guide's W8 pages are the old design and wait for this. See *Waypoint 8: decisions so far*.
 - **2026-12-30** · **Digital Val runs waypoint 8's real cards** (`decide()` in `web/brain/w8Layers.js`, checked against the sketch at 9,216 moments; its floor `web/brain/w8World.js`), in the guide's window and in a study of all 24 mysteries: every pair can be told apart in simulation, with the right tests. Found: the ToF's "nothing near" as set up now stops a Repulsed Val about 1.2 m from the box. Waypoint 8's build page added. See *Waypoint 8: decisions so far*.
 - **2026-12-30** · Idea (owner): **Val's Workshop**, where you go after the Expedition, its free play: take what you've learned and make something new, inspired by a real creature or not. The general idea only; the owner will flesh it out. See *Val's Workshop*.
 - **2026-12-28** · **Waypoint 8 ready for the bench**: `tools/w8_bench/` (talks to Val over USB, notices restarts, holds stacks until Val is ready, logs), `docs/w8-bench-test.md` (the laptop session, step by step), `tests/w8/` (mystery numbers agree between sketch and notebook; the bench against the real sketch over a faked cable, a restart on opening included: all pass). Firmware: `ASK`, a ready line, refusals of unknown cards. Shared `web/brain/w8Layers.js`. See *Waypoint 8: decisions so far*.
@@ -1816,6 +1817,24 @@ for the real trial (medium confidence it will be needed with a square box).
       has the same setup, so its push also starts that far out.
     - Waiting for the bench: the layers page, its hints, the Try page, the cable.
     - Not in the window yet: a way for the child to knock digital Val (it only bumps the box and the rim).
+  - 2026-12-30, the owner, after walking through the guide's W8 pages: they are "a confusing
+    and awkward combination of old and new design" (setup screens with no program named or
+    reason given; ranking exactly the right cards; a Try it that repeats the testing; a Look
+    inside with three fixed cards). Correction: putting the build page into the old order
+    (same day) made this worse. **New shape (owner): two rounds of the same exercise**, first
+    the fish, fully controlled, which teaches the game; then Val; then look inside with
+    **both sets of cards, clearly labelled**. Also wanted: **red herrings** ("an ethologist
+    doesn't get a list of these and only these behaviours"), and draws that are random within
+    rules. Logistics to be confirmed in the mock-up.
+    - Proposed cards (not in the firmware): Afraid of the lamp (2a) and In love with it (3a)
+      beside Aggressive; the bump card renamed **Startled**, as Afraid already means 2a.
+      Rules: one card for each sense, any order; Explorer or Cruise at the bottom: 28 easy
+      and 36 hard stacks, 64 in all.
+    - Checked in simulation: all pairs within a level can be told apart (378 and 630), some only
+      with Val set down right at the lamp. **Dropped:** In love as a bottom card: any lamp
+      card above it hides what makes it differ from Explorer (20 pairs unsolvable).
+    - Changing the cards means new mystery numbers in the sketch and its twin: do it before
+      sections 4 to 6 of the bench plan; sections 1 to 3 don't depend on it.
 
 ## Val's Workshop (idea, 2026-12-30)
 

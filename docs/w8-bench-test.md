@@ -75,6 +75,9 @@ Send the guess **Afraid, Cruise** from the bench. Val cruises.
 
 ## 4. Each card on its own
 
+**Wait (2026-12-30):** the cards may change (two more, and Afraid renamed Startled) once the
+owner has chosen from `web/mockups/guide/w8_two_rounds.html`. Sections 0 to 3 can be done now.
+
 Each over Cruise (or alone, for the bottom ones). A minute each; note anything odd.
 
 - [ ] **Repulsed, Cruise**: toward the box: slows, backs off, cruises back in: a dance in front
