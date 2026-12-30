@@ -46,7 +46,8 @@
       const list = [open(part)];
       flow.forEach((step) => {
         list.push(v(part, step));
-        if (step === 'canval' && part.build) { list.push(v(part, 'build')); }
+        // (waypoint 8 has no canval step: its content says which step the build follows)
+        if (step === (part.buildAfter || 'canval') && part.build) { list.push(v(part, 'build')); }
       });
       order.push(...list);
       return list;

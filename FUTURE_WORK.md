@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-30** · **Digital Val runs waypoint 8's real cards** (`decide()` in `web/brain/w8Layers.js`, checked against the sketch at 9,216 moments; its floor `web/brain/w8World.js`), in the guide's window and in a study of all 24 mysteries: every pair can be told apart in simulation, with the right tests. Found: the ToF's "nothing near" as set up now stops a Repulsed Val about 1.2 m from the box. Waypoint 8's build page added. See *Waypoint 8: decisions so far*.
 - **2026-12-30** · Idea (owner): **Val's Workshop**, where you go after the Expedition, its free play: take what you've learned and make something new, inspired by a real creature or not. The general idea only; the owner will flesh it out. See *Val's Workshop*.
 - **2026-12-28** · **Waypoint 8 ready for the bench**: `tools/w8_bench/` (talks to Val over USB, notices restarts, holds stacks until Val is ready, logs), `docs/w8-bench-test.md` (the laptop session, step by step), `tests/w8/` (mystery numbers agree between sketch and notebook; the bench against the real sketch over a faked cable, a restart on opening included: all pass). Firmware: `ASK`, a ready line, refusals of unknown cards. Shared `web/brain/w8Layers.js`. See *Waypoint 8: decisions so far*.
 - **2026-12-28** · Mock-up: **waypoint 8's testing in the notebook** (`web/mockups/guide/w8_experiment.html`): real or simulated Val, the mystery drawn and sent, guesses built from the cards, a run of at least a minute then Continue, right or not, give up after three; real USB sending in Chrome / Edge. See *Waypoint 8: decisions so far*.
@@ -1798,6 +1799,23 @@ for the real trial (medium confidence it will be needed with a square box).
     and the notebook must wait for the ready line; the bench tries holding the reset lines
     low. Not checked: every pair of cards against each other in code (the host story covers
     the key ones; the bench session covers the doubtful pairs on the floor).
+  - 2026-12-30, the low-risk parts before the bench (owner: those that serve the physical
+    development too). **Digital Val runs the firmware's cards**: the guide's `val-layers`
+    window had rules of its own (it turned away from the box, wandered, spun at random after a
+    bump); now it uses the sketch's twin, at Val's real speed. The world round it is partly
+    guesses (wheel spacing, sensor places, the lamp's fall-off, what counts as a bump).
+    **Build page** `setup-8`, between the ethogram and the layers.
+    - **Study** (`tools/w8_bench/mystery_study.js`): all 66 easy pairs and all 66 hard pairs can
+      be told apart, but some only by setting Val down where it feels two things at once
+      (beside the lamp facing the box; beside the lamp, then a knock), or by a side knock near
+      the box. The guide's hints should lead to these tests.
+    - **Open, for the owner: "nothing near" is too far.** With nothing ahead the ToF counts as
+      2000 mm, so Repulsed drives from 1.6 m and stops 1.2 m short, of a wall as well as a
+      box. Holding the box about 40 cm away at the small square fixes it with no code; the
+      bench plan tries that. The other way is a farthest distance in the sketch. Waypoint 7
+      has the same setup, so its push also starts that far out.
+    - Waiting for the bench: the layers page, its hints, the Try page, the cable.
+    - Not in the window yet: a way for the child to knock digital Val (it only bumps the box and the rim).
 
 ## Val's Workshop (idea, 2026-12-30)
 

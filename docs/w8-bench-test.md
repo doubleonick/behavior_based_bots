@@ -27,6 +27,13 @@ world decides.
 
 - [ ] Upload. Open the Serial Monitor (115200). *Look for:* `Bump sense: BMI270` (or
       `MPU6886` on an older Matrix: note which), `Waypoint 8: layers...`.
+- [ ] **Before you set up: how far is "nothing near"?** (Added 2026-12-30: the simulation found this.) With
+      nothing in front, the ToF counts as 2000 mm, so Repulsed takes the wheels about 1.6 m
+      from a box **or a wall**, and Val stops about 1.2 m short. For this session, at the small
+      square, hold the box about **40 cm** ahead instead of clearing the space: Repulsed then
+      starts at about 34 cm and stops at about 28 cm. *Look for:* `nothing` near 400 in the
+      `Setup done` line for wire 2. If there's time, set up once the usual way too, and note
+      how far from the box Val stops.
 - [ ] Val says hello, then setup: for each sensor (top-row dot left, middle, right), the moon
       or small square (nothing) then the sun or big square (full). *Look for:* no sign
       screens (+ / − / x); the setup ends with a check; then `Val: ready for a stack`.
@@ -80,12 +87,20 @@ Each over Cruise (or alone, for the bottom ones). A minute each; note anything o
 For each, run both orders, a minute each, and write down: could you tell which was which,
 and from what?
 
+In simulation (`node tools/w8_bench/mystery_study.js`, 2026-12-30) every pair within a level
+could be told apart, but only with the right tests. Two matter most, because Val must feel
+both things **at once**: set Val down **beside the lamp, facing the box**, and **beside the
+lamp, then knock it**. Knock from the **side**, not the front: near the box, Afraid and
+Repulsed both just back away.
+
 - [ ] **Explorer or Cruise at the bottom**, in the dark: is full speed against half speed
       obvious? (`CRUISE_SPEED` 0.5 is a guess; try another if not.)
 - [ ] **Repulsed over Afraid** against **Afraid over Repulsed** (over Cruise): drive at the
       box, and knock from the side. If Repulsed is on top, does Afraid ever get to show?
-- [ ] **Aggressive over Repulsed** against the other way: the box right beside the lamp.
-- [ ] **Aggressive over Afraid** against the other way: a knock while it heads for the lamp.
+- [ ] **Aggressive over Repulsed** against the other way: set Val down with
+      the lamp about 15 cm to its left and the box about 25 cm ahead.
+- [ ] **Aggressive over Afraid** against the other way: set Val down with the
+      lamp about 15 cm to its left, let it start, and knock it from the left.
 
 ## 6. One mystery, played as a child would
 

@@ -265,6 +265,22 @@ window.GUIDE.build = {
        { screens: [{ s: 'check', signs: [1, -1, 1], alt: 'Done: a check mark, green, red and green dots' }], text: 'A check, with green, red and green dots: done.' },
        { pencil: 'Val stops in front of the box? Put the lamp off to one side of it: a push straight ahead doesn’t say which way to go round.' }]
     ],
+    // waypoint 8 (the jawless fish): waypoint 7's body; the cards decide each sign, so setup
+    // only asks for nothing and full (no sign screens: W8_Layers' useFixedSigns())
+    'setup-8': [
+      [{ title: 'setup' }, { legend: true },
+       { label: 'The same Val as last time: one Atom, two wheels, three senses. A fourth sense is already inside the Atom: it feels a bump.' },
+       { label: 'Each card brings its own + or −, so there are no signs to choose. First the left DLight:' },
+       { small: true, screens: [{ s: 'moon', signs: [1, 1, 1], wire: 0, alt: 'Dark: the moon, the left dot blinking', press: ['hand', 'long'] },
+                                { s: 'sun', signs: [1, 1, 1], wire: 0, alt: 'Bright: the sun', press: ['lamp', 'long'] }] }],
+      [{ label: 'Then the ToF ahead:' },
+       { small: true, screens: [{ s: 'far', signs: [1, 1, 1], wire: 1, alt: 'Far: a small square, the middle dot blinking', press: ['clear', 'long'] },
+                                { s: 'near', signs: [1, 1, 1], wire: 1, alt: 'Something close: a big square', press: ['box', 'long'] }] },
+       { label: 'Then the right DLight, as the left:' },
+       { small: true, screens: [{ s: 'moon', signs: [1, 1, 1], wire: 2, alt: 'Dark: the moon, the right dot blinking', press: ['hand', 'long'] },
+                                { s: 'sun', signs: [1, 1, 1], wire: 2, alt: 'Bright: the sun', press: ['lamp', 'long'] }] },
+       { screens: [{ s: 'check', signs: [1, 1, 1], alt: 'Done: a check mark and three green dots' }], text: 'A check: done. Val stands still, unsure: it has no layers yet.' }]
+    ],
     // 2b: the DLights stay in Port B (owner, 2026-12-02), so the wires are crossed by
     // swapping the two DLight cables across, each to the other module's Port B
     'v2b-cross': [
@@ -294,6 +310,8 @@ window.GUIDE.build = {
     // waypoint 6: the roundworm's body and the listening cell; shown on the waypoint's build page
     v6: { art: 'v5', title: 'A fading memory', modules: ['setup-6'] },
     // waypoint 7: one Atom, two wheels, three senses; shown on the waypoint's build page
-    v7: { art: 'v5', title: 'A potential field', modules: ['setup-7'] }
+    v7: { art: 'v5', title: 'A potential field', modules: ['setup-7'] },
+    // waypoint 8: the same body, set up without signs; shown on the waypoint's build page
+    v8: { art: 'v5', title: 'Layers', modules: ['setup-8'] }
   }
 };

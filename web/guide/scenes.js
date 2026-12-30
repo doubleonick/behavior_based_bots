@@ -35,8 +35,8 @@
      val-v5      6, the side trail: the cell holds (Vehicle 5) until the lamp switches it off
      val-field   7a: the lamp pulls, the box pushes; the arrows add
      val-two     7b: two lamps pull equally; it ends up between them
-     val-layers  8:  the hidden Val: bump (escape) over box (avoid) over lamp (approach)
-                 over wander
+     val-layers  8:  the hidden Val: a stack of cards, run by the real Val's own rules
+                 (web/brain/w8Layers.js and w8World.js)
    Val's rules mirror firmware/Val_Vehicle (Connection.h, Neuron.h) and Val_Field in
    spirit; numbers were tuned by running the scenes (none are measured on the robot).
    Colours come from the style where the trays' do; habitats are simple shapes in the
@@ -918,41 +918,35 @@
   };
 
   // ---------- 8 · the hidden Val: layers, the top one wins ----------
+  // Unlike the other windows this one has no rules of its own (2026-12-30): the same cards,
+  // deciding the same way, as the real Val (web/brain/w8Layers.js, checked against
+  // W8_Layers.ino), on a floor in millimetres (web/brain/w8World.js), at Val's real speed.
+  // s.stack is the stack it runs, top first; the guide's example unless a page sets one.
+  const PX = 44 / 110;                               // Val is 110 mm long, drawn 44 px
+  const toMm = (p) => [(p[0] - C) / PX, (p[1] - C) / PX].concat(p[2] ? [p[2] / PX] : []);
   S['val-layers'] = {
     trail: true,
     kinds: ['lamp', 'box'],
     sources: () => ({ lamp: [[C - 95, C - 70]], box: [[C + 30, C - 10, 20]] }),
-    init(s) { valAt(s, C + 60, C + 110, -Math.PI / 2 - 0.6); s.escape = 0; s.wander = 0; },
-    step(s, dt) {
-      const fx = Math.cos(s.h), fy = Math.sin(s.h);
-      const ax = s.x + 22 * fx, ay = s.y + 22 * fy;
-      const bumped = atBox(s, ax, ay, 4) || atLamp(s, ax, ay, 12) || !inside(ax, ay, 6);
-      const [nL, nR] = eyes(s, boxesNear(s, 55), 18, 10);
-      const [lL, lR] = eyes(s, lampsLight(s, 70), 16, 10);
-      let pL, pR;
-      if (s.escape > 0 || bumped) {
-        // top: a bump. Back off and turn (it suppresses everything below)
-        // back up for a moment, then turn on the spot
-        if (s.escape <= 0) { s.escape = 1.3; s.spin = rnd() < 0.5 ? 1 : -1; }
-        s.escape -= dt;
-        if (s.escape > 0.7) { pL = -0.5; pR = -0.5; } else { pL = 0.7 * s.spin; pR = -0.7 * s.spin; }
-      } else if (nL + nR > 0.15) {
-        // second: the box seen. Turn away from it
-        pL = 0.5 + 1.6 * nL; pR = 0.5 + 1.6 * nR;
-      } else if (lL + lR > 0.3) {
-        // third: the lamp seen. Crossed +, toward it
-        pL = 0.3 + 0.9 * lR; pR = 0.3 + 0.9 * lL;
-      } else {
-        // bottom: wander
-        s.wander += gauss() * 0.9 * Math.sqrt(dt); s.wander *= Math.exp(-dt);
-        pL = 0.7 + s.wander; pR = 0.7 - s.wander;
-      }
-      s.h += (pL - pR) * 55 / 22 * dt; s.v = 55 * (pL + pR) / 2;
-      const nx = s.x + Math.cos(s.h) * s.v * dt, ny = s.y + Math.sin(s.h) * s.v * dt;
-      if (inside(nx, ny, 8)) { s.x = nx; s.y = ny; }
-      if (Math.abs(s.v) < 1 && s.escape <= 0) { s.still += dt; if (s.still > 2) { s.init(); } } else { s.still = 0; }
+    init(s) {
+      valAt(s, C + 60, C + 110, -Math.PI / 2 - 0.6 + (rnd() - 0.5) * 0.4);
+      // the box starts to matter within about 26 cm: this floor is only 84 cm across
+      s.world = window.W8World.make({ stack: s.stack || [1, 2, 3, 4], radius: (R - 4) / PX,
+        calibration: { clear: 300 }, wobble: 0.12 });
+      const [x, y] = toMm([s.x, s.y]); s.world.place(x, y, s.h);
+      s.down = 0;
     },
-    draw(s, g) { floor(s, g); lamps(s).forEach((p) => lamp(s, g, p, 190)); boxes(s).forEach((b) => box(g, b[0], b[1], 38, 38, s.col.rim)); s.trailDraw(g, 8); drawVal(s, g); }
+    step(s, dt) {
+      const w = s.world;
+      w.lamps = lamps(s).map(toMm); w.boxes = boxes(s).map(toMm);
+      w.step(dt * 1000);
+      s.x = C + w.x * PX; s.y = C + w.y * PX; s.h = w.h; s.v = 115 * PX * (w.left + w.right) / 2;
+      // a hand sets it down again when it has stood still a while, or after half a minute
+      s.still = Math.abs(s.v) < 1.5 || w.touching ? s.still + dt : 0;
+      s.down += dt;
+      if (s.still > 3 || s.down > 30) { s.init(); }
+    },
+    draw(s, g) { floor(s, g); lamps(s).forEach((p) => lamp(s, g, p, 110)); boxes(s).forEach((b) => box(g, b[0], b[1], 2 * b[2], 2 * b[2], s.col.rim)); s.trailDraw(g, 8); drawVal(s, g); }
   };
 
   // ================= the window =================

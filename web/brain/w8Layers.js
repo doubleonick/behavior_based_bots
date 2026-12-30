@@ -1,13 +1,18 @@
 /* w8Layers.js - waypoint 8's layers, the notebook's half: the cards, the mystery number
    turned into its stack, and the rules a stack must keep. The twin of the same parts of
-   firmware/waypoints/W8_Layers/W8_Layers.ino (the card numbers, useMystery()); keep the
-   two in step. tests/w8/run_w8.py checks they give the same 24 stacks.
+   firmware/waypoints/W8_Layers/W8_Layers.ino (the card numbers, useMystery(), and what
+   loop() decides); keep the two in step. tests/w8/run_w8.py checks both give the same
+   stacks and the same wheel speeds.
 
    window.W8Layers (or module.exports, in Node):
      CARDS                   card number -> { word, what }, the sketch's numbers
      AFRAID ... CRUISE       the numbers by name
      stackOf(n)              the mystery's stack, top first, for n = 1..24
      problem(stack)          why a stack can't be run, or '' if it can
+     feel(reading, none, full)      how much a sense feels, 0 to 1 (howMuchFelt())
+     decide(stack, felt, bump)      which card drives, and each wheel's speed (loop()):
+                             felt = { left, ahead, right }, bump = { msAgo, side } or null
+     SETTINGS                the numbers decide() uses, the sketch's names
      line(stack) / mysteryLine(n)   what the notebook sends Val over the cable
      sketchLine(stack) / sketchMysteryLine(n)   the line pasted into the sketch instead */
 (function (root) {
@@ -35,6 +40,46 @@
     return ORDERS[which % 6].slice(0, cards).concat([bottom]);
   }
 
+  // ---- What Val decides: the PROCESS part of the sketch's loop(), step by step ----
+  const SETTINGS = {
+    WANTS_THE_WHEELS_AT: 0.2,
+    BACK_AWAY_MS: 1200, BACK_AWAY_SPEED: 0.5, BACK_AWAY_TURN: 0.2,
+    ANT_CRUISE: 0.25, ANT_FORWARD_GAIN: 0.6,
+    CRUISE_SPEED: 0.5
+  };
+
+  // How much Val feels between the two setup readings (howMuchFelt(), Senses tab)
+  function feel(reading, none, full) {
+    const span = full - none;
+    if (span > -1 && span < 1) { return 0; }
+    return Math.max(0, Math.min(1, (reading - none) / span));
+  }
+
+  function wantsTheWheels(card, felt, bump) {
+    if (card === AFRAID) { return !!bump && bump.msAgo < SETTINGS.BACK_AWAY_MS; }
+    if (card === REPULSED) { return felt.ahead > SETTINGS.WANTS_THE_WHEELS_AT; }
+    if (card === AGGRESSIVE) { return felt.left > SETTINGS.WANTS_THE_WHEELS_AT || felt.right > SETTINGS.WANTS_THE_WHEELS_AT; }
+    return card === EXPLORER || card === CRUISE;
+  }
+
+  // The first card from the top that wants the wheels drives them. Speeds are what the
+  // sketch hands turnWheels(), which then keeps them between -1 and 1.
+  function decide(stack, felt, bump) {
+    let driver = NO_LAYER, left = 0, right = 0;
+    for (const card of stack) {
+      if (card !== NO_LAYER && wantsTheWheels(card, felt, bump)) { driver = card; break; }
+    }
+    if (driver === AFRAID) {
+      left = -SETTINGS.BACK_AWAY_SPEED - SETTINGS.BACK_AWAY_TURN * bump.side;
+      right = -SETTINGS.BACK_AWAY_SPEED + SETTINGS.BACK_AWAY_TURN * bump.side;
+    }
+    if (driver === REPULSED) { left = SETTINGS.ANT_CRUISE - SETTINGS.ANT_FORWARD_GAIN * felt.ahead; right = left; }
+    if (driver === AGGRESSIVE) { left = felt.right; right = felt.left; }
+    if (driver === EXPLORER) { left = 1 - felt.right; right = 1 - felt.left; }
+    if (driver === CRUISE) { left = SETTINGS.CRUISE_SPEED; right = SETTINGS.CRUISE_SPEED; }
+    return { driver, left, right };
+  }
+
   function problem(stack) {
     if (!stack || !stack.length) { return 'no layers'; }
     if (stack.length > 4) { return 'more than four layers'; }
@@ -52,6 +97,6 @@
   const sketchMysteryLine = n => 'const int MYSTERY_NUMBER = ' + n + ';';
 
   const api = { CARDS, NO_LAYER, AFRAID, REPULSED, AGGRESSIVE, EXPLORER, CRUISE, ALWAYS,
-                stackOf, problem, line, mysteryLine, sketchLine, sketchMysteryLine };
+                SETTINGS, stackOf, feel, decide, problem, line, mysteryLine, sketchLine, sketchMysteryLine };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; } else { root.W8Layers = api; }
 })(typeof window !== 'undefined' ? window : this);

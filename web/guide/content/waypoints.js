@@ -534,7 +534,7 @@ window.GUIDE.waypoints = [
   {
     n: 8, place: '[The River Mouth]', runhead: 'Waypoint 8', ethology: true,
     parts: [{
-      k: 'a', who: 'lamprey', valScene: 'val-layers', still: 'creatures/lamprey.svg', val: null, build: 'v8', flow: ['ethogram', 'layers', 'try', 'look'],
+      k: 'a', who: 'lamprey', valScene: 'val-layers', still: 'creatures/lamprey.svg', val: null, build: 'v8', buildAfter: 'ethogram', flow: ['ethogram', 'layers', 'try', 'look'],
       intro: {
         heading: '[The River Mouth]', sub: 'Waypoint 8 · an early jawless fish',
         story: '[The story for this waypoint: where the river meets the sea, the oldest fish. The owner writes it.]',
@@ -563,7 +563,7 @@ window.GUIDE.waypoints = [
         said: '[The grown-up reveals the wiring:]',
         answer: '[The hidden wiring is chosen by a grown-up on Val (firmware: hidden presets, not built).] In this example: Afraid (of a bump) on top, then Repulsed (by the box), then Aggressive (for the lamp), with Explorer at the bottom.'
       },
-      canVal: {},
+      canVal: { toBuild: 'set Val up' },
       trials: {
         text: 'Rebuild your guess on a second Val (or the same one, after), and run both side by side. Predict first: will they match?',
         where: ['matched', 'mostly matched', 'didn’t match'],
