@@ -1810,6 +1810,9 @@ play that follows the more structured Val's Expedition. (The workshop was taken 
 on 2026-12-07, when it was a place at the start of the journey; this is a new role for the
 name.)
 
+**Open question, saved for later (owner, 2026-12-30):** does the Workshop open only when the
+Expedition is finished, or can a child use it earlier, with just the cards met so far?
+
 **Notes from a first conversation (Claude's suggestions, none decided):**
 - By waypoint 8, brains have been combined in three ways, which children may mix up:
   *change* a signal on its way (the supply, cell and memory of waypoints 4 to 6), *blend*
