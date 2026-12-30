@@ -11,7 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
-- **2026-12-30** · Idea (owner): **Val's Workshop**, after the waypoints: take what you've learned and make something new, inspired by a real creature or not. The general idea only; the owner will flesh it out. See *Val's Workshop*.
+- **2026-12-30** · Idea (owner): **Val's Workshop**, where you go after the Expedition, its free play: take what you've learned and make something new, inspired by a real creature or not. The general idea only; the owner will flesh it out. See *Val's Workshop*.
 - **2026-12-28** · **Waypoint 8 ready for the bench**: `tools/w8_bench/` (talks to Val over USB, notices restarts, holds stacks until Val is ready, logs), `docs/w8-bench-test.md` (the laptop session, step by step), `tests/w8/` (mystery numbers agree between sketch and notebook; the bench against the real sketch over a faked cable, a restart on opening included: all pass). Firmware: `ASK`, a ready line, refusals of unknown cards. Shared `web/brain/w8Layers.js`. See *Waypoint 8: decisions so far*.
 - **2026-12-28** · Mock-up: **waypoint 8's testing in the notebook** (`web/mockups/guide/w8_experiment.html`): real or simulated Val, the mystery drawn and sent, guesses built from the cards, a run of at least a minute then Continue, right or not, give up after three; real USB sending in Chrome / Edge. See *Waypoint 8: decisions so far*.
 - **2026-12-28** · Firmware: **`W8_Layers`** (not yet run on Val; host test `w8_layers`): five cards as layers (Afraid of a bump from the Atom's IMU, Repulsed, Aggressive, Explorer, Cruise 0.5); the stack arrives from the notebook over USB (`GUESS` / `MYSTERY` / `STOP`) or written into the sketch; the mystery as a number 1 to 24, mixed so its order can't be read; Val shows only its face. ValBox: `useFixedSigns()`, `showFaceOnly()`. Cruise set at 0.5 (Explorer is full speed in the dark), to check on Val. See *Waypoint 8: decisions so far*.
@@ -1805,8 +1805,10 @@ for the real trial (medium confidence it will be needed with a square box).
 something new with Val, whether inspired by an actual creature or otherwise. The owner will
 flesh it out when it is time; nothing is designed or built.
 
-(The name was used before for a place on the map, removed 2026-12-07: "the workshop is
-wherever you are". This is an activity, not that place.)
+**Where it sits (owner, 2026-12-30):** it is where you go after the Expedition: the free
+play that follows the more structured Val's Expedition. (The workshop was taken off the map
+on 2026-12-07, when it was a place at the start of the journey; this is a new role for the
+name.)
 
 **Notes from a first conversation (Claude's suggestions, none decided):**
 - By waypoint 8, brains have been combined in three ways, which children may mix up:
