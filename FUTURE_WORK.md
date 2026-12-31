@@ -1900,10 +1900,12 @@ Expedition is finished, or can a child use it earlier, with just the cards met s
 ## A carrier for the Val kit (idea, 2026-12-31)
 
 The owner's idea: some kind of carrier for a Val kit, possibly in the style of a leg holster.
-Nothing is designed or decided yet.
+More thoughts to come from the owner; nothing is designed yet.
 
-Questions for when it is time (Claude's, not the owner's):
-- What goes in it: Val built, or in parts; which sensors, wheels, cables and battery; the lamp
-  and the box; the notebook?
-- Worn while exploring, or mainly for storage and travel?
-- Sewn, 3D printed, or a bought pouch with a printed insert?
+- **The Val kit** (what the carrier holds): Val's chassis parts, the electronics, the programming
+  cable, and one or more flashlights.
+- **A larger kit** that the Val kit goes into, with a notebook and possibly a computer.
+- **Made by** 3D printing, possibly with fabric in places.
+
+Still open (Claude's questions): is it worn while exploring, or mainly for storage and travel?
+Does the box (for Repulsed and the ToF) go in one of the kits, or is it found at home?
