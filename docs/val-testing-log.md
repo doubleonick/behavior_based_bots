@@ -29,7 +29,6 @@ section. Whoever changes firmware adds a line here.
 From `FUTURE_WORK.md` and `docs/hardware.md`; older, lower priority while the guide comes first.
 
 - **Bench test, polarising filters (waypoint 7b, the ant, numbered 6b until the swap; pinned 2026-12-26):** a DLight behind polariser film (`Ex7_DLight`, Port A), an LED torch behind another strip; lux with the filters lined up, then one turned a quarter turn. Crossed under a tenth of lined up: the idea works. Then with the room lights on, and over Val's floor (glare). See *Waypoint 6: polarised cues* in `FUTURE_WORK.md`.
-- **`tools/Link_BLE_Test`, `Link_Picture_Test`, `Link_Light_Test`** (2026-12-31): follow `docs/link-test.md`, with the page `tools/link_bench/`. All three build for the ESP32; logic checked by `tests/link/run_link.py`; none run on Val.
 - **Unit_Tester with a Light Unit** in Port A, then Port A empty: G32 green/red (held) with it, grey (floating) without (daily reminder).
 - `SERVO_FACES_INWARD` fix for the v31 frame (the servo-side dot on the mount screen), `docs/hardware.md`.
 - Val_Vehicle: `NEURONS_IN_SETUP` (neurons on the setup screens; host test `vehicle_neuron_setup`); Vehicles 4a / 4b with `Neuron`.
@@ -40,6 +39,8 @@ From `FUTURE_WORK.md` and `docs/hardware.md`; older, lower priority while the gu
 - Units that can't say what they are (Reflective IR, Light Unit, Key) in their settings' ports.
 
 ## Tried on Val
+
+- **2026-12-31, `tools/Link_BLE_Test`, `Link_Picture_Test`, `Link_Light_Test`:** the owner tried all three. Bluetooth preferred; light "OK"; pictures "not great". No times or error counts recorded, nor the extra checks in `docs/link-test.md` (range on battery, joining again after switching off).
 
 | sketch | date | what happened | follow-up |
 |---|---|---|---|

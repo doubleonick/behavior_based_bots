@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-31** · **Bluetooth chosen** for getting waypoint 8's cards into Val, after the owner tried all three ways on the real Val. See *Waypoint 8: decisions so far*.
 - **2026-12-31** · **Three ways to give Val a number**, to compare on the bench: Bluetooth, copying a picture of dots, light from the screen (`firmware/tools/Link_*_Test`, `tools/link_bench/`, `docs/link-test.md`). Bluetooth fits beside W8 (52% of the program space). See *Waypoint 8: decisions so far*.
 - **2026-12-30** · Mock-up: **waypoint 8 as two rounds** (`web/mockups/guide/w8_two_rounds.html`): the ethology exercise on the fish, then the same on a mystery Val, then both sets of cards side by side; red herrings; for the owner to try. The guide's W8 pages are the old design and wait for this. See *Waypoint 8: decisions so far*.
 - **2026-12-30** · **Digital Val runs waypoint 8's real cards** (`decide()` in `web/brain/w8Layers.js`, checked against the sketch at 9,216 moments; its floor `web/brain/w8World.js`), in the guide's window and in a study of all 24 mysteries: every pair can be told apart in simulation, with the right tests. Found: the ToF's "nothing near" as set up now stops a Repulsed Val about 1.2 m from the box. Waypoint 8's build page added. See *Waypoint 8: decisions so far*.
@@ -1825,6 +1826,10 @@ for the real trial (medium confidence it will be needed with a square box).
     noted: the notebook loading the program onto Val itself (USB, once, from the browser); Val
     holding both the mystery and the guess, a press swapping them. In the mock-up "join" is
     pretended, which confused: the real page must only say joined once Val answers.
+  - 2026-12-31, tried on Val, the owner: "I prefer NimBLE most. Light was OK. I got used to the
+    Pictures, but they're not great." So **Bluetooth (NimBLE)** is the way; light and pictures
+    are set aside (the sketches stay as tools). W8's cable code is to be replaced by Bluetooth
+    when the cards are settled, so the firmware changes once.
   - 2026-12-30, the owner, after walking through the guide's W8 pages: they are "a confusing
     and awkward combination of old and new design" (setup screens with no program named or
     reason given; ranking exactly the right cards; a Try it that repeats the testing; a Look
