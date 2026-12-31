@@ -28,9 +28,10 @@ body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand)
 .m8 .logbox{max-height:250px;overflow:auto}
 .m8 .stack{list-style:none;margin:6px 0;padding:0} .m8 .stack li{display:flex;gap:8px;align-items:center;min-height:43px;border:2px dashed #9a8e7e;border-radius:8px;margin:4px 0;padding:2px 8px;background:rgba(255,255,255,.4)}
 .m8 .stack li.full{border-style:solid;border-color:var(--ink);background:#fffdf6} .m8 .stack .n{font:.78rem var(--read);color:var(--pencil);width:4.4em}
-.m8 .stack .x{margin-left:auto;font-size:.85rem;padding:0 8px}
+.m8 .stack .x{margin-left:auto;white-space:nowrap;font-size:.85rem;padding:0 8px}
 .m8 .hand{display:flex;flex-wrap:wrap;gap:6px} .m8 .card{font:inherit;text-align:left;line-height:1.15;border:2px solid var(--ink);border-radius:8px;background:#fffdf6;padding:5px 10px;color:var(--ink);cursor:pointer}
 .m8 .card small{display:block;font:.76rem var(--read);color:var(--pencil)} .m8 .card:disabled{opacity:.3;cursor:default}
+.m8 .cf{line-height:1.2} .m8 .cf small{font:.8rem var(--read);color:var(--pencil);margin-right:12px} .m8 .cf b{margin-right:12px} .m8 .cf i,.m8 .card i{font-style:normal;font-weight:700;color:var(--ink)}
 .m8 .bar{height:9px;border-radius:5px;background:#d8ccb6;overflow:hidden;margin:6px 0} .m8 .bar i{display:block;height:100%;width:0;background:var(--pen)}
 .m8 .ok{color:var(--right);font-weight:700} .m8 .no{color:var(--wrong);font-weight:700}
 .m8 .pick2{display:grid;grid-template-columns:1fr 1fr;gap:10px} .m8 .pick2 label{border:2px solid var(--ink);border-radius:9px;background:#fffdf6;padding:9px;cursor:pointer}
@@ -54,14 +55,17 @@ body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand)
 
   // ======== THE CARDS (a proposal: not in the firmware or the guide yet) ========
   // Val: 1 to 5 are W8_Layers' numbers (1 renamed); 6 and 7 are new, from waypoints 2 and 3
+  // each: its name, WHAT to do, the sense it uses, and WHY (what must be felt)
   const VAL_CARDS = {
-    1: ['Startled', 'by a bump: backs away', 'bump'], 2: ['Repulsed', 'by the box: slows, backs off', 'box'],
-    3: ['Aggressive', 'toward the lamp, faster and faster', 'lamp'], 6: ['Afraid', 'of the lamp: speeds off, away', 'lamp'], 7: ['In love', 'with the lamp: slows, and stays', 'lamp'],
-    4: ['Explorer', 'full speed; turns away from light', 'always'], 5: ['Cruise', 'straight on, half speed', 'always'] };
+    1: ['Startled', 'back away', 'bump', 'something bumps me'], 2: ['Repulsed', 'slow down, back off', 'box', 'the box is near'],
+    3: ['Aggressive', 'charge at it, faster and faster', 'lamp', 'I see the lamp'], 6: ['Afraid', 'speed off, away from it', 'lamp', 'I see the lamp'], 7: ['In love', 'slow down, and stay by it', 'lamp', 'I see the lamp'],
+    4: ['Explorer', 'go full speed, turn away from light', 'always', 'always'], 5: ['Cruise', 'go straight on, half speed', 'always', 'always'] };
   const FISH_CARDS = {
-    s: ['Startled', 'by a shadow: darts away', 'shadow'], t: ['Startled', 'by a touch: darts away', 'touch'],
-    l: ['In love', 'with food: slows, and stays', 'food'], a: ['Aggressive', 'toward food: rushes at it, and past', 'food'], f: ['Afraid', 'of food: turns and hurries off', 'food'],
-    c: ['Cruise', 'swims straight on', 'always'], r: ['Restless', 'keeps turning about', 'always'] };
+    s: ['Startled', 'dart away', 'shadow', 'a shadow passes over me'], t: ['Startled', 'dart away', 'touch', 'something touches me'],
+    l: ['In love', 'slow down, and stay by it', 'food', 'there is food'], a: ['Aggressive', 'rush at it, and past', 'food', 'there is food'], f: ['Afraid', 'turn, and hurry off', 'food', 'there is food'],
+    c: ['Cruise', 'swim straight on', 'always', 'always'], r: ['Restless', 'keep turning about', 'always', 'always'] };
+  let ASK = 'WHY';                                     // or WHEN: a switch in the owner's notes, to compare
+  const face = (c) => `<b>${c[0]}</b><small><i>${ASK}</i> ${c[3]}</small><small><i>WHAT</i> ${c[1]}</small>`;
   // the rules for a draw, and for a guess: one card for each sense, one always-on card, at the bottom
   function draw(level) {
     const pick = (a) => a[Math.floor(rnd() * a.length)], shuffle = (a) => a.map((x) => [rnd(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
@@ -70,9 +74,9 @@ body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand)
   function problem(g, CARDS) {
     if (g.some((c) => !c)) { return ' '; }
     const senses = g.map((c) => CARDS[c][2]), low = g.length - 1;
-    if (senses[low] !== 'always') { return 'The bottom layer drives when nothing else does. Which card is always on?'; }
-    if (senses.slice(0, low).includes('always')) { return 'That card is always on, so nothing under it would ever get a turn. It can only go at the bottom.'; }
-    if (new Set(senses).size !== senses.length) { return 'Two cards here wait for the same thing, so the lower one would never get a turn. Keep one.'; }
+    if (senses[low] !== 'always') { return `The bottom card is for when nothing above it fits. Which cards have ${ASK}: always?`; }
+    if (senses.slice(0, low).includes('always')) { return 'A card that says “always” wins every time, so nothing under it would ever get a turn. It can only go at the bottom.'; }
+    if (new Set(senses).size !== senses.length) { return `Two cards here have the same ${ASK}, so the lower one would never get a turn. Keep one.`; }
     return '';
   }
   // digital Val with the two proposed cards added, here only
@@ -205,7 +209,7 @@ body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand)
   };
   const ACTS = {
     fish: [['shadow', 'pass a shadow over'], ['food', 'drop some food'], ['touch', 'touch its tail'], ['both', 'food, then a shadow']],
-    val: [['lamp', 'lamp on / away'], ['box', 'box in / away'], ['knockL', 'knock its left side'], ['knockR', 'knock its right side'], ['down', 'set Val down again']]
+    val: [['lamp', 'place / remove lamp'], ['box', 'place / remove box'], ['knockL', 'knock Val on the left'], ['knockR', 'knock Val on the right'], ['down', 'reset Val']]
   };
   const real = () => M.val.which === 'real';
   const PAGES = [['fish-watch', 'watch'], ['fish-test', 'test'], ['fish-guess', 'guess and run'], ['val-meet', 'meet it'], ['val-ready', 'get it ready'], ['val-test', 'watch and test'], ['val-guess', 'guess and run'], ['look', 'look inside both']];
@@ -219,14 +223,14 @@ body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand)
   const note = (k, what) => { const l = M[k].log; if (l.length && !l[l.length - 1][1] && l[l.length - 1][0] === what) { return; } l.push([what, '']); };
 
   const OWNER = {
-    'fish-watch': ['The explorer writes their own names for what the fish does; no list is given. (Today’s guide gives four acts to tally.)', 'The window is calm here: some food, then a heron, now and then. The explorer does things to the fish on the next page.'],
+    'fish-watch': ['Your text, with two small edits (the parentheses; a line saying what a stimulus is). “Watch, and write what it does” moved to the right page.', 'The explorer writes their own names for what the fish does; no list is given. (Today’s guide gives four acts to tally.)', 'The window is calm here: some food, then a heron, now and then. The explorer does things to the fish on the next page.'],
     'fish-test': ['Each test adds a line to the notes by itself; the explorer writes only what the fish did.', 'How many tests before going on? Here: two lines written.'],
-    'fish-guess': ['The fish round teaches the game: cards in layers, some that don’t belong, the guess run beside the real thing.', 'Always the same fish and the same answer (Startled by a shadow, In love with food, Cruise). A run is 20 s, as this is practice.', 'Words: “matches” for the fish. Nobody can open the fish to say “right”.'],
-    'val-meet': ['Easy / hard says how many layers. Should hard hide the number (“three or four”), as an ethologist wouldn’t know?', 'The mystery is drawn from 64 stacks: one card for each sense, any order, one always-on card at the bottom.'],
-    'val-ready': ['Only for the real Val; simulated Val skips this page.', 'Each screen says what Val is learning. The buttons here only pretend to connect.'],
-    'val-test': ['The same page as the fish’s. With the real Val, the explorer writes both columns.', 'Drag the lamp, the box or Val. “Set Val down again” puts it back where it was last set.'],
+    'fish-guess': ['Your text. Every card now shows its own WHY and WHAT, so the words match what is on the card.', '<b>Your choice:</b> <button id="ask">swap WHY and WHEN</button> everywhere, to compare. “When there is food, slow down” reads more like a test than “why.”', 'Always the same fish and the same answer (Startled by a shadow, In love with food, Cruise). A run is 20 s, as this is practice.', 'Words: “matches” for the fish. Nobody can open the fish to say “right”.'],
+    'val-meet': ['Easy / hard says how many layers, as you decided.', 'The mystery is drawn from 64 stacks: one card for each sense, any order, one always-on card at the bottom.'],
+    'val-ready': ['Only for the real Val; simulated Val skips this page.', 'The real page says “joined” only once Val answers, and otherwise says what to try. Here the button pretends.'],
+    'val-test': ['The same page as the fish’s. With the real Val, the explorer writes both columns.', 'Drag the lamp, the box or Val. “Reset Val” puts it back where it was last set.'],
     'val-guess': ['A run is at least a minute (6 times faster here). Three guesses before giving up, as you decided.', 'With simulated Val both run side by side. With one real Val they take turns: “run the mystery again” sends it back.', 'Red herrings: 7 cards, of which 3 or 4 are inside.'],
-    'look': ['Both sets of cards, labelled, side by side.', 'The honest difference: Val’s cards are what is inside; the fish’s are only the cards that fit.']
+    'look': ['Both sets of cards, labeled, side by side.', 'The honest difference: Val’s cards are what is inside; the fish’s are only the cards that fit.']
   };
 
   // ======== THE PAGES ========
@@ -236,41 +240,42 @@ body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand)
     $('where').innerHTML = `<span><b>1 · The fish</b>${nav(0, 3)}</span><span><b>2 · The mystery Val</b>${nav(3, 7)}</span><span>${nav(7)}</span>`;
     const kick = (t) => `<div class="kick">Waypoint 8 · ${t}</div>`;
     if (page === 'fish-watch') {
-      P[0] = `${kick('the fish')}<h1>Watch</h1><p>An early kind of fish, with no jaws. It does several things. Sometimes two of them would pull it different ways at once, and only one can win.</p>
-        <p class="pen">You can’t see inside it. So watch, and write what it <b>does</b>, not what it feels.</p><div class="wins">${figure('w0', 'the jawless fish')}</div>`;
-      P[1] = `<h2>Things I saw it do</h2>${[0, 1, 2, 3].map((i) => `<p><input class="line" data-seen="${i}" value="${esc((M.fish.seen || [])[i] || '')}" placeholder="${i ? '' : 'such as: swims along the bottom'}" aria-label="Something it did"></p>`).join('')}
-        <p class="pencil">Watching shows you what it does. To find out <i>when</i>, and what beats what, you have to try things.</p>${btn('fish-test', 'next: test the fish')}`;
+      P[0] = `${kick('the fish')}<h1>Watch</h1><p>A jawless fish. It behaves differently under different conditions. How does it choose how to act “now”?</p>
+        <p>A <u>hierarchy</u> ranks actions from high to low. The <u>stimulus</u> that feels most urgent (the one found first in the ranking) “wins,” and the action that goes with it is selected.</p>
+        <p class="pencil">Stimulus: something the fish can sense, such as a shadow, a touch, or food.</p><div class="wins">${figure('w0', 'the jawless fish')}</div>`;
+      P[1] = `<h2>Things I saw it do</h2><p class="pen">Watch the fish, and write what it <b>does</b>. Not sure what you saw? Write that down too.</p>${[0, 1, 2, 3].map((i) => `<p><input class="line" data-seen="${i}" value="${esc((M.fish.seen || [])[i] || '')}" placeholder="${i ? '' : 'such as: swims along the bottom'}" aria-label="Something it did"></p>`).join('')}
+        <p class="pencil">Watching shows you some of its actions. To find out how they are ranked, you have to try things.</p>${btn('fish-test', 'next: test the fish')}`;
     }
     if (page === 'fish-test' || page === 'val-test') {
       const k = page.split('-')[0], r = k === 'val' && real(), enough = M[k].log.filter((x) => x[1].trim()).length >= 2;
       P[0] = `${kick(k === 'fish' ? 'the fish' : 'the mystery Val')}<h1>${k === 'fish' ? 'Test the fish' : 'Watch and test the mystery Val'}</h1>
-        <p>${k === 'fish' ? 'Change one thing, and see what the fish does. Then change two at once: which wins?' : 'Just as you did with the fish: change one thing, then two at once. Which wins?'}</p>
+        <p>${k === 'fish' ? 'Try one stimulus, and see what the fish does. Then try two at once: which one wins?' : 'Just as you did with the fish: try one stimulus, then two at once. Which one wins?'}</p>
         ${r ? `<p class="done">The mystery is running on your Val now.</p><p>Put it down by the lamp, or facing the box. Knock it gently on one side. Set it down where it feels <b>two things at once</b>.</p><p><button class="b" data-add="1">I tried something: add a line</button></p>`
             : `<div class="wins">${figure('w0', M[k].name)}</div>${acts(k)}${k === 'val' ? '<p class="pencil">Drag the lamp, the box or Val.</p>' : ''}`}`;
-      P[1] = `<h2>My tests</h2>${log(k)}<p class="pencil">${k === 'fish' ? 'You’ll use these notes to work out what is inside.' : 'No need to know what you’re looking for yet. Surprises are the best notes.'}</p>
-        ${btn(k + '-guess', 'next: what’s inside it?', !enough)}<p class="pencil" id="more">${enough ? '' : 'First, write what happened in two tests.'}</p>`;
+      P[1] = `<h2>My tests</h2>${log(k)}<p class="pencil">${k === 'fish' ? 'You’ll use these notes to work out the fish’s hierarchy.' : 'No need to know what you’re looking for yet. Surprises are the best notes.'}</p>
+        ${btn(k + '-guess', k === 'fish' ? 'Guess the Fish’s Hierarchy' : 'Guess Val’s Hierarchy', !enough)}<p class="pencil" id="more">${enough ? '' : 'First, write what happened in two tests.'}</p>`;
     }
     if (page === 'fish-guess' || page === 'val-guess') { guessPage(page.split('-')[0], P, kick); }
     if (page === 'val-meet') {
-      P[0] = `${kick('the mystery Val')}<h1>Now a Val you can’t see inside</h1><p>This Val has cards in layers too. The notebook picks them in secret: which cards, and which is on top. Nobody knows, not even your grown-up.</p><p class="pen">Do what you did with the fish: watch it, test it, guess, and run your guess.</p>`;
-      P[1] = `<h2>Which Val?</h2><div class="pick2"><label><input type="radio" name="which" value="sim" ${real() ? '' : 'checked'}> simulated Val<small>here in the notebook</small></label><label><input type="radio" name="which" value="real" ${real() ? 'checked' : ''}> the real Val<small>on your floor, joined to the computer by its cable</small></label></div>
+      P[0] = `${kick('the mystery Val')}<h1>Now a Val you can’t see inside</h1><p>This Val has cards in layers too. The notebook picks them in secret: which cards, and what order. No one knows the mystery, not even your fellow explorer.</p><p class="pen">Do what you did with the fish: watch it, test it, guess its hierarchy, and run your guess.</p>`;
+      P[1] = `<h2>Which Val?</h2><div class="pick2"><label><input type="radio" name="which" value="sim" ${real() ? '' : 'checked'}> simulated Val<small>here in the notebook</small></label><label><input type="radio" name="which" value="real" ${real() ? 'checked' : ''}> the real Val<small>on your floor, joined to the computer by Bluetooth</small></label></div>
         <h2>How hard?</h2><div class="pick2"><label><input type="radio" name="level" value="easy" ${M.val.level === 'easy' ? 'checked' : ''}> easy<small>three layers</small></label><label><input type="radio" name="level" value="hard" ${M.val.level === 'hard' ? 'checked' : ''}> hard<small>four layers</small></label></div>
-        <p class="foot"><button class="b go" id="deal">Pick the secret cards →</button></p>`;
+        <p class="foot"><button class="b go" id="deal">Experiment with Mystery Val →</button></p>`;
     }
     if (page === 'val-ready') {
       P[0] = `${kick('the mystery Val')}<h1>Get the real Val ready</h1><p>The same Val as at waypoint 7, with a new program.</p>
-        <h2>1 · Give it the new program <span class="pencil">(a grown-up’s job, once)</span></h2><p>In the Arduino IDE, open <b>W8_Layers</b> and press Upload. Then close the Serial Monitor.</p>
+        <h2>1 · Give it the new program <span class="pencil">(once)</span></h2><p>Plug Val into the computer. In the Arduino IDE, open <b>W8_Layers</b> and press Upload. It is in the project folder: <b>firmware</b>, then <b>waypoints</b>, then <b>W8_Layers</b>. Then you can unplug Val.</p>
         <h2>2 · Teach it your room</h2><p>Val can’t know how bright your lamp is, or how far “far” is. So you show it. For each of its three sensors: first nothing, then lots. A long press after each.</p>
-        <h2>3 · Join it to the notebook</h2><p><button class="b" id="join">${M.val.ready ? 'joined ✓' : 'Connect to Val'}</button></p>
-        ${M.val.ready ? `<p class="done"><b>Val is ready.</b> The secret cards are inside it.</p>${btn('val-test', 'next: watch and test it')}` : '<p class="pencil">When Val answers, the way on appears here.</p>'}`;
+        <h2>3 · Join it to the notebook</h2><p>Val shows two blue figures: its name. Pick the same name in the list.</p><p><button class="b" id="join">${M.val.ready ? 'joined ✓ (pretend)' : 'Find my Val (pretend)'}</button></p>
+        ${M.val.ready ? `<p class="done"><b>Val is ready.</b> The mystery is inside it.</p>${btn('val-test', 'next: watch and test it')}` : '<p class="pencil">When Val answers, the way on appears here.</p>'}`;
       P[1] = `<h2>What each screen is asking for</h2><div class="setup">${[['left light sensor', 'moon', 'cover it with your hand: “this is dark”', 'sun', 'hold the lamp close: “this is bright”', 0], ['distance sensor, in front', 'far', '“this is far” [how: decided after the bench test]', 'near', 'hold the box close: “this is near”', 1], ['right light sensor', 'moon', 'cover it: “this is dark”', 'sun', 'the lamp close: “this is bright”', 2]].map(([n, a, at, b, bt, w]) =>
-        `<div class="two"><canvas data-led="${a}" data-w="${w}"></canvas><canvas data-led="${b}" data-w="${w}"></canvas></div><div><b>${n}</b><br><span class="pencil">${at}<br>${bt}</span></div>`).join('')}</div><p class="pencil">The blinking dot in the top row says which sensor. Afterwards Val stands still, looking unsure, until it gets its cards.</p>`;
+        `<div class="two"><canvas data-led="${a}" data-w="${w}"></canvas><canvas data-led="${b}" data-w="${w}"></canvas></div><div><b>${n}</b><br><span class="pencil">${at}<br>${bt}</span></div>`).join('')}</div><p class="pencil">The blinking dot in the top row says which sensor. Afterward Val stands still, looking unsure, until it gets its cards.</p>`;
     }
     if (page === 'look') {
       const V = M.val, open = V.secret && (V.solved || V.gaveUp), fishOpen = M.fish.solved || M.fish.gaveUp;
-      const list = (s, CARDS) => `<ol class="stack">${s.map((c, i) => `<li class="full"><span class="n">${i === 0 ? 'top' : i === s.length - 1 ? 'bottom' : 'layer ' + (i + 1)}</span><span><b>${CARDS[c][0]}</b> ${CARDS[c][1]}</span></li>`).join('')}</ol>`;
+      const list = (s, CARDS) => `<ol class="stack">${s.map((c, i) => `<li class="full"><span class="n">${i === 0 ? 'top' : i === s.length - 1 ? 'bottom' : 'layer ' + (i + 1)}</span><span class="cf">${face(CARDS[c])}</span></li>`).join('')}</ol>`;
       P[0] = `${kick('look inside')}<h1>The fish’s cards</h1><p class="pencil">the cards that <b>fit</b> what it does</p>${fishOpen ? list(M.fish.secret, FISH_CARDS) : '<p>Finish guessing about the fish first.</p>'}<p>A real fish has nerve cells inside, not cards. These cards fit every test you did. Another set might fit too, until a new test tells them apart.</p>`;
-      P[1] = `<div class="kick">&nbsp;</div><h1>This Val’s cards</h1><p class="pencil">the cards that <b>are</b> inside it</p>${open ? list(V.secret, VAL_CARDS) : '<p>Finish guessing about the mystery Val first.</p>'}<p>In both, the top card that is set off drives, and the others wait. From outside, that looks like choosing.</p><p class="pen">What is the same about them? What can you know about Val that you can’t know about the fish?</p><input class="line" aria-label="Your answer"><p class="foot"><button class="b go" data-to="val-meet" data-new="1">Try another mystery Val</button> <span class="pencil">or on to the Field Entry</span></p>`;
+      P[1] = `<div class="kick">&nbsp;</div><h1>This Val’s cards</h1><p class="pencil">the cards that <b>are</b> inside it</p>${open ? list(V.secret, VAL_CARDS) : '<p>Finish guessing about the mystery Val first.</p>'}<p>Both check their cards from top to bottom, and the first one that fits wins. From outside, that looks like choosing.</p><p class="pen">What is the same about them? What can you know about Val that you can’t know about the fish?</p><input class="line" aria-label="Your answer"><p class="foot"><button class="b go" data-to="val-meet" data-new="1">Try another mystery Val</button> <span class="pencil">or on to the Field Entry</span></p>`;
     }
     $('pages').innerHTML = `<section class="pg">${P[0]}</section><section class="pg">${P[1]}</section>`;
     $('owner').innerHTML = `<b>For you, not the explorer:</b><ul>${OWNER[page].map((x) => `<li>${x}</li>`).join('')}</ul>`;
@@ -279,10 +284,12 @@ body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand)
 
   function guessPage(k, P, kick) {
     const G = M[k], n = G.guess.length, bad = problem(G.guess, G.CARDS), last = G.guesses[G.guesses.length - 1], r = k === 'val' && real();
-    const rows = G.guess.map((c, i) => `<li class="${c ? 'full' : ''}"><span class="n">${i === 0 ? 'top' : i === n - 1 ? 'bottom' : 'layer ' + (i + 1)}</span>${c ? `<span><b>${G.CARDS[c][0]}</b> ${G.CARDS[c][1]}</span><button class="b x" data-out="${i}" ${G.running ? 'disabled' : ''}>take out</button>` : '<span class="pencil">empty</span>'}</li>`).join('');
-    const hand = `<div class="hand">${Object.keys(G.CARDS).map((c) => `<button class="card" data-card="${c}" ${G.guess.some((x) => String(x) === c) || G.running ? 'disabled' : ''}><b>${G.CARDS[c][0]}</b><small>${G.CARDS[c][1]}</small></button>`).join('')}</div>`;
+    const rows = G.guess.map((c, i) => `<li class="${c ? 'full' : ''}"><span class="n">${i === 0 ? 'top' : i === n - 1 ? 'bottom' : 'layer ' + (i + 1)}</span>${c ? `<span class="cf">${face(G.CARDS[c])}</span><button class="b x" data-out="${i}" ${G.running ? 'disabled' : ''}>take out</button>` : '<span class="pencil">empty</span>'}</li>`).join('');
+    const hand = `<div class="hand">${Object.keys(G.CARDS).map((c) => `<button class="card" data-card="${c}" ${G.guess.some((x) => String(x) === c) || G.running ? 'disabled' : ''}>${face(G.CARDS[c])}</button>`).join('')}</div>`;
     P[0] = `${kick(k === 'fish' ? 'the fish' : 'the mystery Val')}<h1>What’s inside ${k === 'fish' ? 'the fish' : 'this Val'}?</h1>
-      <p>${k === 'fish' ? 'Picture cards inside it, in layers. The top card that is set off drives, and the ones below wait. ' : ''}<b>Some of these cards are inside, and some are not.</b> Put one in each layer.</p><ol class="stack">${rows}</ol>${bad.trim() ? `<p class="no">${bad}</p>` : ''}${hand}
+      ${k === 'fish' ? `<p>Picture the behavior hierarchy like a stack of cards in the fish’s brain. Each card says <b>WHAT</b> to do, and <b>${ASK}</b> to take that action.</p>
+        <p>The fish feels things about its world. It checks what it feels against its cards, from top to bottom. When one of the feelings is the answer to “<b>${ASK}</b> should I act on this card?”, the fish does <b>WHAT</b> the card says.</p>` : '<p>Val’s hierarchy is a stack of cards too, checked from top to bottom.</p>'}
+      <p>Below is a set of cards. ${k === 'fish' ? 'The fish' : 'Val'} is using <b>some</b> of them. Build a stack using the ones you think ${k === 'fish' ? 'the fish' : 'Val'} is using. The stack is the hierarchy.</p><ol class="stack">${rows}</ol>${bad.trim() ? `<p class="no">${bad}</p>` : ''}${hand}
       <details><summary class="pencil">my test notes</summary>${log(k)}</details><p><button class="b" data-to="${k}-test">Go back and test some more</button></p>`;
     const history = G.guesses.length ? `<h2>My guesses</h2><table>${G.guesses.map((g, i) => `<tr><td>${i + 1}</td><td>${g.stack.map((c) => G.CARDS[c][0] + (k === 'fish' && 'st'.includes(c) ? (c === 's' ? ' (shadow)' : ' (touch)') : '')).join(' · ')}</td><td class="${g.ok ? 'ok' : 'no'}">${g.ok ? (k === 'fish' ? 'matches' : 'right') : 'not yet'}</td></tr>`).join('')}</table>` : '';
     if (G.running) {
@@ -291,14 +298,15 @@ body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand)
         <div class="bar"><i id="bar"></i></div><p><span class="pencil" id="wait"></span> <button class="b go" id="cont" disabled>I’ve seen enough: ${k === 'fish' ? 'does it match?' : 'was I right?'}</button></p>`;
     } else if (last && G.fresh) {
       P[1] = `<h2>${last.ok ? `<span class="ok">${k === 'fish' ? 'It matches!' : 'Right!'}</span>` : `<span class="no">Not yet.</span>`}</h2>
-        <p>${last.ok ? (k === 'fish' ? 'Your model fish does what the fish does, every time.' : 'Those are the cards, in that order.') + ' Which test convinced you?' : 'Something is different: a card, or the order. Which test would show it? Try one where two cards are set off at once.'}</p>
-        ${last.ok ? btn(k === 'fish' ? 'val-meet' : 'look', k === 'fish' ? 'next: a Val you can’t see inside' : 'next: look inside both') : G.guesses.length >= 3 ? `<p><button class="b" id="up">I give up: show me</button></p>` : `<p class="pencil">After three guesses you may give up. ${3 - G.guesses.length} to go.</p>`}${history}`;
+        <p>${last.ok ? (k === 'fish' ? 'Your model fish does what the fish does, every time.' : 'Those are the cards, in that order.') + ' Which test convinced you?' : 'Something is different: a card, or the order. Which test would show it? Try one with two stimuli at once.'}</p>
+        ${last.ok ? btn(k === 'fish' ? 'val-meet' : 'look', k === 'fish' ? 'next: meet Mystery Val' : 'next: look inside both') : G.guesses.length >= 3 ? `<p><button class="b" id="up">I give up: show me</button></p>` : `<p class="pencil">After three guesses you may give up. ${3 - G.guesses.length} to go.</p>`}${history}`;
     } else {
-      P[1] = `<h2>Then run it</h2><p>${k === 'fish' ? 'The notebook makes a model fish with your cards, and swims it beside the real one.' : r ? 'The notebook sends your cards to Val down the cable. You do your tests again and compare.' : 'A second Val runs your cards beside the mystery one.'}</p><p><button class="b go" id="run" ${bad ? 'disabled' : ''}>Run this guess →</button></p>${history}`;
+      P[1] = `<h2>Then run it</h2><p>${k === 'fish' ? 'The notebook makes a model fish with your cards, and swims it beside the real one.' : r ? 'The notebook sends your cards to Val by Bluetooth. You do your tests again and compare.' : 'A second Val runs your cards beside the mystery one.'}</p><p><button class="b go" id="run" ${bad ? 'disabled' : ''}>Run this guess →</button></p>${history}`;
     }
   }
 
   function wire() {
+    if ($('ask')) { $('ask').onclick = () => { ASK = ASK === 'WHY' ? 'WHEN' : 'WHY'; const y = scrollY; show(); scrollTo(0, y); }; }
     const k = page.split('-')[0], G = M[k], all = (q, f) => document.querySelectorAll('.m8 ' + q).forEach(f);
     all('[data-to]', (b) => { b.onclick = () => { if (M[k]) { M[k].running = false; M[k].fresh = false; } if (b.dataset.new) { M.val.secret = null; M.val.ready = false; M.val.solved = M.val.gaveUp = false; } go(b.dataset.to); }; });
     all('[data-seen]', (i) => { i.oninput = () => { (M.fish.seen = M.fish.seen || [])[i.dataset.seen] = i.value; }; });
@@ -309,7 +317,7 @@ body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand)
     const cvs = ['w0', 'w1'].map($).filter(Boolean);
     if (cvs.length) { const S = run(k, cvs.length > 1 ? [G.secret, G.guess.slice()] : [G.secret], cvs, noted);
       if (page === 'fish-watch') { const again = () => { if (live !== S) { return; } S.act(S.n = S.n === 'food' ? 'shadow' : 'food'); setTimeout(again, 11000); }; setTimeout(again, 3000); }
-      all('[data-act]', (b) => { b.onclick = () => { S.act(b.dataset.act); const a = b.dataset.act; noted(a === 'lamp' ? (S.lamp() ? 'put the lamp in' : 'took the lamp away') : a === 'box' ? (S.box() ? 'put the box in' : 'took the box away') : b.textContent); }; }); }
+      all('[data-act]', (b) => { b.onclick = () => { S.act(b.dataset.act); const a = b.dataset.act; noted(a === 'lamp' ? (S.lamp() ? 'placed the lamp' : 'removed the lamp') : a === 'box' ? (S.box() ? 'placed the box' : 'removed the box') : b.textContent); }; }); }
     all('[data-card]', (b) => { b.onclick = () => { const i = G.guess.indexOf(0); if (i >= 0) { G.guess[i] = k === 'val' ? +b.dataset.card : b.dataset.card; G.fresh = false; show(); } }; });
     all('[data-out]', (b) => { b.onclick = () => { G.guess[+b.dataset.out] = 0; G.fresh = false; show(); }; });
     all('[name=which]', (i) => { i.onchange = () => { M.val.which = i.value; }; }); all('[name=level]', (i) => { i.onchange = () => { M.val.level = i.value; }; });

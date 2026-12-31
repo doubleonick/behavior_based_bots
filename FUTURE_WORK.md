@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-31** · Waypoint 8 mock-up rewritten with the owner's words: a **hierarchy** of cards, each with a WHY and a WHAT. See *Waypoint 8: decisions so far*.
 - **2026-12-31** · **Bluetooth chosen** for getting waypoint 8's cards into Val, after the owner tried all three ways on the real Val. See *Waypoint 8: decisions so far*.
 - **2026-12-31** · **Three ways to give Val a number**, to compare on the bench: Bluetooth, copying a picture of dots, light from the screen (`firmware/tools/Link_*_Test`, `tools/link_bench/`, `docs/link-test.md`). Bluetooth fits beside W8 (52% of the program space). See *Waypoint 8: decisions so far*.
 - **2026-12-30** · Mock-up: **waypoint 8 as two rounds** (`web/mockups/guide/w8_two_rounds.html`): the ethology exercise on the fish, then the same on a mystery Val, then both sets of cards side by side; red herrings; for the owner to try. The guide's W8 pages are the old design and wait for this. See *Waypoint 8: decisions so far*.
@@ -1830,6 +1831,13 @@ for the real trial (medium confidence it will be needed with a square box).
     Pictures, but they're not great." So **Bluetooth (NimBLE)** is the way; light and pictures
     are set aside (the sketches stay as tools). W8's cable code is to be replaced by Bluetooth
     when the cards are settled, so the firmware changes once.
+  - 2026-12-31, the owner's notes on the two-round mock-up. **Decided:** the order of pages; the
+    number of layers is shown ("for intended age, probably fine"); notes reviewed while guessing,
+    going back to test more, and side by side are good; the page order ends with both insides;
+    the page says where W8_Layers is; no "grown-up's job". The words: a jawless fish chooses by a
+    **hierarchy**; the stimulus found first in the ranking wins; a stack of cards, each saying
+    WHAT to do and WHY; buttons "Experiment with Mystery Val" and "Guess Val's Hierarchy".
+    **Open:** WHY or WHEN on the cards (a switch in the mock-up shows both).
   - 2026-12-30, the owner, after walking through the guide's W8 pages: they are "a confusing
     and awkward combination of old and new design" (setup screens with no program named or
     reason given; ranking exactly the right cards; a Try it that repeats the testing; a Look
