@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-31** · Idea (owner): a carrier for a Val kit, possibly worn like a leg holster. See *A carrier for the Val kit*.
 - **2026-12-31** · **W8_Layers rebuilt**: seven cards, 64 mysteries, Bluetooth; the bench page and the waypoint 8 mock-up really join Val. To try: `docs/w8-bench-test.md`. See *Waypoint 8: decisions so far*.
 - **2026-12-31** · Waypoint 8 mock-up rewritten with the owner's words: a **hierarchy** of cards, each with a WHEN and a WHAT. See *Waypoint 8: decisions so far*.
 - **2026-12-31** · **Bluetooth chosen** for getting waypoint 8's cards into Val, after the owner tried all three ways on the real Val. See *Waypoint 8: decisions so far*.
@@ -1895,3 +1896,14 @@ Expedition is finished, or can a child use it earlier, with just the cards met s
 - Limits: it needs the one-Atom body; three ports and the Atom's own bump sense.
 - Waypoint 8's way of sending stacks over USB without reflashing could be extended to it.
 - A possible waypoint on the way: a cell inside a layer, such as a startle that wears off.
+
+## A carrier for the Val kit (idea, 2026-12-31)
+
+The owner's idea: some kind of carrier for a Val kit, possibly in the style of a leg holster.
+Nothing is designed or decided yet.
+
+Questions for when it is time (Claude's, not the owner's):
+- What goes in it: Val built, or in parts; which sensors, wheels, cables and battery; the lamp
+  and the box; the notebook?
+- Worn while exploring, or mainly for storage and travel?
+- Sewn, 3D printed, or a bought pouch with a printed insert?
