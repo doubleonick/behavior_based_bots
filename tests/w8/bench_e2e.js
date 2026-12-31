@@ -71,6 +71,8 @@ async function story(name, restartOnOpen) {
     check(await waitFor('Driving: card 5'), `${name}: with nothing about, Cruise drives the guess`);
     await page.selectOption('#g0', '5'); await page.selectOption('#g1', '3');
     check(await page.$eval('#sendGuess', b => b.disabled), `${name}: Cruise above Aggressive isn't allowed by the notebook`);
+    await page.selectOption('#g0', '3'); await page.selectOption('#g1', '6'); await page.selectOption('#g2', '5');
+    check(await page.$eval('#sendGuess', b => b.disabled), `${name}: nor two cards for the lamp`);
     await page.fill('#raw', 'GUESS 9 0 0 0'); await page.click('#sendLine');
     check(await waitFor("Val: that guess has a card I don't know"), `${name}: Val refuses a card it doesn't know, and keeps its stack`);
     await page.fill('#raw', 'HELLO'); await page.click('#sendLine');

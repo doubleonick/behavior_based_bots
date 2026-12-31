@@ -3,7 +3,7 @@
      node tools/w8_bench/mystery_study.js
 
    Digital Val (web/brain/w8World.js, deciding with w8Layers.js) runs each stack through
-   tests a child could set up, 12 times each from slightly different starts. Two stacks
+   tests a child could set up, 8 times each from slightly different starts. Two stacks
    count as told apart by a test when their paths differ by clearly more than one stack's
    own runs differ from each other. Compared only within a level: easy with easy, hard
    with hard (the explorer knows which they chose).
@@ -13,7 +13,7 @@
    counts as a bump are guesses (see w8World.js). */
 'use strict';
 const L = require('../../web/brain/w8Layers.js'), W = require('../../web/brain/w8World.js');
-const RUNS = 12, SECONDS = 12, EVERY = 500, STEP = 5;
+const RUNS = 8, SECONDS = 12, EVERY = 500, STEP = 5;
 const CLEARLY_MM = 40;                    // and at least this far apart, on average
 
 function dice(seed) { return () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
@@ -31,7 +31,10 @@ const TESTS = {
   'a lamp beside the box':  { lamps: [[330, -130]], boxes: [[450, 0, 60]] },
   // set down where Val feels both at once
   'set down by the lamp, facing the box': { lamps: [[80, -150]], boxes: [[300, 0, 60]] },
-  'set down by the lamp, then a knock':   { lamps: [[80, -150]], knock: ['lit', -1] }
+  'set down by the lamp, then a knock':   { lamps: [[80, -150]], knock: ['lit', -1] },
+  // right at the lamp: tells In love (which stays) from cards that leave
+  'set down right at the lamp, facing the box': { lamps: [[45, -15]], boxes: [[260, 0, 60]] },
+  'set down right at the lamp, then a knock':   { lamps: [[45, -15]], knock: ['after 1.5 s', -1] }
 };
 
 function run(stack, test, clear, seed, seconds) {
@@ -43,7 +46,7 @@ function run(stack, test, clear, seed, seconds) {
     w.step(STEP); drove.add(w.driver);
     if (test.knock && !knocked) {
       const [when, side] = test.knock;
-      const now = when === 'lit' ? Math.max(w.felt.left, w.felt.right) > 0.25 : when === 'box' ? w.felt.ahead > 0.25 : t >= 3000;
+      const now = when === 'lit' ? Math.max(w.felt.left, w.felt.right) > 0.25 : when === 'box' ? w.felt.ahead > 0.25 : t >= (when === 'after 1.5 s' ? 1000 : 3000);
       if (now && since === null) { since = t; }
       if (since !== null && t - since >= 500) { w.knock(side); knocked = true; }
     }
@@ -62,7 +65,7 @@ function study(clear) {
   console.log(`Repulsed > Cruise, driven at a box from 1.4 m: after 40 s Val is ${Math.round(1440 - end.x - 45)} mm from it, at ${Math.round(115 * end.speed)} mm/s`);
   const never = [], best = {};
   for (const level of [3, 4]) {
-    const stacks = []; for (let n = 1; n <= 24; n++) { const s = L.stackOf(n); if (s.length === level) { stacks.push(s); } }
+    const stacks = L.mysteries(level).map(L.stackOf);
     const paths = {};
     for (const t in TESTS) {
       paths[t] = stacks.map((s) => { const rs = []; for (let k = 0; k < RUNS; k++) { rs.push(run(s, TESTS[t], clear, k).path); }
@@ -86,4 +89,11 @@ function study(clear) {
   if (never.length) { console.log('Never told apart:'); never.forEach(([a, b]) => console.log(`   ${a}   |   ${b}`)); }
 }
 module.exports = { run, TESTS };
-if (require.main === module) { [2000, 1200, 400].forEach(study); }
+if (require.main === module) {
+  // node mystery_study.js [clear]: one distance, or all three at once
+  if (process.argv[2]) { study(+process.argv[2]); } else {
+    const { execFile } = require('child_process');
+    [2000, 1200, 400].map((c) => new Promise((done) => execFile(process.execPath, [__filename, c], (e, out) => done(out || String(e)))))
+      .reduce((before, one) => before.then(() => one).then((out) => process.stdout.write(out)), Promise.resolve());
+  }
+}

@@ -95,7 +95,7 @@
     // ---- decide: the sketch's twin ----
     const d = L.decide(w.stack, w.felt, w.bump ? { msAgo: w.now - w.bump.at, side: w.bump.side } : null);
     w.driver = d.driver;
-    // ---- act: the wheels ease towards the speeds asked for, a step every 20 ms ----
+    // ---- act: the wheels ease toward the speeds asked for, a step every 20 ms ----
     while (w.now - w.wheelMs >= DRIVE.SERVO_UPDATE_MS) {
       w.wheelMs += DRIVE.SERVO_UPDATE_MS;
       const cut = (v) => Math.max(-1, Math.min(1, v));

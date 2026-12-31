@@ -2,7 +2,7 @@
 run_w8.py - waypoint 8 tested before it meets the real Val:
 
   1. the mystery numbers: the sketch (W8_Layers.ino's useMystery) and the notebook
-     (web/brain/w8Layers.js) must make the same stack of each of 1..24, all different,
+     (web/brain/w8Layers.js) must make the same stack of each of 1..64, all different,
      and every one a stack the notebook would allow;
   2. the deciding: the sketch's real loop() and the notebook's decide() must ask the wheels
      for the same speeds, for every mystery, over a grid of lights, box and bumps; and the
@@ -10,7 +10,10 @@ run_w8.py - waypoint 8 tested before it meets the real Val:
   3. the cable: the real sketch, built for this computer against fake hardware
      (fake_val.cpp), talked to by the W8 bench page in a browser whose USB is faked
      (bench_e2e.js): connect, wait for ready, ASK, a guess, refusals, a mystery (Val
-     must never say which layer drives it), STOP, and Val restarting as the port opens.
+     must never say which layer drives it), STOP, and Val restarting as the port opens;
+  4. Bluetooth: the same sketch's radio (src/ValRadio), and web/brain/valLink.js in the bench
+     and in the waypoint 8 mock-up (radio_e2e.js): join, what is said when it goes wrong,
+     a mystery, a guess, Val lost and joined again.
 
     python tests/w8/run_w8.py
 
@@ -63,25 +66,25 @@ def mysteries(tmp):
         sketch[n] = [c for c in stack if c]
     js = subprocess.run(["node", "-e",
                          "const L=require(process.argv[1]);const o={};"
-                         "for(let n=1;n<=24;n++){o[n]={stack:L.stackOf(n),problem:L.problem(L.stackOf(n))};}"
+                         "for(let n=1;n<=64;n++){o[n]={stack:L.stackOf(n),problem:L.problem(L.stackOf(n))};}"
                          "console.log(JSON.stringify(o))",
                          str(ROOT / "web" / "brain" / "w8Layers.js")], capture_output=True, text=True)
     notebook = json.loads(js.stdout)
     bad = []
-    for n in range(1, 25):
+    for n in range(1, 65):
         if sketch.get(n) != notebook[str(n)]["stack"]:
             bad.append(f"  {n}: sketch {sketch.get(n)}, notebook {notebook[str(n)]['stack']}")
         if notebook[str(n)]["problem"]:
             bad.append(f"  {n}: the notebook wouldn't allow its own mystery: {notebook[str(n)]['problem']}")
-    if len({tuple(s) for s in sketch.values()}) != 24:
+    if len({tuple(s) for s in sketch.values()}) != 64:
         bad.append("  two mystery numbers make the same stack")
     easy = sum(1 for s in sketch.values() if len(s) == 3)
-    if easy != 12:
-        bad.append(f"  {easy} easy stacks, not 12")
+    if easy != 28:
+        bad.append(f"  {easy} easy stacks, not 28")
     if bad:
         print("FAIL w8 mysteries:\n" + "\n".join(bad))
         return False
-    print("ok   w8 mysteries: 24 stacks, sketch and notebook agree (12 easy, 12 hard)")
+    print("ok   w8 mysteries: 64 stacks, sketch and notebook agree (28 easy, 36 hard)")
     return True
 
 
@@ -101,7 +104,7 @@ for (const line of lines) {
 for (const v of config.groups.flatMap(g => g.values)) {
   if (v.name in W.DRIVE && W.DRIVE[v.name] !== v.value) { bad++; console.log('  w8World.js: ' + v.name + ' is not robot_config.json\\'s'); }
 }
-if (drivers.size !== 5) { bad++; console.log('  not every card drove'); }
+if (drivers.size !== 7) { bad++; console.log('  not every card drove'); }
 console.log(bad ? 'BAD' : 'GOOD ' + lines.length);
 """
 
@@ -135,10 +138,19 @@ def cable(tmp):
     return True
 
 
+def radio(tmp):
+    result = subprocess.run(["node", str(HERE / "radio_e2e.js"), str(tmp / "fake_val"), str(ROOT)],
+                            capture_output=True, text=True, timeout=300)
+    print(result.stdout.rstrip())
+    if result.returncode != 0:
+        print(result.stderr.rstrip())
+    return result.returncode == 0
+
+
 def main():
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t)
-        results = [mysteries(tmp), decisions(tmp), cable(tmp)]
+        results = [mysteries(tmp), decisions(tmp), cable(tmp), radio(tmp)]
     return all(results)
 
 

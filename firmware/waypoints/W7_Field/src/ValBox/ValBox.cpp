@@ -935,6 +935,44 @@ void showFaceOnly(bool driving) {
   face.update();
 }
 
+void showHappyFace() {
+  if (face.expression() != Face::HAPPY && !face.isTalking()) {
+    face.tuneIn(Face::HAPPY);
+  }
+  face.update();
+}
+
+void showName(int name) {
+  // The figures 0 to 9 and the letters A to F, five rows of three
+  static const char* const FIGURES[16] = {
+    "####.##.##.####", ".#.##..#..#.###", "###..#####..###", "###..####..####",
+    "#.##.####..#..#", "####..###..####", "####..####.####", "###..#..#..#..#",
+    "####.#####.####", "####.####..####", ".#.#.#####.##.#", "##.#.###.#.###.",
+    "####..#..#..###", "##.#.##.##.###.", "####..##.#..###", "####..##.#..#.."
+  };
+  static FrameTimer timer;
+  if (!timer.due()) {
+    return;
+  }
+  // The first figure on the left, then the second on the right, then a short dark gap
+  uint32_t t = millis() % 2000;
+  canvas.clear();
+  if (t < 1600) {
+    int figure = (name >> 4) & 15;
+    int left = 0;
+    if (t >= 800) {
+      figure = name & 15;
+      left = 2;
+    }
+    for (int k = 0; k < 15; k++) {
+      if (FIGURES[figure][k] == '#') {
+        canvas.put(k / 3, left + k % 3, Palette::BLUE, 0.7f);
+      }
+    }
+  }
+  canvas.push(leds);
+}
+
 const char* sensorName(int kind) {
   if (kind == DLIGHT_UNIT) {
     return "DLight";

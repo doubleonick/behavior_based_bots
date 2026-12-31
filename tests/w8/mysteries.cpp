@@ -1,4 +1,4 @@
-// Prints the stack the sketch makes of every mystery number, 1 to 24: "n a b c d"
+// Prints the stack the sketch makes of every mystery number, 1 to 64: "n a b c d"
 // (tests/w8/run_w8.py compares it with web/brain/w8Layers.js)
 #include <Arduino.h>
 #include <Wire.h>
@@ -10,7 +10,7 @@ FakeSerial Serial; TwoWire Wire, Wire1; FakeFastLED FastLED;
 TwoWire& TwoWire::wireMain(){ return Wire; }
 #include "sketch_tabs.cpp"
 int main(){
-  for (int n = 1; n <= 24; n++) {
+  for (int n = 1; n <= 64; n++) {
     useMystery(n);
     fprintf(stderr, "%d %d %d %d %d\n", n, layers[0], layers[1], layers[2], layers[3]);
   }

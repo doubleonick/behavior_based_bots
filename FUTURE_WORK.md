@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2026-12-31** · **W8_Layers rebuilt**: seven cards, 64 mysteries, Bluetooth; the bench page and the waypoint 8 mock-up really join Val. To try: `docs/w8-bench-test.md`. See *Waypoint 8: decisions so far*.
 - **2026-12-31** · Waypoint 8 mock-up rewritten with the owner's words: a **hierarchy** of cards, each with a WHEN and a WHAT. See *Waypoint 8: decisions so far*.
 - **2026-12-31** · **Bluetooth chosen** for getting waypoint 8's cards into Val, after the owner tried all three ways on the real Val. See *Waypoint 8: decisions so far*.
 - **2026-12-31** · **Three ways to give Val a number**, to compare on the bench: Bluetooth, copying a picture of dots, light from the screen (`firmware/tools/Link_*_Test`, `tools/link_bench/`, `docs/link-test.md`). Bluetooth fits beside W8 (52% of the program space). See *Waypoint 8: decisions so far*.
@@ -1841,6 +1842,11 @@ for the real trial (medium confidence it will be needed with a square box).
     statement form is what is used, and it is more natural), and "The first card whose WHEN is
     happening now wins, and the fish does its WHAT." Dropped: "the stimulus that feels most
     urgent", which could be read as the strongest one winning, not the highest ranked.
+  - 2026-12-31, **built** (the owner had joined Val on its battery from across the room "with great
+    success"): the seven cards, 64 mysteries, Bluetooth in `W8_Layers` (`src/ValRadio`, only this
+    sketch, so the other waypoints need no new library) and `web/brain/valLink.js`. The cable
+    commands stay as the backup. **Still to do:** the bench session; then the guide's own W8
+    pages, still the old design. `w8_experiment.html` is replaced (its numbers are the old ones).
   - 2026-12-30, the owner, after walking through the guide's W8 pages: they are "a confusing
     and awkward combination of old and new design" (setup screens with no program named or
     reason given; ranking exactly the right cards; a Try it that repeats the testing; a Look

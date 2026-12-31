@@ -28,7 +28,7 @@ int main(){
   }
   long lights[] = {5, 150, 260, 900}, boxes[] = {1200, 1050, 900, 150};
   struct { long ago; int side; } bumps[] = {{-1,0},{100,-1},{100,0},{100,1},{1190,1},{1210,1}};
-  for (int n = 1; n <= 24; n++) for (long l : lights) for (long a : boxes) for (long r : lights) for (auto b : bumps) {
+  for (int n = 1; n <= 64; n++) for (long l : lights) for (long a : boxes) for (long r : lights) for (auto b : bumps) {
     useMystery(n);
     fakeMillis += 3000;
     fakeSensors[0].value = a; fakeSensors[1].value = l; fakeSensors[2].value = r;

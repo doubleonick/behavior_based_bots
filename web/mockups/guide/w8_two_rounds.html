@@ -5,6 +5,7 @@
 <script src="../../guide/led.js"></script>
 <script src="../../brain/w8Layers.js"></script>
 <script src="../../brain/w8World.js"></script>
+<script src="../../brain/valLink.js"></script>
 <style>
 /* a mock-up: the notebook's colours and fonts, its own simple two-page layout */
 body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand);padding:14px}
@@ -53,23 +54,19 @@ body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand)
   const IMG = { val: pic('build/v2/top2.webp'), fish: pic('creatures/lamprey.svg') };
   const FAST = 6;                                      // the run timer goes this much faster in the mock-up
 
-  // ======== THE CARDS (a proposal: not in the firmware or the guide yet) ========
-  // Val: 1 to 5 are W8_Layers' numbers (1 renamed); 6 and 7 are new, from waypoints 2 and 3
-  // each: its name, WHAT to do, the sense it uses, and WHEN to do it
-  const VAL_CARDS = {
-    1: ['Startled', 'back away', 'bump', 'something bumps me'], 2: ['Repulsed', 'slow down, back off', 'box', 'the box is near'],
-    3: ['Aggressive', 'charge at it, faster and faster', 'lamp', 'I see the lamp'], 6: ['Afraid', 'speed off, away from it', 'lamp', 'I see the lamp'], 7: ['In love', 'slow down, and stay by it', 'lamp', 'I see the lamp'],
-    4: ['Explorer', 'go full speed, turn away from light', 'always', 'always'], 5: ['Cruise', 'go straight on, half speed', 'always', 'always'] };
+  // ======== THE CARDS ========
+  // each: its name, WHAT to do, the sense it uses, and WHEN to do it. Val's are the sketch's
+  // (web/brain/w8Layers.js, twin of W8_Layers.ino)
+  const L = window.W8Layers, VAL_CARDS = {};
+  Object.keys(L.CARDS).forEach((n) => { const c = L.CARDS[n]; VAL_CARDS[n] = [c.word, c.what, c.sense, c.when]; });
   const FISH_CARDS = {
     s: ['Startled', 'dart away', 'shadow', 'a shadow passes over me'], t: ['Startled', 'dart away', 'touch', 'something touches me'],
     l: ['In love', 'slow down, and stay by it', 'food', 'there is food'], a: ['Aggressive', 'rush at it, and past', 'food', 'there is food'], f: ['Afraid', 'turn, and hurry off', 'food', 'there is food'],
     c: ['Cruise', 'swim straight on', 'always', 'always'], r: ['Restless', 'keep turning about', 'always', 'always'] };
   const face = (c) => `<b>${c[0]}</b><small><i>WHEN</i> ${c[3]}</small><small><i>WHAT</i> ${c[1]}</small>`;
-  // the rules for a draw, and for a guess: one card for each sense, one always-on card, at the bottom
-  function draw(level) {
-    const pick = (a) => a[Math.floor(rnd() * a.length)], shuffle = (a) => a.map((x) => [rnd(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
-    return shuffle([1, 2, pick([3, 6, 7])]).slice(0, level === 'easy' ? 2 : 3).concat([pick([4, 5])]);
-  }
+  // the mystery: a number, turned into its stack as Val does it
+  function draw(level) { const all = L.mysteries(level === 'easy' ? 3 : 4); return all[Math.floor(rnd() * all.length)]; }
+  // the rules for a guess: one card for each sense, one always-on card, at the bottom
   function problem(g, CARDS) {
     if (g.some((c) => !c)) { return ' '; }
     const senses = g.map((c) => CARDS[c][2]), low = g.length - 1;
@@ -78,18 +75,6 @@ body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand)
     if (new Set(senses).size !== senses.length) { return `Two cards here have the same WHEN, so the lower one would never get a turn. Keep one.`; }
     return '';
   }
-  // digital Val with the two proposed cards added, here only
-  const L = window.W8Layers, decide0 = L.decide;
-  L.decide = function (stack, f, bump) {
-    const lit = f.left > L.SETTINGS.WANTS_THE_WHEELS_AT || f.right > L.SETTINGS.WANTS_THE_WHEELS_AT;
-    for (const c of stack) {
-      if (c === 6 && lit) { return { driver: 6, left: f.left, right: f.right }; }
-      if (c === 7 && lit) { return { driver: 7, left: 1 - f.left, right: 1 - f.right }; }
-      if (c < 6) { const d = decide0([c], f, bump); if (d.driver) { return d; } }
-    }
-    return { driver: 0, left: 0, right: 0 };
-  };
-
   // ======== THE TWO WINDOWS: one set of tests, done to one or two animals at once ========
   const N = 330, C = N / 2, RIM = 156;
   let live = null;                                     // the windows on the page now
@@ -211,10 +196,28 @@ body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand)
     val: [['lamp', 'place / remove lamp'], ['box', 'place / remove box'], ['knockL', 'knock Val on the left'], ['knockR', 'knock Val on the right'], ['down', 'reset Val']]
   };
   const real = () => M.val.which === 'real';
+  // ---- the real Val, by Bluetooth ----
+  const link = window.ValLink.make({
+    onLine(text) { if (text.includes('ready for a stack') && M.val.waiting) { M.val.waiting = false; ready(); } },
+    onLost() { M.val.ready = false; M.val.lost = true; M.val.said = ''; show(); }
+  });
+  const sendMystery = () => link.say(L.mysteryLine(M.val.number));
+  const sendGuess = () => link.say(L.line(M.val.guess));
+  async function ready() { M.val.ready = await sendMystery(); M.val.said = ''; show(); }
+  async function join(how) {
+    const V = M.val; V.said = 'Looking for Val…'; V.waiting = false; if (!V.secret) { deal(); } show();
+    const r = await link[how]();
+    if (!r.ok) { V.said = r.words; show(); return; }
+    V.lost = false; V.name = r.name;
+    if (r.state === 'starting') { V.waiting = true; V.said = 'Joined. Val is still learning your room: finish step 2.'; show(); return; }
+    if (V.running && V.showing === 'guess') { V.ready = await sendGuess(); V.said = ''; show(); } else { await ready(); }
+  }
+  // on Val's pages, if Val has gone
+  const lost = () => real() && !M.val.ready ? `<p class="no">${M.val.said || (M.val.lost ? 'I’ve lost Val. Is it switched on, and near enough?' : 'Val isn’t joined yet.')}</p><p><button class="b" id="rejoin">Join Val again</button> <button class="b" id="sim">Use simulated Val instead</button></p>` : '';
   const PAGES = [['fish-watch', 'watch'], ['fish-test', 'test'], ['fish-guess', 'guess and run'], ['val-meet', 'meet it'], ['val-ready', 'get it ready'], ['val-test', 'watch and test'], ['val-guess', 'guess and run'], ['look', 'look inside both']];
   let page = 'fish-watch';
-  function go(p) { if (p === 'val-ready' && !real()) { p = 'val-test'; } if (/^val-(test|guess)$/.test(p) && !M.val.secret) { deal(); } page = p; show(); scrollTo(0, 0); }
-  function deal() { M.val.secret = draw(M.val.level); M.val.guess = M.val.secret.map(() => 0); M.val.guesses = []; M.val.log = []; }
+  function go(p) { if (p === 'val-ready' && !real()) { p = 'val-test'; } if (/^val-(test|guess)$/.test(p) && !M.val.secret) { deal(); } page = p; if (p === 'val-test' && real() && link.joined) { sendMystery(); } show(); scrollTo(0, 0); }
+  function deal() { M.val.number = draw(M.val.level); M.val.secret = L.stackOf(M.val.number); M.val.guess = M.val.secret.map(() => 0); M.val.guesses = []; M.val.log = []; }
   const btn = (to, words, off) => `<p class="foot"><button class="b go" data-to="${to}" ${off ? 'disabled' : ''}>${words} →</button></p>`;
   const acts = (k) => `<p>${ACTS[k].map(([a, w]) => `<button class="b" data-act="${a}">${w}</button>`).join('')}</p>`;
   const figure = (id, cap) => `<figure><canvas id="${id}" aria-label="${esc(cap)}"></canvas>${esc(cap)}</figure>`;
@@ -226,7 +229,7 @@ body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand)
     'fish-test': ['Each test adds a line to the notes by itself; the explorer writes only what the fish did.', 'How many tests before going on? Here: two lines written.'],
     'fish-guess': ['Your text. Every card shows its own WHEN and WHAT, so the words match what is on the card.', 'Always the same fish and the same answer (Startled by a shadow, In love with food, Cruise). A run is 20 s, as this is practice.', 'Words: “matches” for the fish. Nobody can open the fish to say “right”.'],
     'val-meet': ['Easy / hard says how many layers, as you decided.', 'The mystery is drawn from 64 stacks: one card for each sense, any order, one always-on card at the bottom.'],
-    'val-ready': ['Only for the real Val; simulated Val skips this page.', 'The real page says “joined” only once Val answers, and otherwise says what to try. Here the button pretends.'],
+    'val-ready': ['Only for the real Val; simulated Val skips this page.', 'The button really joins Val now (Chrome or Edge, from localhost), and says “joined” only once Val answers. If not, it says what to try.'],
     'val-test': ['The same page as the fish’s. With the real Val, the explorer writes both columns.', 'Drag the lamp, the box or Val. “Reset Val” puts it back where it was last set.'],
     'val-guess': ['A run is at least a minute (6 times faster here). Three guesses before giving up, as you decided.', 'With simulated Val both run side by side. With one real Val they take turns: “run the mystery again” sends it back.', 'Red herrings: 7 cards, of which 3 or 4 are inside.'],
     'look': ['Both sets of cards, labeled, side by side.', 'The honest difference: Val’s cards are what is inside; the fish’s are only the cards that fit.']
@@ -249,7 +252,7 @@ body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand)
       const k = page.split('-')[0], r = k === 'val' && real(), enough = M[k].log.filter((x) => x[1].trim()).length >= 2;
       P[0] = `${kick(k === 'fish' ? 'the fish' : 'the mystery Val')}<h1>${k === 'fish' ? 'Test the fish' : 'Watch and test the mystery Val'}</h1>
         <p>${k === 'fish' ? 'Try one stimulus, and see what the fish does. Then try two at once: which one wins?' : 'Just as you did with the fish: try one stimulus, then two at once. Which one wins?'}</p>
-        ${r ? `<p class="done">The mystery is running on your Val now.</p><p>Put it down by the lamp, or facing the box. Knock it gently on one side. Set it down where it feels <b>two things at once</b>.</p><p><button class="b" data-add="1">I tried something: add a line</button></p>`
+        ${r ? (lost() || '<p class="done">The mystery is running on your Val now.</p>') + `<p>Put it down by the lamp, or facing the box. Knock it gently on one side. Set it down where it feels <b>two things at once</b>.</p><p><button class="b" data-add="1">I tried something: add a line</button></p>`
             : `<div class="wins">${figure('w0', M[k].name)}</div>${acts(k)}${k === 'val' ? '<p class="pencil">Drag the lamp, the box or Val.</p>' : ''}`}`;
       P[1] = `<h2>My tests</h2>${log(k)}<p class="pencil">${k === 'fish' ? 'You’ll use these notes to work out the fish’s hierarchy.' : 'No need to know what you’re looking for yet. Surprises are the best notes.'}</p>
         ${btn(k + '-guess', k === 'fish' ? 'Guess the Fish’s Hierarchy' : 'Guess Val’s Hierarchy', !enough)}<p class="pencil" id="more">${enough ? '' : 'First, write what happened in two tests.'}</p>`;
@@ -265,10 +268,10 @@ body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand)
       P[0] = `${kick('the mystery Val')}<h1>Get the real Val ready</h1><p>The same Val as at waypoint 7, with a new program.</p>
         <h2>1 · Give it the new program <span class="pencil">(once)</span></h2><p>Plug Val into the computer. In the Arduino IDE, open <b>W8_Layers</b> and press Upload. It is in the project folder: <b>firmware</b>, then <b>waypoints</b>, then <b>W8_Layers</b>. Then you can unplug Val.</p>
         <h2>2 · Teach it your room</h2><p>Val can’t know how bright your lamp is, or how far “far” is. So you show it. For each of its three sensors: first nothing, then lots. A long press after each.</p>
-        <h2>3 · Join it to the notebook</h2><p>Val shows two blue figures: its name. Pick the same name in the list.</p><p><button class="b" id="join">${M.val.ready ? 'joined ✓ (pretend)' : 'Find my Val (pretend)'}</button></p>
-        ${M.val.ready ? `<p class="done"><b>Val is ready.</b> The mystery is inside it.</p>${btn('val-test', 'next: watch and test it')}` : '<p class="pencil">When Val answers, the way on appears here.</p>'}`;
+        <h2>3 · Join it to the notebook</h2><p>Val shows two blue figures: its name. Pick the same name in the list.</p><p><button class="b" id="join">${M.val.ready ? `joined ${esc(M.val.name || 'Val')} ✓` : 'Find my Val'}</button></p>
+        ${M.val.ready ? `<p class="done"><b>Val is ready.</b> The mystery is inside it.</p>${btn('val-test', 'next: watch and test it')}` : `<p class="${M.val.said ? 'pen' : 'pencil'}" id="said">${M.val.said || 'When Val answers, the way on appears here.'}</p><p><button class="b" id="sim">Use simulated Val instead</button></p>`}`;
       P[1] = `<h2>What each screen is asking for</h2><div class="setup">${[['left light sensor', 'moon', 'cover it with your hand: “this is dark”', 'sun', 'hold the lamp close: “this is bright”', 0], ['distance sensor, in front', 'far', '“this is far” [how: decided after the bench test]', 'near', 'hold the box close: “this is near”', 1], ['right light sensor', 'moon', 'cover it: “this is dark”', 'sun', 'the lamp close: “this is bright”', 2]].map(([n, a, at, b, bt, w]) =>
-        `<div class="two"><canvas data-led="${a}" data-w="${w}"></canvas><canvas data-led="${b}" data-w="${w}"></canvas></div><div><b>${n}</b><br><span class="pencil">${at}<br>${bt}</span></div>`).join('')}</div><p class="pencil">The blinking dot in the top row says which sensor. Afterward Val stands still, looking unsure, until it gets its cards.</p>`;
+        `<div class="two"><canvas data-led="${a}" data-w="${w}"></canvas><canvas data-led="${b}" data-w="${w}"></canvas></div><div><b>${n}</b><br><span class="pencil">${at}<br>${bt}</span></div>`).join('')}</div><p class="pencil">The blinking dot in the top row says which sensor. Afterward Val stands still and shows its name, until the notebook finds it.</p>`;
     }
     if (page === 'look') {
       const V = M.val, open = V.secret && (V.solved || V.gaveUp), fishOpen = M.fish.solved || M.fish.gaveUp;
@@ -292,7 +295,7 @@ body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand)
       <details><summary class="pencil">my test notes</summary>${log(k)}</details><p><button class="b" data-to="${k}-test">Go back and test some more</button></p>`;
     const history = G.guesses.length ? `<h2>My guesses</h2><table>${G.guesses.map((g, i) => `<tr><td>${i + 1}</td><td>${g.stack.map((c) => G.CARDS[c][0] + (k === 'fish' && 'st'.includes(c) ? (c === 's' ? ' (shadow)' : ' (touch)') : '')).join(' · ')}</td><td class="${g.ok ? 'ok' : 'no'}">${g.ok ? (k === 'fish' ? 'matches' : 'right') : 'not yet'}</td></tr>`).join('')}</table>` : '';
     if (G.running) {
-      P[1] = `<h2>Run your guess</h2>${r ? `<p class="done">Val is running <b>${G.showing === 'mystery' ? 'the mystery' : 'your guess'}</b>.</p><p>Do the same tests you did before. Does it do the same things?</p><p><button class="b" id="swap">${G.showing === 'mystery' ? 'Run my guess again' : 'Run the mystery again, to compare'}</button></p>`
+      P[1] = `<h2>Run your guess</h2>${r ? (lost() || `<p class="done">Val is running <b>${G.showing === 'mystery' ? 'the mystery' : 'your guess'}</b>.</p>`) + `<p>Do the same tests you did before. Does it do the same things?</p><p><button class="b" id="swap">${G.showing === 'mystery' ? 'Run my guess again' : 'Run the mystery again, to compare'}</button></p>`
         : `<p>The same tests happen to both. Do they do the same?</p><div class="wins">${figure('w0', G.name)}${figure('w1', G.model)}</div>${acts(k)}`}
         <div class="bar"><i id="bar"></i></div><p><span class="pencil" id="wait"></span> <button class="b go" id="cont" disabled>I’ve seen enough: ${k === 'fish' ? 'does it match?' : 'was I right?'}</button></p>`;
     } else if (last && G.fresh) {
@@ -306,7 +309,7 @@ body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand)
 
   function wire() {
     const k = page.split('-')[0], G = M[k], all = (q, f) => document.querySelectorAll('.m8 ' + q).forEach(f);
-    all('[data-to]', (b) => { b.onclick = () => { if (M[k]) { M[k].running = false; M[k].fresh = false; } if (b.dataset.new) { M.val.secret = null; M.val.ready = false; M.val.solved = M.val.gaveUp = false; } go(b.dataset.to); }; });
+    all('[data-to]', (b) => { b.onclick = () => { if (M[k]) { M[k].running = false; M[k].fresh = false; } if (b.dataset.new) { M.val.secret = null; M.val.solved = M.val.gaveUp = false; } go(b.dataset.to); }; });
     all('[data-seen]', (i) => { i.oninput = () => { (M.fish.seen = M.fish.seen || [])[i.dataset.seen] = i.value; }; });
     const wireLog = () => { all('[data-log]', (i) => { i.oninput = () => { G.log[i.dataset.log][1] = i.value; const nb = document.querySelector(`[data-to="${k}-guess"].go`); if (nb && G.log.filter((x) => x[1].trim()).length >= 2) { nb.disabled = false; if ($('more')) { $('more').textContent = ''; } } }; }); all('[data-did]', (i) => { i.oninput = () => { G.log[i.dataset.did][0] = i.value; }; }); };
     wireLog();
@@ -319,10 +322,12 @@ body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand)
     all('[data-card]', (b) => { b.onclick = () => { const i = G.guess.indexOf(0); if (i >= 0) { G.guess[i] = k === 'val' ? +b.dataset.card : b.dataset.card; G.fresh = false; show(); } }; });
     all('[data-out]', (b) => { b.onclick = () => { G.guess[+b.dataset.out] = 0; G.fresh = false; show(); }; });
     all('[name=which]', (i) => { i.onchange = () => { M.val.which = i.value; }; }); all('[name=level]', (i) => { i.onchange = () => { M.val.level = i.value; }; });
-    if ($('deal')) { $('deal').onclick = () => { deal(); M.val.solved = M.val.gaveUp = M.val.running = M.val.fresh = false; go('val-ready'); }; }
-    if ($('join')) { $('join').onclick = () => { if (!M.val.secret) { deal(); } M.val.ready = true; show(); }; }
-    if ($('run')) { $('run').onclick = () => { G.running = true; G.showing = 'guess'; G.began = performance.now(); show(); }; }
-    if ($('swap')) { $('swap').onclick = () => { G.showing = G.showing === 'mystery' ? 'guess' : 'mystery'; show(); }; }
+    if ($('deal')) { $('deal').onclick = () => { deal(); M.val.solved = M.val.gaveUp = M.val.running = M.val.fresh = false; if (real() && link.joined) { M.val.ready = true; go('val-test'); } else { M.val.ready = false; M.val.said = ''; go('val-ready'); } }; }
+    if ($('join')) { $('join').disabled = M.val.ready; $('join').onclick = () => join('join'); }
+    if ($('rejoin')) { $('rejoin').onclick = () => join('rejoin'); }
+    if ($('sim')) { $('sim').onclick = () => { M.val.which = 'sim'; link.leave(); M.val.ready = false; M.val.said = ''; if (page === 'val-ready') { go('val-test'); } else { show(); } }; }
+    if ($('run')) { $('run').onclick = () => { G.running = true; G.showing = 'guess'; G.began = performance.now(); if (k === 'val' && real()) { sendGuess(); } show(); }; }
+    if ($('swap')) { $('swap').onclick = () => { G.showing = G.showing === 'mystery' ? 'guess' : 'mystery'; if (G.showing === 'mystery') { sendMystery(); } else { sendGuess(); } show(); }; }
     if ($('up')) { $('up').onclick = () => { G.gaveUp = true; go('look'); }; }
     if ($('cont')) {
       const mine = $('cont'), timer = setInterval(() => { if ($('cont') !== mine) { clearInterval(timer); return; } const s = (performance.now() - G.began) / 1000 * FAST;
@@ -334,7 +339,7 @@ body{margin:0;background:var(--wood);color:var(--ink);font:17px/1.45 var(--hand)
     all('[data-led]', (c) => { c.width = c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#c9ccd6'; g.fillRect(0, 0, 128, 128); g.fillStyle = window.GuideLED.MATRIX; g.fillRect(12, 12, 104, 104);
       for (let y = 0; y < 5; y++) { for (let x = 0; x < 5; x++) { let col = null, lv = 0; if (y === 0 && x % 2 === 0) { const w = x / 2; col = w < +c.dataset.w ? [0, 255, 60] : [150, 150, 160]; lv = w === +c.dataset.w ? 1 : 0.35; } else if (y) { col = COL[PICS[c.dataset.led][y - 1][x]]; lv = 0.6; } window.GuideLED.paint(g, 14 + x * 20, 14 + y * 20, 18, col, lv); } } });
   }
-  window.MOCK = { M, go, draw, problem };              // for checking it by script
+  window.MOCK = { M, go, draw, problem, link };              // for checking it by script
   show();
 })();
 </script></body></html>

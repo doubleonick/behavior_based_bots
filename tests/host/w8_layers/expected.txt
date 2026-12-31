@@ -2,80 +2,123 @@
 [  0.00s] Second sense: ToF (distance) in Port A
 [  0.00s] Third sense: DLight in Port C
 [  0.00s] [  0.00s] Bump sense: BMI270
+[  0.00s] Bluetooth: findable as "Val 3F"
 [  0.00s] [  0.00s] Waypoint 8: layers, the jawless fish (all of Val)
    >> t=0.00s S1 90 S2 90
 [  3.49s] Setup: DLight
 [ 16.10s] Setup done: two wheels; wire 1 +1, nothing 5, full 1000; wire 2 +1, nothing 1200, full 100; wire 3 +1, nothing 5, full 1000
 [ 16.10s] [ 16.10s] Val: ready for a stack
+   >> t=17s the notebook joins, and asks
+[ 17.00s] [ 17.00s] Val: W8_Layers, ready for a stack
+   radio: Val: W8_Layers, ready for a stack
    >> t=18s the notebook sends a guess: Aggressive over Cruise
-[ 18.00s] Val: running a guess: 3 5 0 0
-[ 18.00s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
+[ 18.00s] [ 18.00s] Val: running a guess: 3 5 0 0
+   radio: Val: running a guess: 3 5 0 0
+[ 18.00s] [ 18.00s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
    >> t=18.00s S1 83 S2 97
    >> t=18.31s S1 48 S2 132
-[ 18.50s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
+[ 18.50s] [ 18.50s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
    >> t=18.61s S1 45 S2 135
-[ 19.00s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
-[ 19.50s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
-[ 20.00s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
-[ 20.50s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
-[ 21.00s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
-[ 21.50s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
-[ 22.00s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 3
+[ 19.00s] [ 19.00s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
+[ 19.50s] [ 19.50s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
+[ 20.00s] [ 20.00s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
+[ 20.50s] [ 20.50s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
+[ 21.00s] [ 21.00s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
+[ 21.50s] [ 21.50s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
+[ 22.00s] [ 22.00s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 3
    >> t=22.00s S1 49 S2 136
    >> t=22.31s S1 70 S2 143
-[ 22.50s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 3
+[ 22.50s] [ 22.50s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 3
    >> t=22.61s S1 72 S2 144
-[ 23.00s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 3
-[ 23.50s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 3
-[ 24.00s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 3
-[ 24.50s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 3
-   >> t=25s the notebook sends mystery 7
+[ 23.00s] [ 23.00s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 3
+[ 23.50s] [ 23.50s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 3
+[ 24.00s] [ 24.00s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 3
+[ 24.50s] [ 24.50s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 3
+   >> t=25s the notebook sends mystery 58, by radio
 [ 25.00s] [ 25.00s] Val: running the mystery
-[ 25.00s] Felt: left 0.00 ahead 0.00 right 0.00
+   radio: Val: running the mystery
+[ 25.00s] [ 25.00s] Felt: left 0.00 ahead 0.00 right 0.00
    >> t=25.00s S1 62 S2 149
    >> t=25.31s S1 5 S2 177
-[ 25.50s] Felt: left 0.00 ahead 0.00 right 0.00
+[ 25.50s] [ 25.50s] Felt: left 0.00 ahead 0.00 right 0.00
    >> t=25.61s S1 0 S2 180
-[ 26.00s] Felt: left 0.00 ahead 0.00 right 0.00
-[ 26.50s] Felt: left 0.00 ahead 0.00 right 0.00
-[ 27.00s] Felt: left 0.00 ahead 0.00 right 0.00
-[ 27.50s] Felt: left 0.00 ahead 0.00 right 0.00
-[ 28.00s] Felt: left 0.60 ahead 0.91 right 0.60
+[ 26.00s] [ 26.00s] Felt: left 0.00 ahead 0.00 right 0.00
+[ 26.50s] [ 26.50s] Felt: left 0.00 ahead 0.00 right 0.00
+[ 27.00s] [ 27.00s] Felt: left 0.00 ahead 0.00 right 0.00
+[ 27.50s] [ 27.50s] Felt: left 0.00 ahead 0.00 right 0.00
+[ 28.00s] [ 28.00s] Felt: left 0.60 ahead 0.91 right 0.60
    >> t=28.00s S1 17 S2 163
    >> t=28.31s S1 108 S2 72
-[ 28.50s] Felt: left 0.60 ahead 0.91 right 0.60
+[ 28.50s] [ 28.50s] Felt: left 0.60 ahead 0.91 right 0.60
    >> t=28.61s S1 116 S2 64
    >> t=28.92s S1 117 S2 63
-[ 29.00s] Felt: left 0.60 ahead 0.91 right 0.60
-[ 29.50s] Felt: left 0.60 ahead 0.91 right 0.60
-[ 30.00s] Felt: left 0.60 ahead 0.91 right 0.60
-[ 30.50s] Felt: left 0.60 ahead 0.91 right 0.60
-[ 31.00s] Felt: left 0.60 ahead 0.00 right 0.20
+[ 29.00s] [ 29.00s] Felt: left 0.60 ahead 0.91 right 0.60
+[ 29.50s] [ 29.50s] Felt: left 0.60 ahead 0.91 right 0.60
+[ 30.00s] [ 30.00s] Felt: left 0.60 ahead 0.91 right 0.60
+[ 30.50s] [ 30.50s] Felt: left 0.60 ahead 0.91 right 0.60
+[ 31.00s] [ 31.00s] Felt: left 0.60 ahead 0.00 right 0.20
    >> t=31.00s S1 110 S2 75
    >> t=31.31s S1 76 S2 138
-[ 31.50s] Felt: left 0.60 ahead 0.00 right 0.20
+[ 31.50s] [ 31.50s] Felt: left 0.60 ahead 0.00 right 0.20
    >> t=31.61s S1 73 S2 143
    >> t=31.92s S1 72 S2 144
-[ 32.00s] Felt: left 0.60 ahead 0.00 right 0.20
-[ 32.50s] Felt: left 0.60 ahead 0.00 right 0.20
-[ 33.00s] Felt: left 0.60 ahead 0.00 right 0.20
-[ 33.50s] Felt: left 0.60 ahead 0.00 right 0.20
-[ 34.00s] Felt: left 0.60 ahead 0.00 right 0.20
-[ 34.50s] Felt: left 0.60 ahead 0.00 right 0.20
-[ 35.00s] Felt: left 0.00 ahead 0.00 right 0.00
+[ 32.00s] [ 32.00s] Felt: left 0.60 ahead 0.00 right 0.20
+[ 32.50s] [ 32.50s] Felt: left 0.60 ahead 0.00 right 0.20
+[ 33.00s] [ 33.00s] Felt: left 0.60 ahead 0.00 right 0.20
+[ 33.50s] [ 33.50s] Felt: left 0.60 ahead 0.00 right 0.20
+[ 34.00s] [ 34.00s] Felt: left 0.60 ahead 0.00 right 0.20
+[ 34.50s] [ 34.50s] Felt: left 0.60 ahead 0.00 right 0.20
+[ 35.00s] [ 35.00s] Felt: left 0.00 ahead 0.00 right 0.00
    >> t=35.00s S1 62 S2 149
    >> t=35.31s S1 5 S2 177
-[ 35.50s] Felt: left 0.00 ahead 0.00 right 0.00
+[ 35.50s] [ 35.50s] Felt: left 0.00 ahead 0.00 right 0.00
    >> t=35.61s S1 96 S2 107
    >> t=35.92s S1 148 S2 67
-[ 36.00s] Felt: left 0.00 ahead 0.00 right 0.00
+[ 36.00s] [ 36.00s] Felt: left 0.00 ahead 0.00 right 0.00
    >> t=36.22s S1 153 S2 63
-[ 36.50s] Felt: left 0.00 ahead 0.00 right 0.00
+[ 36.50s] [ 36.50s] Felt: left 0.00 ahead 0.00 right 0.00
    >> t=36.70s S1 130 S2 81
-[ 37.00s] Felt: left 0.00 ahead 0.00 right 0.00
+[ 37.00s] [ 37.00s] Felt: left 0.00 ahead 0.00 right 0.00
    >> t=37.01s S1 11 S2 171
    >> t=37.31s S1 1 S2 179
 [ 37.50s] [ 37.50s] Val: stopped
+   radio: Val: stopped
    >> t=37.62s S1 56 S2 124
    >> t=37.92s S1 87 S2 93
-LED frames shown: 957, checksum d3cf0a48
+[ 38.00s] [ 38.00s] Val: running a guess: 6 5 0 0
+   radio: Val: running a guess: 6 5 0 0
+[ 38.00s] [ 38.00s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
+   >> t=38.22s S1 51 S2 129
+[ 38.50s] [ 38.50s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
+   >> t=38.53s S1 46 S2 134
+   >> t=38.83s S1 45 S2 135
+[ 39.00s] [ 39.00s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 6
+   >> t=39.13s S1 39 S2 116
+   >> t=39.44s S1 36 S2 108
+[ 39.50s] [ 39.50s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 6
+[ 40.00s] [ 40.00s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 6
+[ 40.50s] [ 40.50s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 6
+[ 41.00s] [ 41.00s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 6
+[ 41.50s] [ 41.50s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 6
+[ 42.00s] [ 42.00s] Val: running a guess: 7 5 0 0
+   radio: Val: running a guess: 7 5 0 0
+[ 42.00s] [ 42.00s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 7
+   >> t=42.00s S1 39 S2 116
+   >> t=42.31s S1 53 S2 158
+[ 42.50s] [ 42.50s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 7
+   >> t=42.61s S1 54 S2 162
+[ 43.00s] [ 43.00s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 7
+[ 43.50s] [ 43.50s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 7
+[ 44.00s] [ 44.00s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 7
+[ 44.50s] [ 44.50s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 7
+[ 45.00s] [ 45.00s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 7
+[ 45.50s] [ 45.50s] Felt: left 0.60 ahead 0.00 right 0.20  Driving: card 7
+[ 46.00s] [ 46.00s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
+   >> t=46.00s S1 52 S2 158
+   >> t=46.31s S1 46 S2 137
+   >> t=46.5s the notebook leaves
+[ 46.50s] [ 46.50s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
+   >> t=46.61s S1 45 S2 135
+[ 47.00s] [ 47.00s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
+[ 47.50s] [ 47.50s] Felt: left 0.00 ahead 0.00 right 0.00  Driving: card 5
+LED frames shown: 1207, checksum 603adb16

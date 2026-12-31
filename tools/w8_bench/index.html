@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>W8 bench: talk to Val running W8_Layers</title>
 <script src="../../web/brain/w8Layers.js"></script>
+<script src="../../web/brain/valLink.js"></script>
 <style>
 :root{--ink:#1d2a44;--paper:#f6f8fb;--line:#c9d3e0;--blue:#1f5fa8;--red:#b0302a;--green:#2b7a2b;--amber:#a86a00}
 *{box-sizing:border-box}
@@ -25,11 +26,15 @@ select,input[type=text]{font:inherit;padding:3px 4px;border:1.5px solid var(--in
 small{color:#4a5872}
 </style></head><body>
 <h1>W8 bench</h1>
-<p class="sub">A development tool, not the guide: talks to Val running <code>W8_Layers</code> over USB (Chrome or Edge), shows everything Val says, and logs the session. The plan to follow is in <code>docs/w8-bench-test.md</code>.</p>
+<p class="sub">A development tool, not the guide: talks to Val running <code>W8_Layers</code> by Bluetooth or over USB (Chrome or Edge), shows everything Val says, and logs the session. The plan to follow is in <code>docs/w8-bench-test.md</code>.</p>
 <div class="grid">
 <div>
-<section><h2>The cable</h2>
-  <div class="row"><button class="go" id="connect">Connect to Val</button><button id="disconnect" disabled>Disconnect</button></div>
+<section><h2>Bluetooth</h2>
+  <div class="row"><button class="go" id="find">Find my Val</button><button id="leave" disabled>Leave</button><button id="again" disabled>Join the same one again</button></div>
+  <div class="status"><b>joined</b><span id="sJoined">no</span><b>times lost</b><span id="sLost">0</span></div>
+</section>
+<section><h2>Val, and the cable (the backup)</h2>
+  <div class="row"><button id="connect">Connect by cable</button><button id="disconnect" disabled>Disconnect</button></div>
   <div class="row"><label><input type="checkbox" id="noReset" checked> hold the reset lines low after opening (try both ways)</label></div>
   <div class="status">
     <b>port</b><span id="sPort">not connected</span>
@@ -64,7 +69,9 @@ small{color:#4a5872}
 (function(){
   const L = window.W8Layers;
   const $ = id => document.getElementById(id);
-  const S = { port: null, reader: null, writer: null, ready: false, restarts: 0, queue: [], buf: '', connectedAt: 0, runStart: 0, running: '', log: [] };
+  const S = { port: null, reader: null, writer: null, ready: false, restarts: 0, queue: [], buf: '', connectedAt: 0, runStart: 0, running: '', log: [], lost: 0 };
+  const link = ValLink.make({ onLine: heard, onLost });
+  const reached = () => link.joined || !!S.port;
 
   // ---- the log ----
   function stamp(){ const t = new Date(); return t.toTimeString().slice(0,8) + '.' + String(t.getMilliseconds()).padStart(3,'0'); }
@@ -72,10 +79,12 @@ small{color:#4a5872}
     if (kind === 'felt' && !$('showFelt').checked) return;
     const d = document.createElement('div'); d.className = kind; d.textContent = S.log[S.log.length-1]; $('log').append(d); $('log').scrollTop = 1e9; }
   function status(){ $('sPort').innerHTML = S.port ? '<span class="ok">open</span>' : 'not connected';
-    $('sVal').innerHTML = S.ready ? '<span class="ok">ready</span>' : (S.port ? '<span class="warn">waiting for "ready for a stack"</span>' : 'not heard from');
+    $('sVal').innerHTML = S.ready ? '<span class="ok">ready</span>' : (reached() ? '<span class="warn">waiting for "ready for a stack"</span>' : 'not heard from');
     $('sRestarts').innerHTML = S.restarts ? `<span class="bad">${S.restarts}</span>` : '0';
     $('sQueue').textContent = S.queue.length ? S.queue.join(' | ') : 'nothing';
-    $('connect').disabled = !!S.port; $('disconnect').disabled = !S.port; }
+    $('connect').disabled = reached(); $('disconnect').disabled = !S.port;
+    $('sJoined').innerHTML = link.joined ? `<span class="ok">${link.name}</span>` : 'no'; $('sLost').textContent = S.lost;
+    $('find').disabled = reached(); $('leave').disabled = !link.joined; $('again').disabled = reached() || !link.name; }
 
   // ---- what Val says ----
   function heard(line){
@@ -97,12 +106,27 @@ small{color:#4a5872}
       if (!S.port) break; } }
 
   // ---- sending ----
-  async function write(line){ await S.writer.write(new TextEncoder().encode(line + '\n')); log('me', line); }
+  async function write(line){
+    if (link.joined) { if (!await link.say(line)) { log('sys', 'did not go: ' + line); return; } }
+    else { await S.writer.write(new TextEncoder().encode(line + '\n')); }
+    log('me', line); }
   async function send(line){
-    if (!S.port) { log('sys', 'not connected: ' + line + ' not sent'); return; }
+    if (!reached()) { log('sys', 'not connected: ' + line + ' not sent'); return; }
     if ($('waitReady').checked && !S.ready && !/^ASK$/.test(line)) { S.queue.push(line); log('sys', 'queued until Val is ready: ' + line); status(); return; }
     await write(line); }
   async function flush(){ while (S.queue.length && S.ready) { await write(S.queue.shift()); } status(); }
+
+  // ---- Bluetooth ----
+  function onLost(){ S.lost++; S.ready = false; log('sys', 'Val has gone (switched off, or too far away)'); status(); }
+  async function joining(how){
+    log('sys', 'finding Val...'); const from = Date.now(); S.ready = false;
+    const r = await link[how]();
+    if (!r.ok) { log('sys', `not joined (${r.why}${r.detail ? ': ' + r.detail : ''}): ${r.words}`); status(); return; }
+    log('sys', `joined ${r.name} in ${((Date.now() - from) / 1000).toFixed(1)} s, the choosing included; Val is ${r.state}`);
+    S.ready = r.state !== 'starting'; status(); flush(); }
+  $('find').onclick = () => joining('join');
+  $('again').onclick = () => joining('rejoin');
+  $('leave').onclick = () => { link.leave(); S.ready = false; log('sys', 'left Val'); status(); };
 
   // ---- the cable ----
   $('connect').onclick = async () => {
@@ -117,7 +141,7 @@ small{color:#4a5872}
     try { if (S.reader) await S.reader.cancel(); S.writer.releaseLock(); await p.close(); } catch (e) {} log('sys', 'port closed'); status(); };
 
   // ---- the stacks ----
-  for (let n = 1; n <= 24; n++) { const o = document.createElement('option'); o.value = n; o.textContent = n + ' (' + (L.stackOf(n).length) + ' layers)'; $('myst').append(o); }
+  for (let n = 1; n <= 64; n++) { const o = document.createElement('option'); o.value = n; o.textContent = n + ' (' + (L.stackOf(n).length) + ' layers)'; $('myst').append(o); }
   const names = s => s.map(c => L.CARDS[c].word).join(' · ');
   function showMyst(){ const s = L.stackOf(+$('myst').value); $('mystView').textContent = $('reveal').checked ? names(s) : '(hidden: tick "show its stack" to check what Val should do)'; }
   $('myst').onchange = showMyst; $('reveal').onchange = showMyst; showMyst();

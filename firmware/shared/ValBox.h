@@ -150,4 +150,10 @@ void showValWithThree(float felt, float felt2, float felt3, float leftSpeed, flo
 // while Val waits for something to do, Neutral while it drives
 void showFaceOnly(bool driving);
 
+// Happy: the notebook has joined Val, which waits for something to do (waypoint 8)
+void showHappyFace();
+
+// Val's name for Bluetooth (waypoint 8): two blue figures, one after the other, 00 to FF
+void showName(int name);
+
 const char* sensorName(int kind);

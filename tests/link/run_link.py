@@ -31,7 +31,7 @@ def build(tmp, name, main, change=None):
         assert change[0] in text
         text = text.replace(*change)
     (out / "sketch.cpp").write_text(text)
-    built = subprocess.run([host.compiler(), "-std=gnu++17", "-I", str(out), "-I", str(HERE / "stub"), "-I", str(STUB),
+    built = subprocess.run([host.compiler(), "-std=gnu++17", "-I", str(out), "-I", str(STUB),
                             "-o", str(out / "run"), str(HERE / f"{main}.cpp")], capture_output=True, text=True)
     if built.returncode != 0:
         print(f"FAIL link: {name} does not compile\n{built.stderr}")

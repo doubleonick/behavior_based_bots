@@ -5,39 +5,48 @@
    stacks and the same wheel speeds.
 
    window.W8Layers (or module.exports, in Node):
-     CARDS                   card number -> { word, what }, the sketch's numbers
-     AFRAID ... CRUISE       the numbers by name
-     stackOf(n)              the mystery's stack, top first, for n = 1..24
+     CARDS                   card number -> { word, when, what, sense }, the sketch's numbers
+     STARTLED ... IN_LOVE    the numbers by name
+     stackOf(n)              the mystery's stack, top first, for n = 1..64
+     mysteries(layers)       the mystery numbers with that many layers: 3 (easy, 28) or 4 (hard, 36)
      problem(stack)          why a stack can't be run, or '' if it can
      feel(reading, none, full)      how much a sense feels, 0 to 1 (howMuchFelt())
      decide(stack, felt, bump)      which card drives, and each wheel's speed (loop()):
                              felt = { left, ahead, right }, bump = { msAgo, side } or null
      SETTINGS                the numbers decide() uses, the sketch's names
-     line(stack) / mysteryLine(n)   what the notebook sends Val over the cable
+     line(stack) / mysteryLine(n)   what the notebook sends Val (valLink.js, or the cable)
      sketchLine(stack) / sketchMysteryLine(n)   the line pasted into the sketch instead */
 (function (root) {
   'use strict';
-  const NO_LAYER = 0, AFRAID = 1, REPULSED = 2, AGGRESSIVE = 3, EXPLORER = 4, CRUISE = 5;
+  const NO_LAYER = 0, STARTLED = 1, REPULSED = 2, AGGRESSIVE = 3, EXPLORER = 4, CRUISE = 5, AFRAID = 6, IN_LOVE = 7;
   const CARDS = {
-    1: { word: 'Afraid', what: 'of a bump' },
-    2: { word: 'Repulsed', what: 'by the box' },
-    3: { word: 'Aggressive', what: 'toward the lamp' },
-    4: { word: 'Explorer', what: 'away from light' },
-    5: { word: 'Cruise', what: 'straight ahead' }
+    1: { word: 'Startled', when: 'something bumps me', what: 'back away', sense: 'bump' },
+    2: { word: 'Repulsed', when: 'the box is near', what: 'slow down, back off', sense: 'box' },
+    3: { word: 'Aggressive', when: 'I see the lamp', what: 'charge at it, faster and faster', sense: 'lamp' },
+    6: { word: 'Afraid', when: 'I see the lamp', what: 'speed off, away from it', sense: 'lamp' },
+    7: { word: 'In love', when: 'I see the lamp', what: 'slow down, and stay by it', sense: 'lamp' },
+    4: { word: 'Explorer', when: 'always', what: 'go full speed, turn away from light', sense: 'always' },
+    5: { word: 'Cruise', when: 'always', what: 'go straight on, half speed', sense: 'always' }
   };
   const ALWAYS = [EXPLORER, CRUISE];      // always want the wheels: only at the bottom
-  // The six ways to put three cards in order: the sketch's ORDERS, in the same order
-  const ORDERS = [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]];
+  // The sketch's ORDERS, in the same order: where one says AGGRESSIVE, the lamp's card goes
+  const ORDERS = [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1],   // hard
+                  [1, 3], [3, 1], [2, 3], [3, 2], [1, 2], [2, 1]];                    // easy
+  const LAMP_CARDS = [AGGRESSIVE, AFRAID, IN_LOVE];
 
-  // useMystery(): mixed = ((n - 1) * 11) % 24; odd -> Cruise at the bottom, even -> Explorer;
-  // mixed / 2 below 6 -> two cards (easy), else three (hard)
+  // useMystery(), step by step
   function stackOf(n) {
-    if (!(n >= 1 && n <= 24)) { return null; }
-    const mixed = ((n - 1) * 11) % 24;
+    if (!(n >= 1 && n <= 64)) { return null; }
+    const mixed = ((n - 1) * 37 + 21) % 64;
     const bottom = mixed % 2 === 1 ? CRUISE : EXPLORER;
     const which = Math.floor(mixed / 2);
-    const cards = which < 6 ? 2 : 3;
-    return ORDERS[which % 6].slice(0, cards).concat([bottom]);
+    const order = which >= 30 ? which - 20 : Math.floor(which / 3);
+    return ORDERS[order].map(c => c === AGGRESSIVE ? LAMP_CARDS[which % 3] : c).concat([bottom]);
+  }
+  function mysteries(layers) {
+    const all = [];
+    for (let n = 1; n <= 64; n++) { if (stackOf(n).length === layers) { all.push(n); } }
+    return all;
   }
 
   // ---- What Val decides: the PROCESS part of the sketch's loop(), step by step ----
@@ -56,9 +65,9 @@
   }
 
   function wantsTheWheels(card, felt, bump) {
-    if (card === AFRAID) { return !!bump && bump.msAgo < SETTINGS.BACK_AWAY_MS; }
+    if (card === STARTLED) { return !!bump && bump.msAgo < SETTINGS.BACK_AWAY_MS; }
     if (card === REPULSED) { return felt.ahead > SETTINGS.WANTS_THE_WHEELS_AT; }
-    if (card === AGGRESSIVE) { return felt.left > SETTINGS.WANTS_THE_WHEELS_AT || felt.right > SETTINGS.WANTS_THE_WHEELS_AT; }
+    if (card === AGGRESSIVE || card === AFRAID || card === IN_LOVE) { return felt.left > SETTINGS.WANTS_THE_WHEELS_AT || felt.right > SETTINGS.WANTS_THE_WHEELS_AT; }
     return card === EXPLORER || card === CRUISE;
   }
 
@@ -69,12 +78,14 @@
     for (const card of stack) {
       if (card !== NO_LAYER && wantsTheWheels(card, felt, bump)) { driver = card; break; }
     }
-    if (driver === AFRAID) {
+    if (driver === STARTLED) {
       left = -SETTINGS.BACK_AWAY_SPEED - SETTINGS.BACK_AWAY_TURN * bump.side;
       right = -SETTINGS.BACK_AWAY_SPEED + SETTINGS.BACK_AWAY_TURN * bump.side;
     }
     if (driver === REPULSED) { left = SETTINGS.ANT_CRUISE - SETTINGS.ANT_FORWARD_GAIN * felt.ahead; right = left; }
     if (driver === AGGRESSIVE) { left = felt.right; right = felt.left; }
+    if (driver === AFRAID) { left = felt.left; right = felt.right; }
+    if (driver === IN_LOVE) { left = 1 - felt.left; right = 1 - felt.right; }
     if (driver === EXPLORER) { left = 1 - felt.right; right = 1 - felt.left; }
     if (driver === CRUISE) { left = SETTINGS.CRUISE_SPEED; right = SETTINGS.CRUISE_SPEED; }
     return { driver, left, right };
@@ -87,6 +98,7 @@
     if (new Set(stack).size !== stack.length) { return 'a card twice'; }
     if (!ALWAYS.includes(stack[stack.length - 1])) { return 'the bottom must be Explorer or Cruise'; }
     if (stack.slice(0, -1).some(c => ALWAYS.includes(c))) { return 'Explorer or Cruise above another layer'; }
+    if (new Set(stack.map(c => CARDS[c].sense)).size !== stack.length) { return 'two cards with the same WHEN'; }
     return '';
   }
 
@@ -96,7 +108,7 @@
   const sketchLine = stack => 'const int GUESS[4] = {' + padded(stack).join(', ') + '};';
   const sketchMysteryLine = n => 'const int MYSTERY_NUMBER = ' + n + ';';
 
-  const api = { CARDS, NO_LAYER, AFRAID, REPULSED, AGGRESSIVE, EXPLORER, CRUISE, ALWAYS,
-                SETTINGS, stackOf, feel, decide, problem, line, mysteryLine, sketchLine, sketchMysteryLine };
+  const api = { CARDS, NO_LAYER, STARTLED, REPULSED, AGGRESSIVE, EXPLORER, CRUISE, AFRAID, IN_LOVE, ALWAYS,
+                SETTINGS, stackOf, mysteries, feel, decide, problem, line, mysteryLine, sketchLine, sketchMysteryLine };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; } else { root.W8Layers = api; }
 })(typeof window !== 'undefined' ? window : this);

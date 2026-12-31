@@ -11,18 +11,22 @@
     Nothing in a layer is new. What is new is the order.
 
   WHAT IS NEW AT THIS WAYPOINT
-    The cards, as layers. Val doesn't know which order it has until the notebook tells
-    it: the notebook draws a mystery order for you to work out, and sends each guess
-    you make, so you can run your guess on Val and compare. Val's face gives nothing
+    The cards, as layers: a hierarchy. Val doesn't know which cards it has, or in what
+    order, until the notebook tells it: the notebook draws a mystery stack for you to
+    work out, and sends each guess you make, so you can run your guess on Val and compare. Val's face gives nothing
     away. The body is the ant's (waypoint 7), with one sense more: the Atom's own
     motion sensor feels a bump.
 
-  THE CARDS (each layer is one of these)
-    Afraid      of a bump: back away from it, turning away        (the motion sensor)
-    Repulsed    by the box: the ant's push, from the ToF ahead     (the ToF)
-    Aggressive  toward the lamp: Vehicle 2b, crossed + wires       (the two DLights)
-    Explorer    away from the light: Vehicle 3b, crossed - wires   (the two DLights)
-    Cruise      straight ahead, steady                             (no sense at all)
+  THE CARDS (each layer is one of these: WHEN it wants the wheels, and WHAT it does)
+    Startled    when something bumps it: back away, turning away   (the motion sensor)
+    Repulsed    when the box is near: the ant's push               (the ToF)
+    Aggressive  when it sees the lamp: Vehicle 2b, crossed + wires (the two DLights)
+    Afraid      when it sees the lamp: Vehicle 2a, same side +     (the two DLights)
+    In love     when it sees the lamp: Vehicle 3a, same side -     (the two DLights)
+    Explorer    always: Vehicle 3b, crossed - wires                (the two DLights)
+    Cruise      always: straight ahead, steady                     (no sense at all)
+    A mystery has only one card for each sense: two cards with the same WHEN would never
+    share, as the upper one always wins.
     Explorer and Cruise always want the wheels, so only one of them can be in a stack,
     at the bottom: anything under a layer that always wants the wheels would never
     get a turn.
@@ -55,17 +59,20 @@
       sun     (light) or big square (distance): feeling it fully. Long press.
 
   GETTING A STACK OF LAYERS
-    The notebook sends it over the USB cable (in Chrome or Edge on a computer), or
-    writes it into this tab for you to upload (the lines marked FROM THE NOTEBOOK
-    below). Until a stack arrives, Val waits, unsure.
+    The notebook (in Chrome or Edge on a computer) sends it by Bluetooth, so Val can
+    drive with no cable. While Val waits for the notebook to find it, it shows its name:
+    two blue figures, one after the other. Once the notebook has joined, Val looks happy,
+    and waits for its cards. The same lines work over the USB cable; or the notebook can
+    write a stack into this tab for you to upload (the lines marked FROM THE NOTEBOOK
+    below).
 
   WHAT IS KEPT OUT OF SIGHT
     Val's face, the setup screens, the button, and finding which sensor is plugged in
-    are in ValBox, in this sketch's src/ValBox folder. The ToF sensor's library is in
-    src/VL53L0X. The Arduino IDE builds both but doesn't show them as tabs.
+    are in ValBox, in this sketch's src/ValBox folder. Bluetooth is in src/ValRadio. The ToF sensor's library is in
+    src/VL53L0X. The Arduino IDE builds them all but doesn't show them as tabs.
 
-  Needs: FastLED, "SparkFun BMI270 Arduino Library", and the M5Stack board package
-  (M5Atom).
+  Needs: FastLED, "SparkFun BMI270 Arduino Library", "NimBLE-Arduino" (version 2, by
+  h2zero), and the M5Stack board package (M5Atom).
 
   A NOTE FOR READERS NEW TO CODE
     Two slashes start a comment: a note for people, which the computer skips.
@@ -73,17 +80,18 @@
     a slash end it.
 */
 
-// #include brings in code from another file: here, ValBox
+// #include brings in code from another file: here, ValBox and ValRadio
 #include "src/ValBox/ValBox.h"
+#include "src/ValRadio/ValRadio.h"
 
 // =====================================================================
 //  FROM THE NOTEBOOK
 // =====================================================================
-// When the notebook can't send a stack over USB, it writes one of these two lines
+// When the notebook can't reach Val, it writes one of these two lines
 // for you, and you upload the sketch. Both 0: Val waits for the notebook.
 // Your guess, top layer first, written plainly (0 = no layer):
 const int GUESS[4] = {0, 0, 0, 0};
-// Or the mystery, as a number from 1 to 24. Val works its order out while it runs,
+// Or the mystery, as a number from 1 to 64. Val works its stack out while it runs,
 // so nobody can read it here.
 const int MYSTERY_NUMBER = 0;
 
@@ -96,7 +104,7 @@ const int MYSTERY_NUMBER = 0;
 // How much a sense must feel (from 0 to 1) before its layer wants the wheels
 const float WANTS_THE_WHEELS_AT = 0.2;
 
-// Afraid: how long Val backs away after a bump, in milliseconds (1000 ms = 1 s)
+// Startled: how long Val backs away after a bump, in milliseconds (1000 ms = 1 s)
 const unsigned long BACK_AWAY_MS = 1200;
 const float BACK_AWAY_SPEED = 0.5;        // how fast
 const float BACK_AWAY_TURN = 0.2;         // how much it turns away while it backs
@@ -119,14 +127,16 @@ const unsigned long PRINT_EVERY_MS = 500;
 // =====================================================================
 //  THE CARDS, AND NAMES FOR THE SENSORS
 // =====================================================================
-// Each card is a number, so a stack is a row of numbers: {AFRAID, CRUISE} is Afraid on
-// top of Cruise.
+// Each card is a number, so a stack is a row of numbers: {STARTLED, CRUISE} is Startled
+// on top of Cruise.
 const int NO_LAYER = 0;
-const int AFRAID = 1;
+const int STARTLED = 1;
 const int REPULSED = 2;
 const int AGGRESSIVE = 3;
 const int EXPLORER = 4;
 const int CRUISE = 5;
+const int AFRAID = 6;
+const int IN_LOVE = 7;
 
 // The three sensors, as numbers 0, 1, 2: the order of ValBox's wires and of the dots
 // on the setup screens' top row (left, middle, right)
@@ -172,6 +182,7 @@ void setup() {
   findTheSensors();          // Senses tab: which sensor is in each port?
   startWheels();             // Wheel tab
   startBumpSense();          // Senses tab: the motion sensor inside the Atom
+  startRadio();              // ValRadio: Bluetooth, so the notebook can find Val
   Serial.println("Waypoint 8: layers, the jawless fish (all of Val)");
   if (MYSTERY_NUMBER > 0) {
     useMystery(MYSTERY_NUMBER);
@@ -193,7 +204,7 @@ void loop() {
   float rightFelt = howMuchFelt(rightReading, noneReading3, fullReading3);
   feelForBump();                                    // Senses tab: remembers when and where
   int press = readButton();                         // ValBox
-  listenToTheNotebook();                            // a new stack, over the cable?
+  listenToTheNotebook();                            // a new stack, by radio or cable?
 
   // Val's own business comes first: saying hello, and the setup screens.
   if (valIsBusyWithThree(press, leftReading, aheadReading, rightReading)) {
@@ -204,12 +215,16 @@ void loop() {
   // this line, so a stack isn't sent while Val is still starting up.
   if (!saidReady) {
     saidReady = true;
-    Serial.println("Val: ready for a stack");
+    tellTheNotebook("Val: ready for a stack");
   }
-  // No stack yet: stand still, unsure, and wait for the notebook
+  // No stack yet: stand still, and wait for the notebook to find Val, then to send one
   if (layers[0] == NO_LAYER) {
     turnWheels(0, 0);
-    showFaceOnly(false);                            // ValBox: Unsure
+    if (radioJoined()) {                            // ValRadio
+      showHappyFace();                              // ValBox
+    } else {
+      showName(radioName());                        // ValBox: two blue figures, to find Val by
+    }
     return;
   }
 
@@ -224,7 +239,7 @@ void loop() {
   }
   float leftSpeed = 0;
   float rightSpeed = 0;
-  if (driver == AFRAID) {
+  if (driver == STARTLED) {
     // Back away, turning away: hit on the right (+1), the left wheel backs faster
     int side = whereWasTheBump();                   // Senses tab
     leftSpeed = -BACK_AWAY_SPEED - BACK_AWAY_TURN * side;
@@ -239,6 +254,17 @@ void loop() {
     // Crossed + wires: each light sensor speeds up the wheel on the other side
     leftSpeed = rightFelt;
     rightSpeed = leftFelt;
+  }
+  if (driver == AFRAID) {
+    // Same side + wires: each light sensor speeds up its own wheel, so Val turns away
+    leftSpeed = leftFelt;
+    rightSpeed = rightFelt;
+  }
+  if (driver == IN_LOVE) {
+    // Same side - wires: each light sensor slows its own wheel, so Val turns to the lamp,
+    // slows, and stays
+    leftSpeed = 1 - leftFelt;
+    rightSpeed = 1 - rightFelt;
   }
   if (driver == EXPLORER) {
     // Crossed - wires: each light sensor slows the wheel on the other side
@@ -256,16 +282,16 @@ void loop() {
   printWhatValFeels(leftFelt, aheadFelt, rightFelt, driver);
 }
 
-// Does this card want the wheels right now? Explorer and Cruise always do.
+// Does this card want the wheels right now? (Its WHEN.) Explorer and Cruise always do.
 // "||" means "or".
 bool wantsTheWheels(int card, float leftFelt, float aheadFelt, float rightFelt) {
-  if (card == AFRAID) {
+  if (card == STARTLED) {
     return bumpedWithin(BACK_AWAY_MS);              // Senses tab
   }
   if (card == REPULSED) {
     return aheadFelt > WANTS_THE_WHEELS_AT;
   }
-  if (card == AGGRESSIVE) {
+  if (card == AGGRESSIVE || card == AFRAID || card == IN_LOVE) {
     return leftFelt > WANTS_THE_WHEELS_AT || rightFelt > WANTS_THE_WHEELS_AT;
   }
   return card == EXPLORER || card == CRUISE;
@@ -279,63 +305,85 @@ bool wantsTheWheels(int card, float leftFelt, float aheadFelt, float rightFelt) 
 // with no top layer, is refused, and Val keeps what it had.
 void useGuess(const int guess[4]) {
   for (int i = 0; i < 4; i++) {
-    if (guess[i] < NO_LAYER || guess[i] > CRUISE) {
-      Serial.println("Val: that guess has a card I don't know");
+    if (guess[i] < NO_LAYER || guess[i] > IN_LOVE) {
+      tellTheNotebook("Val: that guess has a card I don't know");
       return;
     }
   }
   if (guess[0] == NO_LAYER) {
-    Serial.println("Val: that guess has no layers");
+    tellTheNotebook("Val: that guess has no layers");
     return;
   }
   for (int i = 0; i < 4; i++) {
     layers[i] = guess[i];
   }
   mysteryRunning = false;
-  Serial.printf("Val: running a guess: %d %d %d %d\n", layers[0], layers[1], layers[2], layers[3]);
+  char words[40];
+  snprintf(words, sizeof(words), "Val: running a guess: %d %d %d %d", layers[0], layers[1], layers[2], layers[3]);
+  tellTheNotebook(words);
 }
 
-// The mystery: its number, from 1 to 24, turned into a stack. The number is mixed up
-// first (times 11, then the remainder after 24: % gives the remainder), so its order
-// can't be read off it. Then: odd or even picks the bottom; the rest picks the cards
-// above it, two of them (easy) or all three (hard).
+// The mystery: its number, from 1 to 64, turned into a stack. The number is mixed up
+// first (times 37, plus 21, then the remainder after 64: % gives the remainder), so its
+// stack can't be read off it. Then: odd or even picks the bottom; the rest picks which
+// cards go above it, two of them (easy) or three (hard), and in what order.
 void useMystery(int number) {
-  if (number < 1 || number > 24) {
-    Serial.println("Val: that isn't a mystery number");
+  if (number < 1 || number > 64) {
+    tellTheNotebook("Val: that isn't a mystery number");
     return;
   }
-  int mixed = ((number - 1) * 11) % 24;    // 0 to 23, each once
+  int mixed = ((number - 1) * 37 + 21) % 64;   // 0 to 63, each once
   int bottom = EXPLORER;
   if (mixed % 2 == 1) {
     bottom = CRUISE;
   }
-  int which = mixed / 2;                   // 0 to 11
-  // The six ways to put three cards in order
-  const int ORDERS[6][3] = {{AFRAID, REPULSED, AGGRESSIVE}, {AFRAID, AGGRESSIVE, REPULSED},
-                            {REPULSED, AFRAID, AGGRESSIVE}, {REPULSED, AGGRESSIVE, AFRAID},
-                            {AGGRESSIVE, AFRAID, REPULSED}, {AGGRESSIVE, REPULSED, AFRAID}};
-  int order = which % 6;
-  int cards = 3;                           // 6 to 11: hard, all three
-  if (which < 6) {
-    cards = 2;                             // 0 to 5: easy, the first two
+  int which = mixed / 2;                       // 0 to 31
+
+  // The orders, top first. Where one says AGGRESSIVE, the lamp's card goes: any one of
+  // its three. Rows 0 to 5 are hard (three cards), 6 to 11 easy (two).
+  const int ORDERS[12][3] = {
+    {STARTLED, REPULSED, AGGRESSIVE}, {STARTLED, AGGRESSIVE, REPULSED},
+    {REPULSED, STARTLED, AGGRESSIVE}, {REPULSED, AGGRESSIVE, STARTLED},
+    {AGGRESSIVE, STARTLED, REPULSED}, {AGGRESSIVE, REPULSED, STARTLED},
+    {STARTLED, AGGRESSIVE, NO_LAYER}, {AGGRESSIVE, STARTLED, NO_LAYER},
+    {REPULSED, AGGRESSIVE, NO_LAYER}, {AGGRESSIVE, REPULSED, NO_LAYER},
+    {STARTLED, REPULSED, NO_LAYER},   {REPULSED, STARTLED, NO_LAYER}};
+  const int LAMP_CARDS[3] = {AGGRESSIVE, AFRAID, IN_LOVE};
+  int order = which / 3;                       // 0 to 29: ten orders, each with three lamp cards
+  int lampCard = LAMP_CARDS[which % 3];
+  if (which >= 30) {
+    order = which - 20;                        // 30 and 31: the two orders with no lamp card
   }
+
   for (int i = 0; i < 4; i++) {
     layers[i] = NO_LAYER;
   }
-  for (int i = 0; i < cards; i++) {
-    layers[i] = ORDERS[order][i];
+  int place = 0;                               // the next empty layer, from the top
+  for (int i = 0; i < 3; i++) {
+    int card = ORDERS[order][i];
+    if (card == AGGRESSIVE) {
+      card = lampCard;
+    }
+    if (card != NO_LAYER) {
+      layers[place] = card;
+      place = place + 1;
+    }
   }
-  layers[cards] = bottom;
+  layers[place] = bottom;
   mysteryRunning = true;
-  Serial.println("Val: running the mystery");
+  tellTheNotebook("Val: running the mystery");
 }
 
 // Read what the notebook sends, a letter at a time, until the end of a line. It sends
 // "GUESS" and four card numbers ("GUESS 1 2 5 0"), "MYSTERY" and a number
-// ("MYSTERY 17"), "STOP", or "ASK" (who's there?). Serial.available() is how many letters are waiting.
+// ("MYSTERY 17"), "STOP", or "ASK" (who's there?).
 void listenToTheNotebook() {
-  while (Serial.available() > 0) {
-    char letter = Serial.read();
+  // "while (true)" goes round until "return" leaves
+  while (true) {
+    int letter = nextLetter();
+    if (letter < 0) {
+      return;                              // no more letters for now
+    }
     if (letter == '\n' || letter == '\r') {
       if (lineLength > 0) {
         line[lineLength] = 0;              // 0 marks the end of the words
@@ -347,6 +395,21 @@ void listenToTheNotebook() {
       lineLength = lineLength + 1;
     }
   }
+}
+
+// The next letter from the notebook, by cable or by radio, or -1 if none is waiting.
+// Serial.available() is how many letters are waiting on the cable.
+int nextLetter() {
+  if (Serial.available() > 0) {
+    return Serial.read();
+  }
+  return letterFromRadio();                // ValRadio
+}
+
+// Say something to the notebook, by cable and by radio, whichever is listening
+void tellTheNotebook(const char* words) {
+  Serial.println(words);
+  sayByRadio(words);                       // ValRadio
 }
 
 // Do what the line says. sscanf reads numbers out of words, and says how many it found.
@@ -364,32 +427,34 @@ void followTheLine() {
     for (int i = 0; i < 4; i++) {
       layers[i] = NO_LAYER;
     }
-    Serial.println("Val: stopped");
+    tellTheNotebook("Val: stopped");
   } else if (strcmp(line, "ASK") == 0) {
     // Who's there, and is it free? (It never says which stack it has.)
     if (!saidReady) {
-      Serial.println("Val: W8_Layers, starting up");
+      tellTheNotebook("Val: W8_Layers, starting up");
     } else if (layers[0] == NO_LAYER) {
-      Serial.println("Val: W8_Layers, ready for a stack");
+      tellTheNotebook("Val: W8_Layers, ready for a stack");
     } else {
-      Serial.println("Val: W8_Layers, running a stack");
+      tellTheNotebook("Val: W8_Layers, running a stack");
     }
   } else {
-    Serial.println("Val: I don't know that");
+    tellTheNotebook("Val: I don't know that");
   }
 }
 
-// Send what Val feels to the computer, twice a second (the Serial Monitor at 115200
-// baud). Which layer drives is said only for a guess, never for the mystery.
+// Send what Val feels to the notebook, twice a second (on the cable, the Serial Monitor
+// shows it, at 115200 baud). Which layer drives is said only for a guess, never for the mystery.
 void printWhatValFeels(float leftFelt, float aheadFelt, float rightFelt, int driver) {
   if (millis() - lastPrintMs < PRINT_EVERY_MS) {
     return;
   }
   lastPrintMs = millis();
+  char words[80];                              // snprintf writes words into this row of letters
   if (mysteryRunning) {
-    Serial.printf("Felt: left %.2f ahead %.2f right %.2f\n", leftFelt, aheadFelt, rightFelt);
+    snprintf(words, sizeof(words), "Felt: left %.2f ahead %.2f right %.2f", leftFelt, aheadFelt, rightFelt);
   } else {
-    Serial.printf("Felt: left %.2f ahead %.2f right %.2f  Driving: card %d\n",
-                  leftFelt, aheadFelt, rightFelt, driver);
+    snprintf(words, sizeof(words), "Felt: left %.2f ahead %.2f right %.2f  Driving: card %d",
+             leftFelt, aheadFelt, rightFelt, driver);
   }
+  tellTheNotebook(words);
 }
