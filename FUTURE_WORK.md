@@ -1907,5 +1907,12 @@ More thoughts to come from the owner; nothing is designed yet.
 - **A larger kit** that the Val kit goes into, with a notebook and possibly a computer.
 - **Made by** 3D printing, possibly with fabric in places.
 
-Still open (Claude's questions): is it worn while exploring, or mainly for storage and travel?
-Does the box (for Repulsed and the ToF) go in one of the kits, or is it found at home?
+- **Mostly for travel.** The owner may provide a drawing later.
+- **One version** could have a notebook built around the M5Stack touchscreen tablet, instead of
+  the notebook on a computer.
+
+Still open (Claude's notes): does the box (for Repulsed and the ToF) go in one of the kits, or is
+it found at home? Which tablet: probably the M5Stack Tab5 (to confirm). The guide is a web page
+made for a computer's browser, and such a tablet runs its own firmware rather than Chrome, so
+that notebook would likely be a new program, not the guide as it is (confidence: fairly high,
+not checked). It might talk to Val by the same Bluetooth lines as `W8_Layers`.
