@@ -165,6 +165,10 @@ def main():
     sys.path.insert(0, str(HERE.parent / "w8"))
     import run_w8
     results.append(run_w8.main())
+    # The three ways to give Val a number (Bluetooth, picture, light)
+    sys.path.insert(0, str(HERE.parent / "link"))
+    import run_link
+    results.append(run_link.main())
     if not all(results):
         sys.exit(1)
 

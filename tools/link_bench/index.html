@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link bench: three ways to give Val a number</title>
+<script src="link_code.js"></script>
+<style>
+:root{--ink:#1d2a44;--paper:#f6f8fb;--line:#c9d3e0;--blue:#1f5fa8;--red:#b0302a;--green:#2b7a2b}
+*{box-sizing:border-box}
+body{margin:0;background:#e9eef5;color:var(--ink);font:16px/1.45 system-ui,Segoe UI,Verdana,sans-serif;padding:14px}
+main{max-width:860px;margin:0 auto}
+h1{font-size:1.3rem;margin:0} h2{font-size:1.05rem;margin:0 0 6px}
+section{background:var(--paper);border:2px solid var(--ink);border-radius:8px;padding:12px 14px;margin:12px 0}
+button,select,input{font:inherit;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:6px;padding:5px 11px}
+button{cursor:pointer} button.go{background:var(--blue);border-color:var(--blue);color:#fff}
+button[aria-pressed=true]{background:var(--ink);color:#fff} button:disabled{opacity:.4;cursor:default}
+input{width:7rem} input.wide{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.ok{color:var(--green)} .bad{color:var(--red)}
+.dots{display:grid;grid-template-columns:repeat(3,52px);gap:16px;background:#111;width:max-content;padding:22px;border-radius:10px;margin:10px 0}
+.dots i{width:52px;height:52px;border-radius:9px;background:#0c2447;border:2px solid #234a86}
+.dots i.lit{background:#ff9d1c;border-color:#ffd08a}
+#stage{background:#000;padding:26px;border-radius:10px;display:grid;place-items:center;margin:10px 0}
+#square{width:min(260px,60vw);aspect-ratio:1;background:#000;outline:2px solid #333}
+#square.lit{background:#fff}
+table{border-collapse:collapse;width:100%} th,td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--line)}
+small{color:#4a5872} [hidden]{display:none!important}
+</style></head><body><main>
+<h1>Link bench</h1>
+<p>Three ways to give Val a number from 1 to 64. A development tool, not the guide. The steps are in <code>docs/link-test.md</code>.</p>
+
+<section>
+  <h2>1. The way to try</h2>
+  <div class="row" id="ways">
+    <button data-way="ble">Bluetooth</button><button data-way="picture">Picture</button><button data-way="light">Light</button>
+  </div>
+  <p id="needs"></p>
+  <div class="row" data-for="ble"><button class="go" id="join">Find my Val</button><button id="leave" disabled>Leave</button><span id="joined">not joined</span></div>
+  <div class="row" data-for="picture"><label>Presses <select id="presses"><option value="as in setup">as in setup (short changes, long confirms)</option><option value="nine presses">nine presses (short dark, long lit)</option></select></label><small>the same as PRESSES_AS_IN_SETUP in the sketch</small></div>
+  <div class="row" data-for="light"><label>One beat <select id="beat"><option>400</option><option selected>300</option><option>200</option></select> ms</label><small>shorter is faster, and harder to read</small></div>
+</section>
+
+<section>
+  <h2>2. A round</h2>
+  <div class="row"><button class="go" id="start">Start a round</button><span id="clock"></span></div>
+  <div id="round" hidden>
+    <p id="todo"></p>
+    <div class="dots" id="dots" role="img" hidden></div>
+    <div id="stage" hidden><div id="square"></div></div>
+    <form class="row" id="answer"><label>Val shows <input id="shown" inputmode="numeric" autocomplete="off"></label><button class="go">That's it</button><button type="button" id="fail">It didn't work</button></form>
+  </div>
+  <p id="result" role="status"></p>
+</section>
+
+<section>
+  <h2>3. How they compare</h2>
+  <table><thead><tr><th>way</th><th>rounds</th><th>right</th><th>wrong number</th><th>didn't work</th><th>middle time</th></tr></thead><tbody id="table"></tbody></table>
+  <p><input class="wide" id="note" placeholder="a note (Enter keeps it): what was easy, annoying, fun?" aria-label="note"></p>
+  <div class="row"><button id="save">Save the results</button><button id="clear">Clear</button></div>
+</section>
+</main>
+<script>
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const SERVICE = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
+  const TO_VAL = '6e400002-b5a3-f393-e0a9-e50e24dcca9e';
+  const FROM_VAL = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+  const NEEDS = {
+    ble: 'Val runs <b>Link_BLE_Test</b>. Chrome or Edge on a computer, Bluetooth on. No cable needed (a battery or any USB power).',
+    picture: 'Val runs <b>Link_Picture_Test</b>. Nothing plugged in.',
+    light: 'Val runs <b>Link_Light_Test</b>, a DLight Unit in any port. Screen brightness up. <b>The square blinks, about twice a second:</b> if flashing lights bother you, skip this one.'
+  };
+  let results = [];
+  try { results = JSON.parse(localStorage.getItem('link_bench') || '[]'); } catch (e) { results = []; }
+  let way = null, number = 0, startedAt = 0, timer = null;
+
+  // ---------- Bluetooth ----------
+  let device = null, toVal = null, waiting = null;
+  function heard(e) {
+    const text = new TextDecoder().decode(e.target.value);
+    if (waiting) { const w = waiting; waiting = null; w(text); }
+  }
+  async function say(words) {
+    const reply = new Promise((yes, no) => { waiting = yes; setTimeout(() => no(new Error('no answer')), 4000); });
+    reply.catch(() => {});                       // if the write fails first, that error is the one to show
+    await toVal.writeValueWithResponse(new TextEncoder().encode(words));
+    return reply;
+  }
+  function gone() {
+    toVal = null; $('joined').textContent = 'Val has gone: find it again'; $('joined').className = 'bad';
+    $('leave').disabled = true; buttons();
+  }
+  async function join() {
+    const at = $('joined'); at.className = '';
+    if (!navigator.bluetooth) {
+      at.className = 'bad';
+      at.textContent = window.isSecureContext ? 'This browser has no Bluetooth for pages: use Chrome or Edge on a computer.'
+        : 'Open this page from http://localhost, not from a file or another address.';
+      return;
+    }
+    try {
+      at.textContent = 'choose Val in the browser’s list…';
+      device = await navigator.bluetooth.requestDevice({ filters: [{ services: [SERVICE] }] });
+      const from = performance.now();
+      at.textContent = 'joining…';
+      device.removeEventListener('gattserverdisconnected', gone);
+      device.addEventListener('gattserverdisconnected', gone);
+      const service = await (await device.gatt.connect()).getPrimaryService(SERVICE);
+      const fromVal = await service.getCharacteristic(FROM_VAL);
+      fromVal.addEventListener('characteristicvaluechanged', heard);
+      await fromVal.startNotifications();
+      toVal = await service.getCharacteristic(TO_VAL);
+      const who = await say('ASK');
+      const took = ((performance.now() - from) / 1000).toFixed(1);
+      at.className = 'ok'; at.textContent = `${device.name}: “${who}” (joined in ${took} s)`;
+      results.push({ note: `joined ${device.name} in ${took} s` }); keep();
+      $('leave').disabled = false;
+    } catch (e) {
+      toVal = null; at.className = 'bad';
+      at.textContent = e.name === 'NotFoundError' ? 'No Val chosen. Is it switched on, showing two blue figures in turn?' : `Couldn’t join: ${e.message}`;
+      if (device && device.gatt && device.gatt.connected) { device.gatt.disconnect(); }
+    }
+    buttons();
+  }
+
+  // ---------- Light ----------
+  let blinking = 0;
+  function blink(n, beat) {
+    const parts = LinkCode.blinks(n, beat);
+    const whole = parts.reduce((sum, p) => sum + p[1], 0);
+    const from = performance.now(), me = ++blinking;
+    (function frame() {
+      if (me !== blinking) { $('square').className = ''; return; }
+      let t = (performance.now() - from) % whole, k = 0;
+      while (t >= parts[k][1]) { t -= parts[k][1]; k++; }
+      $('square').className = parts[k][0] ? 'lit' : '';
+      requestAnimationFrame(frame);
+    })();
+  }
+
+  // ---------- A round ----------
+  const label = () => way === 'ble' ? 'Bluetooth' : way === 'picture' ? `Picture, ${$('presses').value}` : `Light, ${$('beat').value} ms beat`;
+  const inRound = () => number > 0;
+  function buttons() { $('start').disabled = !way || inRound() || (way === 'ble' && !toVal); }
+  function choose(w) {
+    if (inRound()) { return; }
+    way = w;
+    document.querySelectorAll('[data-way]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.way === w));
+    document.querySelectorAll('[data-for]').forEach((d) => { d.hidden = d.dataset.for !== w; });
+    $('needs').innerHTML = w ? NEEDS[w] : 'Choose one.'; $('result').textContent = '';
+    buttons();
+  }
+  async function start() {
+    number = 1 + Math.floor(Math.random() * 64);   // secret: read it off Val, not off the page
+    startedAt = performance.now();
+    $('result').textContent = ''; $('round').hidden = false; $('shown').value = '';
+    $('dots').hidden = way !== 'picture'; $('stage').hidden = way !== 'light';
+    timer = setInterval(() => { $('clock').textContent = `${Math.round((performance.now() - startedAt) / 1000)} s`; }, 250);
+    buttons();
+    if (way === 'picture') {
+      const dots = LinkCode.dots(number);
+      $('dots').innerHTML = dots.map((d) => `<i class="${d ? 'lit' : ''}"></i>`).join('');
+      $('dots').setAttribute('aria-label', 'dots: ' + dots.map((d) => d ? 'lit' : 'dark').join(', '));
+      $('todo').textContent = 'Copy these dots onto Val. Then type the number Val shows.';
+    } else if (way === 'light') {
+      $('todo').textContent = 'Press Val’s screen, then hold the DLight close to the square, facing it. Type the number Val shows.';
+      blink(number, Number($('beat').value));
+    } else {
+      $('todo').textContent = 'Sent. Type the number Val shows.';
+      try {
+        const reply = await say(`NUMBER ${number}`);
+        if (reply !== `GOT ${number}`) { $('todo').textContent = `Val answered “${reply}”.`; }
+      } catch (e) { $('todo').textContent = `Val didn’t get it: ${e.message}. Press “It didn’t work”.`; }
+    }
+    $('shown').focus();
+  }
+  function end(outcome, shown) {
+    const seconds = (performance.now() - startedAt) / 1000;
+    clearInterval(timer); blinking++;
+    results.push({ way: label(), number, shown, outcome, seconds: Number(seconds.toFixed(1)) });
+    const p = $('result'); p.className = outcome === 'right' ? 'ok' : 'bad';
+    p.textContent = outcome === 'right' ? `Right: ${number}, in ${seconds.toFixed(1)} s.`
+      : outcome === 'wrong' ? `It was ${number}, not ${shown}.` : `Noted. It was ${number}.`;
+    number = 0; $('round').hidden = true; $('clock').textContent = '';
+    keep(); buttons();
+  }
+
+  // ---------- Results ----------
+  function middle(list) { const s = [...list].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+  function summary() {
+    return [...new Set(results.filter((r) => r.way).map((r) => r.way))].sort().map((w) => {
+      const mine = results.filter((r) => r.way === w), count = (o) => mine.filter((r) => r.outcome === o).length;
+      const times = mine.filter((r) => r.outcome === 'right').map((r) => r.seconds);
+      return [w, mine.length, count('right'), count('wrong'), count('failed'), times.length ? `${middle(times).toFixed(1)} s` : '–'];
+    });
+  }
+  function keep() {
+    try { localStorage.setItem('link_bench', JSON.stringify(results)); } catch (e) { /* still in the table */ }
+    $('table').innerHTML = summary().map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('') || '<tr><td colspan="6">nothing yet</td></tr>';
+  }
+  function text() {
+    return ['way | rounds | right | wrong number | didn\'t work | middle time', ...summary().map((r) => r.join(' | ')), '',
+      ...results.map((r) => r.note ? `note: ${r.note}` : `${r.way}: sent ${r.number}, ${r.outcome}${r.shown ? ` (${r.shown})` : ''}, ${r.seconds} s`)].join('\n');
+  }
+
+  $('ways').addEventListener('click', (e) => { if (e.target.dataset.way) { choose(e.target.dataset.way); } });
+  $('join').addEventListener('click', join);
+  $('leave').addEventListener('click', () => { if (device) { device.gatt.disconnect(); } });
+  $('start').addEventListener('click', start);
+  $('answer').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const shown = parseInt($('shown').value, 10);
+    if (inRound() && shown >= 0) { end(shown === number ? 'right' : 'wrong', shown); }
+  });
+  $('fail').addEventListener('click', () => { if (inRound()) { end('failed', 0); } });
+  $('note').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && $('note').value.trim()) { results.push({ note: $('note').value.trim() }); $('note').value = ''; keep(); }
+  });
+  $('save').addEventListener('click', () => {
+    const a = document.createElement('a'), url = URL.createObjectURL(new Blob([text()], { type: 'text/plain' }));
+    a.href = url; a.download = 'link_results.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  $('clear').addEventListener('click', () => { if (confirm('Clear all the results?')) { results = []; keep(); } });
+  choose(null); keep();
+})();
+</script></body></html>
