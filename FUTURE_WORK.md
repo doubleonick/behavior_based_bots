@@ -11,6 +11,7 @@ exact day of every change.
 
 Newest first, about the last two weeks. Each names the entry to search for below.
 
+- **2027-01-01** · Idea: **evolution after waypoint 8** (Vehicle 6, selection): stacks of cards copied with mistakes. See *After waypoint 8: evolution*.
 - **2026-12-31** · Idea (owner): a carrier for a Val kit, possibly worn like a leg holster. See *A carrier for the Val kit*.
 - **2026-12-31** · **W8_Layers rebuilt**: seven cards, 64 mysteries, Bluetooth; the bench page and the waypoint 8 mock-up really join Val. To try: `docs/w8-bench-test.md`. See *Waypoint 8: decisions so far*.
 - **2026-12-31** · Waypoint 8 mock-up rewritten with the owner's words: a **hierarchy** of cards, each with a WHEN and a WHAT. See *Waypoint 8: decisions so far*.
@@ -1896,6 +1897,32 @@ Expedition is finished, or can a child use it earlier, with just the cards met s
 - Limits: it needs the one-Atom body; three ports and the Atom's own bump sense.
 - Waypoint 8's way of sending stacks over USB without reflashing could be extended to it.
 - A possible waypoint on the way: a cell inside a layer, such as a startle that wears off.
+
+## After waypoint 8: evolution (idea, 2027-01-01)
+
+The owner, thinking ahead, asked where evolution enters *Vehicles*, and asked for this to be
+kept. The ideas are Claude's suggestions; none is decided.
+
+**In the book** (from memory, to check against it): Vehicle 6, "Selection, the Impersonal
+Agent," after Vehicle 5 (Logic) and before Vehicle 7 (Concepts). Vehicles run on a table; you
+keep picking some and building copies. Those that fall off are lost, so those that stay on are
+copied more. You work too fast to test or understand them, so mistakes creep in; most make a
+worse vehicle, a few a better one. The point: good vehicles can appear that nobody designed,
+and that even their builder can't explain.
+
+- **Order:** `web/OUTLINE.md` has Vehicle 7 (the bee) at waypoint 9 and Vehicle 6 at 10, the
+  other way round from the book. Vehicle 6 may follow waypoint 8 more naturally: there the
+  child works out a mystery Val that someone designed; here, one that nobody designed.
+- **Reusing waypoint 8:** a stack is a short list of cards, easy to copy with mistakes (a card
+  swapped, moved, lost or added). Simulated Vals run on a "table"; the child loads a survivor
+  into the real Val by Bluetooth, and tries to work out what evolved.
+- **Toward the Workshop:** first you design a Val, then you let one evolve.
+- **To settle:** what counts as falling off the table; whether `W8_Layers` stacks (at most four
+  cards, and mysteries with one card for each sense) vary enough for anything surprising to
+  evolve, or whether wire strengths should be copied with mistakes too. A quick simulation
+  could tell.
+- **Still open:** whether the first version of the Expedition ends at waypoint 8 and leads to
+  the Workshop, with the bee and selection added later (Claude's suggestion).
 
 ## A carrier for the Val kit (idea, 2026-12-31)
 
