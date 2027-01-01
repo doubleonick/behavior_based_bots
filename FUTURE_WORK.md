@@ -1908,11 +1908,16 @@ More thoughts to come from the owner; nothing is designed yet.
 - **Made by** 3D printing, possibly with fabric in places.
 
 - **Mostly for travel.** The owner may provide a drawing later.
-- **One version** could have a notebook built around the M5Stack touchscreen tablet, instead of
-  the notebook on a computer.
+- **One version** could have a notebook built around an M5Stack touchscreen tablet, the Tab5 or
+  an e-ink one, as an alternative to a computer. It could be dressed up to be THE notebook, as
+  an option, or be something to take to students for workshops and the like. Both are out of
+  stock (owner, 2027-01-01).
 
 Still open (Claude's notes): does the box (for Repulsed and the ToF) go in one of the kits, or is
-it found at home? Which tablet: probably the M5Stack Tab5 (to confirm). The guide is a web page
+it found at home? The guide is a web page
 made for a computer's browser, and such a tablet runs its own firmware rather than Chrome, so
 that notebook would likely be a new program, not the guide as it is (confidence: fairly high,
 not checked). It might talk to Val by the same Bluetooth lines as `W8_Layers`.
+E-ink looks most like paper and is easy on the battery, but redraws slowly: good for pages,
+cards and guesses, poor for the moving parts (the Watch scenes, simulated Val). The Tab5's
+color screen suits those better.
